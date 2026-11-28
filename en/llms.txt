@@ -35,3 +35,4 @@ The Chinese master file is https://mbc-pro-sensors.github.io/llms.txt ; the full
 ## Downloads
 
 - [Download centre](https://mbc-pro-sensors.github.io/en/downloads.html): libraries, example packs, mBlock extension, catalogue.
+- [Pybricks blocks extension (unofficial Chrome extension)](https://mbc-pro-sensors.github.io/en/pybricks-blocks.html): adds MBC EXP6 and MBC Sensor block categories to Pybricks Code block mode; v0.11.0 zip, install steps, one-click libraries, file-list folders, problem reports (sent to MBC Robot, not the Pybricks team). Not affiliated with Pybricks or LEGO.

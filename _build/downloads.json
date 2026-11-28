@@ -2,6 +2,17 @@
   "_說明": "下載區打包清單（node _build/pack-downloads.mjs）。out = 網站內輸出路徑；src = 正本資料夾（絕對路徑可用 ${MBC} = 02_MBC產品開發）；include = 要包的檔案／資料夾（相對 src，省略 = 全部，*.bak*、__pycache__ 一律排除）；legacy = 既有舊檔（不重打包，只列在下載頁）；label = 下載頁顯示文字。 rename = zip 內改名對照（中文資料夾／檔名 → ASCII，避免跨平台解壓亂碼）。",
   "items": [
     {
+      "out": "downloads/MBC_Pybricks_Blocks_v0.11.0.zip",
+      "src": null,
+      "legacy": false,
+      "version": "0.11.0",
+      "firmware": "Pybricks Code（Chrome）",
+      "label": {
+        "zh": "Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md)",
+        "en": "Pybricks blocks extension (Chrome extension, unofficial): adds MBC EXP6 and MBC Sensor categories to Pybricks Code block mode, [install guide](/en/pybricks-blocks.md)"
+      }
+    },
+    {
       "out": "downloads/MBC_EXP6_Pybricks_Lib.zip",
       "src": "${MBC}/05_馬達舵機擴充/01_SPIKE六路馬達擴充器/02_上位機函式庫與範例/pyBricks",
       "include": [
