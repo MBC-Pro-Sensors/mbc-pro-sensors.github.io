@@ -7,9 +7,9 @@ A Chrome extension that adds the MBC EXP6 and MBC Sensor categories to block mod
 > **Unofficial extension**: made by MBC Robot (Shaobo Creative Robotics Company Limited). It is not made, endorsed or supported by the Pybricks team or the LEGO Group (Unofficial, not affiliated with Pybricks or LEGO.). For problems with the extension, use the **Report to MBC** button in the extension or email MBC Robot (contactmbcrobot@gmail.com); **please do not report them to the Pybricks team**. LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group.
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.0</b> (2026-11-29): Google Chrome on Windows, macOS or Linux. No account and no other software needed.</p>
-<a href="/downloads/MBC_Pybricks_Blocks_v0.11.0.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.11.0.zip (303 KB)</a>
-<p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>49fa2454861607d9460fc64def92bd77</code></p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.1</b> (2026-11-29): Google Chrome on Windows, macOS or Linux. No account and no other software needed.</p>
+<a href="/downloads/MBC_Pybricks_Blocks_v0.11.1.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.11.1.zip (305 KB)</a>
+<p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>f1d5ee354a87b71a2dc49c2adf02a17a</code></p>
 </div>
 
 Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks Code, so you can send a problem with the extension, with a screenshot, straight to MBC Robot (see [Report a problem to MBC](#report)).
@@ -22,7 +22,7 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
 - No account and no other software.
 
 ## Install (about 3 minutes, once per computer)
-1. **Download** `MBC_Pybricks_Blocks_v0.11.0.zip` with the button above.
+1. **Download** `MBC_Pybricks_Blocks_v0.11.1.zip` with the button above.
 2. **Unzip it.** On Windows, right-click the zip → *Extract All*. On macOS, double-click the zip.
    Keep the unzipped folder somewhere permanent, such as *Documents/MBC_Pybricks_Blocks*. If the folder is deleted or moved, the extension stops working.
 
@@ -34,9 +34,9 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
 5. **Load the extension**: click **Load unpacked** at the top left and choose the folder from step 2. Choose the folder that **contains manifest.json**.
 
    ![Click Load unpacked and choose the unzipped folder](/images/pybricks-blocks/install3-load-en.webp)
-6. "MBC Sensor blocks for Pybricks Code 0.11.0" now appears in the list.
+6. "MBC Sensor blocks for Pybricks Code 0.11.1" now appears in the list.
 
-   ![MBC Sensor blocks for Pybricks Code 0.11.0 in the extensions list](/images/pybricks-blocks/install4-card-en.webp)
+   ![The MBC Sensor blocks for Pybricks Code card in the extensions list](/images/pybricks-blocks/install4-card-en.webp)
 7. **Open Pybricks Code**: go to <https://code.pybricks.com> (reload the tab if it is already open) and create a "Code with blocks" file.
    Two new categories with the MBC ROBOT logo appear below Setup / Output / Input:
    - **MBC EXP6**: the same blue as Output.
@@ -154,6 +154,9 @@ If you are offline or the MBC server cannot be reached, the form shows a red mes
 3. Reload the Pybricks Code tab.
 4. The backup box appears again (it does after every update). Follow step 8 above.
 5. If a library file has a newer version, the box at the bottom right offers to **Update** it.
+
+What changed in v0.11.1 (since v0.11.0; bug fixes only, nothing to relearn):
+- Fixed: while the extension is paused, every value on the MBC blocks in your files is kept; adding several library files at once no longer clicks the wrong replace box; pasting several images into a report keeps all of them, and capturing again with the form open no longer puts the form in the screenshot; the backup now waits up to 20 seconds for the save; the report limit only counts reports that were actually sent. Blocks, dropdown options and the saved file format are unchanged.
 
 What changed in v0.11.0 (since v0.10.0):
 - New: "Report a problem to MBC" with the **Report to MBC** button, the MBC toolbar icon and Alt+Shift+R (see [Report a problem to MBC](#report)). For the screenshot the extension now has the activeTab permission: it can capture a tab only after you click the MBC icon or press Alt+Shift+R in that tab. Chrome shows no extra permission warning for this.

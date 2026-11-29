@@ -7,9 +7,9 @@ Chrome 擴充：讓 Pybricks Code（code.pybricks.com）的積木模式多出 MB
 > **非官方擴充**：本擴充由 MBC Robot（少伯創意機器人有限公司）製作，不是 Pybricks 團隊或樂高集團製作、背書或支援的產品（Unofficial, not affiliated with Pybricks or LEGO.）。擴充的問題請用擴充裡的「回報 MBC」按鈕或寄信給 MBC Robot（contactmbcrobot@gmail.com），**不要回報給 Pybricks 團隊**。LEGO®、SPIKE™、MINDSTORMS® 是樂高集團的商標。
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.0</b>（2026-11-29）：Google Chrome（Windows、macOS、Linux），不需要帳號，不需要安裝其他軟體。</p>
-<a href="/downloads/MBC_Pybricks_Blocks_v0.11.0.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.11.0.zip（303 KB）</a>
-<p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>49fa2454861607d9460fc64def92bd77</code></p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.1</b>（2026-11-29）：Google Chrome（Windows、macOS、Linux），不需要帳號，不需要安裝其他軟體。</p>
+<a href="/downloads/MBC_Pybricks_Blocks_v0.11.1.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.11.1.zip（305 KB）</a>
+<p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>f1d5ee354a87b71a2dc49c2adf02a17a</code></p>
 </div>
 
 v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到擴充的問題可以直接附截圖回報給 MBC Robot（見[回報問題給 MBC](#report)）。
@@ -22,7 +22,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 - 不需要帳號，不需要安裝其他軟體。
 
 ## 安裝（約 3 分鐘，每台電腦做一次）
-1. **下載**：按上面的按鈕下載 `MBC_Pybricks_Blocks_v0.11.0.zip`。
+1. **下載**：按上面的按鈕下載 `MBC_Pybricks_Blocks_v0.11.1.zip`。
 2. **解壓縮**：Windows 在 zip 上按右鍵 →「解壓縮全部」；macOS 直接點兩下 zip。
    把解壓出來的資料夾放在**不會刪掉的地方**（例如「文件\MBC_Pybricks_Blocks」）。資料夾刪掉或搬走，擴充就會失效。
 
@@ -34,9 +34,9 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 5. **載入**：按左上角「載入未封裝項目」，選第 2 步的資料夾（要選到**裡面有 manifest.json 的那一層**），按「選取資料夾」。
 
    ![按「載入未封裝項目」選擇解壓的資料夾](/images/pybricks-blocks/install3-load-zh.webp)
-6. 清單裡出現「MBC Sensor blocks for Pybricks Code　0.11.0」就裝好了。
+6. 清單裡出現「MBC Sensor blocks for Pybricks Code　0.11.1」就裝好了。
 
-   ![擴充清單出現 MBC Sensor blocks for Pybricks Code 0.11.0](/images/pybricks-blocks/install4-card-zh.webp)
+   ![擴充清單出現 MBC Sensor blocks for Pybricks Code 卡片](/images/pybricks-blocks/install4-card-zh.webp)
 7. **打開 Pybricks Code**：到 <https://code.pybricks.com>（已經開著的分頁要重新整理），新增一個「Code with blocks」積木檔。
    左邊分類 Setup／Output／Input 下面會多出兩個有 MBC ROBOT 標誌的分類：
    - **MBC EXP6**：跟 Output 同色（藍色）。
@@ -152,6 +152,9 @@ MBC 擴充有問題（分類不見、積木出錯、函式庫加不進去、資�
 3. Pybricks Code 分頁重新整理。
 4. 會再跳一次備份提示（每次更新版本都會），照安裝第 8 步做。
 5. 函式庫有新版時，右下角會提示「更新」。
+
+v0.11.1 跟 v0.11.0 不一樣的地方（只修問題，操作方式不變）：
+- 修正：擴充暫停時，檔案裡的 MBC 積木欄位值全部保住；一次加入多個函式庫檔時不會按錯取代視窗；回報一次貼上多張圖都收得到、表單開著時重拍不會把表單拍進去；備份等存檔放寬到 20 秒；回報次數改成寄出成功才算。積木、下拉選項、存檔格式都沒變。
 
 v0.11.0 跟 v0.10.0 不一樣的地方：
 - 新增「回報問題給 MBC」：右上角「回報 MBC」按鈕、工具列 MBC 圖示、Alt+Shift+R（見[回報問題給 MBC](#report)）。為了截圖，擴充多了 activeTab 權限：只有你按 MBC 圖示或 Alt+Shift+R 時，才能拍那一個分頁的畫面；Chrome 不會因此多跳權限警告。
