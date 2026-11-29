@@ -374,3 +374,31 @@ document.addEventListener('click', function (e) {
   a.replaceWith(f);
   f.focus();
 });
+
+// Pybricks 積木頁（2026-11-29）：點積木圖／範例圖放大（<dialog>，可捲動、手機可再雙指放大）；
+// 只在有 a.mbc-zoom 的頁面啟用。沒有 JS 或按住 Ctrl／中鍵時，連結照常開原圖。
+(function () {
+  if (!document.querySelector('a.mbc-zoom')) return;
+  var dlg = document.createElement('dialog');
+  if (!dlg.showModal) return;
+  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  dlg.className = 'mbc-lb';
+  dlg.setAttribute('aria-label', en ? 'Enlarged picture' : '放大的圖');
+  dlg.innerHTML = '<button type="button" class="mbc-lb-x" aria-label="' + (en ? 'Close' : '關閉') + '">×</button><div class="mbc-lb-body"><img alt=""></div>';
+  document.body.appendChild(dlg);
+  var im = dlg.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.mbc-zoom');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var src = a.querySelector('img');
+    if (!src) return;
+    e.preventDefault();
+    im.src = src.currentSrc || src.src;
+    im.alt = src.alt;
+    im.className = /\.svg($|\?)/.test(im.src) ? '' : 'mbc-lb-raster';
+    im.style.setProperty('--w', src.style.getPropertyValue('--w') || (src.getAttribute('width') + 'px'));
+    dlg.showModal();
+    dlg.querySelector('.mbc-lb-body').scrollTo(0, 0);
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.mbc-lb-x')) dlg.close(); });
+})();

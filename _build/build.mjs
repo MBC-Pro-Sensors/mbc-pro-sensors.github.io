@@ -812,9 +812,10 @@ function withToc(body, toc) {
   return body.slice(0, i) + toc + body.slice(i);
 }
 
-function tocHtml(html, lang) {
+// h4：頁面原稿有 <!-- toc: h4 --> 才列（Pybricks 積木頁的 11 個產品）
+function tocHtml(html, lang, h4 = false) {
   const items = [];
-  for (const m of html.matchAll(/<h([23]) id="([^"]+)">(?:<a [^>]*><span>)?([\s\S]*?)(?:<\/span><\/a>)?<\/h\1>/g)) {
+  for (const m of html.matchAll(h4 ? /<h([234]) id="([^"]+)">(?:<a [^>]*><span>)?([\s\S]*?)(?:<\/span><\/a>)?<\/h\1>/g : /<h([23]) id="([^"]+)">(?:<a [^>]*><span>)?([\s\S]*?)(?:<\/span><\/a>)?<\/h\1>/g)) {
     const text = stripEmoji(stripTags(m[3])).replace(/\s+/g, ' ').trim();
     if (text) items.push({ level: +m[1], id: m[2], text });
   }
@@ -1117,7 +1118,7 @@ for (const file of pages) {
   // 只有一種軟體的平台頁（產品頁直接連軟體頁）標 <!-- noindex -->
   const noindex = /(spike|ev3)-hub\.md$/.test(file) || /microbit-examples\.md$/.test(file) || src.includes('<!-- noindex -->');
   // 右側目錄：文件頁（非產品 index，產品 index 的 h2 已摺成 details）
-  const toc = layout === 'docs' && !isProductIndex ? tocHtml(html, lang) : '';
+  const toc = layout === 'docs' && !isProductIndex ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
 
   const jsonLd = home ? home.jsonLd : {
     '@context': 'https://schema.org',

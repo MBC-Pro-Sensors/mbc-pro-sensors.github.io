@@ -1,4 +1,5 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- toc: h4 -->
 # 🧩 Pybricks 積木擴充（MBC Sensor blocks）
 
 Chrome 擴充：讓 Pybricks Code（code.pybricks.com）的積木模式多出 MBC EXP6 與 MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手和 EXP6 六路馬達擴充器都能像原廠感應器一樣拖積木寫程式，左邊的檔案清單還能分資料夾收納。
@@ -55,7 +56,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 ## 怎麼用
 跟原廠感應器一樣：先把「設定（set up）」積木拖到 Setup 下面、選好埠，再到 program 下面用讀值或命令積木。
 
-每一塊積木的圖、做什麼、回傳值和產生的 Python，見下面的 [積木指令說明](#block-reference)。
+每一塊積木的圖、做什麼、回傳值和產生的 Python，見[積木指令說明](#block-reference)。
 
 ### MBC Sensor 分類
 | 產品 | 主機 |
@@ -83,16 +84,21 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 
 左邊分類列 Input 下面，紅框就是 **MBC Sensor**（循行者、測距者、掌控者、神攝手）和 **MBC EXP6**（六路馬達擴充器）。點一下，右邊會打開那一類的積木抽屜。
 
-<img src="/images/pybricks-blocks/drawer-mbc-sensor.webp" width="1153" height="574" alt="Pybricks Code 左邊分類列的 MBC Sensor（紅框），右邊打開了它的積木抽屜" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-sensor.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-sensor.webp" width="1153" height="574" alt="Pybricks Code 左邊分類列的 MBC Sensor（紅框），右邊打開了它的積木抽屜" loading="lazy" decoding="async" style="--w:1153px"></a></div>
 
-<img src="/images/pybricks-blocks/drawer-mbc-exp6.webp" width="1153" height="574" alt="Pybricks Code 左邊分類列的 MBC EXP6（紅框），右邊打開了它的積木抽屜" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-exp6.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-exp6.webp" width="1153" height="574" alt="Pybricks Code 左邊分類列的 MBC EXP6（紅框），右邊打開了它的積木抽屜" loading="lazy" decoding="async" style="--w:1153px"></a></div>
 
 - 「主機」欄：SPIKE Prime 和 51515（Robot Inventor）用一樣的積木。EV3 專案的 MBC Sensor 抽屜只有循行者、測距者、掌控者、HUE12，埠會自動變成 S1～S4：
 
-<img src="/images/pybricks-blocks/blocks/mbc_line8_setup__ev3.svg" width="316" height="47" alt="積木：line8 = MBC 循行者 8 路 Line8 on S3" loading="lazy">
+<div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line8_setup__ev3.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line8_setup__ev3.svg" width="421" height="63" alt="積木：line8 = MBC 循行者 8 路 Line8 on S3" loading="lazy" decoding="async" style="--w:421px"></a></div>
 
 - 設定積木放在 **set up** 下面；讀值積木（圓頭）放進 print、if、變數等格子裡；命令積木（方頭）一塊一塊接在 **program** 下面。
 - 下拉選項（▼）可以換讀的值、第幾路、第幾孔；「Python」是這塊積木在右邊程式窗格產生的程式。
+
+<nav class="mbc-jump" aria-label="積木指令說明：跳到產品">
+<p class="mbc-jump-g"><span>MBC Sensor</span><a href="#ref-line8">循行者 8 路</a><a href="#ref-line16">循行者 16 路</a><a href="#ref-laser2">測距者 2 路</a><a href="#ref-laser8">測距者 8 路</a><a href="#ref-gamepad">掌控者 PS2／PS4</a><a href="#ref-unicam">神攝手通用版 UniCam</a><a href="#ref-hue12">神攝手 WRO 版 HUE12</a><a href="#ref-common">共用：下命令、等到完成</a></p>
+<p class="mbc-jump-g"><span>MBC EXP6</span><a href="#ref-exp6">EXP6 本身</a><a href="#ref-exp6-mbc">MBC 感應器插在 EXP6</a><a href="#ref-exp6-lego">原廠感應器插在 EXP6</a></p>
+</nav>
 
 <h3 id="ref-sensor">MBC Sensor 分類的積木</h3>
 
@@ -100,7 +106,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/line8.svg" width="380" height="290" alt="完整範例積木：循行者 8 路" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/line8.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/line8.svg" width="507" height="387" alt="完整範例積木：循行者 8 路（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:507px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -119,19 +125,26 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（4 塊）</summary>
+<details class="mbc-all"><summary>全部積木（4 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_line8_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line8_setup.svg" width="310" height="47" alt="積木：line8 = MBC 循行者 8 路 Line8 on …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>line8</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。<br>Python：<code>line8 = MBC_LINE8(Port.C)</code></td><td>—</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_line8_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line8_value.svg" width="268" height="40" alt="積木：line8 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>讀一個值，從下拉選。線在左＝負、線在右＝正（站在車後面往前看，第 1 路在最左邊）。<br>Python：<code>line8.pos8()</code></td><td><code>pos8</code>：-8～8<br><code>pos100</code>：-100～100<br><code>width</code>：幾路踩在線上（0＝沒看到線）<br><code>junction</code>：0 沒線、1 一條線、2 以上＝路口或岔路<br><code>bin_raw</code>／<code>bitmap</code>：位元圖，第 1 路＝bit0<br><code>junction_name</code>：none／line／junction<br><code>on_sensors</code>：踩在線上的是哪幾路（list）<br><code>ir_calibration</code>：每一路光值（list）<br><code>edge_l</code>／<code>edge_r</code>：最左／最右一路光值<br><code>read_all</code>：全部的值（dict，只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td>SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
-<tr id="mbc_line8_ir"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line8_ir.svg" width="259" height="40" alt="積木：line8 第 … 路光值 ir_ch" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>第 ch 路的校準後光值（1＝最左邊）。<br>下拉選項：1～8<br>Python：<code>line8.ir_ch(1)</code></td><td>SPIKE、EV3 都是 0～100</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_line8_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line8_ok.svg" width="242" height="39" alt="積木：line8 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>line8.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_line8_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line8_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line8_setup.svg" width="413" height="63" alt="積木：line8 = MBC 循行者 8 路 Line8 on …" loading="lazy" decoding="async" style="--w:413px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>line8</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。</p><p class="blk-py"><span>Python</span><code translate="no">line8 = MBC_LINE8(Port.C)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_line8_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line8_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line8_value.svg" width="357" height="53" alt="積木：line8 …" loading="lazy" decoding="async" style="--w:357px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">讀一個值，從下拉選。線在左＝負、線在右＝正（站在車後面往前看，第 1 路在最左邊）。</p><p class="blk-py"><span>Python</span><code translate="no">line8.pos8()</code></p></td><td data-label="回傳值／範圍"><code>pos8</code>：-8～8<br><code>pos100</code>：-100～100<br><code>width</code>：幾路踩在線上（0＝沒看到線）<br><code>junction</code>：0 沒線、1 一條線、2 以上＝路口或岔路<br><code>bin_raw</code>／<code>bitmap</code>：位元圖，第 1 路＝bit0<br><code>junction_name</code>：none／line／junction<br><code>on_sensors</code>：踩在線上的是哪幾路（list）<br><code>ir_calibration</code>：每一路光值（list）<br><code>edge_l</code>／<code>edge_r</code>：最左／最右一路光值<br><code>read_all</code>：全部的值（dict，只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td data-label="主機">SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_line8_ir">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line8_ir.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line8_ir.svg" width="345" height="53" alt="積木：line8 第 … 路光值 ir_ch" loading="lazy" decoding="async" style="--w:345px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">第 ch 路的校準後光值（1＝最左邊）。</p><p class="blk-dd">下拉選項：1～8</p><p class="blk-py"><span>Python</span><code translate="no">line8.ir_ch(1)</code></p></td><td data-label="回傳值／範圍">SPIKE、EV3 都是 0～100</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_line8_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line8_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line8_ok.svg" width="323" height="52" alt="積木：line8 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:323px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">line8.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
 </tbody>
 </table>
 
@@ -141,7 +154,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/line16.svg" width="408" height="290" alt="完整範例積木：循行者 16 路" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/line16.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/line16.svg" width="544" height="387" alt="完整範例積木：循行者 16 路（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:544px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -160,19 +173,26 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（4 塊）</summary>
+<details class="mbc-all"><summary>全部積木（4 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_line16_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line16_setup.svg" width="331" height="47" alt="積木：line16 = MBC 循行者 16 路 Line16 on …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>line16</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。<br>Python：<code>line16 = MBC_LINE16(Port.C)</code></td><td>—</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_line16_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line16_value.svg" width="296" height="40" alt="積木：line16 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>讀一個值，從下拉選。線在左＝負、線在右＝正（站在車後面往前看，第 1 路在最左邊）。<br>Python：<code>line16.pos16()</code></td><td><code>pos16</code>：-16～16<br><code>pos100</code>：-100～100<br><code>width</code>：幾路踩在線上（0＝沒看到線）<br><code>junction</code>：0 沒線、1 一條線、2 以上＝路口或岔路<br><code>bin_raw</code>／<code>bitmap</code>：位元圖，第 1 路＝bit0<br><code>junction_name</code>：none／line／junction<br><code>on_sensors</code>：踩在線上的是哪幾路（list）<br><code>ir_calibration</code>：每一路光值（list）<br><code>edge_l</code>／<code>edge_r</code>：最左／最右一路光值<br><code>read_all</code>：全部的值（dict，只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td>SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
-<tr id="mbc_line16_ir"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line16_ir.svg" width="266" height="40" alt="積木：line16 第 … 路光值 ir_ch" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>第 ch 路的校準後光值（1＝最左邊）。<br>下拉選項：1～16<br>Python：<code>line16.ir_ch(1)</code></td><td>SPIKE 0～15；EV3 1～9（EV3 兩路壓成一格）</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_line16_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_line16_ok.svg" width="249" height="39" alt="積木：line16 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>line16.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_line16_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line16_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line16_setup.svg" width="441" height="63" alt="積木：line16 = MBC 循行者 16 路 Line16 on …" loading="lazy" decoding="async" style="--w:441px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>line16</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。</p><p class="blk-py"><span>Python</span><code translate="no">line16 = MBC_LINE16(Port.C)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_line16_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line16_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line16_value.svg" width="394" height="53" alt="積木：line16 …" loading="lazy" decoding="async" style="--w:394px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">讀一個值，從下拉選。線在左＝負、線在右＝正（站在車後面往前看，第 1 路在最左邊）。</p><p class="blk-py"><span>Python</span><code translate="no">line16.pos16()</code></p></td><td data-label="回傳值／範圍"><code>pos16</code>：-16～16<br><code>pos100</code>：-100～100<br><code>width</code>：幾路踩在線上（0＝沒看到線）<br><code>junction</code>：0 沒線、1 一條線、2 以上＝路口或岔路<br><code>bin_raw</code>／<code>bitmap</code>：位元圖，第 1 路＝bit0<br><code>junction_name</code>：none／line／junction<br><code>on_sensors</code>：踩在線上的是哪幾路（list）<br><code>ir_calibration</code>：每一路光值（list）<br><code>edge_l</code>／<code>edge_r</code>：最左／最右一路光值<br><code>read_all</code>：全部的值（dict，只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td data-label="主機">SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_line16_ir">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line16_ir.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line16_ir.svg" width="354" height="53" alt="積木：line16 第 … 路光值 ir_ch" loading="lazy" decoding="async" style="--w:354px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">第 ch 路的校準後光值（1＝最左邊）。</p><p class="blk-dd">下拉選項：1～16</p><p class="blk-py"><span>Python</span><code translate="no">line16.ir_ch(1)</code></p></td><td data-label="回傳值／範圍">SPIKE 0～15；EV3 1～9（EV3 兩路壓成一格）</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_line16_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_line16_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_line16_ok.svg" width="332" height="52" alt="積木：line16 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:332px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">line16.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
 </tbody>
 </table>
 
@@ -182,7 +202,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/laser2.svg" width="419" height="290" alt="完整範例積木：測距者 2 路" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/laser2.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/laser2.svg" width="558" height="387" alt="完整範例積木：測距者 2 路（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:558px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -201,21 +221,30 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（5 塊）</summary>
+<details class="mbc-all"><summary>全部積木（5 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_laser2_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser2_setup.svg" width="311" height="47" alt="積木：laser2 = MBC 測距者 2 路 Laser2 on …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>laser2</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。<br>Python：<code>laser2 = MBC_LASER2(Port.D)</code></td><td>—</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_laser2_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser2_value.svg" width="244" height="40" alt="積木：laser2 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>讀一個值，從下拉選。<br>Python：<code>laser2.left()</code></td><td><code>left</code>／<code>right</code>／<code>average</code>／<code>min_distance</code>：公分，一般 0～120、遠距離模式 0～200<br><code>min_side</code>：-1 左、1 右、0<br><code>diff</code>：左減右（公分）<br><code>left_mm</code>／<code>right_mm</code>／<code>average_mm</code>：公釐，一般 0～1200、遠距離 0～2000<br><code>init_status</code>／<code>fault_status</code>：[左, 右]（只有 SPIKE）<br><code>read_all</code>：dict（只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)（只有 SPIKE）</td><td>SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
-<tr id="mbc_laser2_ch"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser2_ch.svg" width="306" height="40" alt="積木：laser2 雷射 … 距離 ch (cm)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>第 ch 個雷射的距離（1＝左、2＝右）。<br>下拉選項：1 左 left、2 右 right<br>Python：<code>laser2.ch(1)</code></td><td>公分，一般 0～120、遠距離 0～200</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_laser2_isok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser2_isok.svg" width="336" height="40" alt="積木：laser2 雷射 … 正常 is_ok (SPIKE)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>這個雷射開機成功，而且目前沒有故障。<br>下拉選項：1 左 left、2 右 right<br>Python：<code>laser2.is_ok(1)</code></td><td>True／False</td><td>SPIKE Prime、51515（EV3 抽屜裡也有這塊，但 EV3 讀不到）</td></tr>
-<tr id="mbc_laser2_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser2_ok.svg" width="236" height="39" alt="積木：laser2 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>laser2.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_laser2_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser2_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser2_setup.svg" width="414" height="63" alt="積木：laser2 = MBC 測距者 2 路 Laser2 on …" loading="lazy" decoding="async" style="--w:414px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>laser2</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。</p><p class="blk-py"><span>Python</span><code translate="no">laser2 = MBC_LASER2(Port.D)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser2_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser2_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser2_value.svg" width="325" height="53" alt="積木：laser2 …" loading="lazy" decoding="async" style="--w:325px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">讀一個值，從下拉選。</p><p class="blk-py"><span>Python</span><code translate="no">laser2.left()</code></p></td><td data-label="回傳值／範圍"><code>left</code>／<code>right</code>／<code>average</code>／<code>min_distance</code>：公分，一般 0～120、遠距離模式 0～200<br><code>min_side</code>：-1 左、1 右、0<br><code>diff</code>：左減右（公分）<br><code>left_mm</code>／<code>right_mm</code>／<code>average_mm</code>：公釐，一般 0～1200、遠距離 0～2000<br><code>init_status</code>／<code>fault_status</code>：[左, 右]（只有 SPIKE）<br><code>read_all</code>：dict（只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)（只有 SPIKE）</td><td data-label="主機">SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser2_ch">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser2_ch.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser2_ch.svg" width="408" height="53" alt="積木：laser2 雷射 … 距離 ch (cm)" loading="lazy" decoding="async" style="--w:408px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">第 ch 個雷射的距離（1＝左、2＝右）。</p><p class="blk-dd">下拉選項：1 左 left、2 右 right</p><p class="blk-py"><span>Python</span><code translate="no">laser2.ch(1)</code></p></td><td data-label="回傳值／範圍">公分，一般 0～120、遠距離 0～200</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser2_isok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser2_isok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser2_isok.svg" width="448" height="53" alt="積木：laser2 雷射 … 正常 is_ok (SPIKE)" loading="lazy" decoding="async" style="--w:448px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">這個雷射開機成功，而且目前沒有故障。</p><p class="blk-dd">下拉選項：1 左 left、2 右 right</p><p class="blk-py"><span>Python</span><code translate="no">laser2.is_ok(1)</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515（EV3 抽屜裡也有這塊，但 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser2_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser2_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser2_ok.svg" width="314" height="52" alt="積木：laser2 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:314px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">laser2.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
 </tbody>
 </table>
 
@@ -225,7 +254,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/laser8.svg" width="434" height="290" alt="完整範例積木：測距者 8 路" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/laser8.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/laser8.svg" width="578" height="387" alt="完整範例積木：測距者 8 路（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:578px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -244,21 +273,30 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（5 塊）</summary>
+<details class="mbc-all"><summary>全部積木（5 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_laser8_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser8_setup.svg" width="322" height="47" alt="積木：laser8 = MBC 測距者 8 路 Laser8 on …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>laser8</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。<br>Python：<code>laser8 = MBC_LASER8(Port.D)</code></td><td>—</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_laser8_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser8_value.svg" width="321" height="40" alt="積木：laser8 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>讀一個值，從下拉選。方向：0＝正前方、負＝CH1 那一側、正＝CH8 那一側。<br>Python：<code>laser8.distances()</code></td><td><code>distances</code>：8 顆的距離（list，公分）<br><code>min_direction</code>／<code>nearest_dir</code>：-8～8<br><code>max_direction</code>：-7～7<br><code>min_distance</code>／<code>max_distance</code>：公分<br><code>nearest_mm</code>／<code>front_mm</code>：公釐<br><code>init_status</code>／<code>fault_status</code>：8 個 True／False（只有 SPIKE）<br><code>read_all</code>：dict（只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)（只有 SPIKE）</td><td>SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
-<tr id="mbc_laser8_ch"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser8_ch.svg" width="280" height="40" alt="積木：laser8 第 … 顆距離 ch (cm)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>第 ch 顆（1～8）的距離。<br>下拉選項：1～8<br>Python：<code>laser8.ch(1)</code></td><td>公分</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_laser8_isok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser8_isok.svg" width="310" height="40" alt="積木：laser8 第 … 顆正常 is_ok (SPIKE)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>第 ch 顆開機成功，而且目前沒有故障。<br>下拉選項：1～8<br>Python：<code>laser8.is_ok(1)</code></td><td>True／False</td><td>SPIKE Prime、51515（EV3 抽屜裡也有這塊，但 EV3 讀不到）</td></tr>
-<tr id="mbc_laser8_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_laser8_ok.svg" width="248" height="39" alt="積木：laser8 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>laser8.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_laser8_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser8_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser8_setup.svg" width="429" height="63" alt="積木：laser8 = MBC 測距者 8 路 Laser8 on …" loading="lazy" decoding="async" style="--w:429px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>laser8</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。</p><p class="blk-py"><span>Python</span><code translate="no">laser8 = MBC_LASER8(Port.D)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser8_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser8_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser8_value.svg" width="428" height="53" alt="積木：laser8 …" loading="lazy" decoding="async" style="--w:428px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">讀一個值，從下拉選。方向：0＝正前方、負＝CH1 那一側、正＝CH8 那一側。</p><p class="blk-py"><span>Python</span><code translate="no">laser8.distances()</code></p></td><td data-label="回傳值／範圍"><code>distances</code>：8 顆的距離（list，公分）<br><code>min_direction</code>／<code>nearest_dir</code>：-8～8<br><code>max_direction</code>：-7～7<br><code>min_distance</code>／<code>max_distance</code>：公分<br><code>nearest_mm</code>／<code>front_mm</code>：公釐<br><code>init_status</code>／<code>fault_status</code>：8 個 True／False（只有 SPIKE）<br><code>read_all</code>：dict（只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)（只有 SPIKE）</td><td data-label="主機">SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser8_ch">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser8_ch.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser8_ch.svg" width="373" height="53" alt="積木：laser8 第 … 顆距離 ch (cm)" loading="lazy" decoding="async" style="--w:373px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">第 ch 顆（1～8）的距離。</p><p class="blk-dd">下拉選項：1～8</p><p class="blk-py"><span>Python</span><code translate="no">laser8.ch(1)</code></p></td><td data-label="回傳值／範圍">公分</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser8_isok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser8_isok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser8_isok.svg" width="413" height="53" alt="積木：laser8 第 … 顆正常 is_ok (SPIKE)" loading="lazy" decoding="async" style="--w:413px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">第 ch 顆開機成功，而且目前沒有故障。</p><p class="blk-dd">下拉選項：1～8</p><p class="blk-py"><span>Python</span><code translate="no">laser8.is_ok(1)</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515（EV3 抽屜裡也有這塊，但 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_laser8_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_laser8_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_laser8_ok.svg" width="330" height="52" alt="積木：laser8 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:330px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">laser8.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
 </tbody>
 </table>
 
@@ -268,7 +306,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/gamepad.svg" width="503" height="323" alt="完整範例積木：掌控者 PS2／PS4" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/gamepad.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/gamepad.svg" width="671" height="431" alt="完整範例積木：掌控者 PS2／PS4（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:671px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -288,27 +326,42 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（8 塊）</summary>
+<details class="mbc-all"><summary>全部積木（8 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_gamepad_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_setup.svg" width="359" height="47" alt="積木：pad = MBC 掌控者 PS2／PS4 Gamepad on …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>pad</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。 PS2、PS4 接收器都用這一塊。<br>Python：<code>pad = MBC_GAMEPAD(Port.B)</code></td><td>—</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_gamepad_update"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_update.svg" width="235" height="47" alt="積木：pad 讀一次手把 update()" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>從接收器讀一次最新的按鍵和搖桿。每一圈迴圈開頭放一次，後面的按鍵、搖桿積木都用這一次讀到的資料。<br>Python：<code>pad.update()</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_gamepad_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_value.svg" width="314" height="40" alt="積木：pad …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>讀一個值，從下拉選（先放「讀一次手把 update()」）。<br>Python：<code>pad.buttons()</code></td><td><code>buttons</code>：全部按鍵合成一個數字 0～65535（沒按＝0）<br><code>any_pressed</code>：True／False<br><code>connected</code>：手把有沒有連上接收器<br><code>kind</code>：'PS2'、'PS4'，認不出來＝'UNKNOWN'<br><code>battery</code>：0～100，PS4／PS5 才有、PS2 一直是 0（只有 SPIKE）<br><code>buttons_psx</code>：PSX 排列的按鍵數字（只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td>SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
-<tr id="mbc_gamepad_pressed"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_pressed.svg" width="302" height="40" alt="積木：pad 按住 … pressed" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>這個鍵有沒有被按住。<br>下拉選項：✕ 叉 CROSS、● 圓 CIRCLE、■ 方 SQUARE、▲ 三角 TRIANGLE、↑ 上 UP、↓ 下 DOWN、← 左 LEFT、→ 右 RIGHT、L1、R1、L2、R2、L3 (左搖桿按下 left stick)、R3 (右搖桿按下 right stick)、SELECT／SHARE、START／OPTIONS<br>Python：<code>pad.pressed('CROSS')</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_gamepad_stick"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_stick.svg" width="391" height="40" alt="積木：pad 搖桿 … 位置 stick (1~9)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>搖桿位置。<br>下拉選項：LX 左搖桿左右 left X、LY 左搖桿上下 left Y、RX 右搖桿左右 right X、RY 右搖桿上下 right Y<br>Python：<code>pad.stick('LX')</code></td><td>1～9（5＝中間）</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_gamepad_stickc"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_stickc.svg" width="450" height="40" alt="積木：pad 搖桿 … 位置 stick_centered (-4~4)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>搖桿位置減 5，中間是 0。<br>下拉選項：LX 左搖桿左右 left X、LY 左搖桿上下 left Y、RX 右搖桿左右 right X、RY 右搖桿上下 right Y<br>Python：<code>pad.stick_centered('LX')</code></td><td>-4～4（0＝中間）</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_gamepad_pressedpsx"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_pressedpsx.svg" width="399" height="40" alt="積木：pad 按住 … pressed_psx (PSX, SPIKE)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>用 PSX 排列判斷這個鍵有沒有被按住。<br>下拉選項：✕ 叉 CROSS、● 圓 CIRCLE、■ 方 SQUARE、▲ 三角 TRIANGLE、↑ 上 UP、↓ 下 DOWN、← 左 LEFT、→ 右 RIGHT、L1、R1、L2、R2、L3 (左搖桿按下 left stick)、R3 (右搖桿按下 right stick)、SELECT／SHARE、START／OPTIONS<br>Python：<code>pad.pressed_psx('CROSS')</code></td><td>True／False</td><td>SPIKE Prime、51515（EV3 抽屜裡也有這塊，但 EV3 讀不到）</td></tr>
-<tr id="mbc_gamepad_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_ok.svg" width="236" height="39" alt="積木：pad 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>pad.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_gamepad_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_setup.svg" width="479" height="63" alt="積木：pad = MBC 掌控者 PS2／PS4 Gamepad on …" loading="lazy" decoding="async" style="--w:479px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>pad</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。 PS2、PS4 接收器都用這一塊。</p><p class="blk-py"><span>Python</span><code translate="no">pad = MBC_GAMEPAD(Port.B)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_update">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_update.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_update.svg" width="313" height="62" alt="積木：pad 讀一次手把 update()" loading="lazy" decoding="async" style="--w:313px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">從接收器讀一次最新的按鍵和搖桿。每一圈迴圈開頭放一次，後面的按鍵、搖桿積木都用這一次讀到的資料。</p><p class="blk-py"><span>Python</span><code translate="no">pad.update()</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_value.svg" width="418" height="53" alt="積木：pad …" loading="lazy" decoding="async" style="--w:418px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">讀一個值，從下拉選（先放「讀一次手把 update()」）。</p><p class="blk-py"><span>Python</span><code translate="no">pad.buttons()</code></p></td><td data-label="回傳值／範圍"><code>buttons</code>：全部按鍵合成一個數字 0～65535（沒按＝0）<br><code>any_pressed</code>：True／False<br><code>connected</code>：手把有沒有連上接收器<br><code>kind</code>：'PS2'、'PS4'，認不出來＝'UNKNOWN'<br><code>battery</code>：0～100，PS4／PS5 才有、PS2 一直是 0（只有 SPIKE）<br><code>buttons_psx</code>：PSX 排列的按鍵數字（只有 SPIKE）<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td data-label="主機">SPIKE Prime、51515、EV3（標「只有 SPIKE」的選項 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_pressed">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_pressed.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_pressed.svg" width="402" height="53" alt="積木：pad 按住 … pressed" loading="lazy" decoding="async" style="--w:402px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">這個鍵有沒有被按住。</p><p class="blk-dd">下拉選項：✕ 叉 CROSS、● 圓 CIRCLE、■ 方 SQUARE、▲ 三角 TRIANGLE、↑ 上 UP、↓ 下 DOWN、← 左 LEFT、→ 右 RIGHT、L1、R1、L2、R2、L3 (左搖桿按下 left stick)、R3 (右搖桿按下 right stick)、SELECT／SHARE、START／OPTIONS</p><p class="blk-py"><span>Python</span><code translate="no">pad.pressed('CROSS')</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_stick">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_stick.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_stick.svg" width="521" height="53" alt="積木：pad 搖桿 … 位置 stick (1~9)" loading="lazy" decoding="async" style="--w:521px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">搖桿位置。</p><p class="blk-dd">下拉選項：LX 左搖桿左右 left X、LY 左搖桿上下 left Y、RX 右搖桿左右 right X、RY 右搖桿上下 right Y</p><p class="blk-py"><span>Python</span><code translate="no">pad.stick('LX')</code></p></td><td data-label="回傳值／範圍">1～9（5＝中間）</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_stickc">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_stickc.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_stickc.svg" width="600" height="53" alt="積木：pad 搖桿 … 位置 stick_centered (-4~4)" loading="lazy" decoding="async" style="--w:600px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">搖桿位置減 5，中間是 0。</p><p class="blk-dd">下拉選項：LX 左搖桿左右 left X、LY 左搖桿上下 left Y、RX 右搖桿左右 right X、RY 右搖桿上下 right Y</p><p class="blk-py"><span>Python</span><code translate="no">pad.stick_centered('LX')</code></p></td><td data-label="回傳值／範圍">-4～4（0＝中間）</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_pressedpsx">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_pressedpsx.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_pressedpsx.svg" width="532" height="53" alt="積木：pad 按住 … pressed_psx (PSX, SPIKE)" loading="lazy" decoding="async" style="--w:532px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">用 PSX 排列判斷這個鍵有沒有被按住。</p><p class="blk-dd">下拉選項：✕ 叉 CROSS、● 圓 CIRCLE、■ 方 SQUARE、▲ 三角 TRIANGLE、↑ 上 UP、↓ 下 DOWN、← 左 LEFT、→ 右 RIGHT、L1、R1、L2、R2、L3 (左搖桿按下 left stick)、R3 (右搖桿按下 right stick)、SELECT／SHARE、START／OPTIONS</p><p class="blk-py"><span>Python</span><code translate="no">pad.pressed_psx('CROSS')</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515（EV3 抽屜裡也有這塊，但 EV3 讀不到）</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_gamepad_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_gamepad_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_gamepad_ok.svg" width="315" height="52" alt="積木：pad 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:315px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">pad.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
 </tbody>
 </table>
 
@@ -318,7 +371,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/unicam.svg" width="590" height="290" alt="完整範例積木：神攝手通用版 UniCam" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/unicam.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/unicam.svg" width="786" height="387" alt="完整範例積木：神攝手通用版 UniCam（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:786px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -337,49 +390,86 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（19 塊）</summary>
+<details class="mbc-all"><summary>全部積木（19 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_unicam_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_setup.svg" width="590" height="47" alt="積木：cam = MBC 神攝手通用版 UniCam on … 相機模式 mode …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立神攝手物件，選插在主機哪一孔，並把相機切到選的模式。專案裡要有 <code>MBC_UniCam.py</code>。積木上用方括號標的模式要跟這裡選的一樣，用錯模式執行時會出現 ValueError。<br>下拉選項：11 顏色追蹤・最多色 tracking max、12 顏色追蹤・多色 multi、13 顏色追蹤・標準 standard、14 顏色追蹤・精細 fine、21 座標取色・色相 spot H、22 座標取色・色相＋飽和 H+S、23 座標取色・色相＋飽和＋明度 H+S+V、30 照順序給色號 colour order、41 循線・黑線 black line、42 循線・白線 white line、43 循線・色線 colour line、51 物體偵測・物體清單 object list、52 物體偵測・物體詳細 object detail<br>Python：<code>cam = UniCam(Port.E, 13)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_value.svg" width="275" height="40" alt="積木：cam …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>每個模式都能讀的值。拔線不會停，回傳上一次的值。<br>下拉選項：模式編號 mode_number、相機還在做上一個命令 busy、是神攝手通用版 is_unicam、感應器身分 device_id、韌體版本 firmware_version<br>Python：<code>cam.mode_number()</code></td><td><code>mode_number</code>：目前模式（11～52）<br><code>busy</code>／<code>is_unicam</code>：True／False<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_modev"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_modev.svg" width="335" height="40" alt="積木：cam …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>各模式的整體讀值；方括號是能用的模式。<br>下拉選項：[11~14] 這個模式給幾色 max_color、[11/12/14] 找到幾色 colors_found、[21~23] 這個模式給幾點 max_point、[30] 由左到右的色相碼 order (list)、[30] 總共幾塊 total、[51/52] 這個模式給幾個物體 max_object、[51] 畫面裡有幾個物體 object_count<br>Python：<code>cam.max_color()</code></td><td><code>max_color</code>：11 給 14 色、12 給 7 色、13 給 4 色、14 給 2 色<br><code>max_point</code>：21 給 14 點、22 給 7 點、23 給 4 點<br><code>max_object</code>：51 給 4 個、52 給 2 個<br><code>object_count</code>：0～8<br><code>order</code>：由左到右的色相碼（list）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_color"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_color.svg" width="392" height="40" alt="積木：cam [11~14 顏色追蹤] 色 … 的 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>顏色追蹤（模式 11～14）：色 c＝相機上教的目標 c。<br>下拉選項：1～14；位置 xy (X, Y)、X 座標 x、Y 座標 y、有看到 found、面積 % area [13/14]、(寬, 高) size [14]、第幾格 cell (欄, 列) [11]、有幾塊 count<br>Python：<code>cam.xy(1)</code></td><td>X 0～159、Y 0～119，(0, 0)＝沒看到<br><code>found</code>：True／False<br><code>area</code>：面積 %</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_point"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_point.svg" width="377" height="40" alt="積木：cam [21~23 座標取色] 點 … 的 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>座標取色（模式 21～23）：點 i 的顏色。<br>下拉選項：1～14；色相碼 hue、飽和度 sat [22/23]、明度 val [23]、(色相, 飽和, 明度) hsv、顏色名稱 color (red…)<br>Python：<code>cam.hue(1)</code></td><td>色相碼 0～255：紅 0、黃 40、綠 80、青 120、藍 160、紫 200；241～248 白、249～255 黑<br><code>sat</code>／<code>val</code>：0～100</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_line"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_line.svg" width="363" height="40" alt="積木：cam [41~43 循線] …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>循線（模式 41～43）的讀值。<br>下拉選項：近處偏移 near (-100~100)、中段偏移 mid、遠處偏移 far、線角度 angle (-90~90)、近處線寬 % width、有線旗標 flags (近1+中2+遠4)、路口 junction (0 無 1 十字 2 T 3 左 4 右 5 盡頭)、路口距離 % junction_dist、近處線 (左緣, 右緣) edges、遠處線寬 % far_width、彩色標記線 (色號, 條數) marker、離線方向 lost (0 在線上 1 左 2 右)、循線全部 line_all (14 個值)<br>Python：<code>cam.near()</code></td><td>偏移 -100～100（線在左＝負、在右＝正）<br><code>angle</code>：-90～90<br><code>junction</code>：0 無、1 十字、2 T、3 左、4 右、5 盡頭<br><code>lost</code>：0 在線上、1 左、2 右<br><code>flags</code>：近 1＋中 2＋遠 4</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_object"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_object.svg" width="389" height="40" alt="積木：cam [51/52 物體偵測] 物體 … 的 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>物體偵測（模式 51／52）：物體 1＝面積最大。<br>下拉選項：1～4；代碼 object、有沒有 object_found、色號 object_color (1~8)、形狀 object_shape (0~9)、形狀名稱 shape_name (圓、三角…)、位置 object_xy (X, Y)、(寬, 高) object_size [52]、面積 % object_area [52]<br>Python：<code>cam.object(1)</code></td><td><code>object</code>：代碼＝色號×10＋形狀，0＝沒有<br><code>object_color</code>：1～8<br><code>object_shape</code>：0～9<br><code>object_xy</code>：X 0～159、Y 0～119</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_setmode"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_setmode.svg" width="425" height="47" alt="積木：cam 切換相機模式 set_mode …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>程式中途換相機模式（存進相機，約多等 60 ms）。換完之後的讀值積木要用新模式的。<br>下拉選項：11 顏色追蹤・最多色 tracking max、12 顏色追蹤・多色 multi、13 顏色追蹤・標準 standard、14 顏色追蹤・精細 fine、21 座標取色・色相 spot H、22 座標取色・色相＋飽和 H+S、23 座標取色・色相＋飽和＋明度 H+S+V、30 照順序給色號 colour order、41 循線・黑線 black line、42 循線・白線 white line、43 循線・色線 colour line、51 物體偵測・物體清單 object list、52 物體偵測・物體詳細 object detail<br>Python：<code>cam.set_mode(13)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_light"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_light.svg" width="229" height="47" alt="積木：cam 補光燈 light … %" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>補光燈亮度（不存，相機重開機回選單設定）。相機韌體 2026-10-29 以後。<br>Python：<code>cam.light(50)</code></td><td>0～100 %（0＝關）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_lightmenu"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_lightmenu.svg" width="298" height="47" alt="積木：cam 補光燈回相機選單設定 light(None)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>補光燈回到相機選單的設定。<br>Python：<code>cam.light(None)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_teach"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_teach.svg" width="317" height="47" alt="積木：cam 用畫面中央的顏色教目標 … teach" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>用畫面中央的顏色登錄成目標 1～16（存進相機，每次都會重教）。<br>下拉選項：1～16<br>Python：<code>cam.teach(1)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_clear"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_clear.svg" width="230" height="47" alt="積木：cam 清除目標 … clear" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>清除目標 1～16。<br>下拉選項：1～16<br>Python：<code>cam.clear(1)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_range"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_range.svg" width="688" height="47" alt="積木：cam 目標 … 色相範圍 … 飽和範圍 … 最小面積 … 搜尋方式 … target_range" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>調整一個目標的範圍；目標要先教過。<br>下拉選項：1～16；不改 keep、鎖住上次那塊 Locked、每幀選最大塊 MaxArea<br>Python：<code>cam.target_range(1, 255, 255, 255, 0)</code></td><td>色相 1～119、飽和 0～31、面積 4～254；255＝不改</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_shapetol"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_shapetol.svg" width="293" height="47" alt="積木：cam 形狀容許 … shape_tolerance" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>形狀容許度。<br>下拉選項：1～5<br>Python：<code>cam.shape_tolerance(3)</code></td><td>1～5（3＝出廠）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_shape"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_shape.svg" width="410" height="47" alt="積木：cam 目標色 … 指定形狀 … target_shape" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>物體偵測用：目標色 1～8 要找的形狀。<br>下拉選項：1～8；不指定 any、圓 circle、橢圓 ellipse、三角 triangle、正方 square、長方 rectangle、五邊 pentagon、六邊 hexagon、星 star、梯形 trapezoid<br>Python：<code>cam.target_shape(1, 0)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_camset"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_camset.svg" width="369" height="47" alt="積木：cam 鏡頭設定 項目 … 值 … camera_setting" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>鏡頭設定：項目 0～12 跟相機 SET 選單同順序（0＝亮度 … 12＝Light Hz），值可以是負數。<br>下拉選項：0～12<br>Python：<code>cam.camera_setting(0, 0)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_whitecal"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_whitecal.svg" width="332" height="47" alt="積木：cam 白色校正 white_cal（白紙蓋滿畫面中央）" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>白色校正，約 3 秒；白紙要先蓋滿畫面中央。<br>Python：<code>cam.white_cal()</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_power"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_power.svg" width="275" height="47" alt="積木：cam 工作模式 power …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>工作模式（不存，相機重開機回全速）。待機回到全速約 1～2.5 秒。<br>下拉選項：全速 full、省電 25 fps save、待機 鏡頭關 standby<br>Python：<code>cam.power(0)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_unicam_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_unicam_ok.svg" width="221" height="39" alt="積木：cam 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>cam.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_unicam_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_setup.svg" width="786" height="63" alt="積木：cam = MBC 神攝手通用版 UniCam on … 相機模式 mode …" loading="lazy" decoding="async" style="--w:786px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立神攝手物件，選插在主機哪一孔，並把相機切到選的模式。專案裡要有 <code>MBC_UniCam.py</code>。積木上用方括號標的模式要跟這裡選的一樣，用錯模式執行時會出現 ValueError。</p><p class="blk-dd">下拉選項：11 顏色追蹤・最多色 tracking max、12 顏色追蹤・多色 multi、13 顏色追蹤・標準 standard、14 顏色追蹤・精細 fine、21 座標取色・色相 spot H、22 座標取色・色相＋飽和 H+S、23 座標取色・色相＋飽和＋明度 H+S+V、30 照順序給色號 colour order、41 循線・黑線 black line、42 循線・白線 white line、43 循線・色線 colour line、51 物體偵測・物體清單 object list、52 物體偵測・物體詳細 object detail</p><p class="blk-py"><span>Python</span><code translate="no">cam = UniCam(Port.E, 13)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_value.svg" width="366" height="53" alt="積木：cam …" loading="lazy" decoding="async" style="--w:366px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">每個模式都能讀的值。拔線不會停，回傳上一次的值。</p><p class="blk-dd">下拉選項：模式編號 mode_number、相機還在做上一個命令 busy、是神攝手通用版 is_unicam、感應器身分 device_id、韌體版本 firmware_version</p><p class="blk-py"><span>Python</span><code translate="no">cam.mode_number()</code></p></td><td data-label="回傳值／範圍"><code>mode_number</code>：目前模式（11～52）<br><code>busy</code>／<code>is_unicam</code>：True／False<br><code>device_id</code>：(ID, 硬體, 韌體版字)；<code>firmware_version</code>：(主版, 次版)</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_modev">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_modev.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_modev.svg" width="447" height="53" alt="積木：cam …" loading="lazy" decoding="async" style="--w:447px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">各模式的整體讀值；方括號是能用的模式。</p><p class="blk-dd">下拉選項：[11~14] 這個模式給幾色 max_color、[11/12/14] 找到幾色 colors_found、[21~23] 這個模式給幾點 max_point、[30] 由左到右的色相碼 order (list)、[30] 總共幾塊 total、[51/52] 這個模式給幾個物體 max_object、[51] 畫面裡有幾個物體 object_count</p><p class="blk-py"><span>Python</span><code translate="no">cam.max_color()</code></p></td><td data-label="回傳值／範圍"><code>max_color</code>：11 給 14 色、12 給 7 色、13 給 4 色、14 給 2 色<br><code>max_point</code>：21 給 14 點、22 給 7 點、23 給 4 點<br><code>max_object</code>：51 給 4 個、52 給 2 個<br><code>object_count</code>：0～8<br><code>order</code>：由左到右的色相碼（list）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_color">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_color.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_color.svg" width="523" height="53" alt="積木：cam [11~14 顏色追蹤] 色 … 的 …" loading="lazy" decoding="async" style="--w:523px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">顏色追蹤（模式 11～14）：色 c＝相機上教的目標 c。</p><p class="blk-dd">下拉選項：1～14；位置 xy (X, Y)、X 座標 x、Y 座標 y、有看到 found、面積 % area [13/14]、(寬, 高) size [14]、第幾格 cell (欄, 列) [11]、有幾塊 count</p><p class="blk-py"><span>Python</span><code translate="no">cam.xy(1)</code></p></td><td data-label="回傳值／範圍">X 0～159、Y 0～119，(0, 0)＝沒看到<br><code>found</code>：True／False<br><code>area</code>：面積 %</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_point">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_point.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_point.svg" width="503" height="53" alt="積木：cam [21~23 座標取色] 點 … 的 …" loading="lazy" decoding="async" style="--w:503px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">座標取色（模式 21～23）：點 i 的顏色。</p><p class="blk-dd">下拉選項：1～14；色相碼 hue、飽和度 sat [22/23]、明度 val [23]、(色相, 飽和, 明度) hsv、顏色名稱 color (red…)</p><p class="blk-py"><span>Python</span><code translate="no">cam.hue(1)</code></p></td><td data-label="回傳值／範圍">色相碼 0～255：紅 0、黃 40、綠 80、青 120、藍 160、紫 200；241～248 白、249～255 黑<br><code>sat</code>／<code>val</code>：0～100</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_line">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_line.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_line.svg" width="484" height="53" alt="積木：cam [41~43 循線] …" loading="lazy" decoding="async" style="--w:484px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">循線（模式 41～43）的讀值。</p><p class="blk-dd">下拉選項：近處偏移 near (-100~100)、中段偏移 mid、遠處偏移 far、線角度 angle (-90~90)、近處線寬 % width、有線旗標 flags (近1+中2+遠4)、路口 junction (0 無 1 十字 2 T 3 左 4 右 5 盡頭)、路口距離 % junction_dist、近處線 (左緣, 右緣) edges、遠處線寬 % far_width、彩色標記線 (色號, 條數) marker、離線方向 lost (0 在線上 1 左 2 右)、循線全部 line_all (14 個值)</p><p class="blk-py"><span>Python</span><code translate="no">cam.near()</code></p></td><td data-label="回傳值／範圍">偏移 -100～100（線在左＝負、在右＝正）<br><code>angle</code>：-90～90<br><code>junction</code>：0 無、1 十字、2 T、3 左、4 右、5 盡頭<br><code>lost</code>：0 在線上、1 左、2 右<br><code>flags</code>：近 1＋中 2＋遠 4</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_object">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_object.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_object.svg" width="518" height="53" alt="積木：cam [51/52 物體偵測] 物體 … 的 …" loading="lazy" decoding="async" style="--w:518px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">物體偵測（模式 51／52）：物體 1＝面積最大。</p><p class="blk-dd">下拉選項：1～4；代碼 object、有沒有 object_found、色號 object_color (1~8)、形狀 object_shape (0~9)、形狀名稱 shape_name (圓、三角…)、位置 object_xy (X, Y)、(寬, 高) object_size [52]、面積 % object_area [52]</p><p class="blk-py"><span>Python</span><code translate="no">cam.object(1)</code></p></td><td data-label="回傳值／範圍"><code>object</code>：代碼＝色號×10＋形狀，0＝沒有<br><code>object_color</code>：1～8<br><code>object_shape</code>：0～9<br><code>object_xy</code>：X 0～159、Y 0～119</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_setmode">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_setmode.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_setmode.svg" width="567" height="63" alt="積木：cam 切換相機模式 set_mode …" loading="lazy" decoding="async" style="--w:567px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">程式中途換相機模式（存進相機，約多等 60 ms）。換完之後的讀值積木要用新模式的。</p><p class="blk-dd">下拉選項：11 顏色追蹤・最多色 tracking max、12 顏色追蹤・多色 multi、13 顏色追蹤・標準 standard、14 顏色追蹤・精細 fine、21 座標取色・色相 spot H、22 座標取色・色相＋飽和 H+S、23 座標取色・色相＋飽和＋明度 H+S+V、30 照順序給色號 colour order、41 循線・黑線 black line、42 循線・白線 white line、43 循線・色線 colour line、51 物體偵測・物體清單 object list、52 物體偵測・物體詳細 object detail</p><p class="blk-py"><span>Python</span><code translate="no">cam.set_mode(13)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_light">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_light.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_light.svg" width="305" height="62" alt="積木：cam 補光燈 light … %" loading="lazy" decoding="async" style="--w:305px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">補光燈亮度（不存，相機重開機回選單設定）。相機韌體 2026-10-29 以後。</p><p class="blk-py"><span>Python</span><code translate="no">cam.light(50)</code></p></td><td data-label="回傳值／範圍">0～100 %（0＝關）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_lightmenu">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_lightmenu.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_lightmenu.svg" width="397" height="62" alt="積木：cam 補光燈回相機選單設定 light(None)" loading="lazy" decoding="async" style="--w:397px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">補光燈回到相機選單的設定。</p><p class="blk-py"><span>Python</span><code translate="no">cam.light(None)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_teach">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_teach.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_teach.svg" width="423" height="63" alt="積木：cam 用畫面中央的顏色教目標 … teach" loading="lazy" decoding="async" style="--w:423px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">用畫面中央的顏色登錄成目標 1～16（存進相機，每次都會重教）。</p><p class="blk-dd">下拉選項：1～16</p><p class="blk-py"><span>Python</span><code translate="no">cam.teach(1)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_clear">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_clear.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_clear.svg" width="306" height="63" alt="積木：cam 清除目標 … clear" loading="lazy" decoding="async" style="--w:306px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">清除目標 1～16。</p><p class="blk-dd">下拉選項：1～16</p><p class="blk-py"><span>Python</span><code translate="no">cam.clear(1)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_range">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_range.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_range.svg" width="917" height="63" alt="積木：cam 目標 … 色相範圍 … 飽和範圍 … 最小面積 … 搜尋方式 … target_range" loading="lazy" decoding="async" style="--w:917px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">調整一個目標的範圍；目標要先教過。</p><p class="blk-dd">下拉選項：1～16；不改 keep、鎖住上次那塊 Locked、每幀選最大塊 MaxArea</p><p class="blk-py"><span>Python</span><code translate="no">cam.target_range(1, 255, 255, 255, 0)</code></p></td><td data-label="回傳值／範圍">色相 1～119、飽和 0～31、面積 4～254；255＝不改</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_shapetol">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_shapetol.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_shapetol.svg" width="391" height="63" alt="積木：cam 形狀容許 … shape_tolerance" loading="lazy" decoding="async" style="--w:391px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">形狀容許度。</p><p class="blk-dd">下拉選項：1～5</p><p class="blk-py"><span>Python</span><code translate="no">cam.shape_tolerance(3)</code></p></td><td data-label="回傳值／範圍">1～5（3＝出廠）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_shape">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_shape.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_shape.svg" width="546" height="63" alt="積木：cam 目標色 … 指定形狀 … target_shape" loading="lazy" decoding="async" style="--w:546px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">物體偵測用：目標色 1～8 要找的形狀。</p><p class="blk-dd">下拉選項：1～8；不指定 any、圓 circle、橢圓 ellipse、三角 triangle、正方 square、長方 rectangle、五邊 pentagon、六邊 hexagon、星 star、梯形 trapezoid</p><p class="blk-py"><span>Python</span><code translate="no">cam.target_shape(1, 0)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_camset">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_camset.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_camset.svg" width="492" height="63" alt="積木：cam 鏡頭設定 項目 … 值 … camera_setting" loading="lazy" decoding="async" style="--w:492px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">鏡頭設定：項目 0～12 跟相機 SET 選單同順序（0＝亮度 … 12＝Light Hz），值可以是負數。</p><p class="blk-dd">下拉選項：0～12</p><p class="blk-py"><span>Python</span><code translate="no">cam.camera_setting(0, 0)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_whitecal">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_whitecal.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_whitecal.svg" width="443" height="62" alt="積木：cam 白色校正 white_cal（白紙蓋滿畫面中央）" loading="lazy" decoding="async" style="--w:443px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">白色校正，約 3 秒；白紙要先蓋滿畫面中央。</p><p class="blk-py"><span>Python</span><code translate="no">cam.white_cal()</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_power">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_power.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_power.svg" width="366" height="63" alt="積木：cam 工作模式 power …" loading="lazy" decoding="async" style="--w:366px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">工作模式（不存，相機重開機回全速）。待機回到全速約 1～2.5 秒。</p><p class="blk-dd">下拉選項：全速 full、省電 25 fps save、待機 鏡頭關 standby</p><p class="blk-py"><span>Python</span><code translate="no">cam.power(0)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_unicam_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_unicam_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_unicam_ok.svg" width="295" height="52" alt="積木：cam 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:295px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">cam.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 </table>
 
@@ -389,7 +479,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/hue12.svg" width="475" height="290" alt="完整範例積木：神攝手 WRO 版 HUE12" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/hue12.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/hue12.svg" width="633" height="387" alt="完整範例積木：神攝手 WRO 版 HUE12（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:633px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -408,21 +498,30 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（5 塊）</summary>
+<details class="mbc-all"><summary>全部積木（5 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_hue12_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_hue12_setup.svg" width="282" height="47" alt="積木：hue12 = MBC 神攝手 HUE12 on …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>hue12</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。<br>Python：<code>hue12 = MBC_HUE12(Port.E)</code></td><td>—</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_hue12_update"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_hue12_update.svg" width="265" height="47" alt="積木：hue12 讀一次 12 格顏色 update()" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>讀一次 12 格的最新資料（讀不到時 get_slot 保留上一次的資料）。<br>Python：<code>hue12.update()</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_hue12_updated"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_hue12_updated.svg" width="308" height="39" alt="積木：hue12 讀一次成功 update() (True/False)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>跟上一塊一樣讀一次，但會回傳有沒有讀到。<br>Python：<code>hue12.update()</code></td><td>True＝成功、False＝讀不到</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_hue12_slot"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_hue12_slot.svg" width="362" height="40" alt="積木：hue12 第 … 格 … get_slot" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>第 1～12 格的顏色（先放 update）。<br>下拉選項：1～12；顏色名稱 name、色相 hue (0~255)、飽和度 saturation、全部 (name, hue, sat)<br>Python：<code>hue12.get_slot(1)[0]</code></td><td>顏色名稱：Red、Org、Yel、Lim、Grn、Mnt、Cyn、Azr、Blu、Prp、Mag、Pnk、Wht、Blk、NONE<br>色相 0～239 彩色、240～245 白、246～250 黑、255 沒設定<br>全部＝(名稱, 色相, 飽和度)</td><td>SPIKE Prime、51515、EV3</td></tr>
-<tr id="mbc_hue12_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_hue12_ok.svg" width="233" height="39" alt="積木：hue12 連線正常 sensor_ok" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最近一次有沒有讀到感應器（拔線、沒接上＝False）。<br>Python：<code>hue12.sensor_ok()</code></td><td>True／False</td><td>SPIKE Prime、51515、EV3</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_hue12_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_hue12_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_hue12_setup.svg" width="376" height="63" alt="積木：hue12 = MBC 神攝手 HUE12 on …" loading="lazy" decoding="async" style="--w:376px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立物件：選感應器插在主機哪一孔（SPIKE A～F、EV3 S1～S4），放在 Setup 下面。變數名稱預設 <code>hue12</code>，可以改。專案裡要有 <code>MBC_sensors.py</code>。</p><p class="blk-py"><span>Python</span><code translate="no">hue12 = MBC_HUE12(Port.E)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_hue12_update">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_hue12_update.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_hue12_update.svg" width="353" height="62" alt="積木：hue12 讀一次 12 格顏色 update()" loading="lazy" decoding="async" style="--w:353px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">讀一次 12 格的最新資料（讀不到時 get_slot 保留上一次的資料）。</p><p class="blk-py"><span>Python</span><code translate="no">hue12.update()</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_hue12_updated">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_hue12_updated.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_hue12_updated.svg" width="411" height="52" alt="積木：hue12 讀一次成功 update() (True/False)" loading="lazy" decoding="async" style="--w:411px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">跟上一塊一樣讀一次，但會回傳有沒有讀到。</p><p class="blk-py"><span>Python</span><code translate="no">hue12.update()</code></p></td><td data-label="回傳值／範圍">True＝成功、False＝讀不到</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_hue12_slot">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_hue12_slot.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_hue12_slot.svg" width="483" height="53" alt="積木：hue12 第 … 格 … get_slot" loading="lazy" decoding="async" style="--w:483px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">第 1～12 格的顏色（先放 update）。</p><p class="blk-dd">下拉選項：1～12；顏色名稱 name、色相 hue (0~255)、飽和度 saturation、全部 (name, hue, sat)</p><p class="blk-py"><span>Python</span><code translate="no">hue12.get_slot(1)[0]</code></p></td><td data-label="回傳值／範圍">顏色名稱：Red、Org、Yel、Lim、Grn、Mnt、Cyn、Azr、Blu、Prp、Mag、Pnk、Wht、Blk、NONE<br>色相 0～239 彩色、240～245 白、246～250 黑、255 沒設定<br>全部＝(名稱, 色相, 飽和度)</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_hue12_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_hue12_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_hue12_ok.svg" width="311" height="52" alt="積木：hue12 連線正常 sensor_ok" loading="lazy" decoding="async" style="--w:311px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最近一次有沒有讀到感應器（拔線、沒接上＝False）。</p><p class="blk-py"><span>Python</span><code translate="no">hue12.sensor_ok()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515、EV3</td></tr>
 </tbody>
 </table>
 
@@ -432,7 +531,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/common.svg" width="506" height="230" alt="完整範例積木：共用：下命令、等到完成" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/common.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/common.svg" width="675" height="307" alt="完整範例積木：共用：下命令、等到完成（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:675px"></a></div>
 
 ```python
 from pybricks.parameters import Port
@@ -449,23 +548,34 @@ line8.wait_done(10000)
 print(line8.cmd_state())
 ```
 
-<details><summary>全部積木（6 塊）</summary>
+<details class="mbc-all"><summary>全部積木（6 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_common_cmd__chain"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_common_cmd__chain.svg" width="428" height="80" alt="積木：line8 下命令 cmd 命令碼 … 參數 … 再做一次 again …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>抽屜裡「下命令」和「等到完成」已經接在一起，拖出來就是一組。<br>Python：<code>line8.cmd(0xE0)</code> <code>line8.wait_done(10000)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_common_cmd"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_common_cmd.svg" width="428" height="47" alt="積木：line8 下命令 cmd 命令碼 … 參數 … 再做一次 again …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>送命令給感應器：命令碼與參數照 I2C 命令表（例 0xE2），參數用逗號分開、最多 5 個。同一個命令＋同樣參數再送不會重做，要再做一次就勾 again。EV3 不能下命令。<br>Python：<code>line8.cmd(0xE0)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_common_wait"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_common_wait.svg" width="344" height="47" alt="積木：line8 等到完成 wait_done 最多 … 毫秒" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>等最後一個命令做完；接在要等的命令下面。每次多約 40～60 ms，不要放在循線迴圈裡。<br>Python：<code>line8.wait_done(10000)</code></td><td>最多等幾毫秒（預設 10000）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_common_waitv"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_common_waitv.svg" width="420" height="39" alt="積木：line8 等到完成 wait_done 最多 … 毫秒 (True/False)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>跟上一塊一樣，但會回傳結果。<br>Python：<code>line8.wait_done(10000)</code></td><td>True＝完成；False＝失敗、拒絕或超過時間</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_common_busy"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_common_busy.svg" width="215" height="39" alt="積木：line8 命令還在做 busy" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最後一個命令還沒做完（或感應器還沒收到）。<br>Python：<code>line8.busy()</code></td><td>True／False</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_common_state"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_common_state.svg" width="410" height="39" alt="積木：line8 命令狀態 cmd_state (0 完成/1 執行中/2 失敗/3 拒絕)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>最後一個命令的狀態。<br>Python：<code>line8.cmd_state()</code></td><td>0 完成、1 執行中、2 失敗、3 拒絕；感應器還沒收到＝None</td><td>SPIKE Prime、51515</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_common_cmd__chain">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_common_cmd__chain.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_common_cmd__chain.svg" width="570" height="107" alt="積木：line8 下命令 cmd 命令碼 … 參數 … 再做一次 again …" loading="lazy" decoding="async" style="--w:570px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">抽屜裡「下命令」和「等到完成」已經接在一起，拖出來就是一組。</p><p class="blk-py"><span>Python</span><code translate="no">line8.cmd(0xE0)</code><code translate="no">line8.wait_done(10000)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_common_cmd">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_common_cmd.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_common_cmd.svg" width="570" height="63" alt="積木：line8 下命令 cmd 命令碼 … 參數 … 再做一次 again …" loading="lazy" decoding="async" style="--w:570px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">送命令給感應器：命令碼與參數照 I2C 命令表（例 0xE2），參數用逗號分開、最多 5 個。同一個命令＋同樣參數再送不會重做，要再做一次就勾 again。EV3 不能下命令。</p><p class="blk-py"><span>Python</span><code translate="no">line8.cmd(0xE0)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_common_wait">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_common_wait.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_common_wait.svg" width="459" height="62" alt="積木：line8 等到完成 wait_done 最多 … 毫秒" loading="lazy" decoding="async" style="--w:459px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">等最後一個命令做完；接在要等的命令下面。每次多約 40～60 ms，不要放在循線迴圈裡。</p><p class="blk-py"><span>Python</span><code translate="no">line8.wait_done(10000)</code></p></td><td data-label="回傳值／範圍">最多等幾毫秒（預設 10000）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_common_waitv">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_common_waitv.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_common_waitv.svg" width="560" height="52" alt="積木：line8 等到完成 wait_done 最多 … 毫秒 (True/False)" loading="lazy" decoding="async" style="--w:560px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">跟上一塊一樣，但會回傳結果。</p><p class="blk-py"><span>Python</span><code translate="no">line8.wait_done(10000)</code></p></td><td data-label="回傳值／範圍">True＝完成；False＝失敗、拒絕或超過時間</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_common_busy">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_common_busy.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_common_busy.svg" width="287" height="52" alt="積木：line8 命令還在做 busy" loading="lazy" decoding="async" style="--w:287px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最後一個命令還沒做完（或感應器還沒收到）。</p><p class="blk-py"><span>Python</span><code translate="no">line8.busy()</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_common_state">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_common_state.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_common_state.svg" width="547" height="52" alt="積木：line8 命令狀態 cmd_state (0 完成/1 執行中/2 失敗/3 拒絕)" loading="lazy" decoding="async" style="--w:547px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">最後一個命令的狀態。</p><p class="blk-py"><span>Python</span><code translate="no">line8.cmd_state()</code></p></td><td data-label="回傳值／範圍">0 完成、1 執行中、2 失敗、3 拒絕；感應器還沒收到＝None</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 </table>
 
@@ -477,7 +587,7 @@ print(line8.cmd_state())
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/exp6.svg" width="528" height="263" alt="完整範例積木：EXP6 本身" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/exp6.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/exp6.svg" width="704" height="351" alt="完整範例積木：EXP6 本身（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:704px"></a></div>
 
 ```python
 from MBC_exp6_obj_Lib import MBC_EXP6
@@ -493,41 +603,70 @@ exp6.motor_stop(1, 2)
 print(exp6.get_motor_angle(1))
 ```
 
-<details><summary>全部積木（15 塊）</summary>
+<details class="mbc-all"><summary>全部積木（15 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_exp6_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" width="418" height="47" alt="積木：exp6 = MBC EXP6 六路馬達擴充器 on 主機孔 hub port …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>建立 EXP6：選 EXP6 插在主機哪一孔（A～F）。專案裡要有 <code>MBC_exp6_obj_Lib.py</code>，EXP6 韌體 2026-11-03 以後。同步／多工由程式自動決定（多工時自動在背景保持連線，結束自動停馬達）。<br>下拉選項：A、B、C、D、E、F<br>Python：<code>exp6 = MBC_EXP6(1, False)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_ok"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" width="278" height="39" alt="積木：exp6 EXP6 連線正常 connected" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>有沒有偵測到 EXP6 擴充板。<br>Python：<code>exp6.connected</code></td><td>True／False</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_value"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" width="336" height="40" alt="積木：exp6 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>擴充板電池電壓。<br>下拉選項：擴充板電池電壓 get_voltage (V)<br>Python：<code>exp6.get_voltage()</code></td><td>伏特（V）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_read"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" width="433" height="40" alt="積木：exp6 擴充孔 … 的 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>擴充孔 1～6 上的樂高馬達讀值，或這一孔接了什麼。<br>下拉選項：1～6；馬達角度 get_motor_angle (度)、馬達速度 get_motor_speed、馬達絕對角度 get_motor_abs_angle (0~359)、裝置代碼 get_device_id (0 無 1 力 3 顏色 4 超音波 5 馬達 6 MBC)<br>Python：<code>exp6.get_motor_angle(1)</code></td><td><code>get_motor_angle</code>：度<br><code>get_motor_speed</code>：目前轉速（函式庫沒寫單位）<br><code>get_motor_abs_angle</code>：0～359<br><code>get_device_id</code>：0 無、1 力、3 顏色、4 超音波、5 馬達、6 MBC</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_power"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" width="379" height="47" alt="積木：exp6 擴充孔 … 馬達功率 … motor_power" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>馬達功率（負＝反轉、0＝不出力）。<br>下拉選項：1～6<br>Python：<code>exp6.motor_power(1, 50)</code></td><td>-100～100</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_run"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_run.svg" width="402" height="47" alt="積木：exp6 擴充孔 … 馬達持續轉 速度 … motor_run" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>馬達用這個速度一直轉，直到下停止。<br>下拉選項：1～6<br>Python：<code>exp6.motor_run(1, 50)</code></td><td>速度 -100～100</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_degrees"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_degrees.svg" width="627" height="47" alt="積木：exp6 擴充孔 … 馬達 速度 … 轉 … 度 到位後 … motor_run_degrees" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>馬達轉幾度；送出就往下，不等轉完。<br>下拉選項：1～6；煞車 brake、滑行 coast、鎖住 hold、續轉 continue<br>Python：<code>exp6.motor_run_degrees(1, 50, 360, 2)</code></td><td>相對角度 -2499～2499</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_target"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_target.svg" width="630" height="47" alt="積木：exp6 擴充孔 … 馬達 速度 … 轉到 … 度 到位後 … motor_track_target" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>轉到絕對角度（走最短路徑）；送出就往下，不等轉完。<br>下拉選項：1～6；煞車 brake、滑行 coast、鎖住 hold、續轉 continue<br>Python：<code>exp6.motor_track_target(1, 50, 0, 2)</code></td><td>角度 0～360</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_stop"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_stop.svg" width="422" height="47" alt="積木：exp6 擴充孔 … 馬達停止 … motor_stop" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>停止這一孔的馬達。<br>下拉選項：1～6；煞車 brake、滑行 coast、鎖住 hold<br>Python：<code>exp6.motor_stop(1, 2)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_stopall"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_stopall.svg" width="343" height="47" alt="積木：exp6 全部馬達停止 … stop_all" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>6 個孔的馬達一起停（角度不會歸零）。<br>下拉選項：煞車 brake、滑行 coast、鎖住 hold<br>Python：<code>exp6.stop_all(2)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_reset"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_reset.svg" width="350" height="47" alt="積木：exp6 擴充孔 … 馬達角度歸零 reset_angle" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>這一孔馬達的相對角度歸零（等歸零完才往下）。<br>下拉選項：1～6<br>Python：<code>exp6.reset_angle(1)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_inverted"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_inverted.svg" width="499" height="47" alt="積木：exp6 擴充孔 … 馬達安裝方向 … set_motor_inverted" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>馬達反裝時選「反裝」，命令與讀值自動反向。<br>下拉選項：1～6；正裝 normal、反裝 inverted<br>Python：<code>exp6.set_motor_inverted(1, False)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_drive"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_drive.svg" width="500" height="47" alt="積木：exp6 雙馬達 左輪孔 … 右輪孔 … 速度 左 … 右 … drive" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>左右兩顆馬達同步驅動。<br>下拉選項：1～6；1～6<br>Python：<code>exp6.drive(1, 2, 50, 50)</code></td><td>速度 -100～100</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_drivestop"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_drivestop.svg" width="507" height="47" alt="積木：exp6 雙馬達停止 左輪孔 … 右輪孔 … … drive_stop" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>兩顆驅動馬達一起停。<br>下拉選項：1～6；1～6；煞車 brake、滑行 coast、鎖住 hold<br>Python：<code>exp6.drive_stop(1, 2, 2)</code></td><td>—（命令積木）</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_wait"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" width="395" height="47" alt="積木：exp6 等待 … 毫秒（保持連線）keep_alive_wait" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>等待，同時保持跟 EXP6 的連線。EXP6 大約 0.5 秒沒收到資料會自動停馬達，所以只有一個 program 的程式要等待時用這塊，不要用一般的 wait。<br>Python：<code>exp6.keep_alive_wait(1000)</code></td><td>毫秒</td><td>SPIKE Prime、51515</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_exp6_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" width="557" height="63" alt="積木：exp6 = MBC EXP6 六路馬達擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:557px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立 EXP6：選 EXP6 插在主機哪一孔（A～F）。專案裡要有 <code>MBC_exp6_obj_Lib.py</code>，EXP6 韌體 2026-11-03 以後。同步／多工由程式自動決定（多工時自動在背景保持連線，結束自動停馬達）。</p><p class="blk-dd">下拉選項：A、B、C、D、E、F</p><p class="blk-py"><span>Python</span><code translate="no">exp6 = MBC_EXP6(1, False)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_ok">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" width="370" height="52" alt="積木：exp6 EXP6 連線正常 connected" loading="lazy" decoding="async" style="--w:370px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">有沒有偵測到 EXP6 擴充板。</p><p class="blk-py"><span>Python</span><code translate="no">exp6.connected</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_value">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" width="448" height="53" alt="積木：exp6 …" loading="lazy" decoding="async" style="--w:448px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">擴充板電池電壓。</p><p class="blk-dd">下拉選項：擴充板電池電壓 get_voltage (V)</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_voltage()</code></p></td><td data-label="回傳值／範圍">伏特（V）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_read">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" width="577" height="53" alt="積木：exp6 擴充孔 … 的 …" loading="lazy" decoding="async" style="--w:577px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">擴充孔 1～6 上的樂高馬達讀值，或這一孔接了什麼。</p><p class="blk-dd">下拉選項：1～6；馬達角度 get_motor_angle (度)、馬達速度 get_motor_speed、馬達絕對角度 get_motor_abs_angle (0~359)、裝置代碼 get_device_id (0 無 1 力 3 顏色 4 超音波 5 馬達 6 MBC)</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_motor_angle(1)</code></p></td><td data-label="回傳值／範圍"><code>get_motor_angle</code>：度<br><code>get_motor_speed</code>：目前轉速（函式庫沒寫單位）<br><code>get_motor_abs_angle</code>：0～359<br><code>get_device_id</code>：0 無、1 力、3 顏色、4 超音波、5 馬達、6 MBC</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_power">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" width="505" height="63" alt="積木：exp6 擴充孔 … 馬達功率 … motor_power" loading="lazy" decoding="async" style="--w:505px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">馬達功率（負＝反轉、0＝不出力）。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">exp6.motor_power(1, 50)</code></p></td><td data-label="回傳值／範圍">-100～100</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_run">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_run.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_run.svg" width="536" height="63" alt="積木：exp6 擴充孔 … 馬達持續轉 速度 … motor_run" loading="lazy" decoding="async" style="--w:536px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">馬達用這個速度一直轉，直到下停止。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">exp6.motor_run(1, 50)</code></p></td><td data-label="回傳值／範圍">速度 -100～100</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_degrees">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_degrees.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_degrees.svg" width="836" height="63" alt="積木：exp6 擴充孔 … 馬達 速度 … 轉 … 度 到位後 … motor_run_degrees" loading="lazy" decoding="async" style="--w:836px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">馬達轉幾度；送出就往下，不等轉完。</p><p class="blk-dd">下拉選項：1～6；煞車 brake、滑行 coast、鎖住 hold、續轉 continue</p><p class="blk-py"><span>Python</span><code translate="no">exp6.motor_run_degrees(1, 50, 360, 2)</code></p></td><td data-label="回傳值／範圍">相對角度 -2499～2499</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_target">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_target.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_target.svg" width="840" height="63" alt="積木：exp6 擴充孔 … 馬達 速度 … 轉到 … 度 到位後 … motor_track_target" loading="lazy" decoding="async" style="--w:840px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">轉到絕對角度（走最短路徑）；送出就往下，不等轉完。</p><p class="blk-dd">下拉選項：1～6；煞車 brake、滑行 coast、鎖住 hold、續轉 continue</p><p class="blk-py"><span>Python</span><code translate="no">exp6.motor_track_target(1, 50, 0, 2)</code></p></td><td data-label="回傳值／範圍">角度 0～360</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_stop">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_stop.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_stop.svg" width="563" height="63" alt="積木：exp6 擴充孔 … 馬達停止 … motor_stop" loading="lazy" decoding="async" style="--w:563px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">停止這一孔的馬達。</p><p class="blk-dd">下拉選項：1～6；煞車 brake、滑行 coast、鎖住 hold</p><p class="blk-py"><span>Python</span><code translate="no">exp6.motor_stop(1, 2)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_stopall">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_stopall.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_stopall.svg" width="457" height="63" alt="積木：exp6 全部馬達停止 … stop_all" loading="lazy" decoding="async" style="--w:457px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">6 個孔的馬達一起停（角度不會歸零）。</p><p class="blk-dd">下拉選項：煞車 brake、滑行 coast、鎖住 hold</p><p class="blk-py"><span>Python</span><code translate="no">exp6.stop_all(2)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_reset">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_reset.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_reset.svg" width="467" height="63" alt="積木：exp6 擴充孔 … 馬達角度歸零 reset_angle" loading="lazy" decoding="async" style="--w:467px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">這一孔馬達的相對角度歸零（等歸零完才往下）。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">exp6.reset_angle(1)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_inverted">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_inverted.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_inverted.svg" width="665" height="63" alt="積木：exp6 擴充孔 … 馬達安裝方向 … set_motor_inverted" loading="lazy" decoding="async" style="--w:665px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">馬達反裝時選「反裝」，命令與讀值自動反向。</p><p class="blk-dd">下拉選項：1～6；正裝 normal、反裝 inverted</p><p class="blk-py"><span>Python</span><code translate="no">exp6.set_motor_inverted(1, False)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_drive">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_drive.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_drive.svg" width="667" height="63" alt="積木：exp6 雙馬達 左輪孔 … 右輪孔 … 速度 左 … 右 … drive" loading="lazy" decoding="async" style="--w:667px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">左右兩顆馬達同步驅動。</p><p class="blk-dd">下拉選項：1～6；1～6</p><p class="blk-py"><span>Python</span><code translate="no">exp6.drive(1, 2, 50, 50)</code></p></td><td data-label="回傳值／範圍">速度 -100～100</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_drivestop">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_drivestop.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_drivestop.svg" width="676" height="63" alt="積木：exp6 雙馬達停止 左輪孔 … 右輪孔 … … drive_stop" loading="lazy" decoding="async" style="--w:676px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">兩顆驅動馬達一起停。</p><p class="blk-dd">下拉選項：1～6；1～6；煞車 brake、滑行 coast、鎖住 hold</p><p class="blk-py"><span>Python</span><code translate="no">exp6.drive_stop(1, 2, 2)</code></p></td><td data-label="回傳值／範圍">—（命令積木）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_wait">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" width="526" height="62" alt="積木：exp6 等待 … 毫秒（保持連線）keep_alive_wait" loading="lazy" decoding="async" style="--w:526px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">等待，同時保持跟 EXP6 的連線。EXP6 大約 0.5 秒沒收到資料會自動停馬達，所以只有一個 program 的程式要等待時用這塊，不要用一般的 wait。</p><p class="blk-py"><span>Python</span><code translate="no">exp6.keep_alive_wait(1000)</code></p></td><td data-label="回傳值／範圍">毫秒</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 </table>
 
@@ -537,7 +676,7 @@ print(exp6.get_motor_angle(1))
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/exp6mbc.svg" width="418" height="296" alt="完整範例積木：MBC 感應器插在 EXP6" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/exp6mbc.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/exp6mbc.svg" width="557" height="395" alt="完整範例積木：MBC 感應器插在 EXP6（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:557px"></a></div>
 
 ```python
 from pybricks.tools import wait
@@ -556,25 +695,38 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（7 塊）</summary>
+<details class="mbc-all"><summary>全部積木（7 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_exp6_line8_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_line8_setup.svg" width="376" height="47" alt="積木：line8 = exp6 擴充孔 … 接循行者 8 路 line8" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>循行者 8 路插在 EXP6 擴充孔 1～6。放在 EXP6 那塊 setup 下面，讀值用 MBC Sensor 分類的循行者積木（變數選這個名字）。不支援 read_all。<br>下拉選項：1～6<br>Python：<code>line8 = exp6.line8(1)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_line16_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_line16_setup.svg" width="396" height="47" alt="積木：line16 = exp6 擴充孔 … 接循行者 16 路 line16" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>循行者 16 路插在 EXP6 擴充孔，用法同上。<br>下拉選項：1～6<br>Python：<code>line16 = exp6.line16(2)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_laser2_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_laser2_setup.svg" width="375" height="47" alt="積木：laser2 = exp6 擴充孔 … 接測距者 2 路 laser2" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>測距者 2 路插在 EXP6 擴充孔，用法同上。<br>下拉選項：1～6<br>Python：<code>laser2 = exp6.laser2(3)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_laser8_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_laser8_setup.svg" width="386" height="47" alt="積木：laser8 = exp6 擴充孔 … 接測距者 8 路 laser8" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>測距者 8 路插在 EXP6 擴充孔，用法同上。<br>下拉選項：1～6<br>Python：<code>laser8 = exp6.laser8(4)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_ps2_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ps2_setup.svg" width="360" height="47" alt="積木：pad = exp6 擴充孔 … 接掌控者 PS2 ps2" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>掌控者 PS2 插在 EXP6 擴充孔。每一圈開頭放「讀一次手把 update()」，讀值用掌控者的積木。<br>下拉選項：1～6<br>Python：<code>pad = exp6.ps2(5)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_ps4_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ps4_setup.svg" width="360" height="47" alt="積木：pad = exp6 擴充孔 … 接掌控者 PS4 ps4" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>掌控者 PS4 插在 EXP6 擴充孔，用法同上。<br>下拉選項：1～6<br>Python：<code>pad = exp6.ps4(6)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_unicam_setup"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_unicam_setup.svg" width="653" height="47" alt="積木：cam = exp6 擴充孔 … 接神攝手通用版 unicam 相機模式 mode …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>神攝手通用版插在 EXP6 擴充孔，用神攝手通用版的積木。多工程式（兩個以上 program）不會自動切模式：每個 program 開頭先放「切換相機模式」。不支援 line_all。<br>下拉選項：1～6；11 顏色追蹤・最多色 tracking max、12 顏色追蹤・多色 multi、13 顏色追蹤・標準 standard、14 顏色追蹤・精細 fine、21 座標取色・色相 spot H、22 座標取色・色相＋飽和 H+S、23 座標取色・色相＋飽和＋明度 H+S+V、30 照順序給色號 colour order、41 循線・黑線 black line、42 循線・白線 white line、43 循線・色線 colour line、51 物體偵測・物體清單 object list、52 物體偵測・物體詳細 object detail<br>Python：<code>cam = exp6.unicam(1, 13)</code></td><td>—</td><td>SPIKE Prime、51515</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_exp6_line8_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_line8_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_line8_setup.svg" width="501" height="63" alt="積木：line8 = exp6 擴充孔 … 接循行者 8 路 line8" loading="lazy" decoding="async" style="--w:501px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">循行者 8 路插在 EXP6 擴充孔 1～6。放在 EXP6 那塊 setup 下面，讀值用 MBC Sensor 分類的循行者積木（變數選這個名字）。不支援 read_all。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">line8 = exp6.line8(1)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_line16_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_line16_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_line16_setup.svg" width="528" height="63" alt="積木：line16 = exp6 擴充孔 … 接循行者 16 路 line16" loading="lazy" decoding="async" style="--w:528px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">循行者 16 路插在 EXP6 擴充孔，用法同上。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">line16 = exp6.line16(2)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_laser2_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_laser2_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_laser2_setup.svg" width="500" height="63" alt="積木：laser2 = exp6 擴充孔 … 接測距者 2 路 laser2" loading="lazy" decoding="async" style="--w:500px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">測距者 2 路插在 EXP6 擴充孔，用法同上。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">laser2 = exp6.laser2(3)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_laser8_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_laser8_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_laser8_setup.svg" width="515" height="63" alt="積木：laser8 = exp6 擴充孔 … 接測距者 8 路 laser8" loading="lazy" decoding="async" style="--w:515px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">測距者 8 路插在 EXP6 擴充孔，用法同上。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">laser8 = exp6.laser8(4)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_ps2_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ps2_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ps2_setup.svg" width="480" height="63" alt="積木：pad = exp6 擴充孔 … 接掌控者 PS2 ps2" loading="lazy" decoding="async" style="--w:480px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">掌控者 PS2 插在 EXP6 擴充孔。每一圈開頭放「讀一次手把 update()」，讀值用掌控者的積木。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">pad = exp6.ps2(5)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_ps4_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ps4_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ps4_setup.svg" width="480" height="63" alt="積木：pad = exp6 擴充孔 … 接掌控者 PS4 ps4" loading="lazy" decoding="async" style="--w:480px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">掌控者 PS4 插在 EXP6 擴充孔，用法同上。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">pad = exp6.ps4(6)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_unicam_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_unicam_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_unicam_setup.svg" width="871" height="63" alt="積木：cam = exp6 擴充孔 … 接神攝手通用版 unicam 相機模式 mode …" loading="lazy" decoding="async" style="--w:871px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">神攝手通用版插在 EXP6 擴充孔，用神攝手通用版的積木。多工程式（兩個以上 program）不會自動切模式：每個 program 開頭先放「切換相機模式」。不支援 line_all。</p><p class="blk-dd">下拉選項：1～6；11 顏色追蹤・最多色 tracking max、12 顏色追蹤・多色 multi、13 顏色追蹤・標準 standard、14 顏色追蹤・精細 fine、21 座標取色・色相 spot H、22 座標取色・色相＋飽和 H+S、23 座標取色・色相＋飽和＋明度 H+S+V、30 照順序給色號 colour order、41 循線・黑線 black line、42 循線・白線 white line、43 循線・色線 colour line、51 物體偵測・物體清單 object list、52 物體偵測・物體詳細 object detail</p><p class="blk-py"><span>Python</span><code translate="no">cam = exp6.unicam(1, 13)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 </table>
 
@@ -584,7 +736,7 @@ while True:
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
-<img src="/images/pybricks-blocks/examples/exp6lego.svg" width="592" height="257" alt="完整範例積木：原廠感應器插在 EXP6" loading="lazy" style="max-width:100%;height:auto">
+<div class="mbc-scroll mbc-ex"><a class="mbc-zoom" href="/images/pybricks-blocks/examples/exp6lego.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/examples/exp6lego.svg" width="789" height="343" alt="完整範例積木：原廠感應器插在 EXP6（內容跟下面的 Python 相同）" loading="lazy" decoding="async" style="--w:789px"></a></div>
 
 ```python
 from pybricks.tools import wait
@@ -601,17 +753,22 @@ while True:
     wait(100)
 ```
 
-<details><summary>全部積木（3 塊）</summary>
+<details class="mbc-all"><summary>全部積木（3 塊）</summary>
 
+<p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
-<thead><tr><th>積木／做什麼</th><th>回傳值／範圍</th><th>主機</th></tr></thead>
-<tbody>
-<tr id="mbc_exp6_lcolor"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_lcolor.svg" width="479" height="40" alt="積木：exp6 擴充孔 … 原廠顏色感應器 …" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>原廠顏色感應器的讀值。這一孔不是顏色感應器時讀到 0。<br>下拉選項：1～6；色碼 color (0~10, 15 = 無)、反射光 reflection (0~100)、紅 red (0~100)、綠 green (0~100)、藍 blue (0~100)、色相 hue (0~359)、飽和度 saturation (0~100)、明度 value (0~100)<br>Python：<code>exp6.get_color_color(1)</code></td><td>色碼＝樂高顏色號碼：0 黑、1 洋紅、3 藍、4 淺藍、6 綠、7 黃、9 紅、10 白，看不到顏色是 15<br>反射光、紅、綠、藍、飽和度、明度：0～100<br>色相：0～359</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_ldist"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ldist.svg" width="509" height="40" alt="積木：exp6 擴充孔 … 原廠超音波感應器 距離 get_ultrasonic_distance (mm)" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>原廠超音波感應器的距離。這一孔不是超音波感應器時讀到 0。<br>下拉選項：1～6<br>Python：<code>exp6.get_ultrasonic_distance(1)</code></td><td>公釐（mm）；量不到時是 2000</td><td>SPIKE Prime、51515</td></tr>
-<tr id="mbc_exp6_lforce"><td colspan="3"><img src="/images/pybricks-blocks/blocks/mbc_exp6_lforce.svg" width="395" height="40" alt="積木：exp6 擴充孔 … 原廠力量感應器 get_touch_force" loading="lazy" style="max-width:100%;height:auto;vertical-align:middle"></td></tr>
-<tr><td>原廠力量感應器。這一孔不是力量感應器時也讀到 0。<br>下拉選項：1～6<br>Python：<code>exp6.get_touch_force(1)</code></td><td>0～100（0＝沒有壓）</td><td>SPIKE Prime、51515</td></tr>
+<thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
+<tbody class="blk" id="mbc_exp6_lcolor">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_lcolor.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_lcolor.svg" width="639" height="53" alt="積木：exp6 擴充孔 … 原廠顏色感應器 …" loading="lazy" decoding="async" style="--w:639px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">原廠顏色感應器的讀值。這一孔不是顏色感應器時讀到 0。</p><p class="blk-dd">下拉選項：1～6；色碼 color (0~10, 15 = 無)、反射光 reflection (0~100)、紅 red (0~100)、綠 green (0~100)、藍 blue (0~100)、色相 hue (0~359)、飽和度 saturation (0~100)、明度 value (0~100)</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_color_color(1)</code></p></td><td data-label="回傳值／範圍">色碼＝樂高顏色號碼：0 黑、1 洋紅、3 藍、4 淺藍、6 綠、7 黃、9 紅、10 白，看不到顏色是 15<br>反射光、紅、綠、藍、飽和度、明度：0～100<br>色相：0～359</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_ldist">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ldist.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ldist.svg" width="679" height="53" alt="積木：exp6 擴充孔 … 原廠超音波感應器 距離 get_ultrasonic_distance (mm)" loading="lazy" decoding="async" style="--w:679px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">原廠超音波感應器的距離。這一孔不是超音波感應器時讀到 0。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_ultrasonic_distance(1)</code></p></td><td data-label="回傳值／範圍">公釐（mm）；量不到時是 2000</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_lforce">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_lforce.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_lforce.svg" width="526" height="53" alt="積木：exp6 擴充孔 … 原廠力量感應器 get_touch_force" loading="lazy" decoding="async" style="--w:526px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">原廠力量感應器。這一孔不是力量感應器時也讀到 0。</p><p class="blk-dd">下拉選項：1～6</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_touch_force(1)</code></p></td><td data-label="回傳值／範圍">0～100（0＝沒有壓）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 </table>
 
@@ -660,7 +817,7 @@ while True:
 - 鍵盤上下鍵還是照 Pybricks 原本的順序移動（會經過收合起來的檔案），用滑鼠操作不受影響。
 - 沒有裝擴充的電腦，看到的是 Pybricks 原本的檔案清單（沒有資料夾），檔案一樣都在。
 
-<h2 id="report">回報問題給 MBC（v0.11.0 新增）</h2>
+<h2 id="report">回報問題給 MBC（v0.11.0 起）</h2>
 
 MBC 擴充有問題（分類不見、積木出錯、函式庫加不進去、資料夾怪怪的），可以在 Pybricks Code 裡直接附截圖回報。
 

@@ -1100,3 +1100,107 @@ body.docs .doc-wrap.wide > .markdown-section > p, body.docs .doc-wrap.wide > .ma
   .sp-grid { grid-template-columns: minmax(0, 1fr); }
   .sp-btns .sp-btn { flex: 1 1 100%; }
 }
+
+/* ===== 2026-11-29 Pybricks 積木擴充頁（pybricks-blocks 中英）：積木圖原尺寸、卡片式積木表、產品跳轉
+   只作用在有 table.mbc-blockref 的頁面（:has）或這頁才有的 class（.mbc-scroll／.mbc-jump／details.mbc-all／.mbc-lb） */
+/* 版面：主欄放寬到 880px 讓積木用原尺寸（字 16px），文字段落仍守 72ch 行寬；內文 17px、行高 1.75 */
+body.docs .doc-wrap:has(.mbc-blockref) { max-width: calc(880px + 30px); }
+@media (min-width: 1200px) {
+  body.docs .doc-wrap.has-toc:has(.mbc-blockref) { grid-template-columns: minmax(0, 880px) 230px; max-width: calc(880px + 258px + 30px); }
+}
+body.docs .markdown-section:has(.mbc-blockref) { font-size: 17px; line-height: 1.75; }
+body.docs .markdown-section:has(.mbc-blockref) > :is(p, ul, ol, blockquote) { max-width: var(--measure); }
+body.docs .markdown-section:has(.mbc-blockref) :is(h2, h3, h4)[id], .markdown-section table.mbc-blockref tbody[id] { scroll-margin-top: 84px; }
+body.docs .markdown-section:has(.mbc-blockref) h4[id^="ref-"] { margin: 48px 0 12px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 1.3rem; font-weight: 600; }
+body.docs .toc li.toc-h4 a { padding-left: 32px; font-size: 0.85rem; }
+
+/* 圖框：太寬只捲這張圖（左右陰影提示還有），頁面不橫捲；點圖放大 */
+.markdown-section .mbc-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 12px 0 20px; padding: 12px; border: 1px solid var(--rule); border-radius: 12px;
+  background: linear-gradient(to right, var(--paper-2) 30%, rgba(246,248,250,0)) left / 40px 100% no-repeat local, linear-gradient(to left, var(--paper-2) 30%, rgba(246,248,250,0)) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(16,33,43,0.16), transparent) left / 12px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(16,33,43,0.16), transparent) right / 12px 100% no-repeat scroll, var(--paper-2); }
+.markdown-section .mbc-scroll .mbc-zoom { display: block; cursor: zoom-in; border-radius: 6px; }
+.markdown-section .mbc-scroll .mbc-zoom:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+/* 原尺寸為主；放不下時縮到放得下，但桌機最小 0.9 倍、手機最小 0.85 倍（字 ≥14.4／13.6px），再寬就捲動 */
+.markdown-section .mbc-scroll img { display: block; width: max(calc(var(--w) * 0.9), min(100%, var(--w))); max-width: none; height: auto; }
+.markdown-section .mbc-scroll.mbc-shot { padding: 0; background: #fff; }
+.markdown-section .mbc-scroll.mbc-shot img { width: 100%; border-radius: 11px; }
+
+/* 產品跳轉列 */
+.markdown-section .mbc-jump { margin: 20px 0 28px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); }
+.markdown-section .mbc-jump-g { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; max-width: none; }
+.markdown-section .mbc-jump-g span { flex: 0 0 100%; font-size: 0.85rem; font-weight: 700; color: var(--ink-mute); line-height: 1.4; }
+.markdown-section .mbc-jump-g a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #cfd8de; border-radius: 22px; background: #fff; color: var(--brand-ink); font-weight: 700; font-size: 0.92rem; line-height: 1.2; text-decoration: none; transition: border-color 0.15s, background-color 0.15s; }
+.markdown-section .mbc-jump-g a:hover { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 8%, #fff); }
+
+/* 「全部積木」展開鈕 */
+.markdown-section details.mbc-all { margin: 16px 0 8px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; }
+.markdown-section details.mbc-all > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 16px; font-weight: 700; color: var(--ink-2); }
+.markdown-section details.mbc-all > summary::-webkit-details-marker { display: none; }
+.markdown-section details.mbc-all > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--ink-mute); border-bottom: 2px solid var(--ink-mute); transform: rotate(45deg); transition: transform 0.15s; }
+.markdown-section details.mbc-all[open] > summary { border-bottom: 1px solid var(--rule); }
+.markdown-section details.mbc-all[open] > summary::after { transform: rotate(-135deg); }
+.markdown-section details.mbc-all > summary:hover { color: var(--brand-ink); }
+.markdown-section details.mbc-all > summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: -3px; border-radius: 12px; }
+.markdown-section details.mbc-all > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.markdown-section .mbc-tblnote { margin-top: 12px; color: var(--ink-2); font-size: 0.95rem; }
+
+/* 積木表：每塊積木＝一組 tbody（上：積木圖；下：做什麼｜回傳值｜主機） */
+.markdown-section table.mbc-blockref { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0 16px; overflow: visible; font-size: 0.95rem; line-height: 1.65; }
+.markdown-section table.mbc-blockref thead th { background: none; color: var(--ink-mute); font-size: 0.85rem; font-weight: 700; text-align: left; padding: 8px 12px; border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; }
+.markdown-section table.mbc-blockref thead th:nth-child(1) { width: 56%; }
+.markdown-section table.mbc-blockref thead th:nth-child(2) { width: 28%; }
+.markdown-section table.mbc-blockref tr, .markdown-section table.mbc-blockref tr:nth-child(2n) { background: none; }
+.markdown-section table.mbc-blockref td { border: 0; padding: 0 12px; vertical-align: top; color: var(--ink); }
+.markdown-section table.mbc-blockref td.blk-pic { padding: 20px 0 0; }
+.markdown-section table.mbc-blockref td.blk-pic .mbc-scroll { margin: 0 0 8px; }
+.markdown-section table.mbc-blockref tr.blk-info td { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.markdown-section table.mbc-blockref tbody:last-child tr.blk-info td { border-bottom: 0; }
+.markdown-section table.mbc-blockref p { margin: 0 0 6px; max-width: none; }
+.markdown-section table.mbc-blockref .blk-dd { color: var(--ink-2); }
+.markdown-section table.mbc-blockref .blk-py { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.markdown-section table.mbc-blockref .blk-py span { font-size: 0.8rem; font-weight: 700; color: var(--ink-mute); }
+.markdown-section table.mbc-blockref code { overflow-wrap: anywhere; font-size: 0.88em; }
+.markdown-section table.mbc-blockref td:nth-child(3) { color: var(--ink-2); }
+
+@media (max-width: 767px) {
+  body.docs .markdown-section:has(.mbc-blockref) h4[id^="ref-"] { font-size: 1.2rem; }
+  /* 圖框貼齊螢幕左右，多出 32px 給積木 */
+  .markdown-section > .mbc-scroll { margin-left: -16px; margin-right: -16px; border-left: 0; border-right: 0; border-radius: 0; padding: 12px 16px; }
+  .markdown-section > .mbc-scroll.mbc-shot { padding: 0; }
+  .markdown-section > .mbc-scroll.mbc-shot img { border-radius: 0; }
+  .markdown-section .mbc-scroll img { width: max(calc(var(--w) * 0.85), min(100%, var(--w))); }
+  .markdown-section details.mbc-all { margin-left: -16px; margin-right: -16px; border-left: 0; border-right: 0; border-radius: 0; }
+  /* 表格改上下卡片：積木圖在上，三欄變三段，每段前面有欄名 */
+  .markdown-section table.mbc-blockref, .markdown-section table.mbc-blockref tbody, .markdown-section table.mbc-blockref tr, .markdown-section table.mbc-blockref td { display: block; width: auto; }
+  .markdown-section table.mbc-blockref thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .markdown-section table.mbc-blockref tbody.blk { margin: 0 0 16px; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+  .markdown-section table.mbc-blockref td.blk-pic { padding: 0; }
+  .markdown-section table.mbc-blockref td.blk-pic .mbc-scroll { margin: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+  .markdown-section table.mbc-blockref tr.blk-info td { padding: 10px 14px 0; border: 0; }
+  .markdown-section table.mbc-blockref tr.blk-info td:last-child { padding-bottom: 14px; }
+  .markdown-section table.mbc-blockref tr.blk-info td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-mute); line-height: 1.4; margin-bottom: 2px; }
+}
+
+/* 點圖放大（site.js 建的 <dialog>） */
+dialog.mbc-lb { padding: 0; border: 0; border-radius: 12px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); background: #fff; color: var(--ink); overflow: hidden; }
+dialog.mbc-lb::backdrop { background: rgba(16,33,43,0.72); }
+dialog.mbc-lb .mbc-lb-body { overflow: auto; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); padding: 56px 16px 16px; box-sizing: border-box; background: var(--paper-2); }
+dialog.mbc-lb img { display: block; width: max(var(--w), min(calc(var(--w) * 1.5), calc(100vw - 48px))); max-width: none; height: auto; }
+dialog.mbc-lb img.mbc-lb-raster { width: min(var(--w), calc(100vw - 48px)); }
+dialog.mbc-lb .mbc-lb-x { position: absolute; top: 6px; right: 6px; z-index: 1; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 22px; background: #fff; color: var(--ink); font: 700 1.4rem/1 var(--font-text); cursor: pointer; }
+dialog.mbc-lb .mbc-lb-x:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+/* impeccable 補充：捲動條與數字也照網站色票；回傳值範圍用等寬數字對齊 */
+.markdown-section .mbc-scroll, dialog.mbc-lb .mbc-lb-body { scrollbar-width: thin; scrollbar-color: #b9c4cc transparent; }
+.markdown-section table.mbc-blockref td { font-variant-numeric: tabular-nums; }
+body.docs .markdown-section:has(.mbc-blockref) :is(p, li) { line-height: 1.75; }
+.markdown-section table.mbc-blockref tr { border: 0; }
+.markdown-section table.mbc-blockref p { line-height: 1.65; }
+.markdown-section details.mbc-all > table.mbc-blockref { width: calc(100% - 32px); }
+@media (max-width: 767px) { .markdown-section details.mbc-all > table.mbc-blockref { width: auto; } }
+@media (max-width: 767px) {
+  /* 手機：積木卡片貼齊螢幕左右，積木圖多 32px 寬，常見的設定積木不用捲 */
+  .markdown-section details.mbc-all > table.mbc-blockref { margin-left: 0; margin-right: 0; }
+  .markdown-section table.mbc-blockref tbody.blk { border-left: 0; border-right: 0; border-radius: 0; }
+  .markdown-section table.mbc-blockref td.blk-pic .mbc-scroll { padding: 12px 8px; }
+  .markdown-section table.mbc-blockref tr.blk-info td { padding-left: 16px; padding-right: 16px; }
+}
