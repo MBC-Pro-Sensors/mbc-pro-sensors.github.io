@@ -4,16 +4,31 @@
 
 Chrome 擴充：讓 Pybricks Code（code.pybricks.com）的積木模式多出 MBC EXP6 與 MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手和 EXP6 六路馬達擴充器都能像原廠感應器一樣拖積木寫程式，左邊的檔案清單還能分資料夾收納。
 
+<div id="notice"></div>
+
 > [!IMPORTANT]
-> **非官方擴充**：本擴充由 MBC Robot（少伯創意機器人有限公司）製作，不是 Pybricks 團隊或樂高集團製作、背書或支援的產品（Unofficial, not affiliated with Pybricks or LEGO.）。擴充的問題請用擴充裡的「回報 MBC」按鈕或寄信給 MBC Robot（contactmbcrobot@gmail.com），**不要回報給 Pybricks 團隊**。LEGO®、SPIKE™、MINDSTORMS® 是樂高集團的商標。
+> **聲明與隱私說明**
+>
+> **一、開發者**
+> 本擴充功能（MBC Sensor blocks for Pybricks Code）由少伯創意機器人有限公司（MBC Robot，下稱「本公司」）獨立開發及維護，與 Pybricks 團隊及樂高集團均無隸屬、合作、授權或背書關係。有關本擴充功能之問題，請向本公司提出，勿向 Pybricks 團隊提出。
+>
+> **二、使用者程式及資料**
+> 1. 本擴充功能不會自動蒐集、上傳或傳送使用者之程式、檔案或使用紀錄。
+> 2. 僅於使用者主動開啟「回報 MBC」表單並按下「送出」時，始將表單內容傳送予本公司；使用者之程式及畫面截圖，非經使用者自行選擇附加，均不傳送。
+> 3. 回報內容僅供本公司處理該次問題之用，不予公開，亦不提供予任何第三人（包括 Pybricks 團隊），並於問題處理完畢後六個月內刪除。
+> 4. 本擴充功能之原始碼隨下載檔完整提供，未經混淆，使用者得自行檢視。
+>
+> **三、授權及商標**
+> 1. 使用 Pybricks Code 積木模式須具備 Pybricks 之有效授權；本擴充功能不提供亦不規避該授權，且未複製或散布 Pybricks 之程式碼。
+> 2. LEGO®、SPIKE™ 及 MINDSTORMS® 為樂高集團之商標，樂高集團並未贊助、授權或背書本網站或本擴充功能。本頁提及 Pybricks 及上述名稱，僅為說明相容性。
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.1</b>（2026-11-29）：Google Chrome（Windows、macOS、Linux），不需要帳號，不需要安裝其他軟體。</p>
-<a href="/downloads/MBC_Pybricks_Blocks_v0.11.1.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.11.1.zip（305 KB）</a>
-<p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>f1d5ee354a87b71a2dc49c2adf02a17a</code></p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.2</b>（2026-12-02）：Google Chrome（Windows、macOS、Linux），不需要帳號，不需要安裝其他軟體。</p>
+<a href="/downloads/MBC_Pybricks_Blocks_v0.11.2.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.11.2.zip（305 KB）</a>
+<p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>002a425619bc7224d150b21f2369c500</code></p>
 </div>
 
-v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到擴充的問題可以直接附截圖回報給 MBC Robot（見[回報問題給 MBC](#report)）。
+v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到擴充的問題可以直接回報給 MBC Robot（截圖要你自己按「拍目前畫面」才會附；見[回報問題給 MBC](#report)）。
 
 ---
 
@@ -23,7 +38,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 - 不需要帳號，不需要安裝其他軟體。
 
 ## 安裝（約 3 分鐘，每台電腦做一次）
-1. **下載**：按上面的按鈕下載 `MBC_Pybricks_Blocks_v0.11.1.zip`。
+1. **下載**：按上面的按鈕下載 `MBC_Pybricks_Blocks_v0.11.2.zip`。
 2. **解壓縮**：Windows 在 zip 上按右鍵 →「解壓縮全部」；macOS 直接點兩下 zip。
    把解壓出來的資料夾放在**不會刪掉的地方**（例如「文件\MBC_Pybricks_Blocks」）。資料夾刪掉或搬走，擴充就會失效。
 
@@ -35,7 +50,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 5. **載入**：按左上角「載入未封裝項目」，選第 2 步的資料夾（要選到**裡面有 manifest.json 的那一層**），按「選取資料夾」。
 
    ![按「載入未封裝項目」選擇解壓的資料夾](/images/pybricks-blocks/install3-load-zh.webp)
-6. 清單裡出現「MBC Sensor blocks for Pybricks Code　0.11.1」就裝好了。
+6. 清單裡出現「MBC Sensor blocks for Pybricks Code　0.11.2」就裝好了。
 
    ![擴充清單出現 MBC Sensor blocks for Pybricks Code 卡片](/images/pybricks-blocks/install4-card-zh.webp)
 7. **打開 Pybricks Code**：到 <https://code.pybricks.com>（已經開著的分頁要重新整理），新增一個「Code with blocks」積木檔。
@@ -819,25 +834,29 @@ while True:
 
 <h2 id="report">回報問題給 MBC（v0.11.0 起）</h2>
 
-MBC 擴充有問題（分類不見、積木出錯、函式庫加不進去、資料夾怪怪的），可以在 Pybricks Code 裡直接附截圖回報。
+MBC 擴充有問題（分類不見、積木出錯、函式庫加不進去、資料夾怪怪的），可以在 Pybricks Code 裡直接回報。
+
+> **只有你按「送出」才會寄出；程式與截圖都要你自己加才會附。** 打開表單時沒有任何截圖，程式預設不勾。
 
 > [!IMPORTANT]
 > **回報是寄給 MBC Robot（contactmbcrobot@gmail.com），不是 Pybricks 團隊。** 回報不公開。Pybricks 本身的問題（藍牙連線、主機韌體、編輯器）請到 Pybricks 官方回報。
 
 1. **入口**：Pybricks Code 右上角有 MBC ROBOT 標誌的「**回報 MBC／Report to MBC**」按鈕。
-2. **先按一次 MBC 圖示（建議）**：按一下 Chrome 工具列上的 **MBC 圖示**（在拼圖圖示的選單裡，可以按圖釘固定在工具列），或按鍵盤 **Alt+Shift+R**。回報表單會直接打開，並附上目前畫面的截圖。之後在同一個分頁按「回報 MBC」，就不用每次確認（分頁重新整理或關掉之後，要再按一次）。
-   - 沒先按的話，按「回報 MBC」時 Chrome 會問一次「**分享這個分頁**」：按「分享」就會附上畫面；按「取消」也沒關係，表單照樣打開。
-   - 截圖也可以在表單裡按「**重拍畫面**」、按 Ctrl+V 貼上，或按「**選擇圖片**」加入，最多 3 張；按 × 刪掉不想附的圖。
+2. **要附畫面就按「拍目前畫面」**：表單打開時沒有截圖。想讓 MBC 看畫面，按表單裡的「**拍目前畫面 / Capture screen**」（表單會先藏起來再拍，不會拍到表單）；也可以按 Ctrl+V 貼上，或按「**選擇圖片**」加入，最多 3 張；按 × 刪掉不想附的圖。
+   - **建議先按一次 MBC 圖示**：按一下 Chrome 工具列上的 **MBC 圖示**（在拼圖圖示的選單裡，可以按圖釘固定在工具列），或按鍵盤 **Alt+Shift+R**，一樣會打開回報表單（不會自動截圖）。之後在同一個分頁按「拍目前畫面」就不用每次確認（分頁重新整理或關掉之後，要再按一次）。
+   - 沒先按的話，按「拍目前畫面」時 Chrome 會問一次「**分享這個分頁**」：按「分享」就會附上畫面；按「取消」就不附。
 3. **填表單**：「問題描述」必填（至少 5 個字，寫在哪一步、做了什麼、看到什麼）；「回覆用 email」選填，想要 MBC 回信再填。
 4. 按「**送出**」。看到「**已寄給 MBC Robot，謝謝！**」和回報編號就完成了。之後詢問時告訴我們回報編號就好。
 
 <p><img src="/images/pybricks-blocks/report-form.webp" alt="右上角的回報 MBC 按鈕與回報表單" style="width: 100%; max-width: 460px; height: auto;"> <img src="/images/pybricks-blocks/report-sent.webp" alt="回報表單顯示已寄給 MBC Robot 與回報編號" style="width: 100%; max-width: 460px; height: auto;"></p>
 
-### 會送出哪些資訊
-- 你寫的問題描述、回覆用 email（有填才送），以及表單裡的截圖。
-- 環境資訊：擴充版本、Pybricks Code 版本、Blockly 版本、瀏覽器與作業系統、語言、視窗大小、是分頁還是 App、積木數量（其中幾個 MBC 積木）、Pybricks 選的主機類型與連線狀態（不含主機名稱）、擴充的相容檢查與備份狀態、時間。送出前可以在表單下面展開「**會一起送出的資訊**」先看。
-- **你的程式預設不附**。要讓 MBC 看程式，才勾「**附上目前程式**」（只附目前打開的那一個檔）。
-- 除了截圖裡看得到的畫面，不會送出你的其他檔案、檔名清單或資料夾設定。
+**個人資料蒐集告知事項**（依個人資料保護法第 8 條）
+1. **蒐集者**：少伯創意機器人有限公司。
+2. **目的**：處理並回覆使用者回報之擴充功能問題。
+3. **類別**：問題描述；電子郵件地址（選填）；使用者自行附加之截圖及程式；環境資訊（擴充功能、Pybricks Code、Blockly 及瀏覽器版本、作業系統、語言、視窗大小、積木數量、主機類型及連線狀態）；隨機產生之回報識別碼（僅用於防止濫用，不含個人資料）。送出前可於表單展開「會一起送出的資訊」檢視。
+4. **期間、對象及方式**：以本公司電子郵件帳號保存，僅供本公司使用，於問題處理完畢後六個月內刪除。
+5. **當事人權利**：得請求查詢、閱覽、複製、補充、更正、停止處理或刪除，請來信 contactmbcrobot@gmail.com 並註明回報編號。
+6. **不提供之影響**：不影響本擴充功能之任何功能，惟本公司可能無法處理該問題。
 
 ### 寄不出去時
 沒有網路或 MBC 的伺服器暫時連不上時，表單會顯示紅字，並給三條退路：
@@ -853,6 +872,9 @@ MBC 擴充有問題（分類不見、積木出錯、函式庫加不進去、資�
 3. Pybricks Code 分頁重新整理。
 4. 會再跳一次備份提示（每次更新版本都會），照安裝第 8 步做。
 5. 函式庫有新版時，右下角會提示「更新」。
+
+v0.11.2 跟 v0.11.1 不一樣的地方：
+- 回報表單**預設不附截圖**：打開表單時沒有圖，按「拍目前畫面」才拍；工具列 MBC 圖示／Alt+Shift+R 也只開表單、不自動拍。表單上多一行說明「只有你按送出才會寄出；程式與截圖都要你自己加才會附」。「附上目前程式」照舊預設不勾。積木、下拉選項、存檔格式都沒變。
 
 v0.11.1 跟 v0.11.0 不一樣的地方（只修問題，操作方式不變）：
 - 修正：擴充暫停時，檔案裡的 MBC 積木欄位值全部保住；一次加入多個函式庫檔時不會按錯取代視窗；回報一次貼上多張圖都收得到、表單開著時重拍不會把表單拍進去；備份等存檔放寬到 20 秒；回報次數改成寄出成功才算。積木、下拉選項、存檔格式都沒變。
@@ -902,8 +924,8 @@ v0.8.0 跟更舊的版本不一樣的地方：
 **Q7. 學校的 Chromebook 或統一管理的電腦不能開開發人員模式？**
 統一管理的電腦常會鎖住開發人員模式，請學校 IT 允許載入這個擴充。
 
-**Q8. 這個擴充會收集資料嗎？**
-平常不會：不連網、不收集任何資料，只在 code.pybricks.com 這個網站上執行，資料夾設定只存在你自己的瀏覽器裡。**只有你在「回報問題給 MBC」表單按「送出」時**，才會把表單內容（問題描述、email、截圖、環境資訊，有勾才含程式）寄給 MBC Robot，不會寄給 Pybricks 團隊或其他人。
+**Q8. 本擴充功能是否會將我的程式傳送予 MBC？**
+不會。本擴充功能不會自動傳送任何資料。僅於您主動按下「回報 MBC」表單之「送出」時，始將表單內容傳送予本公司；您的程式及截圖，非經您自行選擇附加，均不傳送。詳見本頁[〈聲明與隱私說明〉](#notice)及[隱私權政策](/privacy.md)。
 
 **Q9. 為什麼擴充裡的文字是中英並列？**
 MBC Robot 在台灣，所有積木名稱和提示都同時顯示中文和英文，兩種語言的使用者都能用。

@@ -56,6 +56,10 @@ Google 如何使用這些資料，請參考 [Google 如何運用來自採用 Goo
 
 **嵌入影片**：本網站部分頁面嵌入 YouTube 影片，使用 YouTube 的隱私加強模式（youtube-nocookie.com）。影片由 YouTube 播放，播放時適用 Google 隱私權政策。
 
+## MBC Sensor blocks for Pybricks Code（Chrome 擴充功能）
+
+本擴充功能不會自動蒐集或傳送任何資料。僅於使用者主動送出「回報 MBC」表單時，本公司始取得該表單內容；使用者之程式及截圖非經其選擇附加，均不傳送。回報內容僅用於處理該次問題，不提供予任何第三人，並於問題處理完畢後六個月內刪除。蒐集告知事項詳見[擴充功能頁](/pybricks-blocks.md)。
+
 ## 你的權利與資料刪除
 
 依中華民國《個人資料保護法》，你可以隨時請求查詢、閱覽、複製、補充、更正、停止蒐集／處理／利用或刪除你的個人資料。
@@ -69,4 +73,4 @@ Google 如何使用這些資料，請參考 [Google 如何運用來自採用 Goo
 - LINE：[@692vcvuk](https://line.me/R/ti/p/@692vcvuk)
 - Email：[contactmbcrobot@gmail.com](mailto:contactmbcrobot@gmail.com)
 
-最後更新：2026 年 11 月 4 日
+最後更新：2026 年 12 月 2 日

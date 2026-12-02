@@ -56,6 +56,10 @@ We use **YouTube API Services** to manage our own YouTube channel, [@mbc_robot](
 
 **Embedded videos**: some pages on this Site embed YouTube videos in YouTube's privacy-enhanced mode (youtube-nocookie.com). The videos are played by YouTube, and the Google Privacy Policy applies when you play them.
 
+## MBC Sensor blocks for Pybricks Code (Chrome extension)
+
+This extension does not automatically collect or transmit any data. We receive information only when a user submits the "Report to MBC" form; programs and screenshots are never sent unless the user chooses to attach them. Reports are used solely to resolve the reported issue, are not shared with any third party, and are deleted within six months after the issue is resolved. See the [extension page](/en/pybricks-blocks.md) for the full collection notice.
+
 ## Your Rights and Data Deletion
 
 Under Taiwan's Personal Data Protection Act you may ask us at any time to review, copy, correct, stop processing or delete your personal data.
@@ -69,4 +73,4 @@ Questions about this policy:
 - LINE: [@692vcvuk](https://line.me/R/ti/p/@692vcvuk)
 - Email: [contactmbcrobot@gmail.com](mailto:contactmbcrobot@gmail.com)
 
-Last updated: November 4, 2026
+Last updated: December 2, 2026

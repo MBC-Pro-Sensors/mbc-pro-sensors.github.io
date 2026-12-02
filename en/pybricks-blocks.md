@@ -4,16 +4,31 @@
 
 A Chrome extension that adds the MBC EXP6 and MBC Sensor categories to block mode in Pybricks Code (code.pybricks.com), so you can drag blocks for the Line Follower, Laser distance sensors, Gamepad receivers, cameras and the EXP6 6-Motor Expander just like the built-in LEGO sensors, and sort your file list into folders.
 
+<div id="notice"></div>
+
 > [!IMPORTANT]
-> **Unofficial extension**: made by MBC Robot (Shaobo Creative Robotics Company Limited). It is not made, endorsed or supported by the Pybricks team or the LEGO Group (Unofficial, not affiliated with Pybricks or LEGO.). For problems with the extension, use the **Report to MBC** button in the extension or email MBC Robot (contactmbcrobot@gmail.com); **please do not report them to the Pybricks team**. LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group.
+> **Notice and Privacy Statement**
+>
+> **1. Developer**
+> This extension (MBC Sensor blocks for Pybricks Code) is independently developed and maintained by Shaobo Creative Robotics Company Limited (MBC Robot, "we"). It is not affiliated with, authorized by, or endorsed by the Pybricks team or the LEGO Group. Please direct all inquiries about this extension to us, not to the Pybricks team.
+>
+> **2. Your Programs and Data**
+> 1. This extension does not automatically collect, upload, or transmit your programs, files, or usage history.
+> 2. Information is sent to us only when you open the "Report to MBC" form and press "Send". Your program and screenshots are never sent unless you choose to attach them.
+> 3. Reports are used solely to resolve the reported issue, are not made public or shared with any third party (including the Pybricks team), and are deleted within six months after the issue is resolved.
+> 4. The complete, unobfuscated source code is included in the download for your review.
+>
+> **3. Licensing and Trademarks**
+> 1. Pybricks Code Blocks mode requires a valid Pybricks license. This extension neither provides nor circumvents that license, and does not copy or redistribute any Pybricks code.
+> 2. LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site or this extension. Pybricks and these names are referenced only to describe compatibility.
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.1</b> (2026-11-29): Google Chrome on Windows, macOS or Linux. No account and no other software needed.</p>
-<a href="/downloads/MBC_Pybricks_Blocks_v0.11.1.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.11.1.zip (305 KB)</a>
-<p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>f1d5ee354a87b71a2dc49c2adf02a17a</code></p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.2</b> (2026-12-02): Google Chrome on Windows, macOS or Linux. No account and no other software needed.</p>
+<a href="/downloads/MBC_Pybricks_Blocks_v0.11.2.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.11.2.zip (305 KB)</a>
+<p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>002a425619bc7224d150b21f2369c500</code></p>
 </div>
 
-Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks Code, so you can send a problem with the extension, with a screenshot, straight to MBC Robot (see [Report a problem to MBC](#report)).
+Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks Code, so you can send a problem with the extension straight to MBC Robot (a screenshot is attached only if you click **Capture screen**; see [Report a problem to MBC](#report)).
 
 ---
 
@@ -23,7 +38,7 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
 - No account and no other software.
 
 ## Install (about 3 minutes, once per computer)
-1. **Download** `MBC_Pybricks_Blocks_v0.11.1.zip` with the button above.
+1. **Download** `MBC_Pybricks_Blocks_v0.11.2.zip` with the button above.
 2. **Unzip it.** On Windows, right-click the zip → *Extract All*. On macOS, double-click the zip.
    Keep the unzipped folder somewhere permanent, such as *Documents/MBC_Pybricks_Blocks*. If the folder is deleted or moved, the extension stops working.
 
@@ -35,7 +50,7 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
 5. **Load the extension**: click **Load unpacked** at the top left and choose the folder from step 2. Choose the folder that **contains manifest.json**.
 
    ![Click Load unpacked and choose the unzipped folder](/images/pybricks-blocks/install3-load-en.webp)
-6. "MBC Sensor blocks for Pybricks Code 0.11.1" now appears in the list.
+6. "MBC Sensor blocks for Pybricks Code 0.11.2" now appears in the list.
 
    ![The MBC Sensor blocks for Pybricks Code card in the extensions list](/images/pybricks-blocks/install4-card-en.webp)
 7. **Open Pybricks Code**: go to <https://code.pybricks.com> (reload the tab if it is already open) and create a "Code with blocks" file.
@@ -821,25 +836,29 @@ After an import, a message tells you how many files were matched and how many we
 
 <h2 id="report">Report a problem to MBC (v0.11.0 and later)</h2>
 
-If something is wrong with the MBC extension (categories missing, block errors, the library will not add, folders behave oddly), you can report it from inside Pybricks Code, with a screenshot.
+If something is wrong with the MBC extension (categories missing, block errors, the library will not add, folders behave oddly), you can report it from inside Pybricks Code.
+
+> **Nothing is sent until you press Send; your program and screenshots are attached only if you add them.** The form opens with no screenshot, and the program box is unticked.
 
 > [!IMPORTANT]
 > **Reports go to MBC Robot (contactmbcrobot@gmail.com), not to the Pybricks team.** Reports are private. For problems with Pybricks itself (Bluetooth connection, hub firmware, the editor), please report to Pybricks.
 
 1. **Where**: the **Report to MBC** button with the MBC ROBOT logo at the top right of Pybricks Code.
-2. **Click the MBC icon once (recommended)**: click the **MBC icon** in the Chrome toolbar (it is in the puzzle-piece menu; click the pin to keep it on the toolbar), or press **Alt+Shift+R**. The report form opens with a screenshot of the current page. After that, the **Report to MBC** button in the same tab works without asking again (after you reload or close the tab, click the icon once more).
-   - If you skip this, Chrome asks once to **share this tab** when you click **Report to MBC**. Click **Share** to attach the screen. **Cancel** is fine too; the form still opens.
-   - In the form you can also click **Capture again**, paste with Ctrl+V, or click **Add image**, up to 3 images. Click × to remove an image.
+2. **To show MBC your screen, click Capture screen**: the form opens with no screenshot. Click **Capture screen** in the form (the form hides itself first, so it is not in the picture). You can also paste with Ctrl+V or click **Add image**, up to 3 images. Click × to remove an image.
+   - **Recommended: click the MBC icon once.** Click the **MBC icon** in the Chrome toolbar (it is in the puzzle-piece menu; click the pin to keep it on the toolbar), or press **Alt+Shift+R**. This also opens the report form (it does not take a screenshot). After that, **Capture screen** in the same tab works without asking again (after you reload or close the tab, click the icon once more).
+   - If you skip this, Chrome asks once to **share this tab** when you click **Capture screen**. Click **Share** to attach the screen, or **Cancel** to attach nothing.
 3. **Fill in the form**: **What went wrong?** is required (at least 5 characters: which step, what you did, what you saw). **Your email for a reply** is optional; fill it in if you want MBC to write back.
 4. Click **Send**. When you see "**Sent to MBC Robot. Thank you!**" and a report ID, you are done. Quote the report ID if you contact us later.
 
 <p><img src="/images/pybricks-blocks/report-form.webp" alt="The Report to MBC button at the top right and the report form" style="width: 100%; max-width: 460px; height: auto;"> <img src="/images/pybricks-blocks/report-sent.webp" alt="The report form showing Sent to MBC Robot and a report ID" style="width: 100%; max-width: 460px; height: auto;"></p>
 
-### What is sent
-- Your description, your email (only if you filled it in) and the images in the form.
-- Environment info: extension version, Pybricks Code version, Blockly version, browser and operating system, language, window size, tab or app, number of blocks (and how many are MBC blocks), the hub type selected in Pybricks and its connection status (not the hub name), the extension's compatibility and backup status, and the time. Open **Info included** at the bottom of the form to see it before sending.
-- **Your program is not attached by default.** Tick **Attach my current program** only if you want MBC to see it (only the file that is open now).
-- Apart from what is visible in the screenshots, no other files, file names or folder settings are sent.
+**Personal Data Collection Notice** (pursuant to Article 8 of Taiwan's Personal Data Protection Act)
+1. **Collector**: Shaobo Creative Robotics Company Limited.
+2. **Purpose**: To resolve and respond to issues you report about this extension.
+3. **Data collected**: your description; email address (optional); screenshots and programs you choose to attach; environment information (extension, Pybricks Code, Blockly and browser versions, operating system, language, window size, block count, hub type and connection status); a randomly generated report ID (used only to prevent abuse; contains no personal data). You may review this information under "Info included" in the form before sending.
+4. **Retention and use**: stored in our email account, used only by us, and deleted within six months after the issue is resolved.
+5. **Your rights**: you may request access, copies, correction, restriction of processing, or deletion by writing to contactmbcrobot@gmail.com with your report number.
+6. **If you choose not to report**: all extension features remain available; however, we may be unable to address the issue.
 
 ### If it cannot be sent
 If you are offline or the MBC server cannot be reached, the form shows a red message and three other ways:
@@ -855,6 +874,9 @@ If you are offline or the MBC server cannot be reached, the form shows a red mes
 3. Reload the Pybricks Code tab.
 4. The backup box appears again (it does after every update). Follow step 8 above.
 5. If a library file has a newer version, the box at the bottom right offers to **Update** it.
+
+What changed in v0.11.2 (since v0.11.1):
+- The report form **no longer attaches a screenshot by default**: it opens with no image, and a screenshot is taken only when you click **Capture screen**. The MBC toolbar icon and Alt+Shift+R also just open the form. The form now says "Nothing is sent until you press Send; your program and screenshots are attached only if you add them." **Attach my current program** is still unticked by default. Blocks, dropdown options and the saved file format are unchanged.
 
 What changed in v0.11.1 (since v0.11.0; bug fixes only, nothing to relearn):
 - Fixed: while the extension is paused, every value on the MBC blocks in your files is kept; adding several library files at once no longer clicks the wrong replace box; pasting several images into a report keeps all of them, and capturing again with the form open no longer puts the form in the screenshot; the backup now waits up to 20 seconds for the save; the report limit only counts reports that were actually sent. Blocks, dropdown options and the saved file format are unchanged.
@@ -904,8 +926,8 @@ This is Chrome's normal warning for unpacked extensions. Close it with "X". Do n
 **Q7. My school-managed Chromebook or computer does not allow Developer mode.**
 Managed devices often block it. Ask your school IT to allow this extension.
 
-**Q8. Does it collect any data?**
-Not during normal use: it makes no network requests, collects no data, and only runs on code.pybricks.com. The folder setup is stored only in your own browser. **Only when you click Send in the "Report a problem to MBC" form** does it send the form (description, email, images, environment info, and the program if ticked) to MBC Robot. Nothing is sent to the Pybricks team or anyone else.
+**Q8. Will this extension send my programs to MBC?**
+No. This extension never sends data automatically. Information is sent to us only when you press "Send" in the "Report to MBC" form, and your program and screenshots are never sent unless you choose to attach them. See the [Notice and Privacy Statement](#notice) on this page and our [Privacy Policy](/en/privacy.md).
 
 **Q9. Why is some text in the extension in Chinese and English?**
 MBC Robot is based in Taiwan. All block names and messages are shown in both Chinese and English, so speakers of either language can use them.

@@ -2,16 +2,16 @@
   "generatedBy": "_build/pack-downloads.mjs",
   "items": [
     {
-      "out": "/downloads/MBC_Pybricks_Blocks_v0.11.1.zip",
+      "out": "/downloads/MBC_Pybricks_Blocks_v0.11.2.zip",
       "label": {
         "zh": "Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md)",
         "en": "Pybricks blocks extension (Chrome extension, unofficial): adds MBC EXP6 and MBC Sensor categories to Pybricks Code block mode, [install guide](/en/pybricks-blocks.md)"
       },
-      "version": "0.11.1",
+      "version": "0.11.2",
       "firmware": "Pybricks Code（Chrome）",
       "legacy": false,
       "files": null,
-      "size": 312425
+      "size": 312480
     },
     {
       "out": "/downloads/MBC_EXP6_Pybricks_Lib.zip",
