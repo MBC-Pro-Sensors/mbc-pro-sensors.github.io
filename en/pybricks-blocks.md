@@ -4,21 +4,25 @@
 
 A Chrome extension that adds the MBC EXP6 and MBC Sensor categories to block mode in Pybricks Code (code.pybricks.com), so you can drag blocks for the Line Follower, Laser distance sensors, Gamepad receivers, cameras and the EXP6 6-Motor Expander just like the built-in LEGO sensors, and sort your file list into folders.
 
+<style>#notice + blockquote p:not(.callout-title) { font-weight: 400; }</style>
 <div id="notice"></div>
 
 > [!IMPORTANT]
 > **Notice and Privacy Statement**
 >
 > **1. Developer**
+>
 > This extension (MBC Sensor blocks for Pybricks Code) is independently developed and maintained by Shaobo Creative Robotics Company Limited (MBC Robot, "we"). It is not affiliated with, authorized by, or endorsed by the Pybricks team or the LEGO Group. Please direct all inquiries about this extension to us, not to the Pybricks team.
 >
 > **2. Your Programs and Data**
+>
 > 1. This extension does not automatically collect, upload, or transmit your programs, files, or usage history.
 > 2. Information is sent to us only when you open the "Report to MBC" form and press "Send". Your program and screenshots are never sent unless you choose to attach them.
 > 3. Reports are used solely to resolve the reported issue, are not made public or shared with any third party (including the Pybricks team), and are deleted within six months after the issue is resolved.
 > 4. The complete, unobfuscated source code is included in the download for your review.
 >
 > **3. Licensing and Trademarks**
+>
 > 1. Pybricks Code Blocks mode requires a valid Pybricks license. This extension neither provides nor circumvents that license, and does not copy or redistribute any Pybricks code.
 > 2. LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site or this extension. Pybricks and these names are referenced only to describe compatibility.
 
