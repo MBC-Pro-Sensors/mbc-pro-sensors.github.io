@@ -1224,8 +1224,8 @@ body.docs .markdown-section:has(.mbc-blockref) :is(p, li) { line-height: 1.75; }
   .topnav .tn-links a { font-size: 0.88rem; }
   .topnav .tn-line { padding: 8px 12px; }
 }
-/* 英文項目較長：1200–1279 只留 logo 圖 */
-@media (min-width: 1200px) and (max-width: 1279px) { html[lang="en"] .topnav .tn-logo span { display: none; } }
+/* 英文項目較長：1200–1319 只留 logo 圖（12-03 亮點改名 Pybricks MBC Extension 後，1280 的 logo 字被擠 16px，收合範圍 1279→1319） */
+@media (min-width: 1200px) and (max-width: 1319px) { html[lang="en"] .topnav .tn-logo span { display: none; } }
 @media (max-width: 1199px) {
   .topnav .tn-links a.tn-feature { border: 0; border-top: 1px solid #e3e8ee; border-radius: 0; padding: 14px 20px; background: #e9f7f6; }
 }
