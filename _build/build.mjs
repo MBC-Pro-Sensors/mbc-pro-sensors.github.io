@@ -313,9 +313,9 @@ const quoteLink = (lang, cls, label) => lang === 'en'
   : `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener">💬 ${label}</a>`;
 const UI = {
   zh: { search: '搜尋文件', toc: '目錄', lang: 'EN', home: '首頁', line: 'LINE 詢價', guide: '選購指南', guideHref: '/guide.html', choose: '選擇版本：', guides: '各版本教學：',
-    nav: [['產品', '/#products'], ['Pybricks 積木', '/pybricks-blocks.html', 'feature'], ['互動教學', '/learn/'], ['比賽對照', '/competitions.html'], ['教學文章', '/articles/'], ['選購指南', '/guide.html'], ['購買管道', '/where-to-buy.html'], ['技術支援', '/support.html'], ['聯絡我們', '/contact.html']], cta: { h: '想購買或詢價？', p: '個人購買、學校 / 社團大量採購、代理洽談都歡迎，工程師 3 個工作天內回覆。', line: 'LINE 立即詢價', mail: 'Email 詢價', more: '更多聯絡方式', contact: '/contact.html' } },
+    nav: [['產品', '/#products'], ['擴充套件', '/pybricks-blocks.html', 'feature', 'Pybricks 積木擴充套件'], ['互動教學', '/learn/'], ['比賽對照', '/competitions.html'], ['教學文章', '/articles/'], ['選購指南', '/guide.html'], ['購買管道', '/where-to-buy.html'], ['技術支援', '/support.html'], ['聯絡我們', '/contact.html']], cta: { h: '想購買或詢價？', p: '個人購買、學校 / 社團大量採購、代理洽談都歡迎，工程師 3 個工作天內回覆。', line: 'LINE 立即詢價', mail: 'Email 詢價', more: '更多聯絡方式', contact: '/contact.html' } },
   en: { search: 'Search docs', toc: 'Contents', lang: '中文', home: 'Home', line: 'Email for a quote', guide: 'Buying Guide', guideHref: '/en/guide.html', choose: 'Choose edition:', guides: 'Setup guides:',
-    nav: [['Products', '/en/#products'], ['Pybricks Blocks', '/en/pybricks-blocks.html', 'feature'], ['Tutorials', '/en/learn/'], ['Competitions', '/en/competitions.html'], ['Videos', '/en/#videos'], ['Buying Guide', '/en/guide.html'], ['Where to Buy', '/en/where-to-buy.html'], ['Contact', '/en/contact.html']], cta: { h: 'Interested in this sensor?', p: 'Ask us for pricing, bulk / school orders or distributor info. Our engineers reply within 3 business days.', line: 'Chat on LINE', mail: 'Email us', more: 'All contact options', contact: '/en/contact.html' } },
+    nav: [['Products', '/en/#products'], ['Extension', '/en/pybricks-blocks.html', 'feature', 'Pybricks Blocks extension'], ['Tutorials', '/en/learn/'], ['Competitions', '/en/competitions.html'], ['Videos', '/en/#videos'], ['Buying Guide', '/en/guide.html'], ['Where to Buy', '/en/where-to-buy.html'], ['Contact', '/en/contact.html']], cta: { h: 'Interested in this sensor?', p: 'Ask us for pricing, bulk / school orders or distributor info. Our engineers reply within 3 business days.', line: 'Chat on LINE', mail: 'Email us', more: 'All contact options', contact: '/en/contact.html' } },
 };
 
 // Site-wide footer: company name + trademark disclaimer (LEGO Fair Play guidelines)
@@ -918,14 +918,14 @@ function ctaDock(lang) {
 function topNav(lang, langHref, docs = false) {
   const u = UI[lang];
   const home = lang === 'en' ? '/en/' : '/';
-  // highlighted feature item (Pybricks blocks): inside the menu, plus a copy shown in the bar while the menu is collapsed on tablets
+  // highlighted feature item (Pybricks blocks extension; label 擴充套件 / Extension, 4th field = title with the full name): inside the menu, plus a copy shown in the bar while the menu is collapsed on tablets
   const feat = u.nav.filter((n) => n[2] === 'feature');
   const featLabel = (l) => `${icon('puzzle')}<span>${l}</span><b class="tn-new">NEW</b>`;
   return `<header class="topnav"><a class="tn-logo" href="${home}"><img src="/images/brand/mbc-logo.png" alt="MBC Robot" width="56" height="39"><span>MBC-Pro Sensors</span></a>` +
-    feat.map(([l, h]) => `<a class="tn-feature tn-feature-bar" href="${h}">${featLabel(l)}</a>`).join('') +
+    feat.map(([l, h, , t]) => `<a class="tn-feature tn-feature-bar" href="${h}" title="${t}">${featLabel(l)}</a>`).join('') +
     (docs ? `<button class="tn-toc" aria-label="${u.toc}">${icon('list-tree')}<span>${u.toc}</span></button>` : '') +
     `<button class="tn-burger" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>` +
-    `<nav class="tn-links">${u.nav.map(([l, h, c]) => c === 'feature' ? `<a class="tn-feature" href="${h}">${featLabel(l)}</a>` : `<a href="${h}">${l}</a>`).join('')}` +
+    `<nav class="tn-links">${u.nav.map(([l, h, c, t]) => c === 'feature' ? `<a class="tn-feature" href="${h}" title="${t}">${featLabel(l)}</a>` : `<a href="${h}">${l}</a>`).join('')}` +
     `<a class="tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}">🌐 ${u.lang}</a>` +
     `${quoteLink(lang, 'tn-line', u.line)}</nav></header>`;
 }
