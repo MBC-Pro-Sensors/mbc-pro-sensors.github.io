@@ -2,6 +2,7 @@
 <!-- AI 注意：首頁使用 landing 版型（無側欄）。直接插入的 HTML 請勿縮排，否則會被 Markdown 解析器誤認為程式碼區塊。 -->
 <div class="lp-hero">
 <div>
+<a class="lp-new" href="/pybricks-blocks.html"><b>NEW</b><span>Pybricks 積木擴充：MBC 感應器拖積木就能寫程式 →</span></a>
 <p class="lp-kicker">WRO · 機器人競賽 · SPIKE™ Prime／EV3</p>
 <h1>讓機器人<br><em>跑得更穩、看得更準</em></h1>
 <p class="lp-lead">SPIKE Prime、EV3、Pybricks 專用競賽級感應器：循線、雷射測距、擴充、遙控與視覺，插上就能用，官方積木直接讀取。</p>

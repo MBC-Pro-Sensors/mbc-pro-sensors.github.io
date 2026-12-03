@@ -2,6 +2,7 @@
 <!-- AI 注意：首頁使用 landing 版型（無側欄）。直接插入的 HTML 請勿縮排，否則會被 Markdown 解析器誤認為程式碼區塊。 -->
 <div class="lp-hero">
 <div>
+<a class="lp-new" href="/en/pybricks-blocks.html"><b>NEW</b><span>Pybricks Blocks extension: drag-and-drop blocks for MBC sensors →</span></a>
 <p class="lp-kicker">WRO · ROBOTICS COMPETITIONS · SPIKE™ PRIME / EV3</p>
 <h1>Make your robot<br><em>steadier and sharper</em></h1>
 <p class="lp-lead">Competition-grade sensors for SPIKE Prime, EV3 and Pybricks: line following, laser ranging, port expansion, remote control and vision. Plug in and read them with the official blocks.</p>

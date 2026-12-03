@@ -286,7 +286,7 @@ body.landing { overflow-x: hidden; }
 .topnav .tn-links a:hover { color: var(--accent-color); }
 .topnav .tn-line { background: #037a34; color: #fff !important; padding: 8px 16px; border-radius: 20px; }
 .topnav .tn-burger { display: none; background: none; border: 0; color: #ddd; font-size: 1.6rem; cursor: pointer; }
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
   .topnav { padding: 10px 16px; }
   .topnav .tn-burger { display: block; }
   .topnav .tn-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #0a111a; border-bottom: 1px solid rgba(10,186,181,0.3); }
@@ -391,7 +391,7 @@ body.theme-light .topnav .tn-links a { color: #33414e; }
 body.theme-light .topnav .tn-links a:hover { color: #0a7c78; }
 body.theme-light .topnav .tn-logo { color: #0a7c78; }
 body.theme-light .topnav .tn-burger { color: #33414e; }
-@media (max-width: 900px) { body.theme-light .topnav .tn-links { background: #fff; border-bottom: 1px solid #e3e8ee; } }
+@media (max-width: 1199px) { body.theme-light .topnav .tn-links { background: #fff; border-bottom: 1px solid #e3e8ee; } }
 body.landing.theme-light .markdown-section { color: #33414e; }
 body.landing.theme-light .markdown-section h2 { color: #10212b; text-shadow: none; }
 body.landing.theme-light .markdown-section a { color: #0a7c78; }
@@ -483,7 +483,7 @@ body.theme-light .lp-card .lp-ico { background: #e6f6f5; color: #0a7c78; }
 
 /* --- 觸控目標至少 44px --- */
 .topnav .tn-burger, .topnav .tn-toc { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
-@media (max-width: 900px) { .topnav .tn-burger { display: inline-flex; } }
+@media (max-width: 1199px) { .topnav .tn-burger { display: inline-flex; } }
 .markdown-section .lp-footer a { display: flex; align-items: center; min-height: 44px; line-height: 1.3; }
 .site-footer .sf-social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 .markdown-section .lp-card p > a:only-child, .markdown-section .lp-vcap a, .markdown-section .lp-proof a,
@@ -1204,3 +1204,35 @@ body.docs .markdown-section:has(.mbc-blockref) :is(p, li) { line-height: 1.75; }
   .markdown-section table.mbc-blockref td.blk-pic .mbc-scroll { padding: 12px 8px; }
   .markdown-section table.mbc-blockref tr.blk-info td { padding-left: 16px; padding-right: 16px; }
 }
+
+/* =========================================================
+   上方選單：Pybricks 積木擴充亮點項目（2026-12-03）
+   項目變多：選單收合點 900 → 1199px（901–1199 原本就會擠成兩行字），1200–1499 縮小間距與字級
+   ========================================================= */
+.topnav .tn-links a { white-space: nowrap; }
+@media (min-width: 1200px) { .topnav .tn-logo span { white-space: nowrap; } }
+.topnav a.tn-feature { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1.5px solid #0a7c78; border-radius: 20px; background: #e9f7f6; color: #0a6b67 !important; text-decoration: none; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+.topnav a.tn-feature:hover { background: #d4f0ee; }
+.topnav a.tn-feature svg.i { width: 16px; height: 16px; margin: 0; flex: none; }
+.topnav .tn-new { font-size: 0.66rem; line-height: 1; padding: 3px 6px; border-radius: 8px; background: #c2410c; color: #fff; letter-spacing: 0.5px; font-weight: 700; }
+.topnav a.tn-feature-bar { display: none; }
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .topnav .tn-logo span { font-size: 0.85rem; }
+  .topnav { gap: 12px; }
+  .topnav .tn-links { gap: 10px; }
+  .topnav a.tn-feature { padding: 5px 10px; }
+  .topnav .tn-links a { font-size: 0.88rem; }
+  .topnav .tn-line { padding: 8px 12px; }
+}
+/* 英文項目較長：1200–1279 只留 logo 圖 */
+@media (min-width: 1200px) and (max-width: 1279px) { html[lang="en"] .topnav .tn-logo span { display: none; } }
+@media (max-width: 1199px) {
+  .topnav .tn-links a.tn-feature { border: 0; border-top: 1px solid #e3e8ee; border-radius: 0; padding: 14px 20px; background: #e9f7f6; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .topnav a.tn-feature-bar { display: inline-flex; min-height: 44px; box-sizing: border-box; }
+}
+/* 首頁首屏：Pybricks 積木擴充亮點入口 */
+.markdown-section .lp-hero a.lp-new { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; margin: 0 0 14px; padding: 6px 16px 6px 6px; border: 1px solid rgba(10,186,181,0.55); border-radius: 22px; background: rgba(10,186,181,0.14); color: #fff !important; font-weight: 700; font-size: 0.95rem; line-height: 1.4; text-decoration: none; text-align: left; }
+.markdown-section .lp-hero a.lp-new:hover { background: rgba(10,186,181,0.26); }
+.markdown-section .lp-hero a.lp-new b { flex: none; padding: 4px 9px; border-radius: 16px; background: #c2410c; color: #fff; font-size: 0.72rem; letter-spacing: 0.5px; }
