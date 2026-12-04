@@ -171,6 +171,8 @@ Default is **Black Line Mode** (tracking dark lines). After switching, it become
 
 Want to protect the circuit board? The LEGO-compatible enclosure for the Pathfinder 8-Way is a free download: print it on your own 3D printer. Top and bottom shells together are 1 LEGO unit thick (7.8 mm).
 
+<img src="/downloads/enclosure/line8/line8_preview.png" alt="Pathfinder 8-Way enclosure assembly preview" loading="lazy" decoding="async">
+
 1. **Pick the edition**: choose the one with the **same socket as your controller** (SPIKE / EV3 / mBot / PH2.0). Each top shell has a different socket opening, so they are not interchangeable; EV3 and mBot share one top shell. The bottom shell is identical for all editions, so you only need one.
 2. **Pick the file**: `.stl` goes into your slicer for printing; `.step` is for anyone who wants to modify the shape (opens in Fusion 360, Onshape, FreeCAD); the **drawing PDF** is for anyone who wants to redraw it, with the coordinates of every layer listed.
 3. **Assemble**: put the board into the bottom shell, then press the top shell on from above. Both ends snap shut like a tin-box lid. Then push LEGO axles through the cross holes on the board to mount it on your robot.

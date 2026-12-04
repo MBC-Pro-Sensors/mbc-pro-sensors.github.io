@@ -238,6 +238,8 @@ Example programs: [SPIKE](/en/sensors/unicam/spike-examples.md) · [EV3](/en/sen
 
 Want to protect the SharpShot? The LEGO-compatible enclosure for the SharpShot Vision Camera Sensor is a free download: print it on your own 3D printer. It has a front shell (camera side) and a back shell (screen side); together they are 2 LEGO units thick (15.6 mm).
 
+<img src="/downloads/enclosure/unicam/unicam_preview.png" alt="SharpShot enclosure assembly preview" loading="lazy" decoding="async">
+
 1. **Pick the edition**: the front shell is currently available for the **SPIKE edition** (LPF2 socket); the back shell is the same for all editions. EV3 / mBot and R4 front shells are still being designed.
 2. **Pick the file**: `.stl` goes straight into your slicer (already in print orientation, no need to rotate); `.step` is for anyone who wants to modify the shape (opens in Fusion 360, Onshape, FreeCAD); the **drawing PDF** is for anyone who wants to redraw it, with the coordinates of every layer listed.
 3. **Assemble**: put the board with its camera module into the front shell, then press the back shell on from above; the rails on the left and right hold it in place. Then push LEGO axles through the cross holes to mount it on your robot.
