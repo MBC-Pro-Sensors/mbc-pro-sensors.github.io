@@ -232,6 +232,34 @@ EV3 的 Y 是**下＝小**：(119−Y)÷20＋1；SPIKE 系列照 Kito「上＝�
 
 範例程式：[SPIKE](/sensors/unicam/spike-examples.md)・[EV3](/sensors/unicam/ev3-examples.md)・[Arduino](/sensors/unicam/arduino-examples.md)・[micro:bit](/sensors/unicam/microbit-examples.md)・[MATRIX](/sensors/unicam/matrix-examples.md)・[mBlock](/sensors/unicam/mblock-examples.md)。
 
+---
+
+## 📥 3D 列印外殼下載
+
+想把神攝手保護起來？神攝手的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。外殼分前殼（鏡頭面）和後殼（螢幕面），合起來厚 2 個樂高單位（15.6 mm）。
+
+1. **選版本**：目前提供 **SPIKE 版**前殼（LPF2 插座）；後殼所有版本共用。EV3／mBot、R4 版前殼還在設計中。
+2. **選檔案**：`.stl` 直接放進切片軟體列印（已經是列印方向，不用轉）；`.step` 給要修改外形的人（Fusion 360、Onshape、FreeCAD 都能開）；**工程圖 PDF** 給想自己重畫的人，每一層的座標都列出來。
+3. **組裝**：電路板連同相機模組放進前殼，從上面壓上後殼，左右兩側的軌道會卡住；再用十字孔穿樂高十字軸，固定在你的機器人上。
+
+| 零件 | 適用 | 檔案（列印／修改） | 工程圖 |
+|---|---|---|---|
+| 前殼（鏡頭面） | SPIKE 版（LPF2 插座，SPIKE Prime／Robot Inventor） | [STL](/downloads/enclosure/unicam/unicam_SPIKE_front.stl) · [STEP](/downloads/enclosure/unicam/unicam_SPIKE_front.step) | [PDF](/downloads/enclosure/unicam/unicam_SPIKE_front_drawing.pdf) |
+| **後殼（螢幕面，各版本共用）** | 所有版本 | [STL](/downloads/enclosure/unicam/unicam_common_back.stl) · [STEP](/downloads/enclosure/unicam/unicam_common_back.step) | [PDF](/downloads/enclosure/unicam/unicam_common_back_drawing.pdf) |
+| **全部打包** | STL＋STEP＋工程圖＋說明 | [ZIP](/downloads/enclosure/unicam/unicam_enclosure_all.zip) | |
+
+> 💡 **列印說明**：PLA、噴嘴 0.4 mm、層高 0.2 mm、牆 3 圈、填充 20%，**不用支撐**。前殼鏡頭面朝下貼床；後殼螢幕窗框那面朝下貼床（STL 檔已經擺好，直接放就對）。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
+>
+> 🧱 **需要的樂高零件**：3L 十字軸（24 mm）×4。外殼厚 2 個樂高單位，3L 軸穿過後還多出 1 個單位可以接樑；兩面都要接樂高就用 4L 十字軸。前後殼靠軌道合住，不靠十字軸。
+>
+> 🔍 **線上看 3D**：在 Onshape 開啟 [神攝手前殼](https://cad.onshape.com/documents/2510a9f9ecb038ee45b51cdc)、[神攝手後殼](https://cad.onshape.com/documents/3bec69b76fcfe76b9be40729)，瀏覽器就能旋轉、量尺寸，不用安裝軟體（Onshape 要先登入免費帳號）。
+
+外殼版本：2026-12-04（實物試印確認）。
+
+授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
+
+---
+
 ## ⚠️ 已知限制與上機待測
 
 SPIKE 版（2026-11-01，出貨版韌體 v1.0-261101）與 EV3 版（2026-11-03）已上機驗證；MATRIX、Arduino、micro:bit、mBlock 版還沒接實體硬體測過，下面這些上機後可能調整：

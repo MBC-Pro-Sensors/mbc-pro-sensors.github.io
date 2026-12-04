@@ -232,6 +232,34 @@ SharpShot Vision units shipped before October 2026 (School and WRO editions) are
 
 Example programs: [SPIKE](/en/sensors/unicam/spike-examples.md) · [EV3](/en/sensors/unicam/ev3-examples.md) · [Arduino](/en/sensors/unicam/arduino-examples.md) · [micro:bit](/en/sensors/unicam/microbit-examples.md) · [MATRIX](/en/sensors/unicam/matrix-examples.md) · [mBlock](/en/sensors/unicam/mblock-examples.md).
 
+---
+
+## 📥 3D-Printable Enclosure Downloads
+
+Want to protect the SharpShot? The LEGO-compatible enclosure for the SharpShot Vision Camera Sensor is a free download: print it on your own 3D printer. It has a front shell (camera side) and a back shell (screen side); together they are 2 LEGO units thick (15.6 mm).
+
+1. **Pick the edition**: the front shell is currently available for the **SPIKE edition** (LPF2 socket); the back shell is the same for all editions. EV3 / mBot and R4 front shells are still being designed.
+2. **Pick the file**: `.stl` goes straight into your slicer (already in print orientation, no need to rotate); `.step` is for anyone who wants to modify the shape (opens in Fusion 360, Onshape, FreeCAD); the **drawing PDF** is for anyone who wants to redraw it, with the coordinates of every layer listed.
+3. **Assemble**: put the board with its camera module into the front shell, then press the back shell on from above; the rails on the left and right hold it in place. Then push LEGO axles through the cross holes to mount it on your robot.
+
+| Part | Fits | Files (print / modify) | Drawing |
+|---|---|---|---|
+| Front shell (camera side) | SPIKE edition (LPF2 socket, SPIKE Prime / Robot Inventor) | [STL](/downloads/enclosure/unicam/unicam_SPIKE_front.stl) · [STEP](/downloads/enclosure/unicam/unicam_SPIKE_front.step) | [PDF](/downloads/enclosure/unicam/unicam_SPIKE_front_drawing.pdf) |
+| **Back shell (screen side, all editions)** | All editions | [STL](/downloads/enclosure/unicam/unicam_common_back.stl) · [STEP](/downloads/enclosure/unicam/unicam_common_back.step) | [PDF](/downloads/enclosure/unicam/unicam_common_back_drawing.pdf) |
+| **Everything** | STL + STEP + drawings + notes | [ZIP](/downloads/enclosure/unicam/unicam_enclosure_all.zip) | |
+
+> 💡 **Printing notes**: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, **no supports**. Front shell: camera side down on the bed; back shell: screen-frame side down on the bed (the STL files are already oriented, just drop them in). The cross holes are calibrated from real FDM test prints (tolerance 0.00 mm). Every printer is a little different; if the fit is too tight or too loose, adjust it in the STEP file.
+>
+> 🧱 **LEGO parts needed**: 4 × 3L axle (24 mm). The enclosure is 2 LEGO units thick, so a 3L axle sticks out by one unit for a beam; use 4L axles to connect on both sides. The shells are held together by the rails, not by the axles.
+>
+> 🔍 **View in 3D online**: open the [SharpShot front shell](https://cad.onshape.com/documents/2510a9f9ecb038ee45b51cdc) and [back shell](https://cad.onshape.com/documents/3bec69b76fcfe76b9be40729) in Onshape to rotate and measure them in your browser with no software to install (Onshape asks you to sign in with a free account).
+
+Enclosure version: 2026-12-04 (confirmed by a physical test print).
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
+
+---
+
 ## ⚠️ Known limits, to be tested on hardware
 
 The SPIKE edition (2026-11-01, shipping firmware v1.0-261101) and the EV3 edition (2026-11-03) are verified on hardware; the MATRIX, Arduino, micro:bit and mBlock editions have not been run on real hardware yet, and these may change after testing:

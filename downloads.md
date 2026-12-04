@@ -130,15 +130,21 @@ SPIKE 官方 App（.llsp3）、MBC 積木網站（.abp）與 EV3 官方軟體（
 
 ## 🧩 3D 列印外殼（STL／STEP／工程圖）
 
-循行者 8 路、16 路的樂高外殼免費下載，用自己的 3D 印表機就能印。**上殼依上位機選版本**（插座開口不同，不能互換）；**下殼各版本共用**，只要印一個。STL 直接切片列印，STEP 給要改外形的人，工程圖 PDF 列出每層座標。組裝方式與列印說明見產品頁：[循行者 8 路](/sensors/line8/index.md)、[循行者 16 路](/sensors/line16/index.md)。
+循行者 8 路、16 路、神攝手的樂高外殼免費下載，用自己的 3D 印表機就能印。**上殼（神攝手是前殼）依上位機選版本**（插座開口不同，不能互換；EV3 和 mBot 用同一個上殼）；**下殼（神攝手是後殼）各版本共用**，只要印一個。STL 直接切片列印，STEP 給要改外形的人，工程圖 PDF 列出每層座標；ZIP 是全部檔案加列印與組裝說明。組裝方式與列印說明見產品頁：[循行者 8 路](/sensors/line8/index.md)、[循行者 16 路](/sensors/line16/index.md)、[神攝手](/sensors/unicam/index.md)。
 
 | 版本 | 循行者 8 路 | 循行者 16 路 |
 | :--- | :--- | :--- |
 | SPIKE 版上殼（LPF2 扁平插座） | [STL](/downloads/enclosure/line8/line8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/line8/line8_SPIKE_lid.step) · [工程圖](/downloads/enclosure/line8/line8_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_SPIKE_lid.stl) · [STEP](/downloads/enclosure/line16/line16_SPIKE_lid.step) · [工程圖](/downloads/enclosure/line16/line16_SPIKE_lid_drawing.pdf) |
-| EV3 版上殼（RJ12 插座） | [STL](/downloads/enclosure/line8/line8_EV3_lid.stl) · [STEP](/downloads/enclosure/line8/line8_EV3_lid.step) · [工程圖](/downloads/enclosure/line8/line8_EV3_lid_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_EV3_lid.stl) · [STEP](/downloads/enclosure/line16/line16_EV3_lid.step) · [工程圖](/downloads/enclosure/line16/line16_EV3_lid_drawing.pdf) |
-| mBot 版上殼（RJ25 插座） | [STL](/downloads/enclosure/line8/line8_mBot_lid.stl) · [STEP](/downloads/enclosure/line8/line8_mBot_lid.step) · [工程圖](/downloads/enclosure/line8/line8_mBot_lid_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_mBot_lid.stl) · [STEP](/downloads/enclosure/line16/line16_mBot_lid.step) · [工程圖](/downloads/enclosure/line16/line16_mBot_lid_drawing.pdf) |
-| R4 版上殼（MATRIX Mini R4 白色 4Pin 插座） | [STL](/downloads/enclosure/line8/line8_R4_lid.stl) · [STEP](/downloads/enclosure/line8/line8_R4_lid.step) · [工程圖](/downloads/enclosure/line8/line8_R4_lid_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_R4_lid.stl) · [STEP](/downloads/enclosure/line16/line16_R4_lid.step) · [工程圖](/downloads/enclosure/line16/line16_R4_lid_drawing.pdf) |
-| **下殼（各版本共用）** | [STL](/downloads/enclosure/line8/line8_base_all_versions.stl) · [STEP](/downloads/enclosure/line8/line8_base_all_versions.step) · [工程圖](/downloads/enclosure/line8/line8_base_all_versions_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_base_all_versions.stl) · [STEP](/downloads/enclosure/line16/line16_base_all_versions.step) · [工程圖](/downloads/enclosure/line16/line16_base_all_versions_drawing.pdf) |
+| EV3／mBot 版上殼（RJ12／RJ25 插座，同一件） | [STL](/downloads/enclosure/line8/line8_EV3-mBot_lid.stl) · [STEP](/downloads/enclosure/line8/line8_EV3-mBot_lid.step) · [工程圖](/downloads/enclosure/line8/line8_EV3-mBot_lid_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_EV3-mBot_lid.stl) · [STEP](/downloads/enclosure/line16/line16_EV3-mBot_lid.step) · [工程圖](/downloads/enclosure/line16/line16_EV3-mBot_lid_drawing.pdf) |
+| PH2.0 版上殼（PH2.0 4Pin 插座：MATRIX Mini R4、Arduino、I2C） | [STL](/downloads/enclosure/line8/line8_PH2_lid.stl) · [STEP](/downloads/enclosure/line8/line8_PH2_lid.step) · [工程圖](/downloads/enclosure/line8/line8_PH2_lid_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_PH2_lid.stl) · [STEP](/downloads/enclosure/line16/line16_PH2_lid.step) · [工程圖](/downloads/enclosure/line16/line16_PH2_lid_drawing.pdf) |
+| **下殼（各版本共用）** | [STL](/downloads/enclosure/line8/line8_common_base.stl) · [STEP](/downloads/enclosure/line8/line8_common_base.step) · [工程圖](/downloads/enclosure/line8/line8_common_base_drawing.pdf) | [STL](/downloads/enclosure/line16/line16_common_base.stl) · [STEP](/downloads/enclosure/line16/line16_common_base.step) · [工程圖](/downloads/enclosure/line16/line16_common_base_drawing.pdf) |
+| **全部打包** | [ZIP](/downloads/enclosure/line8/line8_enclosure_all.zip) | [ZIP](/downloads/enclosure/line16/line16_enclosure_all.zip) |
+
+| 產品 | 前殼（鏡頭面，SPIKE 版） | 後殼（螢幕面，各版本共用） | 全部打包 |
+| :--- | :--- | :--- | :--- |
+| 神攝手 | [STL](/downloads/enclosure/unicam/unicam_SPIKE_front.stl) · [STEP](/downloads/enclosure/unicam/unicam_SPIKE_front.step) · [工程圖](/downloads/enclosure/unicam/unicam_SPIKE_front_drawing.pdf) | [STL](/downloads/enclosure/unicam/unicam_common_back.stl) · [STEP](/downloads/enclosure/unicam/unicam_common_back.step) · [工程圖](/downloads/enclosure/unicam/unicam_common_back_drawing.pdf) | [ZIP](/downloads/enclosure/unicam/unicam_enclosure_all.zip) |
+
+外殼授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 
 ## 📄 型錄與說明書
 

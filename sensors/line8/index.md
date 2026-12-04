@@ -175,23 +175,29 @@ MBC 8 路循線感應器針對此痛點進行了專項優化，搭載高度抗�
 
 ## 📥 3D 列印外殼下載
 
-想把電路板保護起來？循行者 8 路的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。
+想把電路板保護起來？循行者 8 路的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。上殼＋下殼合起來厚 1 個樂高單位（7.8 mm）。
 
-1. **選版本**：選跟你**主機插座相同**的版本（SPIKE／EV3／mBot／R4）。每版上殼的插座開口不同，不能混用；下殼 4 個版本都一樣，印一份就好。
-2. **選檔案**：`.stl` 直接放進切片軟體列印；`.step` 給要修改外形的人（Fusion 360、Onshape、FreeCAD 都能開）；**工程圖 PDF** 給想自己重畫的人，每一層的座標都列出來。
-3. **組裝**：電路板放進下殼、蓋上上殼，左右兩端像鐵盒蓋一樣扣合；再用板上的十字孔穿樂高十字軸，固定在你的機器人上。
+1. **選版本**：選跟你**主機插座相同**的版本（SPIKE／EV3／mBot／PH2.0）。每版上殼的插座開口不同，不能混用；EV3 和 mBot 用同一個上殼；下殼所有版本都一樣，印一份就好。
+2. **選檔案**：`.stl` 放進切片軟體列印；`.step` 給要修改外形的人（Fusion 360、Onshape、FreeCAD 都能開）；**工程圖 PDF** 給想自己重畫的人，每一層的座標都列出來。
+3. **組裝**：電路板放進下殼、從上面蓋上上殼，左右兩端像鐵盒蓋一樣扣合；再用板上的十字孔穿樂高十字軸，固定在你的機器人上。
 
 | 版本 | 插座 | 檔案（列印／修改） | 工程圖 |
 |---|---|---|---|
 | SPIKE 版 | LPF2 扁平插座（SPIKE Prime／Robot Inventor） | [STL](/downloads/enclosure/line8/line8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/line8/line8_SPIKE_lid.step) | [PDF](/downloads/enclosure/line8/line8_SPIKE_lid_drawing.pdf) |
-| EV3 版 | RJ12 插座（EV3） | [STL](/downloads/enclosure/line8/line8_EV3_lid.stl) · [STEP](/downloads/enclosure/line8/line8_EV3_lid.step) | [PDF](/downloads/enclosure/line8/line8_EV3_lid_drawing.pdf) |
-| mBot 版 | RJ25 插座（mBot 插座片） | [STL](/downloads/enclosure/line8/line8_mBot_lid.stl) · [STEP](/downloads/enclosure/line8/line8_mBot_lid.step) | [PDF](/downloads/enclosure/line8/line8_mBot_lid_drawing.pdf) |
-| R4 版 | MATRIX Mini R4 白色 4Pin 插座 | [STL](/downloads/enclosure/line8/line8_R4_lid.stl) · [STEP](/downloads/enclosure/line8/line8_R4_lid.step) | [PDF](/downloads/enclosure/line8/line8_R4_lid_drawing.pdf) |
-| **下殼（各版本共用）** | 4 個版本都一樣 | [STL](/downloads/enclosure/line8/line8_base_all_versions.stl) · [STEP](/downloads/enclosure/line8/line8_base_all_versions.step) | [PDF](/downloads/enclosure/line8/line8_base_all_versions_drawing.pdf) |
+| EV3／mBot 版 | RJ12 插座（EV3）、RJ25 插座（mBot 插座片），同一件 | [STL](/downloads/enclosure/line8/line8_EV3-mBot_lid.stl) · [STEP](/downloads/enclosure/line8/line8_EV3-mBot_lid.step) | [PDF](/downloads/enclosure/line8/line8_EV3-mBot_lid_drawing.pdf) |
+| PH2.0 版 | PH2.0 4Pin 插座（MATRIX Mini R4、Arduino、I2C） | [STL](/downloads/enclosure/line8/line8_PH2_lid.stl) · [STEP](/downloads/enclosure/line8/line8_PH2_lid.step) | [PDF](/downloads/enclosure/line8/line8_PH2_lid_drawing.pdf) |
+| **下殼（各版本共用）** | 所有版本都一樣 | [STL](/downloads/enclosure/line8/line8_common_base.stl) · [STEP](/downloads/enclosure/line8/line8_common_base.step) | [PDF](/downloads/enclosure/line8/line8_common_base_drawing.pdf) |
+| **全部打包** | STL＋STEP＋工程圖＋說明 | [ZIP](/downloads/enclosure/line8/line8_enclosure_all.zip) | |
 
-> 💡 **列印說明**：材料 PLA（FDM 3D 列印）。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
+> 💡 **列印說明**：PLA、噴嘴 0.4 mm、層高 0.2 mm、牆 3 圈、填充 20%，**不用支撐**。STL 檔是組裝方向：**上殼在切片軟體翻面（繞 X 軸轉 180°），頂面貼床**；下殼照檔案方向、底面貼床。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
 >
-> 🔍 **線上看 3D**：[在 Onshape 開啟循行者 8 路外殼](https://cad.onshape.com/documents/2186afd197044a464dd932a5)，瀏覽器就能旋轉、量尺寸，不用安裝軟體（Onshape 要先登入免費帳號）。
+> 🧱 **需要的樂高零件**：2L 十字軸（16 mm）×2。外殼厚 1 個樂高單位，2L 軸穿過後還多出 1 個單位可以接樑；兩面都要接樂高就用 3L 十字軸。上下殼靠鐵盒扣合就合得住，不靠十字軸；鎖到樂高至少 1 根、建議 2 根都穿（兩端各一根才不會晃）。
+>
+> 🔍 **線上看 3D**：[在 Onshape 開啟循行者 8 路外殼](https://cad.onshape.com/documents/63e4a63bedcc7e488a650c06)，瀏覽器就能旋轉、量尺寸，不用安裝軟體（Onshape 要先登入免費帳號）。
+
+外殼版本：2026-12-04（2026-11-24 實物試印確認；EV3／mBot、PH2.0 上殼 12-04 加深焊點讓位）。
+
+授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 
 ---
 
