@@ -67,6 +67,16 @@
 
 <p class="lp-sub" style="margin-top:20px">選手也曾在 AERC 亞洲智慧型機器人大賽、JBC、RoboRAVE 等比賽獲獎。</p>
 
+<h2 id="intl-teams">國際賽隊伍實戰</h2>
+<p class="lp-sub">馬來西亞 ZYRIX Robotics 的兩支隊伍，在 WRO 2026 波多黎各國際決賽把 MBC 循行者裝上 LEGO® SPIKE™ Prime 機器人，程式用 Pybricks 撰寫。帶隊教練是馬來西亞 WRO 的常勝軍，謝謝馬來西亞教練對 MBC 的認同！</p>
+
+<div class="lp-grid">
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/eqOu4tsxHf0" title="WRO 2026 RoboMission Junior｜ZYRIX Robotics Team Aurum+" allowfullscreen></iframe></div><p class="lp-vcap">🏆 WRO 2026 國際決賽 RoboMission Junior｜Team Aurum+</p></div>
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/D29Fl1JDr8M" title="WRO 2026 RoboMission Senior｜ZYRIX Robotics Team Aurum" allowfullscreen></iframe></div><p class="lp-vcap">🏆 WRO 2026 國際決賽 RoboMission Senior｜Team Aurum</p></div>
+</div>
+
+<p class="lp-sub" style="margin-top:12px">影片：<a href="https://www.youtube.com/@zyrix.robotics" target="_blank" rel="noopener">ZYRIX Robotics</a>（原片在 ZYRIX Robotics 的 YouTube 頻道）</p>
+
 <h2 id="products">全系列產品</h2>
 <p class="lp-sub">每款產品都有 SPIKE、EV3 等不同版本，不確定選哪個？看 <a href="/guide.md">選購指南</a>。</p>
 

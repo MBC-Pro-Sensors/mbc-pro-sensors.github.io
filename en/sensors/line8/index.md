@@ -25,6 +25,17 @@ The MBC 8-Way Line Sensor is specifically optimized for this pain point. Equippe
 * **⚡ Zero-Latency Sampling**: Hardware-level parallel data channels. Signals from 8 paths are sampled independently and at high speed in the background without occupying hub bandwidth.
 * **🛡️ WRO First Choice Layout**: Precisely arranged 8 sets of anti-interference infrared arrays (viewed from behind the robot: channels 1 to 8 from left to right), ignoring flashy patterns beside the track.
 
+## 🌏 International Teams in Action
+
+Two teams from ZYRIX Robotics (Malaysia) mounted the Pathfinder on LEGO® SPIKE™ Prime robots at the **WRO 2026 International Final in Puerto Rico**, programmed with Pybricks, following lines through their missions. Their coach is a consistent WRO winner in Malaysia. Thank you to the Malaysian coaches for trusting MBC!
+
+<div class="responsive-grid-2" style="gap: 20px; margin: 20px 0;">
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/eqOu4tsxHf0" title="WRO 2026 RoboMission Junior | ZYRIX Robotics Team Aurum+" allowfullscreen></iframe></div><p style="margin:8px 0 0;font-size:0.95rem;text-align:center">🏆 WRO 2026 International Final, RoboMission Junior | Team Aurum+</p></div>
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/D29Fl1JDr8M" title="WRO 2026 RoboMission Senior | ZYRIX Robotics Team Aurum" allowfullscreen></iframe></div><p style="margin:8px 0 0;font-size:0.95rem;text-align:center">🏆 WRO 2026 International Final, RoboMission Senior | Team Aurum</p></div>
+</div>
+
+Videos: [ZYRIX Robotics](https://www.youtube.com/@zyrix.robotics) (originals: [Junior](https://youtu.be/eqOu4tsxHf0), [Senior](https://youtu.be/D29Fl1JDr8M))
+
 ## 🔌 Hardware Wiring
 
 Just like connecting a LEGO sensor! Use a standard connection cable and plug it directly into the SPIKE or EV3 hub.

@@ -67,6 +67,16 @@
 
 <p class="lp-sub" style="margin-top:20px">Teams using MBC sensors have also won awards at AERC, JBC and RoboRAVE.</p>
 
+<h2 id="intl-teams">International Teams in Action</h2>
+<p class="lp-sub">Two teams from ZYRIX Robotics (Malaysia) ran the MBC Pathfinder on LEGO® SPIKE™ Prime robots at the WRO 2026 International Final in Puerto Rico, programmed with Pybricks. Their coach is a consistent WRO winner in Malaysia. Thank you to the Malaysian coaches for trusting MBC!</p>
+
+<div class="lp-grid">
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/eqOu4tsxHf0" title="WRO 2026 RoboMission Junior | ZYRIX Robotics Team Aurum+" allowfullscreen></iframe></div><p class="lp-vcap">🏆 WRO 2026 International Final, RoboMission Junior | Team Aurum+</p></div>
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/D29Fl1JDr8M" title="WRO 2026 RoboMission Senior | ZYRIX Robotics Team Aurum" allowfullscreen></iframe></div><p class="lp-vcap">🏆 WRO 2026 International Final, RoboMission Senior | Team Aurum</p></div>
+</div>
+
+<p class="lp-sub" style="margin-top:12px">Videos: <a href="https://www.youtube.com/@zyrix.robotics" target="_blank" rel="noopener">ZYRIX Robotics</a> (original videos on the ZYRIX Robotics YouTube channel)</p>
+
 <h2 id="products">The Product Line</h2>
 <p class="lp-sub">Each product comes in SPIKE, EV3 and other editions. Not sure which one? See the <a href="/en/guide.md">Buying Guide</a>.</p>
 

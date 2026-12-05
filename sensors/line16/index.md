@@ -23,6 +23,17 @@ MBC 16路循線感應器是一款專為樂高 (LEGO) 及各式高階機器人競
 * **⚡ 零延遲平行採樣架構 (Zero-Latency Sampling)**：採用領先的硬體級資料並行通道技術， 16 路訊號在底層背景獨立、高速採樣，完全不佔用主機通訊帶寬與執行緒，確保數據刷新零延遲，指令隨傳隨到。
 * **📐 高密度幾何光學佈局**：精密排布 16 組超靈敏紅外線收發陣列（從車子後面往前看，由左至右是第 1～16 路）。超高密度的物理布局，能完美捕捉賽道上的所有微小弧度變化與交錯線條，提供最細緻的賽道還原度。
 
+## 🌏 國際賽隊伍實戰
+
+馬來西亞 ZYRIX Robotics 的兩支隊伍，在 **WRO 2026 波多黎各國際決賽**把循行者裝上 LEGO® SPIKE™ Prime 機器人，程式用 Pybricks 撰寫，一路循線完成任務。帶隊教練是馬來西亞 WRO 的常勝軍，謝謝馬來西亞教練對 MBC 的認同！
+
+<div class="responsive-grid-2" style="gap: 20px; margin: 20px 0;">
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/eqOu4tsxHf0" title="WRO 2026 RoboMission Junior｜ZYRIX Robotics Team Aurum+" allowfullscreen></iframe></div><p style="margin:8px 0 0;font-size:0.95rem;text-align:center">🏆 WRO 2026 國際決賽 RoboMission Junior｜Team Aurum+</p></div>
+<div><div class="lp-video"><iframe src="https://www.youtube.com/embed/D29Fl1JDr8M" title="WRO 2026 RoboMission Senior｜ZYRIX Robotics Team Aurum" allowfullscreen></iframe></div><p style="margin:8px 0 0;font-size:0.95rem;text-align:center">🏆 WRO 2026 國際決賽 RoboMission Senior｜Team Aurum</p></div>
+</div>
+
+影片：[ZYRIX Robotics](https://www.youtube.com/@zyrix.robotics)（原片：[Junior](https://youtu.be/eqOu4tsxHf0)、[Senior](https://youtu.be/D29Fl1JDr8M)）
+
 ## 🧠 核心資料特徵與演算法
 
 為了讓您的循線車達到比賽級的極致平滑與穩定，底層硬體會將 16 路原始反射訊號在背景進行即時校準、二值化與連續性濾波，產出以下四個核心數據特徵：
