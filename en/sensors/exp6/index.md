@@ -113,3 +113,29 @@ The EXP6 works with **SPIKE Prime** in both the official SPIKE App (Python text 
 </a>
 
 </div>
+
+---
+
+## 📥 3D-Printable Enclosure Downloads
+
+Want to protect the circuit board? The LEGO-compatible enclosure for the EXP6 6-Port Motor Expander is a free download: print it on your own 3D printer. Top and bottom shells together are 2 LEGO units thick (15.6 mm); the outline is 7 × 11 LEGO units.
+
+<img src="/downloads/enclosure/exp6/exp6_preview.png" alt="EXP6 6-Port Motor Expander enclosure assembly preview" loading="lazy" decoding="async">
+
+1. **Edition**: the EXP6 only comes in a SPIKE edition, so print one top shell and one bottom shell.
+2. **Pick the file**: `.stl` goes into your slicer for printing; `.step` is for anyone who wants to modify the shape (opens in Fusion 360, Onshape, FreeCAD); the **drawing PDF** is for anyone who wants to redraw it, with the coordinates of every layer listed.
+3. **Assemble**: put the board into the bottom shell (the top of the board is flush with the top of the bottom shell), then press the top shell on from above. The rails at both ends (a tongue that slides into a groove) hold it shut. Then push LEGO axles through the corner cross holes to mount it on your robot.
+
+| Part | Notes | Files (print / modify) | Drawing |
+|---|---|---|---|
+| Top shell (SPIKE edition) | Openings for the 6 LPF2 sockets | [STL](/downloads/enclosure/exp6/exp6_SPIKE_lid.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_lid.step) | [PDF](/downloads/enclosure/exp6/exp6_SPIKE_lid_drawing.pdf) |
+| Bottom shell (SPIKE edition) | The board sits in here | [STL](/downloads/enclosure/exp6/exp6_SPIKE_base.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_base.step) | [PDF](/downloads/enclosure/exp6/exp6_SPIKE_base_drawing.pdf) |
+| **Everything** | STL + STEP + drawings + notes | [ZIP](/downloads/enclosure/exp6/exp6_enclosure_all.zip) | |
+
+> 💡 **Printing notes**: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, **no supports**. The STL files are in assembly orientation: **flip the top shell in your slicer (rotate 180° about X) so its top face is on the bed**; print the bottom shell as-is, bottom face on the bed. The cross holes are calibrated from real FDM test prints (tolerance 0.00 mm). Every printer is a little different; if the fit is too tight or too loose, adjust it in the STEP file.
+>
+> 🧱 **LEGO parts needed**: 8 × 3L axle (24 mm) for the 8 cross holes in the four corners. The enclosure is 2 LEGO units thick, so a 3L axle sticks out by one unit for a beam (2L is too short); use 4L axles to connect on both sides. The shells are held together by the end rails, not by the axles; to mount it use at least 4 (one per corner), ideally all 8.
+
+Enclosure version: 2026-12-05 (confirmed usable by a physical test print on 2026-12-07).
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".

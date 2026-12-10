@@ -140,6 +140,33 @@ if (iicRead(0x29, 0x11, d, 6)) {
    通用 I2C 版：VCC → 5V、GND → GND、SDA → A4、SCL → A5（Arduino UNO／Nano），詳見 [Arduino 範例](/sensors/tof8/arduino-examples.md)
 2. 開機後約 2 ~ 4 秒完成初始化，確認感應器指示燈正常亮起即可使用
 
+## 📥 3D 列印外殼下載（實驗版）
+
+> [!WARNING]
+> **實驗版：還沒有實際試印驗證**（Experimental – not yet test-printed）。尺寸與扣合都已用設計檔電腦驗證，但 MBC 還沒實際印出來裝過。建議先印一組試裝，有問題歡迎 [回報給我們](/contact.md)。
+
+想把電路板保護起來？測距者 8 路 SPIKE 版的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。上殼＋下殼合起來厚 1 個樂高單位（7.8 mm），外形 11 × 6 個樂高單位。
+
+<img src="/downloads/enclosure/tof8/tof8_preview.png" alt="測距者 8 路外殼組合預覽" loading="lazy" decoding="async">
+
+1. **版本**：目前只有 **SPIKE 版**外殼（LPF2 扁平插座）；EV3、I2C 等其他出廠版本的外殼還沒做。上殼、下殼兩件都要印。
+2. **選檔案**：`.stl` 放進切片軟體列印；`.step` 給要修改外形的人（Fusion 360、Onshape、FreeCAD 都能開）；**工程圖 PDF** 給想自己重畫的人，每一層的座標都列出來。
+3. **組裝**：電路板放進下殼，上殼從正上方壓下，左、後、右三邊的 U 形軌道（舌頭插進凹槽）會扣住；再用板上的十字孔穿樂高十字軸，固定在你的機器人上。外緣的 45° 斜角是讓開雷射視野用的，不要擋住。
+
+| 部位 | 說明 | 檔案（列印／修改） | 工程圖 |
+|---|---|---|---|
+| 上殼（SPIKE 版） | LPF2 插座開口、雷射大窗口；**翻面印** | [STL](/downloads/enclosure/tof8/tof8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_lid.step) | [PDF](/downloads/enclosure/tof8/tof8_SPIKE_lid_drawing.pdf) |
+| 下殼（SPIKE 版） | 板子放這裡；照檔案方向印 | [STL](/downloads/enclosure/tof8/tof8_SPIKE_base.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_base.step) | [PDF](/downloads/enclosure/tof8/tof8_SPIKE_base_drawing.pdf) |
+| **全部打包** | STL＋STEP＋工程圖＋說明 | [ZIP](/downloads/enclosure/tof8/tof8_enclosure_all.zip) | |
+
+> 💡 **列印說明**：PLA、噴嘴 0.4 mm、層高 0.2 mm、牆 3 圈、填充 20%，**兩件都不用支撐**。STL 檔是組裝方向：**上殼在切片軟體翻面（繞 X 軸轉 180°），頂面貼床**，翻面後 45° 斜角剛好 45°、殼內沒有懸空面；下殼照檔案方向、底面貼床。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
+>
+> 🧱 **需要的樂高零件**：2L 十字軸（16 mm，例 #32062）×2。外殼厚 1 個樂高單位，2L 軸穿過後還多出 1 個單位可以接樑；兩面都要接樂高就用 3L 十字軸（例 #4519）。上下殼靠軌道就合得住，不靠十字軸；鎖到樂高至少 1 根、建議 2 根都穿。
+
+外殼版本：2026-12-05（實驗版，還沒實際試印）。
+
+授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
+
 ## ❓ 常見問題 FAQ
 
 - **❓ 讀到 120 cm（1200 mm）？** → 表示該方向在量測範圍內沒有物體，屬於正常現象（EV3 上會讀到 100）。

@@ -130,7 +130,7 @@ SPIKE 官方 App（.llsp3）、MBC 積木網站（.abp）與 EV3 官方軟體（
 
 ## 🧩 3D 列印外殼（STL／STEP／工程圖）
 
-循行者 8 路、16 路、神攝手的樂高外殼免費下載，用自己的 3D 印表機就能印。**上殼（神攝手是前殼）依上位機選版本**（插座開口不同，不能互換；EV3 和 mBot 用同一個上殼）；**下殼（神攝手是後殼）各版本共用**，只要印一個。STL 直接切片列印，STEP 給要改外形的人，工程圖 PDF 列出每層座標；ZIP 是全部檔案加列印與組裝說明。組裝方式與列印說明見產品頁：[循行者 8 路](/sensors/line8/index.md)、[循行者 16 路](/sensors/line16/index.md)、[神攝手](/sensors/unicam/index.md)。
+循行者 8 路、16 路、神攝手、EXP6 六路馬達擴充器、測距者 8 路（實驗版）的樂高外殼免費下載，用自己的 3D 印表機就能印。**上殼（神攝手是前殼）依上位機選版本**（插座開口不同，不能互換；EV3 和 mBot 用同一個上殼）；**下殼（神攝手是後殼）各版本共用**，只要印一個；EXP6、測距者 8 路目前只有 SPIKE 版，上下殼各印一件。**測距者 8 路外殼是實驗版，還沒實際試印驗證**，建議先印一組試裝。STL 直接切片列印，STEP 給要改外形的人，工程圖 PDF 列出每層座標；ZIP 是全部檔案加列印與組裝說明。組裝方式與列印說明見產品頁：[循行者 8 路](/sensors/line8/index.md)、[循行者 16 路](/sensors/line16/index.md)、[神攝手](/sensors/unicam/index.md)、[EXP6 六路馬達擴充器](/sensors/exp6/index.md)、[測距者 8 路](/sensors/tof8/index.md)。
 
 | 版本 | 循行者 8 路 | 循行者 16 路 |
 | :--- | :--- | :--- |
@@ -143,6 +143,11 @@ SPIKE 官方 App（.llsp3）、MBC 積木網站（.abp）與 EV3 官方軟體（
 | 產品 | 前殼（鏡頭面，SPIKE 版） | 後殼（螢幕面，各版本共用） | 全部打包 |
 | :--- | :--- | :--- | :--- |
 | 神攝手 | [STL](/downloads/enclosure/unicam/unicam_SPIKE_front.stl) · [STEP](/downloads/enclosure/unicam/unicam_SPIKE_front.step) · [工程圖](/downloads/enclosure/unicam/unicam_SPIKE_front_drawing.pdf) | [STL](/downloads/enclosure/unicam/unicam_common_back.stl) · [STEP](/downloads/enclosure/unicam/unicam_common_back.step) · [工程圖](/downloads/enclosure/unicam/unicam_common_back_drawing.pdf) | [ZIP](/downloads/enclosure/unicam/unicam_enclosure_all.zip) |
+
+| 產品（只有 SPIKE 版） | 上殼 | 下殼 | 全部打包 |
+| :--- | :--- | :--- | :--- |
+| EXP6 六路馬達擴充器 | [STL](/downloads/enclosure/exp6/exp6_SPIKE_lid.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_lid.step) · [工程圖](/downloads/enclosure/exp6/exp6_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/exp6/exp6_SPIKE_base.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_base.step) · [工程圖](/downloads/enclosure/exp6/exp6_SPIKE_base_drawing.pdf) | [ZIP](/downloads/enclosure/exp6/exp6_enclosure_all.zip) |
+| 測距者 8 路（**實驗版，未試印**） | [STL](/downloads/enclosure/tof8/tof8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_lid.step) · [工程圖](/downloads/enclosure/tof8/tof8_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/tof8/tof8_SPIKE_base.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_base.step) · [工程圖](/downloads/enclosure/tof8/tof8_SPIKE_base_drawing.pdf) | [ZIP](/downloads/enclosure/tof8/tof8_enclosure_all.zip) |
 
 外殼授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 

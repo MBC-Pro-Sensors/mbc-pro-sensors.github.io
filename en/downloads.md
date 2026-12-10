@@ -130,7 +130,7 @@ The beginner examples for the official SPIKE App (.llsp3), the MBC blocks site (
 
 ## 🧩 3D-printable enclosures (STL / STEP / drawings)
 
-Free LEGO-compatible enclosures for the Pathfinder 8-Way, Pathfinder 16-Way and SharpShot Vision: print them on your own 3D printer. **Pick the top shell (front shell on the SharpShot) that matches your controller** (each has a different socket opening, so they are not interchangeable; EV3 and mBot share one top shell); **the bottom shell (back shell on the SharpShot) is shared by all editions**, so you only need to print one. STL goes straight into your slicer, STEP is for modifying the shape, and the drawing PDF lists the coordinates of every layer; the ZIP has every file plus printing and assembly notes. Assembly and printing notes are on the product pages: [Pathfinder 8-Way](/en/sensors/line8/index.md), [Pathfinder 16-Way](/en/sensors/line16/index.md), [SharpShot Vision](/en/sensors/unicam/index.md).
+Free LEGO-compatible enclosures for the Pathfinder 8-Way, Pathfinder 16-Way, SharpShot Vision, EXP6 6-Port Motor Expander and Ranger 8-Way (experimental): print them on your own 3D printer. **Pick the top shell (front shell on the SharpShot) that matches your controller** (each has a different socket opening, so they are not interchangeable; EV3 and mBot share one top shell); **the bottom shell (back shell on the SharpShot) is shared by all editions**, so you only need to print one. The EXP6 and Ranger 8-Way enclosures come in a SPIKE edition only: print one top and one bottom shell. **The Ranger 8-Way enclosure is experimental – not yet test-printed**, so print one set as a trial fit first. STL goes straight into your slicer, STEP is for modifying the shape, and the drawing PDF lists the coordinates of every layer; the ZIP has every file plus printing and assembly notes. Assembly and printing notes are on the product pages: [Pathfinder 8-Way](/en/sensors/line8/index.md), [Pathfinder 16-Way](/en/sensors/line16/index.md), [SharpShot Vision](/en/sensors/unicam/index.md), [EXP6 6-Port Motor Expander](/en/sensors/exp6/index.md), [Ranger 8-Way](/en/sensors/tof8/index.md).
 
 | Edition | Pathfinder 8-Way | Pathfinder 16-Way |
 | :--- | :--- | :--- |
@@ -143,6 +143,11 @@ Free LEGO-compatible enclosures for the Pathfinder 8-Way, Pathfinder 16-Way and 
 | Product | Front shell (camera side, SPIKE edition) | Back shell (screen side, all editions) | Everything |
 | :--- | :--- | :--- | :--- |
 | SharpShot Vision | [STL](/downloads/enclosure/unicam/unicam_SPIKE_front.stl) · [STEP](/downloads/enclosure/unicam/unicam_SPIKE_front.step) · [Drawing](/downloads/enclosure/unicam/unicam_SPIKE_front_drawing.pdf) | [STL](/downloads/enclosure/unicam/unicam_common_back.stl) · [STEP](/downloads/enclosure/unicam/unicam_common_back.step) · [Drawing](/downloads/enclosure/unicam/unicam_common_back_drawing.pdf) | [ZIP](/downloads/enclosure/unicam/unicam_enclosure_all.zip) |
+
+| Product (SPIKE edition only) | Top shell | Bottom shell | Everything |
+| :--- | :--- | :--- | :--- |
+| EXP6 6-Port Motor Expander | [STL](/downloads/enclosure/exp6/exp6_SPIKE_lid.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_lid.step) · [Drawing](/downloads/enclosure/exp6/exp6_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/exp6/exp6_SPIKE_base.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_base.step) · [Drawing](/downloads/enclosure/exp6/exp6_SPIKE_base_drawing.pdf) | [ZIP](/downloads/enclosure/exp6/exp6_enclosure_all.zip) |
+| Ranger 8-Way (**experimental, not yet test-printed**) | [STL](/downloads/enclosure/tof8/tof8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_lid.step) · [Drawing](/downloads/enclosure/tof8/tof8_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/tof8/tof8_SPIKE_base.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_base.step) · [Drawing](/downloads/enclosure/tof8/tof8_SPIKE_base_drawing.pdf) | [ZIP](/downloads/enclosure/tof8/tof8_enclosure_all.zip) |
 
 Enclosure license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 

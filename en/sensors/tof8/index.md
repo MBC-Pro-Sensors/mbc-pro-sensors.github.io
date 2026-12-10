@@ -143,6 +143,33 @@ if (iicRead(0x29, 0x11, d, 6)) {
    Universal I2C edition: VCC → 5V, GND → GND, SDA → A4, SCL → A5 (Arduino UNO / Nano). See the [Arduino Examples](/en/sensors/tof8/arduino-examples.md) for details
 2. Initialization takes about 2 ~ 4 s after power-on; once the indicator LED is on, it is ready
 
+## 📥 3D-Printable Enclosure Downloads (Experimental)
+
+> [!WARNING]
+> **Experimental – not yet test-printed.** The dimensions and the fit have been checked on the computer, but MBC has not printed and assembled one yet. Please print one set as a trial fit first, and [let us know](/en/contact.md) if anything is off.
+
+Want to protect the circuit board? The LEGO-compatible enclosure for the SPIKE edition of the Ranger 8-Way is a free download: print it on your own 3D printer. Top and bottom shells together are 1 LEGO unit thick (7.8 mm); the outline is 11 × 6 LEGO units.
+
+<img src="/downloads/enclosure/tof8/tof8_preview.png" alt="Ranger 8-Way enclosure assembly preview" loading="lazy" decoding="async">
+
+1. **Edition**: there is only a **SPIKE edition** enclosure so far (LPF2 flat socket); enclosures for the EV3, I2C and other editions are not designed yet. Print both the top and the bottom shell.
+2. **Pick the file**: `.stl` goes into your slicer for printing; `.step` is for anyone who wants to modify the shape (opens in Fusion 360, Onshape, FreeCAD); the **drawing PDF** is for anyone who wants to redraw it, with the coordinates of every layer listed.
+3. **Assemble**: put the board into the bottom shell, then press the top shell straight down. The U-shaped rail along the left, back and right edges (a tongue that slides into a groove) holds it shut. Then push LEGO axles through the cross holes on the board to mount it on your robot. The 45° chamfers on the outer edges keep the laser field of view clear – do not block them.
+
+| Part | Notes | Files (print / modify) | Drawing |
+|---|---|---|---|
+| Top shell (SPIKE edition) | LPF2 socket opening, large laser window; **print flipped** | [STL](/downloads/enclosure/tof8/tof8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_lid.step) | [PDF](/downloads/enclosure/tof8/tof8_SPIKE_lid_drawing.pdf) |
+| Bottom shell (SPIKE edition) | The board sits in here; print as-is | [STL](/downloads/enclosure/tof8/tof8_SPIKE_base.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_base.step) | [PDF](/downloads/enclosure/tof8/tof8_SPIKE_base_drawing.pdf) |
+| **Everything** | STL + STEP + drawings + notes | [ZIP](/downloads/enclosure/tof8/tof8_enclosure_all.zip) | |
+
+> 💡 **Printing notes**: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, **no supports for either shell**. The STL files are in assembly orientation: **flip the top shell in your slicer (rotate 180° about X) so its top face is on the bed** – flipped, the 45° chamfers overhang at exactly 45° and nothing inside faces down; print the bottom shell as-is, bottom face on the bed. The cross holes are calibrated from real FDM test prints (tolerance 0.00 mm). Every printer is a little different; if the fit is too tight or too loose, adjust it in the STEP file.
+>
+> 🧱 **LEGO parts needed**: 2 × 2L axle (16 mm, e.g. #32062). The enclosure is 1 LEGO unit thick, so a 2L axle sticks out by one unit for a beam; use 3L axles (e.g. #4519) to connect on both sides. The shells are held together by the rail, not by the axles; to mount it use at least 1, ideally both.
+
+Enclosure version: 2026-12-05 (experimental, not yet test-printed).
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
+
 ## ❓ FAQ
 
 - **❓ Reading 120 cm (1200 mm)?** → Nothing is within range in that direction — this is normal (EV3 reads 100).
