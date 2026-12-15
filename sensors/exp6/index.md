@@ -1,6 +1,9 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # MBC EXP6 六路馬達擴充器（適用 SPIKE™）
 
+> [!WARNING]
+> **⚠️ 需自備電池（不含電池）**：EXP6 **一定要另外接一顆鋰電池**才能用（建議 **2S 7.4 V**，接頭 **XT30**；附一條 XT60 轉 XT30 轉接線）。接在 EXP6 上的馬達和樂高感應器都靠這顆電池供電，不會從 SPIKE 主機取電；**只接主機線、沒接電池，馬達和感應器都不會動**。
+
 <!-- product-hero -->
 
 <!-- platform-grid -->
@@ -12,6 +15,7 @@
 >
 > | 項目 | 說明 |
 > | :--- | :--- |
+> | **電池（需自備）** | 不含電池。一定要另外接鋰電池（建議 2S 7.4 V，XT30 接頭；附 XT60 轉 XT30 轉接線），沒接電池馬達和感應器都不會動 |
 > | **相容主機** | SPIKE Prime；Robot Inventor（51515）只能用 Robot Inventor App 的 Python（👉 [說明](/sensors/exp6/spike/official.md)、[互動教學](/learn/exp6/robot-inventor.html)）；不支援 EV3 |
 > | **SPIKE 官方軟體** | 僅支援 Python 文字模式，不支援圖控積木模式（👉 [SPIKE 新手範例：官方 App／MBC 積木網站／Pybricks 各 5 個](/sensors/exp6/spike-examples.md)） |
 > | **Pybricks／MBC 積木網站** | 只支援 SPIKE Prime |

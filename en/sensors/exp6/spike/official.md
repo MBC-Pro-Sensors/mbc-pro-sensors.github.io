@@ -3,6 +3,9 @@
 <!-- guide: exp6/spike/official -->
 # MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™) × SPIKE × Official LEGO App
 
+> [!WARNING]
+> **⚠️ Battery required (not included)**: the EXP6 **only works with its own lithium battery** (**2S 7.4 V** recommended, **XT30** connector; an XT60-to-XT30 adapter cable is included). Motors and LEGO sensors on the EXP6 are powered by this battery, not by the hub; **with only the host cable and no battery, nothing on the EXP6 will work**.
+
 This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to set it up for the MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™) on SPIKE Prime / Robot Inventor, how to read every value and examples. Use the switcher above to change product, host or software.
 
 ## Setup

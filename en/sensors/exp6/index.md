@@ -1,6 +1,9 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)
 
+> [!WARNING]
+> **⚠️ Battery required (not included)**: the EXP6 **only works with its own lithium battery** (**2S 7.4 V** recommended, **XT30** connector; an XT60-to-XT30 adapter cable is included). Motors and LEGO sensors on the EXP6 are powered by this battery, not by the SPIKE hub; **with only the host cable and no battery, nothing on the EXP6 will work**.
+
 <!-- product-hero -->
 
 <!-- platform-grid -->
@@ -11,6 +14,7 @@
 > This expander uses the LPF2 (LEGO 6-pin) interface.
 > It works with the **SPIKE Prime** hub, and with the **Robot Inventor (51515)** hub through Python in the Robot Inventor App only ([guide](/en/sensors/exp6/spike/official.md), [interactive tutorial](/en/learn/exp6/robot-inventor.html)). **It DOES NOT support EV3 hubs!**
 > In the official SPIKE App it works in Python text mode only (no block mode). Pybricks and the MBC block website support SPIKE Prime only.
+> **Battery not included:** you must connect your own lithium battery (2S 7.4 V recommended, XT30); without it the motors and sensors will not work.
 > **Arduino (UART): under development — not yet supported** ([details](/en/sensors/exp6/arduino-examples.md)).
 
 ---

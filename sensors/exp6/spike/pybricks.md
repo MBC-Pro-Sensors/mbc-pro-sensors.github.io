@@ -3,6 +3,9 @@
 <!-- guide: exp6/spike/pybricks -->
 # MBC EXP6 六路馬達擴充器（適用 SPIKE™） × SPIKE × Pybricks
 
+> [!WARNING]
+> **⚠️ 需自備電池（不含電池）**：EXP6 **一定要另外接一顆鋰電池**才能用（建議 **2S 7.4 V**，接頭 **XT30**；附一條 XT60 轉 XT30 轉接線）。接在 EXP6 上的馬達和樂高感應器都靠這顆電池供電，不會從主機取電；**只接主機線、沒接電池，馬達和感應器都不會動**。
+
 這一頁只講 **Pybricks（Python）**：在 SPIKE Prime／Robot Inventor 上用它讀MBC EXP6 六路馬達擴充器（適用 SPIKE™）的安裝步驟、每個值怎麼讀與範例。要換產品、主機或軟體，用上方的切換列。
 
 ## 安裝與設定

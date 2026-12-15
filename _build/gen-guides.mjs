@@ -127,6 +127,11 @@ export function targetLabel(target, siteProducts) {
 const genNote = (what) => `<!-- 本頁由 _build/gen-guides.mjs 產生（${what}），請勿手改；改內容請改 _build/guides.json、_build/guides/**、_build/protocol/*.json 後重跑 node _build/gen-guides.mjs -->`;
 const fill = (s, vars) => s.replace(/\{\{(\w+)\}\}/g, (a, k) => (vars[k] != null ? vars[k] : a));
 
+// 產品頁首警告（guides.json overrides.<產品>.topNotice）：放在每個平台頁／軟體頁標題正下方
+function topNotice(key, lang) {
+  const n = ((GUIDES.overrides || {})[key] || {}).topNotice;
+  return n ? L(n, lang) : '';
+}
 function editionText(key, host, lang, vars) {
   const ov = ((GUIDES.overrides || {})[key] || {}).edition || {};
   return fill(L(ov[host] || HOST_BY_ID[host].edition, lang), vars);
@@ -347,6 +352,7 @@ function swPage(key, host, sw, lang, sp, protos, avail) {
   const vars = setupVars(key, host, sw, lang, sp, protos);
   const out = [AI_NOTE, genNote(`${key} × ${host} × ${sw}`), `<!-- guide: ${key}/${host}/${sw} -->`];
   out.push(`# ${T(lang, `${name} × ${hName} × ${swName}`, `${name} × ${hName} × ${swName}`)}`, '');
+  if (topNotice(key, lang)) out.push(topNotice(key, lang), '');
   out.push(T(lang,
     `這一頁只講 **${L(def.longName, lang)}**：在 ${h.fullName[lang]} 上用它讀${name}的安裝步驟、每個值怎麼讀${protos.length ? '、能用的命令' : ''}與範例。要換產品、主機或軟體，用上方的切換列。`,
     `This page covers **${L(def.longName, lang)}** only: how to set it up for the ${name} on ${h.fullName[lang]}, how to read every value${protos.length ? ', the commands it supports' : ''} and examples. Use the switcher above to change product, host or software.`), '');
@@ -412,6 +418,7 @@ function hostPage(key, host, lang, sp, protos, avail) {
   // 只有一種軟體的平台：產品頁直接連軟體頁，平台頁只給切換列用，不收錄
   if (ah.sws.length === 1) out.push('<!-- noindex -->');
   out.push(`# ${name} × ${h.fullName[lang]}`, '');
+  if (topNotice(key, lang)) out.push(topNotice(key, lang), '');
   out.push(T(lang, `${name}用在 ${h.fullName[lang]}：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。`, `Using the ${name} with ${h.fullName[lang]}: check the edition and the wiring, then pick your software; its page covers that software only.`), '');
   // 平台頁頂圖：images/illust/host-<主機>.webp（沒有就 svg）
   const top = [h.illust && h.illust.replace(/\.svg$/, '.webp'), h.illust].find((x) => x && exists(x));

@@ -343,10 +343,11 @@
       "spike": ["official", "mbcblocks", "pybricks"],
       "arduino": ["ide"],
       "edition": {
-        "spike": { "zh": "EXP6 的「Host 通訊線」插 SPIKE Prime 主機任一孔（SPIKE Prime；Robot Inventor（51515）主機只能用 Robot Inventor App 的 Python；不支援 EV3），另外要接獨立電源給馬達。", "en": "Plug the EXP6 host cable into any SPIKE Prime port (SPIKE Prime; on a Robot Inventor (51515) hub, Python in the Robot Inventor App only; not EV3) and connect a separate power supply for the motors." },
+        "spike": { "zh": "EXP6 的「Host 通訊線」插 SPIKE Prime 主機任一孔（SPIKE Prime；Robot Inventor（51515）主機只能用 Robot Inventor App 的 Python；不支援 EV3），**另外一定要接鋰電池（不含電池，需自備）**給馬達和感應器。", "en": "Plug the EXP6 host cable into any SPIKE Prime port (SPIKE Prime; on a Robot Inventor (51515) hub, Python in the Robot Inventor App only; not EV3) and **connect your own lithium battery (not included)** for the motors and sensors." },
         "arduino": { "zh": "EXP6 **不能用 I2C** 接 Arduino（主機接頭的隔離晶片只能單向傳送）；改用 **序列埠（UART）**，建議 Arduino UNO R4、Mega 或 ESP32。", "en": "The EXP6 **cannot use I2C** with Arduino (the host-port isolator is one-way); use **serial (UART)** instead, ideally with an Arduino UNO R4, Mega or ESP32." }
       },
-      "noWiringFigure": true
+      "noWiringFigure": true,
+      "topNotice": { "zh": "> [!WARNING]\n> **⚠️ 需自備電池（不含電池）**：EXP6 **一定要另外接一顆鋰電池**才能用（建議 **2S 7.4 V**，接頭 **XT30**；附一條 XT60 轉 XT30 轉接線）。接在 EXP6 上的馬達和樂高感應器都靠這顆電池供電，不會從主機取電；**只接主機線、沒接電池，馬達和感應器都不會動**。", "en": "> [!WARNING]\n> **⚠️ Battery required (not included)**: the EXP6 **only works with its own lithium battery** (**2S 7.4 V** recommended, **XT30** connector; an XT60-to-XT30 adapter cable is included). Motors and LEGO sensors on the EXP6 are powered by this battery, not by the hub; **with only the host cable and no battery, nothing on the EXP6 will work**." }
     },
     "servo6": {
       "spike": ["official", "pybricks"],
