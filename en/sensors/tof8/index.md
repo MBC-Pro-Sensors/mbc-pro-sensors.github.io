@@ -170,6 +170,24 @@ Enclosure version: 2026-12-05 (experimental, not yet test-printed).
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 
+### 🌎 Community design: SPIKE enclosure remixed by a team from Brazil
+
+**Author: Luan Veras, Team AstroGenius (Brazil).** Remixed from the MBC enclosure above (CC BY 4.0) and shared here with the author's permission. Thank you, Luan!
+
+> [!NOTE]
+> **This is a community design.** The author printed and tested it himself (he reports a good fit and all 8 channels reading correctly). **Only dimensioned drawings (PDF) are available – there are no STL / STEP files**, so you need to model it from the drawings. **MBC has not verified these versions itself.**
+
+| Version | What changed | Drawing |
+|---|---|---|
+| Top shell Rev. A (`tof8_SPIKE_lid_v2`, 2026-12-15) | Larger openings in the original top shell that clear the 6 outer sensor modules and their solder joints; outline, rail and cross holes unchanged. The author reports it "fits perfectly" | [PDF](/downloads/enclosure/tof8/community_luan/tof8_SPIKE_lid_v2_drawing.pdf) |
+| Closed cover r3 (`tof8_SPIKE_cover_r3`, 2026-12-16) | A taller cover that replaces the original top shell: 23.8 mm overall (3 LEGO units), a Ø8 sight tunnel for each sensor, plus Technic pin holes and cross holes; the original bottom shell and rail are kept. The author reports all 8 channels "perfectly reading" | [PDF](/downloads/enclosure/tof8/community_luan/tof8_SPIKE_cover_r3_drawing.pdf) |
+
+<img src="/downloads/enclosure/tof8/community_luan/tof8_SPIKE_lid_v2_photo.jpg" width="600" height="440" style="max-width:100%;height:auto" alt="Community design: printed Ranger 8-Way SPIKE top shell Rev. A (by Luan Veras, Team AstroGenius)" loading="lazy" decoding="async">
+
+<img src="/downloads/enclosure/tof8/community_luan/tof8_SPIKE_cover_r3_photo.jpg" alt="Community design: printed Ranger 8-Way SPIKE closed cover r3, top pin holes and side sight tunnels (by Luan Veras, Team AstroGenius)" loading="lazy" decoding="async">
+
+Photos: Luan Veras, Team AstroGenius (first: top shell Rev. A; second: closed cover r3, top and side).
+
 ## ❓ FAQ
 
 - **❓ Reading 120 cm (1200 mm)?** → Nothing is within range in that direction — this is normal (EV3 reads 100).

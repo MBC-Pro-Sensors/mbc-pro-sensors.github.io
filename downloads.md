@@ -148,6 +148,7 @@ SPIKE 官方 App（.llsp3）、MBC 積木網站（.abp）與 EV3 官方軟體（
 | :--- | :--- | :--- | :--- |
 | EXP6 六路馬達擴充器 | [STL](/downloads/enclosure/exp6/exp6_SPIKE_lid.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_lid.step) · [工程圖](/downloads/enclosure/exp6/exp6_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/exp6/exp6_SPIKE_base.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_base.step) · [工程圖](/downloads/enclosure/exp6/exp6_SPIKE_base_drawing.pdf) | [ZIP](/downloads/enclosure/exp6/exp6_enclosure_all.zip) |
 | 測距者 8 路（**實驗版，未試印**） | [STL](/downloads/enclosure/tof8/tof8_SPIKE_lid.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_lid.step) · [工程圖](/downloads/enclosure/tof8/tof8_SPIKE_lid_drawing.pdf) | [STL](/downloads/enclosure/tof8/tof8_SPIKE_base.stl) · [STEP](/downloads/enclosure/tof8/tof8_SPIKE_base.step) · [工程圖](/downloads/enclosure/tof8/tof8_SPIKE_base_drawing.pdf) | [ZIP](/downloads/enclosure/tof8/tof8_enclosure_all.zip) |
+| 測距者 8 路：**社群設計**（作者 Luan Veras, Team AstroGenius (Brazil)；只有尺寸圖、沒有 STL／STEP，MBC 未自行驗證，[說明](/sensors/tof8/index.md)） | 上殼 Rev. A [工程圖](/downloads/enclosure/tof8/community_luan/tof8_SPIKE_lid_v2_drawing.pdf) · 封閉外罩 r3 [工程圖](/downloads/enclosure/tof8/community_luan/tof8_SPIKE_cover_r3_drawing.pdf) | 沿用上面的原版下殼 | – |
 
 外殼授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 

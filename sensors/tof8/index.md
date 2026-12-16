@@ -167,6 +167,24 @@ if (iicRead(0x29, 0x11, d, 6)) {
 
 授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 
+### 🌎 社群設計（Community design）：巴西隊伍改版的 SPIKE 外殼
+
+<strong>作者：Luan Veras, Team AstroGenius (Brazil)</strong>。以上面 MBC 原版外殼為基礎改版（CC BY 4.0），作者已同意分享在這裡。謝謝 Luan！
+
+> [!NOTE]
+> **這是社群設計**：由作者自己列印並實測（作者回報裝得進去、8 路都讀得到）。**目前只提供尺寸圖 PDF，沒有 STL／STEP 檔**，要照圖自己建模。**MBC 尚未自行驗證**這兩個版本。
+
+| 版本 | 改了什麼 | 尺寸圖 |
+|---|---|---|
+| 上殼 Rev. A（`tof8_SPIKE_lid_v2`，2026-12-15） | 原版上殼的開窗加大，避開外圈 6 顆感測模組與焊腳；外形、軌道、十字孔不變。作者實裝回報「完全裝得進去」 | [PDF](/downloads/enclosure/tof8/community_luan/tof8_SPIKE_lid_v2_drawing.pdf) |
+| 封閉外罩 r3（`tof8_SPIKE_cover_r3`，2026-12-16） | 取代原版上殼的較高外罩，總高 23.8 mm（3 個樂高單位）；每路感應器有 Ø8 視線通道，加 Technic 銷孔與十字孔；下殼與軌道沿用原版。作者實測回報 8 路讀值正常 | [PDF](/downloads/enclosure/tof8/community_luan/tof8_SPIKE_cover_r3_drawing.pdf) |
+
+<img src="/downloads/enclosure/tof8/community_luan/tof8_SPIKE_lid_v2_photo.jpg" width="600" height="440" style="max-width:100%;height:auto" alt="社群設計：測距者 8 路 SPIKE 上殼 Rev. A 實際列印照片（作者 Luan Veras, Team AstroGenius）" loading="lazy" decoding="async">
+
+<img src="/downloads/enclosure/tof8/community_luan/tof8_SPIKE_cover_r3_photo.jpg" alt="社群設計：測距者 8 路 SPIKE 封閉外罩 r3 實際列印照片，頂面銷孔與側面視線通道（作者 Luan Veras, Team AstroGenius）" loading="lazy" decoding="async">
+
+照片：Luan Veras, Team AstroGenius（第一張：上殼 Rev. A；第二張：封閉外罩 r3 的頂面與側面）。
+
 ## ❓ 常見問題 FAQ
 
 - **❓ 讀到 120 cm（1200 mm）？** → 表示該方向在量測範圍內沒有物體，屬於正常現象（EV3 上會讀到 100）。
