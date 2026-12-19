@@ -231,6 +231,17 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use,
 - **❓ Red LED is staying on — what do I do?**
   → **🔴 Red LED steady-on** means communication with the hub has failed. Check the cable connection, try a different port, or swap the cable. If the red LED remains on after changing ports, cables, and hubs, please contact our technical support.
 
+- **❓ How do I tell new firmware from old firmware?**
+  → The date printed on the board does not tell you the firmware version. Plug the sensor into a SPIKE hub and read mode 8 once with [Pybricks](/en/sensors/line8/spike-pybricks.md) (the official app cannot read mode 8):
+  ```python
+  from pybricks.iodevices import PUPDevice
+  from pybricks.parameters import Port
+
+  print(PUPDevice(Port.A).read(8))   # sensor in port A
+  ```
+  - Starts with `2070, 258`: new firmware (flashed from 2026-10-30), supports Pybricks commands.
+  - Any other numbers: older firmware from before 2026-10-30. It has no version number and does not support commands, but calibration and readings work the same as the new firmware.
+
 ---
 
 ### 🌐 Dedicated Online Support

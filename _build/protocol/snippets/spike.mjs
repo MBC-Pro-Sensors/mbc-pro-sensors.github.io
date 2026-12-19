@@ -122,6 +122,10 @@ export function command(product, c, lang) {
 }
 
 export function status(product, lang) {
+  // 開了 SPIKE 命令通道的韌體（lego.spikeCmd，2026-12-19 只有循行者 8／16 路）：v1 = 協議版 2 | 0x100 = 258、v3 = 命令回覆字（共用核心 mbc_host_lump_enc.h mbcSpikeSendIdMode8）
+  if (product.lego && product.lego.spikeCmd) {
+    return { code: `${head(lang)}\n\nid_word, proto, fw, reply = dev.read(8)   # ${T(lang, '模式 8：[ID | hw0<<8, 協議版 258（0x0102）, 主版×100+次版, 命令回覆字]', 'mode 8: [ID | hw0<<8, protocol 258 (0x0102), major×100+minor, command reply]')}\naddr = id_word & 0xFF   # ${product.addr}\nhw0 = id_word >> 8      # ${product.hw0}\nver = proto & 0xFF      # ${T(lang, '2（協議版）；proto & 0x100 不是 0＝支援命令通道', '2 (protocol); proto & 0x100 set = command channel supported')}`, codeLang: PY, note: T(lang, 'SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到模式 8。', 'SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read mode 8.') };
+  }
   return { code: `${head(lang)}\n\nid_word, proto, fw, seq = dev.read(8)   # ${T(lang, '模式 8：[ID | hw0<<8, 協議版 2, 主版×100+次版, 更新序號]', 'mode 8: [ID | hw0<<8, protocol 2, major×100+minor, counter]')}\naddr = id_word & 0xFF   # ${product.addr}\nhw0 = id_word >> 8      # ${product.hw0}`, codeLang: PY, note: T(lang, 'SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到模式 8。', 'SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read mode 8.') };
 }
 

@@ -1453,9 +1453,10 @@ from pybricks.parameters import Port
 
 dev = PUPDevice(Port.A)   # 感應器插 A 孔
 
-id_word, proto, fw, seq = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 2, 主版×100+次版, 更新序號]
+id_word, proto, fw, reply = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 258（0x0102）, 主版×100+次版, 命令回覆字]
 addr = id_word & 0xFF   # 0x16
 hw0 = id_word >> 8      # 16
+ver = proto & 0xFF      # 2（協議版）；proto & 0x100 不是 0＝支援命令通道
 ```
 
 </details>

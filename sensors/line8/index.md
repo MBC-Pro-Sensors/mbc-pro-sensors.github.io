@@ -237,6 +237,17 @@ MBC 8 路循線感應器針對此痛點進行了專項優化，搭載高度抗�
 - **❓ 紅色 LED 燈長亮辦？**
   → **🔴 紅色指示燈長亮** 代表與主控板通訊失敗。請檢查連接線是否插緊、換埠測試、或更換另一條連接線。若換孔、換線及換主機測試後仍長亮紅燈，請聯繫我們的技術支援。
 
+- **❓ 怎麼判斷感應器是新韌體還是舊韌體？**
+  → 電路板上的日期分不出韌體新舊，要接上 SPIKE 主機、用 [Pybricks](/sensors/line8/spike-pybricks.md) 讀一次模式 8（官方 App 讀不到模式 8）：
+  ```python
+  from pybricks.iodevices import PUPDevice
+  from pybricks.parameters import Port
+
+  print(PUPDevice(Port.A).read(8))   # 感應器插 A 孔
+  ```
+  - 開頭兩個數字是 `2070, 258`：2026-10-30 起的新韌體，支援 Pybricks 下命令。
+  - 其他數字：2026-10-30 以前的舊韌體，沒有版本號、不支援下命令，但校正與讀值功能跟新韌體相同。
+
 ---
 
 ### 🌐 聯繫專屬線上支援

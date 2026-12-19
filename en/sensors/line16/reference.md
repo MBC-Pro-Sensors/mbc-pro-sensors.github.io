@@ -1453,9 +1453,10 @@ from pybricks.parameters import Port
 
 dev = PUPDevice(Port.A)   # sensor on port A
 
-id_word, proto, fw, seq = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 2, major×100+minor, counter]
+id_word, proto, fw, reply = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 258 (0x0102), major×100+minor, command reply]
 addr = id_word & 0xFF   # 0x16
 hw0 = id_word >> 8      # 16
+ver = proto & 0xFF      # 2 (protocol); proto & 0x100 set = command channel supported
 ```
 
 </details>
