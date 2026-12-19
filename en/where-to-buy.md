@@ -28,6 +28,17 @@ AXIONE is an authorized distributor with an English online store, checkout and w
 
 Prices are the manufacturer's suggested retail prices (MSRP) in US dollars, shipping not included. See the [price list in the FAQ](/en/faq.md), or [download the product catalog (PDF)](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf).
 
+## Warranty and Replacements
+
+- **Warranty:** 6 months for end customers (products bought directly from us).
+- **Replacement:** if we confirm a hardware fault within the warranty period, we replace the unit with a new one. Please send the faulty unit back to us first; we ship the replacement after we receive it.
+- **Fault within 30 days of delivery:** we pay the shipping both ways (returning the faulty unit and sending the replacement).
+- **After 30 days, within the warranty:** the customer pays the shipping to return the faulty unit; we pay the shipping of the replacement.
+- **Bought from a distributor or reseller:** contact them first; we will coordinate with them.
+
+> [!NOTE]
+> Before sending anything back, contact us (email [contactmbcrobot@gmail.com](mailto:contactmbcrobot@gmail.com) or the [support form](/en/support.md)) with a description, photos or a video, so we can check whether it is a hardware fault.
+
 ## Schools, Clubs and Bulk Orders
 
 Ordering for a school team, a robotics club or a whole class? Email us with your quantities and we will prepare a quote. If your country has a distributor, we will connect you with them.

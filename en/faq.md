@@ -94,3 +94,7 @@ Controller 2.4G (PS2) is sold in Taiwan only.
 ### How do I order, and do you work with distributors?
 
 Email [contactmbcrobot@gmail.com](mailto:contactmbcrobot@gmail.com) or message us on [LINE](https://line.me/R/ti/p/@692vcvuk) with your controller, the products you need and your country. We reply within 3 business days. School orders and distributor enquiries are welcome.
+
+### What is the warranty? What if my sensor is faulty?
+
+Products bought directly from us have a 6-month warranty. If we confirm a hardware fault within the warranty, we replace the unit with a new one after you send the faulty unit back. Contact us first with a description, photos or a video. Who pays shipping depends on whether the fault appears within 30 days of delivery; see [Warranty and Replacements](/en/where-to-buy.md#warranty-and-replacements). If you bought from a distributor or reseller, contact them first.
