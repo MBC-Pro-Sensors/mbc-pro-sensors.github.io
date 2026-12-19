@@ -2,7 +2,7 @@
 <!-- toc: h4 -->
 # 🧩 Pybricks Blocks Extension (MBC Sensor blocks)
 
-A Chrome extension that adds the MBC EXP6 and MBC Sensor categories to block mode in Pybricks Code (code.pybricks.com), so you can drag blocks for the Line Follower, Laser distance sensors, Gamepad receivers, cameras and the EXP6 6-Motor Expander just like the built-in LEGO sensors, and sort your file list into folders.
+A Chrome extension that adds the MBC Expander and MBC Sensor categories to block mode in Pybricks Code (code.pybricks.com, versions 3.1 and 3.2), so you can drag blocks for the Line Follower, Laser distance sensors, Gamepad receivers, cameras, the EXP6 6-Motor Expander and the EXP3 3-Port Expander just like the built-in LEGO sensors, and sort your file list into folders.
 
 <style>#notice + blockquote p:not(.callout-title) { font-weight: 400; }</style>
 <div id="notice"></div>
@@ -27,9 +27,9 @@ A Chrome extension that adds the MBC EXP6 and MBC Sensor categories to block mod
 > 2. LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site or this extension. Pybricks and these names are referenced only to describe compatibility.
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.2</b> (2026-12-02): Google Chrome on Windows, macOS or Linux. No account and no other software needed.</p>
-<a href="/downloads/MBC_Pybricks_Blocks_v0.11.2.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.11.2.zip (305 KB)</a>
-<p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>002a425619bc7224d150b21f2369c500</code></p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.12.1</b> (2026-12-19): Google Chrome on Windows, macOS or Linux, for Pybricks Code 3.1 and 3.2. No account and no other software needed.</p>
+<a href="/downloads/MBC_Pybricks_Blocks_v0.12.1.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.12.1.zip (327 KB)</a>
+<p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>c70d6607af8895f3ffa51f5fa8b8a326</code></p>
 </div>
 
 Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks Code, so you can send a problem with the extension straight to MBC Robot (a screenshot is attached only if you click **Capture screen**; see [Report a problem to MBC](#report)).
@@ -38,11 +38,11 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
 
 ## What you need
 - **Google Chrome** on Windows, macOS or Linux.
-- Pybricks Code in block mode (a "Code with blocks" file).
+- Pybricks Code in block mode (a "Code with blocks" file). Works with **Pybricks Code 3.1 and 3.2** (both at code.pybricks.com; Pybricks switches to the new version automatically).
 - No account and no other software.
 
 ## Install (about 3 minutes, once per computer)
-1. **Download** `MBC_Pybricks_Blocks_v0.11.2.zip` with the button above.
+1. **Download** `MBC_Pybricks_Blocks_v0.12.1.zip` with the button above.
 2. **Unzip it.** On Windows, right-click the zip → *Extract All*. On macOS, double-click the zip.
    Keep the unzipped folder somewhere permanent, such as *Documents/MBC_Pybricks_Blocks*. If the folder is deleted or moved, the extension stops working.
 
@@ -54,15 +54,15 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
 5. **Load the extension**: click **Load unpacked** at the top left and choose the folder from step 2. Choose the folder that **contains manifest.json**.
 
    ![Click Load unpacked and choose the unzipped folder](/images/pybricks-blocks/install3-load-en.webp)
-6. "MBC Sensor blocks for Pybricks Code 0.11.2" now appears in the list.
+6. "MBC Sensor blocks for Pybricks Code 0.12.1" now appears in the list.
 
    ![The MBC Sensor blocks for Pybricks Code card in the extensions list](/images/pybricks-blocks/install4-card-en.webp)
 7. **Open Pybricks Code**: go to <https://code.pybricks.com> (reload the tab if it is already open) and create a "Code with blocks" file.
-   Two new categories with the MBC ROBOT logo appear below Setup / Output / Input:
-   - **MBC EXP6**: the same blue as Output.
+   Two new categories with the MBC ROBOT logo appear below Setup / Output / Input (in Pybricks 3.2 the built-in category names follow the interface language):
+   - **MBC Expander**: the same blue as Output; both the EXP6 and the EXP3 are here.
    - **MBC Sensor**: the same light blue as Input.
 
-   ![The MBC EXP6 and MBC Sensor categories in Pybricks Code block mode](/images/pybricks-blocks/categories.webp)
+   ![The MBC Expander and MBC Sensor categories in Pybricks Code block mode (Pybricks 3.2, Chinese UI, MBC Expander selected)](/images/pybricks-blocks/categories.webp)
 8. **Back up first.** The first time you open Pybricks Code after installing or updating the extension, a box asks you to back up your Pybricks programs.
    - **Back up now**: all your files are saved as `pybricks-backup-<date>_<time>.zip` in Chrome's Downloads folder. When it says "Backup saved", click **Done**.
    - **Later**: nothing is changed, but the MBC library is not added either. You will be asked again next time.
@@ -87,25 +87,29 @@ For a picture of every block, what it does, what it returns and the Python it ge
 | Camera HUE12 (WRO edition) | SPIKE Prime, 51515, EV3 |
 | Common: send command, wait until done | SPIKE Prime, 51515 |
 
-### MBC EXP6 category (SPIKE Prime, 51515)
-1. **The EXP6 itself.** The set up block picks the hub port the EXP6 is plugged into (A–F). Then come connection status, battery voltage and motor readings, plus motor power, run, run for degrees, run to angle, stop and two-motor drive.
-2. **MBC sensors on EXP6 ports.** Example: "line8 = exp6 port 1, Line Follower 8". This section only has set up blocks. **To read values, use the same blocks in the MBC Sensor category** and pick the variable name created here.
-3. **LEGO sensors on EXP6 ports.** Color Sensor (color code, reflection, red / green / blue, hue, saturation, value), Distance Sensor (distance in mm) and Force Sensor (0–100). Just plug them in and read; no setup is needed.
+### MBC Expander category (SPIKE Prime, 51515)
+1. **The expander itself.** There are two set up blocks; each picks the hub port the expander is plugged into (A–F):
+   - **EXP6 6-Motor Expander**: expander ports 1–6.
+   - **EXP3 3-Port Expander**: expander ports 1–3; motor power comes from that hub port. When the variable is an EXP3, the port dropdown only lists 1–3.
+
+   All other blocks are shared by the EXP6 and the EXP3 (pick the variable name you created): connection status, battery voltage, motor readings, **protection status** (protections currently active, such as current limiting or overcurrent on a port; `[]` = OK), plus motor power, run, run for degrees, run to angle, stop and two-motor drive.
+2. **MBC sensors on expander ports.** Example: "line8 = exp6 port 1, Line Follower 8". This section only has set up blocks. **To read values, use the same blocks in the MBC Sensor category** and pick the variable name created here.
+3. **LEGO sensors on expander ports.** Color Sensor (color code, reflection, red / green / blue, hue, saturation, value), Distance Sensor (distance in mm) and Force Sensor (0–100). Just plug them in and read; no setup is needed.
 
 > [!WARNING]
-> **In a program without tasks, wait with "keep alive".** The EXP6 stops its motors if it receives no data for about 0.5 seconds. If your program has only one program block, use the MBC EXP6 block "wait … ms (keep alive)" instead of the normal wait. With Tasks (multitasking), the library keeps the link alive in the background, so either wait block works.
+> **In a program without tasks, keep the link alive.** The EXP6 / EXP3 stops its motors if it receives no data for about 0.5 seconds. If your program has only one program block, use the MBC Expander block "wait … ms (keep alive)". From v0.12.0, when the workspace has an expander set up block, the built-in "wait" block also becomes a keep-alive wait automatically. With Tasks (multitasking), the library keeps the link alive in the background, so either wait block works.
 
 <h2 id="block-reference">Block reference</h2>
 
-Every block picture below was exported straight from Pybricks Code (extension v0.11.1), so it looks exactly like the block in the drawer. The block text is always Chinese + English, so the Chinese and English pages show the same blocks. For each product, start with the full example; open "All blocks" to look up a single block.
+Every block picture below was exported straight from Pybricks Code (extension v0.11.1; blocks added or reworded in v0.12, such as the EXP3 set up and protection status, were exported with v0.12.1), so it looks exactly like the block in the drawer. The block text is always Chinese + English, so the Chinese and English pages show the same blocks. For each product, start with the full example; open "All blocks" to look up a single block.
 
 <h3 id="ref-drawers">Find the categories</h3>
 
-In the category list on the left, below Input, the red boxes mark **MBC Sensor** (line, laser, gamepad and camera sensors) and **MBC EXP6** (6-motor expander). Click one to open its drawer of blocks.
+In the category list on the left, below Input, the red boxes mark **MBC Sensor** (line, laser, gamepad and camera sensors) and **MBC Expander** (EXP6 6-motor and EXP3 3-port expanders). Click one to open its drawer of blocks.
 
 <div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-sensor.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-sensor.webp" width="1153" height="574" alt="MBC Sensor (red box) in the Pybricks Code category list, with its drawer open on the right" loading="lazy" decoding="async" style="--w:1153px"></a></div>
 
-<div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-exp6.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-exp6.webp" width="1153" height="574" alt="MBC EXP6 (red box) in the Pybricks Code category list, with its drawer open on the right" loading="lazy" decoding="async" style="--w:1153px"></a></div>
+<div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-exp6.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-exp6.webp" width="1153" height="709" alt="MBC Expander (red box) in the Pybricks Code category list, with its drawer open on the right" loading="lazy" decoding="async" style="--w:1153px"></a></div>
 
 - "Hubs" column: SPIKE Prime and 51515 (Robot Inventor) use the same blocks. In an EV3 project the MBC Sensor drawer only has the line, laser, gamepad and HUE12 blocks, and the ports change to S1–S4:
 
@@ -116,7 +120,7 @@ In the category list on the left, below Input, the red boxes mark **MBC Sensor**
 
 <nav class="mbc-jump" aria-label="Block reference: jump to a product">
 <p class="mbc-jump-g"><span>MBC Sensor</span><a href="#ref-line8">Line Follower 8</a><a href="#ref-line16">Line Follower 16</a><a href="#ref-laser2">Laser 2</a><a href="#ref-laser8">Laser 8</a><a href="#ref-gamepad">Gamepad PS2/PS4</a><a href="#ref-unicam">SharpShot UniCam</a><a href="#ref-hue12">SharpShot HUE12 (WRO)</a><a href="#ref-common">Common: cmd and wait_done</a></p>
-<p class="mbc-jump-g"><span>MBC EXP6</span><a href="#ref-exp6">The EXP6 itself</a><a href="#ref-exp6-mbc">MBC sensors on EXP6 ports</a><a href="#ref-exp6-lego">LEGO sensors on EXP6 ports</a></p>
+<p class="mbc-jump-g"><span>MBC Expander</span><a href="#ref-exp6">The expander itself (EXP6 / EXP3)</a><a href="#ref-exp6-mbc">MBC sensors on EXP6 ports</a><a href="#ref-exp6-lego">LEGO sensors on EXP6 ports</a></p>
 </nav>
 
 <h3 id="ref-sensor">MBC Sensor blocks</h3>
@@ -600,9 +604,9 @@ print(line8.cmd_state())
 
 </details>
 
-<h3 id="ref-exp6-cat">MBC EXP6 blocks</h3>
+<h3 id="ref-exp6-cat">MBC Expander blocks</h3>
 
-<h4 id="ref-exp6">The EXP6 itself</h4>
+<h4 id="ref-exp6">The expander itself (EXP6 / EXP3)</h4>
 
 Full example (Setup + reading or command blocks in program) and the Python that Pybricks generates:
 
@@ -622,18 +626,22 @@ exp6.motor_stop(1, 2)
 print(exp6.get_motor_angle(1))
 ```
 
-<details class="mbc-all"><summary>All blocks (15)</summary>
+<details class="mbc-all"><summary>All blocks (17)</summary>
 
 <p class="mbc-tblnote">One entry per block: the block picture on top (click to enlarge), then what it does, its dropdowns and the Python it generates, with the return value and supported hubs beside it.</p>
 <table class="mbc-blockref">
 <thead><tr><th scope="col">Block and what it does</th><th scope="col">Returns / range</th><th scope="col">Hubs</th></tr></thead>
 <tbody class="blk" id="mbc_exp6_setup">
-<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" width="557" height="63" alt="Block: exp6 = MBC EXP6 六路馬達擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:557px"></a></div></td></tr>
-<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Creates the EXP6: pick the hub port it is plugged into (A–F). <code>MBC_exp6_obj_Lib.py</code> must be in the project; EXP6 firmware 2026-11-03 or later. Sync or multitask is chosen automatically (in multitask programs it keeps the link alive in the background and stops the motors when the program ends).</p><p class="blk-dd">Dropdown: A, B, C, D, E, F</p><p class="blk-py"><span>Python</span><code translate="no">exp6 = MBC_EXP6(1, False)</code></p></td><td data-label="Returns / range">None</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" width="559" height="64" alt="Block: exp6 = MBC EXP6 六路馬達擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:559px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Creates the EXP6: pick the hub port it is plugged into (A–F). <code>MBC_exp6_obj_Lib.py</code> must be in the project; EXP6 firmware 2026-11-03 or later. For the EXP3, use the next block, the EXP3 set up block. Sync or multitask is chosen automatically (in multitask programs it keeps the link alive in the background and stops the motors when the program ends).</p><p class="blk-dd">Dropdown: A, B, C, D, E, F</p><p class="blk-py"><span>Python</span><code translate="no">exp6 = MBC_EXP6(1, False)</code></p></td><td data-label="Returns / range">None</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_exp3_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_exp3_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_exp3_setup.svg" width="527" height="64" alt="Block: exp3 = MBC EXP3 三孔擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:527px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Creates the EXP3: pick the hub port it is plugged into (A–F). <code>MBC_exp6_obj_Lib.py</code> must be in the project; works with any EXP3 firmware. The EXP3 only has expander ports 1–3 and shares all the blocks below with the EXP6 (pick this variable name; the port dropdown only lists 1–3). Motor power comes from that hub port: the first time you run it, the Pybricks output window asks about "Custom electronics…" — press Y to agree. Sync or multitask is chosen automatically.</p><p class="blk-dd">Dropdown: A, B, C, D, E, F</p><p class="blk-py"><span>Python</span><code translate="no">exp3 = MBC_EXP3(1, False)</code></p></td><td data-label="Returns / range">None</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
 </tbody>
 <tbody class="blk" id="mbc_exp6_ok">
-<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" width="370" height="52" alt="Block: exp6 EXP6 連線正常 connected" loading="lazy" decoding="async" style="--w:370px"></a></div></td></tr>
-<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Whether the EXP6 board is detected.</p><p class="blk-py"><span>Python</span><code translate="no">exp6.connected</code></p></td><td data-label="Returns / range">True/False</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" width="376" height="52" alt="Block: exp6 擴充器連線正常 connected" loading="lazy" decoding="async" style="--w:376px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Whether the expander board (EXP6 / EXP3) is detected.</p><p class="blk-py"><span>Python</span><code translate="no">exp6.connected</code></p></td><td data-label="Returns / range">True/False</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
 </tbody>
 <tbody class="blk" id="mbc_exp6_value">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" width="448" height="53" alt="Block: exp6 …" loading="lazy" decoding="async" style="--w:448px"></a></div></td></tr>
@@ -642,6 +650,10 @@ print(exp6.get_motor_angle(1))
 <tbody class="blk" id="mbc_exp6_read">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" width="577" height="53" alt="Block: exp6 擴充孔 … 的 …" loading="lazy" decoding="async" style="--w:577px"></a></div></td></tr>
 <tr class="blk-info"><td data-label="What it does"><p class="blk-do">LEGO motor value on expander port 1–6, or what is plugged into it.</p><p class="blk-dd">Dropdown: 1–6; 馬達角度 get_motor_angle (度), 馬達速度 get_motor_speed, 馬達絕對角度 get_motor_abs_angle (0~359), 裝置代碼 get_device_id (0 無 1 力 3 顏色 4 超音波 5 馬達 6 MBC)</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_motor_angle(1)</code></p></td><td data-label="Returns / range"><code>get_motor_angle</code>: degrees<br><code>get_motor_speed</code>: current speed (the library gives no unit)<br><code>get_motor_abs_angle</code>: 0–359<br><code>get_device_id</code>: 0 none, 1 force, 3 colour, 4 ultrasonic, 5 motor, 6 MBC</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_status">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_status.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_status.svg" width="578" height="54" alt="Block: exp6 保護狀態 …" loading="lazy" decoding="async" style="--w:578px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Protection status of the expander (sent by EXP3 firmware and newer EXP6 firmware). <code>MBC_sensors.py</code> v1.2.1 or later must also be in the project (the extension lists it in the library prompt). "Faults": <code>[]</code> = OK, e.g. <code>[&#39;limiting&#39;, &#39;port_oc_2&#39;]</code> (current limiting, overcurrent on port 2); <code>None</code> = no status received yet, or old firmware. "OK": True only when a status has been received and no protection is active. "All status": a dict (voltage vm_mV, current i_mA, per-port overcurrent port_oc…), None if nothing received yet.</p><p class="blk-dd">Dropdown: 正在發生的保護 exp_faults（[] = 正常）, 一切正常 OK (True/False), 全部狀態 exp_status (dict)</p><p class="blk-py"><span>Python</span><code translate="no">exp_faults(exp6)</code></p></td><td data-label="Returns / range">list / True, False / dict (None if nothing received yet)</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
 </tbody>
 <tbody class="blk" id="mbc_exp6_power">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" width="505" height="63" alt="Block: exp6 擴充孔 … 馬達功率 … motor_power" loading="lazy" decoding="async" style="--w:505px"></a></div></td></tr>
@@ -685,7 +697,7 @@ print(exp6.get_motor_angle(1))
 </tbody>
 <tbody class="blk" id="mbc_exp6_wait">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" width="526" height="62" alt="Block: exp6 等待 … 毫秒（保持連線）keep_alive_wait" loading="lazy" decoding="async" style="--w:526px"></a></div></td></tr>
-<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Waits while keeping the EXP6 link alive. EXP6 stops the motors after about 0.5 s without data, so in a single-program script use this instead of the normal wait.</p><p class="blk-py"><span>Python</span><code translate="no">exp6.keep_alive_wait(1000)</code></p></td><td data-label="Returns / range">ms</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
+<tr class="blk-info"><td data-label="What it does"><p class="blk-do">Waits while keeping the expander link alive. The EXP6 / EXP3 stops the motors after about 0.5 s without data, so use this in a single-program script. From v0.12.0, when the workspace has an expander set up block, the built-in "wait" block generates this keep-alive wait automatically.</p><p class="blk-py"><span>Python</span><code translate="no">exp6.keep_alive_wait(1000)</code></p></td><td data-label="Returns / range">ms</td><td data-label="Hubs">SPIKE Prime, 51515</td></tr>
 </tbody>
 </table>
 
@@ -797,7 +809,7 @@ while True:
 Your hub needs the MBC library files to run the program. The extension checks which blocks you used and lists only the files you need, for example:
 - Line Follower, Laser, Gamepad, HUE12 → `MBC_sensors.py`
 - UniCam → `MBC_UniCam.py`
-- EXP6 → `MBC_exp6_obj_Lib.py`, plus `MBC_exp6_mbc_common.py` and a product file (such as `MBC_exp6_line.py`) when an MBC sensor is plugged into the EXP6
+- EXP6 and EXP3 → `MBC_exp6_obj_Lib.py` (the EXP3 uses the same file), plus `MBC_exp6_mbc_common.py` and a product file (such as `MBC_exp6_line.py`) when an MBC sensor is plugged into the expander, and `MBC_sensors.py` when you use "protection status"
 
 A box appears at the bottom right:
 - **File missing**: click **Add MBC library**. The files are added to your Pybricks file list.
@@ -879,6 +891,17 @@ If you are offline or the MBC server cannot be reached, the form shows a red mes
 4. The backup box appears again (it does after every update). Follow step 8 above.
 5. If a library file has a newer version, the box at the bottom right offers to **Update** it.
 
+What changed in v0.12.1 (since v0.12.0):
+- Supports **Pybricks Code 3.2** (the new version released in 2026-12, now built on Blockly 13). v0.12.0 pauses itself on 3.2, so please update to v0.12.1; 3.1 still works.
+- Fixed: with the 3.2 Chinese interface the extension could not find the "Input" category and paused; the MBC category icon now shows the white logo when selected.
+- Blocks, dropdowns and generated code are exactly the same as v0.12.0, so old files open as before.
+
+What changed in v0.12.0 (since v0.11.2):
+- Supports the **EXP3 3-Port Expander**: a new "EXP3" set up block; the category is renamed from "MBC EXP6" to "**MBC Expander**" (category names are not saved in files, so old files are not affected).
+- New "protection status" reporter block (sent by EXP3 firmware and newer EXP6 firmware).
+- When the workspace has an expander set up block, the built-in "wait" block generates a keep-alive wait (`keep_alive_wait`).
+- The bundled EXP6 / EXP3 library `MBC_exp6_obj_Lib.py` is updated; the bottom-right prompt offers "Update".
+
 What changed in v0.11.2 (since v0.11.1):
 - The report form **no longer attaches a screenshot by default**: it opens with no image, and a screenshot is taken only when you click **Capture screen**. The MBC toolbar icon and Alt+Shift+R also just open the form. The form now says "Nothing is sent until you press Send; your program and screenshots are attached only if you add them." **Attach my current program** is still unticked by default. Blocks, dropdown options and the saved file format are unchanged.
 
@@ -908,21 +931,21 @@ What changed in v0.8.0:
 **Q1. My block file will not open on another computer.**
 Files that use MBC blocks cannot be loaded in block mode on a computer **without this extension**, because Pybricks does not know the MBC blocks. Install the extension on that computer too, then open the file again. The file itself is not damaged. Install it on every student computer before class.
 
-**Q2. I cannot see the MBC EXP6 or MBC Sensor category.**
+**Q2. I cannot see the MBC Expander or MBC Sensor category.**
 - Make sure you opened a "Code with blocks" file, not a Python file.
 - Check that the extension is turned on in `chrome://extensions`.
 - Reload the Pybricks Code tab (F5).
 - Check that the unzipped folder still exists in the same place.
-- **Only MBC EXP6 is missing**: check whether the hub selected in Pybricks is EV3. EV3 does not support the EXP6, so EV3 projects show only MBC Sensor.
+- **Only MBC Expander is missing**: check whether the hub selected in Pybricks is EV3. EV3 does not support the EXP6 / EXP3, so EV3 projects show only MBC Sensor.
 
 **Q3. Some blocks are missing in EV3 projects.**
-That is expected. EV3 projects do not show the MBC EXP6 category, the UniCam camera, or the "Common: send command" section (EV3 does not support sensor commands). Ports switch to S1–S4 automatically.
+That is expected. EV3 projects do not show the MBC Expander category, the UniCam camera, or the "Common: send command" section (EV3 does not support sensor commands). Ports switch to S1–S4 automatically.
 
 **Q4. Why are the ports A–F or S1–S4?**
 It follows the project's hub. With an EV3 hub block in Setup, or an EV3 connected, ports are S1–S4; otherwise they are A–F. Blocks already placed keep their ports.
 
 **Q5. It stopped working after Pybricks Code was updated.**
-This extension is **unofficial**, so a Pybricks update can break it for a while (categories missing, block errors). A message then appears at the bottom right. Download the latest version from this page, or click **Report to MBC** at the top right to tell us. Until a new version is out, you can write Python instead (`from MBC_sensors import ...`, `from MBC_exp6_obj_Lib import MBC_EXP6`); the [interactive tutorials](/en/learn/index.md) have full examples.
+This extension is **unofficial**, so a Pybricks update can break it for a while (categories missing, block errors). A message then appears at the bottom right. Download the latest version from this page, or click **Report to MBC** at the top right to tell us. Until a new version is out, you can write Python instead (`from MBC_sensors import ...`, `from MBC_exp6_obj_Lib import MBC_EXP6` / `MBC_EXP3`); the [interactive tutorials](/en/learn/index.md) have full examples.
 
 **Q6. Chrome warns "Disable developer mode extensions" at startup.**
 This is Chrome's normal warning for unpacked extensions. Close it with "X". Do not click "Disable".

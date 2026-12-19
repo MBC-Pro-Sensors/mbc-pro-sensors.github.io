@@ -2,16 +2,16 @@
   "generatedBy": "_build/pack-downloads.mjs",
   "items": [
     {
-      "out": "/downloads/MBC_Pybricks_Blocks_v0.11.2.zip",
+      "out": "/downloads/MBC_Pybricks_Blocks_v0.12.1.zip",
       "label": {
-        "zh": "Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md)",
-        "en": "Pybricks blocks extension (Chrome extension, unofficial): adds MBC EXP6 and MBC Sensor categories to Pybricks Code block mode, [install guide](/en/pybricks-blocks.md)"
+        "zh": "Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 3.1／3.2 積木模式多出 MBC Expander、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md)",
+        "en": "Pybricks blocks extension (Chrome extension, unofficial): adds MBC Expander and MBC Sensor categories to Pybricks Code 3.1 / 3.2 block mode, [install guide](/en/pybricks-blocks.md)"
       },
-      "version": "0.11.2",
+      "version": "0.12.1",
       "firmware": "Pybricks Code（Chrome）",
       "legacy": false,
       "files": null,
-      "size": 312480
+      "size": 334837
     },
     {
       "out": "/downloads/MBC_EXP6_Pybricks_Lib.zip",
@@ -19,7 +19,7 @@
         "zh": "MBC EXP6 六路馬達擴充器（適用 SPIKE™）：Pybricks 函式庫＋範例（含積木範例）",
         "en": "MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™): Pybricks library + examples (incl. block examples)"
       },
-      "version": "2026-11-04",
+      "version": "2026-12-19",
       "firmware": "EXP6 2026-11-03+",
       "legacy": false,
       "files": [
@@ -55,7 +55,7 @@
         "examples/10_Multitask_KeepAlive.py",
         "examples/11_MBC_Sensors.py"
       ],
-      "size": 2257682
+      "size": 2262583
     },
     {
       "out": "/downloads/MBC_EXP6_Official_App_Lib.zip",

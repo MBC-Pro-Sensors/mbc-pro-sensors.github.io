@@ -2,7 +2,7 @@
 <!-- toc: h4 -->
 # 🧩 Pybricks 積木擴充（MBC Sensor blocks）
 
-Chrome 擴充：讓 Pybricks Code（code.pybricks.com）的積木模式多出 MBC EXP6 與 MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手和 EXP6 六路馬達擴充器都能像原廠感應器一樣拖積木寫程式，左邊的檔案清單還能分資料夾收納。
+Chrome 擴充：讓 Pybricks Code（code.pybricks.com，支援 3.1 和 3.2）的積木模式多出 MBC Expander 與 MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手和 EXP6 六路馬達擴充器、EXP3 三孔擴充器都能像原廠感應器一樣拖積木寫程式，左邊的檔案清單還能分資料夾收納。
 
 <style>#notice + blockquote p:not(.callout-title) { font-weight: 400; }</style>
 <div id="notice"></div>
@@ -27,9 +27,9 @@ Chrome 擴充：讓 Pybricks Code（code.pybricks.com）的積木模式多出 MB
 > 2. LEGO®、SPIKE™ 及 MINDSTORMS® 為樂高集團之商標，樂高集團並未贊助、授權或背書本網站或本擴充功能。本頁提及 Pybricks 及上述名稱，僅為說明相容性。
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.11.2</b>（2026-12-02）：Google Chrome（Windows、macOS、Linux），不需要帳號，不需要安裝其他軟體。</p>
-<a href="/downloads/MBC_Pybricks_Blocks_v0.11.2.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.11.2.zip（305 KB）</a>
-<p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>002a425619bc7224d150b21f2369c500</code></p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.12.1</b>（2026-12-19）：Google Chrome（Windows、macOS、Linux），支援 Pybricks Code 3.1 和 3.2，不需要帳號，不需要安裝其他軟體。</p>
+<a href="/downloads/MBC_Pybricks_Blocks_v0.12.1.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.12.1.zip（327 KB）</a>
+<p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>c70d6607af8895f3ffa51f5fa8b8a326</code></p>
 </div>
 
 v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到擴充的問題可以直接回報給 MBC Robot（截圖要你自己按「拍目前畫面」才會附；見[回報問題給 MBC](#report)）。
@@ -38,11 +38,11 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 
 ## 你需要
 - 電腦裝 **Google Chrome**（Windows、macOS、Linux 都可以）。
-- 會用 Pybricks Code 的積木模式（「Code with blocks」檔）。
+- 會用 Pybricks Code 的積木模式（「Code with blocks」檔）。支援 **Pybricks Code 3.1 和 3.2**（網址都是 code.pybricks.com，Pybricks 更新時會自動換新版）。
 - 不需要帳號，不需要安裝其他軟體。
 
 ## 安裝（約 3 分鐘，每台電腦做一次）
-1. **下載**：按上面的按鈕下載 `MBC_Pybricks_Blocks_v0.11.2.zip`。
+1. **下載**：按上面的按鈕下載 `MBC_Pybricks_Blocks_v0.12.1.zip`。
 2. **解壓縮**：Windows 在 zip 上按右鍵 →「解壓縮全部」；macOS 直接點兩下 zip。
    把解壓出來的資料夾放在**不會刪掉的地方**（例如「文件\MBC_Pybricks_Blocks」）。資料夾刪掉或搬走，擴充就會失效。
 
@@ -54,15 +54,15 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 5. **載入**：按左上角「載入未封裝項目」，選第 2 步的資料夾（要選到**裡面有 manifest.json 的那一層**），按「選取資料夾」。
 
    ![按「載入未封裝項目」選擇解壓的資料夾](/images/pybricks-blocks/install3-load-zh.webp)
-6. 清單裡出現「MBC Sensor blocks for Pybricks Code　0.11.2」就裝好了。
+6. 清單裡出現「MBC Sensor blocks for Pybricks Code　0.12.1」就裝好了。
 
    ![擴充清單出現 MBC Sensor blocks for Pybricks Code 卡片](/images/pybricks-blocks/install4-card-zh.webp)
 7. **打開 Pybricks Code**：到 <https://code.pybricks.com>（已經開著的分頁要重新整理），新增一個「Code with blocks」積木檔。
-   左邊分類 Setup／Output／Input 下面會多出兩個有 MBC ROBOT 標誌的分類：
-   - **MBC EXP6**：跟 Output 同色（藍色）。
+   左邊分類 Setup／Output／Input 下面會多出兩個有 MBC ROBOT 標誌的分類（Pybricks 3.2 的分類名稱會跟著介面語言顯示，例如中文介面是「搭建／输出／输入」）：
+   - **MBC Expander**：跟 Output 同色（藍色），EXP6 和 EXP3 都在這裡。
    - **MBC Sensor**：跟 Input 同色（淺藍色）。
 
-   ![Pybricks Code 積木模式多出 MBC EXP6 與 MBC Sensor 分類](/images/pybricks-blocks/categories.webp)
+   ![Pybricks Code 積木模式多出 MBC Expander 與 MBC Sensor 分類（圖為 3.2 中文介面，MBC Expander 選取中）](/images/pybricks-blocks/categories.webp)
 8. **先備份**：裝好或更新版本後，第一次打開 Pybricks Code，右下角會跳「先備份你的 Pybricks 程式」。
    - 按「**立刻備份**」：你全部的程式會存成 `pybricks-backup-日期_時間.zip`，放在 Chrome 的「下載」資料夾。看到「備份好了」再按「**已備份，繼續**」。
    - 按「**稍後**」：不會動任何檔案，但 MBC 函式庫也不會自動加入，下次開頁面會再問。
@@ -87,25 +87,29 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 | 神攝手 WRO 版 HUE12 | SPIKE Prime、51515、EV3 |
 | 共用：下命令、等到完成 | SPIKE Prime、51515 |
 
-### MBC EXP6 分類（SPIKE Prime、51515）
-1. **EXP6 本身**：設定積木選 EXP6 插在主機哪一孔（A～F），接著是連線、電池電壓、馬達讀值，以及馬達功率、持續轉、轉幾度、轉到角度、停止、雙馬達驅動等。
-2. **MBC 感應器插在 EXP6 擴充孔**：例如「line8 = exp6 擴充孔 1 接循行者 8 路」。這裡只有設定積木；**讀值請用 MBC Sensor 分類裡同一種積木**，變數選這裡建立的名字就好。
-3. **原廠感應器插在 EXP6 擴充孔**：顏色感應器（色碼、反射光、紅綠藍、色相、飽和度、明度）、超音波感應器（距離 mm）、力量感應器（0～100）。插上就能讀，不用設定。
+### MBC Expander 分類（SPIKE Prime、51515）
+1. **擴充器本身**：設定積木有兩顆，選擴充器插在主機哪一孔（A～F）：
+   - **EXP6 六路馬達擴充器**：擴充孔 1～6。
+   - **EXP3 三孔擴充器**：擴充孔 1～3，馬達電源由主機那一孔供應。變數是 EXP3 時，孔號下拉只列 1～3。
+
+   其他積木 EXP6、EXP3 共用（變數選你建立的名字）：連線、電池電壓、馬達讀值、**保護狀態**（正在發生的保護，例如限流、某一孔過流；`[]`＝正常），以及馬達功率、持續轉、轉幾度、轉到角度、停止、雙馬達驅動等。
+2. **MBC 感應器插在擴充孔**：例如「line8 = exp6 擴充孔 1 接循行者 8 路」。這裡只有設定積木；**讀值請用 MBC Sensor 分類裡同一種積木**，變數選這裡建立的名字就好。
+3. **原廠感應器插在擴充孔**：顏色感應器（色碼、反射光、紅綠藍、色相、飽和度、明度）、超音波感應器（距離 mm）、力量感應器（0～100）。插上就能讀，不用設定。
 
 > [!WARNING]
-> **同步程式要用「等待（保持連線）」**：EXP6 大約 0.5 秒沒收到資料會自動停馬達。程式只有一個 program 時，要等待請用 MBC EXP6 分類裡的「等待 … 毫秒（保持連線）」，不要用一般的 wait。用了 Tasks（多工）時，函式庫會在背景自動保持連線，用哪個等待都可以。
+> **同步程式要保持連線**：EXP6／EXP3 大約 0.5 秒沒收到資料會自動停馬達。程式只有一個 program 時，要等待請用 MBC Expander 分類裡的「等待 … 毫秒（保持連線）」；v0.12.0 起，工作區有擴充器設定積木時，原廠的「wait」積木也會自動變成保持連線的等待。用了 Tasks（多工）時，函式庫會在背景自動保持連線，用哪個等待都可以。
 
 <h2 id="block-reference">積木指令說明</h2>
 
-下面每一塊積木的圖都是從 Pybricks Code 直接匯出的（擴充 v0.11.1），跟你在抽屜裡看到的一樣。積木上的文字是中英並列，中文頁和英文頁看到的積木相同。每個產品先看「完整範例」，要查某一塊再展開「全部積木」。
+下面每一塊積木的圖都是從 Pybricks Code 直接匯出的（擴充 v0.11.1；EXP3 設定、保護狀態等 v0.12 新增或改字的積木是 v0.12.1 匯出），跟你在抽屜裡看到的一樣。積木上的文字是中英並列，中文頁和英文頁看到的積木相同。每個產品先看「完整範例」，要查某一塊再展開「全部積木」。
 
 <h3 id="ref-drawers">先找到分類</h3>
 
-左邊分類列 Input 下面，紅框就是 **MBC Sensor**（循行者、測距者、掌控者、神攝手）和 **MBC EXP6**（六路馬達擴充器）。點一下，右邊會打開那一類的積木抽屜。
+左邊分類列 Input 下面，紅框就是 **MBC Sensor**（循行者、測距者、掌控者、神攝手）和 **MBC Expander**（EXP6 六路、EXP3 三孔擴充器）。點一下，右邊會打開那一類的積木抽屜。
 
 <div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-sensor.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-sensor.webp" width="1153" height="574" alt="Pybricks Code 左邊分類列的 MBC Sensor（紅框），右邊打開了它的積木抽屜" loading="lazy" decoding="async" style="--w:1153px"></a></div>
 
-<div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-exp6.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-exp6.webp" width="1153" height="574" alt="Pybricks Code 左邊分類列的 MBC EXP6（紅框），右邊打開了它的積木抽屜" loading="lazy" decoding="async" style="--w:1153px"></a></div>
+<div class="mbc-scroll mbc-shot"><a class="mbc-zoom" href="/images/pybricks-blocks/drawer-mbc-exp6.webp" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/drawer-mbc-exp6.webp" width="1153" height="709" alt="Pybricks Code 左邊分類列的 MBC Expander（紅框），右邊打開了它的積木抽屜" loading="lazy" decoding="async" style="--w:1153px"></a></div>
 
 - 「主機」欄：SPIKE Prime 和 51515（Robot Inventor）用一樣的積木。EV3 專案的 MBC Sensor 抽屜只有循行者、測距者、掌控者、HUE12，埠會自動變成 S1～S4：
 
@@ -116,7 +120,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
 
 <nav class="mbc-jump" aria-label="積木指令說明：跳到產品">
 <p class="mbc-jump-g"><span>MBC Sensor</span><a href="#ref-line8">循行者 8 路</a><a href="#ref-line16">循行者 16 路</a><a href="#ref-laser2">測距者 2 路</a><a href="#ref-laser8">測距者 8 路</a><a href="#ref-gamepad">掌控者 PS2／PS4</a><a href="#ref-unicam">神攝手通用版 UniCam</a><a href="#ref-hue12">神攝手 WRO 版 HUE12</a><a href="#ref-common">共用：下命令、等到完成</a></p>
-<p class="mbc-jump-g"><span>MBC EXP6</span><a href="#ref-exp6">EXP6 本身</a><a href="#ref-exp6-mbc">MBC 感應器插在 EXP6</a><a href="#ref-exp6-lego">原廠感應器插在 EXP6</a></p>
+<p class="mbc-jump-g"><span>MBC Expander</span><a href="#ref-exp6">擴充器本身（EXP6／EXP3）</a><a href="#ref-exp6-mbc">MBC 感應器插在 EXP6</a><a href="#ref-exp6-lego">原廠感應器插在 EXP6</a></p>
 </nav>
 
 <h3 id="ref-sensor">MBC Sensor 分類的積木</h3>
@@ -600,9 +604,9 @@ print(line8.cmd_state())
 
 </details>
 
-<h3 id="ref-exp6-cat">MBC EXP6 分類的積木</h3>
+<h3 id="ref-exp6-cat">MBC Expander 分類的積木</h3>
 
-<h4 id="ref-exp6">EXP6 本身</h4>
+<h4 id="ref-exp6">擴充器本身（EXP6／EXP3）</h4>
 
 完整範例（Setup 設定＋program 讀值／命令）和 Pybricks 產生的 Python：
 
@@ -622,18 +626,22 @@ exp6.motor_stop(1, 2)
 print(exp6.get_motor_angle(1))
 ```
 
-<details class="mbc-all"><summary>全部積木（15 塊）</summary>
+<details class="mbc-all"><summary>全部積木（17 塊）</summary>
 
 <p class="mbc-tblnote">每一塊積木一格：上面是積木圖（點圖可放大），下面依序是做什麼、下拉選項、產生的 Python，右邊是回傳值和支援的主機。</p>
 <table class="mbc-blockref">
 <thead><tr><th scope="col">積木與做什麼</th><th scope="col">回傳值／範圍</th><th scope="col">主機</th></tr></thead>
 <tbody class="blk" id="mbc_exp6_setup">
-<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" width="557" height="63" alt="積木：exp6 = MBC EXP6 六路馬達擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:557px"></a></div></td></tr>
-<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立 EXP6：選 EXP6 插在主機哪一孔（A～F）。專案裡要有 <code>MBC_exp6_obj_Lib.py</code>，EXP6 韌體 2026-11-03 以後。同步／多工由程式自動決定（多工時自動在背景保持連線，結束自動停馬達）。</p><p class="blk-dd">下拉選項：A、B、C、D、E、F</p><p class="blk-py"><span>Python</span><code translate="no">exp6 = MBC_EXP6(1, False)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_setup.svg" width="559" height="64" alt="積木：exp6 = MBC EXP6 六路馬達擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:559px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立 EXP6：選 EXP6 插在主機哪一孔（A～F）。專案裡要有 <code>MBC_exp6_obj_Lib.py</code>，EXP6 韌體 2026-11-03 以後；EXP3 請用下一塊「EXP3 三孔擴充器」設定積木。同步／多工由程式自動決定（多工時自動在背景保持連線，結束自動停馬達）。</p><p class="blk-dd">下拉選項：A、B、C、D、E、F</p><p class="blk-py"><span>Python</span><code translate="no">exp6 = MBC_EXP6(1, False)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_exp3_setup">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_exp3_setup.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_exp3_setup.svg" width="527" height="64" alt="積木：exp3 = MBC EXP3 三孔擴充器 on 主機孔 hub port …" loading="lazy" decoding="async" style="--w:527px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">建立 EXP3：選 EXP3 插在主機哪一孔（A～F）。專案裡要有 <code>MBC_exp6_obj_Lib.py</code>，EXP3 所有韌體都可以。EXP3 只有擴充孔 1～3，下面其他積木跟 EXP6 共用（變數選這個名字，孔號下拉只列 1～3）。馬達電源由主機這一孔供應：第一次執行時 Pybricks 輸出視窗會問「Custom electronics…」，按 Y 同意。同步／多工由程式自動決定。</p><p class="blk-dd">下拉選項：A、B、C、D、E、F</p><p class="blk-py"><span>Python</span><code translate="no">exp3 = MBC_EXP3(1, False)</code></p></td><td data-label="回傳值／範圍">無</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 <tbody class="blk" id="mbc_exp6_ok">
-<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" width="370" height="52" alt="積木：exp6 EXP6 連線正常 connected" loading="lazy" decoding="async" style="--w:370px"></a></div></td></tr>
-<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">有沒有偵測到 EXP6 擴充板。</p><p class="blk-py"><span>Python</span><code translate="no">exp6.connected</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_ok.svg" width="376" height="52" alt="積木：exp6 擴充器連線正常 connected" loading="lazy" decoding="async" style="--w:376px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">有沒有偵測到擴充板（EXP6／EXP3）。</p><p class="blk-py"><span>Python</span><code translate="no">exp6.connected</code></p></td><td data-label="回傳值／範圍">True／False</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 <tbody class="blk" id="mbc_exp6_value">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_value.svg" width="448" height="53" alt="積木：exp6 …" loading="lazy" decoding="async" style="--w:448px"></a></div></td></tr>
@@ -642,6 +650,10 @@ print(exp6.get_motor_angle(1))
 <tbody class="blk" id="mbc_exp6_read">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_read.svg" width="577" height="53" alt="積木：exp6 擴充孔 … 的 …" loading="lazy" decoding="async" style="--w:577px"></a></div></td></tr>
 <tr class="blk-info"><td data-label="做什麼"><p class="blk-do">擴充孔 1～6 上的樂高馬達讀值，或這一孔接了什麼。</p><p class="blk-dd">下拉選項：1～6；馬達角度 get_motor_angle (度)、馬達速度 get_motor_speed、馬達絕對角度 get_motor_abs_angle (0~359)、裝置代碼 get_device_id (0 無 1 力 3 顏色 4 超音波 5 馬達 6 MBC)</p><p class="blk-py"><span>Python</span><code translate="no">exp6.get_motor_angle(1)</code></p></td><td data-label="回傳值／範圍"><code>get_motor_angle</code>：度<br><code>get_motor_speed</code>：目前轉速（函式庫沒寫單位）<br><code>get_motor_abs_angle</code>：0～359<br><code>get_device_id</code>：0 無、1 力、3 顏色、4 超音波、5 馬達、6 MBC</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+</tbody>
+<tbody class="blk" id="mbc_exp6_status">
+<tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_status.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_status.svg" width="578" height="54" alt="積木：exp6 保護狀態 …" loading="lazy" decoding="async" style="--w:578px"></a></div></td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">擴充器的保護狀態（EXP3 韌體、EXP6 新韌體才會送）。專案裡還要有 <code>MBC_sensors.py</code>（v1.2.1 以後；擴充會一起列在函式庫提示裡）。「正在發生的保護」：<code>[]</code>＝正常，例 <code>[&#39;limiting&#39;, &#39;port_oc_2&#39;]</code>（限流、2 號孔過流）；<code>None</code>＝還沒收到狀態或舊韌體。「一切正常」：有收到狀態而且沒有任何保護動作才是 True。「全部狀態」：dict（電壓 vm_mV、電流 i_mA、各孔過流 port_oc…），沒收到是 None。</p><p class="blk-dd">下拉選項：正在發生的保護 exp_faults（[] = 正常）、一切正常 OK (True/False)、全部狀態 exp_status (dict)</p><p class="blk-py"><span>Python</span><code translate="no">exp_faults(exp6)</code></p></td><td data-label="回傳值／範圍">清單／True、False／dict（還沒收到是 None）</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 <tbody class="blk" id="mbc_exp6_power">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_power.svg" width="505" height="63" alt="積木：exp6 擴充孔 … 馬達功率 … motor_power" loading="lazy" decoding="async" style="--w:505px"></a></div></td></tr>
@@ -685,7 +697,7 @@ print(exp6.get_motor_angle(1))
 </tbody>
 <tbody class="blk" id="mbc_exp6_wait">
 <tr><td colspan="3" class="blk-pic"><div class="mbc-scroll"><a class="mbc-zoom" href="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" target="_blank" rel="noopener"><img src="/images/pybricks-blocks/blocks/mbc_exp6_wait.svg" width="526" height="62" alt="積木：exp6 等待 … 毫秒（保持連線）keep_alive_wait" loading="lazy" decoding="async" style="--w:526px"></a></div></td></tr>
-<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">等待，同時保持跟 EXP6 的連線。EXP6 大約 0.5 秒沒收到資料會自動停馬達，所以只有一個 program 的程式要等待時用這塊，不要用一般的 wait。</p><p class="blk-py"><span>Python</span><code translate="no">exp6.keep_alive_wait(1000)</code></p></td><td data-label="回傳值／範圍">毫秒</td><td data-label="主機">SPIKE Prime、51515</td></tr>
+<tr class="blk-info"><td data-label="做什麼"><p class="blk-do">等待，同時保持跟擴充器的連線。EXP6／EXP3 大約 0.5 秒沒收到資料會自動停馬達，所以只有一個 program 的程式要等待時用這塊。v0.12.0 起，工作區有擴充器設定積木時，原廠「wait」積木也會自動產生這種保持連線的等待。</p><p class="blk-py"><span>Python</span><code translate="no">exp6.keep_alive_wait(1000)</code></p></td><td data-label="回傳值／範圍">毫秒</td><td data-label="主機">SPIKE Prime、51515</td></tr>
 </tbody>
 </table>
 
@@ -797,7 +809,7 @@ while True:
 程式要用到 MBC 的函式庫檔，才能在主機上執行。擴充會看你的程式用了哪些積木，只列出需要的檔，例如：
 - 循行者、測距者、掌控者、HUE12 → `MBC_sensors.py`
 - 神攝手通用版 → `MBC_UniCam.py`
-- EXP6 → `MBC_exp6_obj_Lib.py`；插 MBC 感應器時再加 `MBC_exp6_mbc_common.py` 和對應的產品檔（`MBC_exp6_line.py` 等）
+- EXP6、EXP3 → `MBC_exp6_obj_Lib.py`（EXP3 也用這個檔）；插 MBC 感應器時再加 `MBC_exp6_mbc_common.py` 和對應的產品檔（`MBC_exp6_line.py` 等）；用到「保護狀態」時再加 `MBC_sensors.py`
 
 右下角會跳出提示：
 - **檔案還沒有**：按「**一鍵加入 MBC 函式庫**」，檔案就會放進你的 Pybricks 檔案清單。
@@ -877,6 +889,17 @@ MBC 擴充有問題（分類不見、積木出錯、函式庫加不進去、資�
 4. 會再跳一次備份提示（每次更新版本都會），照安裝第 8 步做。
 5. 函式庫有新版時，右下角會提示「更新」。
 
+v0.12.1 跟 v0.12.0 不一樣的地方：
+- 支援 **Pybricks Code 3.2**（2026-12 上線的新版，內部換成 Blockly 13）。v0.12.0 在 3.2 會自動暫停，請更新到 v0.12.1；3.1 照樣可以用。
+- 修正 3.2 中文介面時分類找不到「Input」而暫停的問題；選取 MBC 分類時圖示正常顯示白色標誌。
+- 積木、下拉選項、產生的程式都跟 v0.12.0 一模一樣，舊檔照樣打得開。
+
+v0.12.0 跟 v0.11.2 不一樣的地方：
+- 支援 **EXP3 三孔擴充器**：新增「EXP3 三孔擴充器」設定積木；分類從「MBC EXP6」改名「**MBC Expander**」（分類名稱不存進檔案，舊檔不受影響）。
+- 新增「保護狀態」讀值積木（EXP3 韌體、EXP6 新韌體才會送）。
+- 工作區有擴充器設定積木時，原廠「wait」積木會產生保持連線的等待（`keep_alive_wait`）。
+- 內附的 EXP6／EXP3 函式庫 `MBC_exp6_obj_Lib.py` 換成新版，右下角會提示「更新」。
+
 v0.11.2 跟 v0.11.1 不一樣的地方：
 - 回報表單**預設不附截圖**：打開表單時沒有圖，按「拍目前畫面」才拍；工具列 MBC 圖示／Alt+Shift+R 也只開表單、不自動拍。表單上多一行說明「只有你按送出才會寄出；程式與截圖都要你自己加才會附」。「附上目前程式」照舊預設不勾。積木、下拉選項、存檔格式都沒變。
 
@@ -906,21 +929,21 @@ v0.8.0 跟更舊的版本不一樣的地方：
 **Q1. 別台電腦打不開我的積木檔？**
 有用到 MBC 積木的檔案，在**沒有裝這個擴充**的電腦上，積木模式無法載入（Pybricks 不認得 MBC 積木）。請在那台電腦也照上面步驟安裝，再打開同一個檔案。檔案本身不會壞。上課前請先在每台學生電腦裝好；交作業、換電腦時也一樣。
 
-**Q2. 看不到 MBC EXP6 或 MBC Sensor 分類？**
+**Q2. 看不到 MBC Expander 或 MBC Sensor 分類？**
 - 確認開的是「Code with blocks」積木檔，不是 Python 檔。
 - `chrome://extensions` 裡 MBC 擴充是「開啟」狀態。
 - Pybricks Code 分頁按 F5 重新整理。
 - 解壓的資料夾有沒有被刪掉或搬走。
-- **只看不到 MBC EXP6**：看 Pybricks 選的主機是不是 EV3。EV3 不支援 EXP6，EV3 專案只會有 MBC Sensor。
+- **只看不到 MBC Expander**：看 Pybricks 選的主機是不是 EV3。EV3 不支援 EXP6／EXP3，EV3 專案只會有 MBC Sensor。
 
 **Q3. EV3 專案少了一些積木？**
-正常。EV3 專案不顯示 MBC EXP6 分類、神攝手通用版，也不顯示「共用：下命令」那段（EV3 不支援下命令）。埠會自動顯示 S1～S4。
+正常。EV3 專案不顯示 MBC Expander 分類、神攝手通用版，也不顯示「共用：下命令」那段（EV3 不支援下命令）。埠會自動顯示 S1～S4。
 
 **Q4. 埠顯示 A～F 還是 S1～S4？**
 看專案的主機：Setup 裡放了 EV3 主機積木、或連著 EV3，就顯示 S1～S4；其他主機顯示 A～F。已經放好的積木不會自動改埠。
 
 **Q5. Pybricks Code 更新之後，擴充不能用了？**
-這個擴充是**非官方**的，Pybricks 改版時可能暫時失效（分類不見、積木出錯），這時右下角會跳提示。請回到這一頁下載最新版，也可以按右上角「回報 MBC」告訴我們。新版還沒出來之前，可以先用 Python 寫法（`from MBC_sensors import ...`、`from MBC_exp6_obj_Lib import MBC_EXP6`），[互動教學](/learn/index.md)有完整範例。
+這個擴充是**非官方**的，Pybricks 改版時可能暫時失效（分類不見、積木出錯），這時右下角會跳提示。請回到這一頁下載最新版，也可以按右上角「回報 MBC」告訴我們。新版還沒出來之前，可以先用 Python 寫法（`from MBC_sensors import ...`、`from MBC_exp6_obj_Lib import MBC_EXP6`／`MBC_EXP3`），[互動教學](/learn/index.md)有完整範例。
 
 **Q6. Chrome 每次開啟都提醒「停用開發人員模式擴充功能」？**
 這是 Chrome 對「載入未封裝」擴充的一般提醒，按「X」關掉即可，不要按「停用」。

@@ -13,8 +13,8 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 <!-- gen:downloads-table -->
 | 檔案 | 內容 | 版本 | 搭配韌體 | 大小 | 日期 |
 | :--- | :--- | :---: | :--- | :---: | :---: |
-| [MBC_Pybricks_Blocks_v0.11.2.zip](/downloads/MBC_Pybricks_Blocks_v0.11.2.zip) | Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md) | 0.11.2 | Pybricks Code（Chrome） | 305 KB | 2026-12-02 |
-| [MBC_EXP6_Pybricks_Lib.zip](/downloads/MBC_EXP6_Pybricks_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：Pybricks 函式庫＋範例（`MBC_exp6_obj_Lib.py`；插 MBC 感應器時加 `MBC_exp6_mbc_common.py` 和用到的 `MBC_exp6_line／laser／pad／unicam.py`；`Exp6_objMode_Demo.py`、說明書 `EXP6_Library_Manual.pdf`、`examples/` 11 支、`beginner_examples/` 新手範例 5 支（Python 與 Pybricks 積木各一份）＋循行者 8 路插 EXP6 的 PD 循線範例（Python 與積木）） | 2026-11-04 | EXP6 韌體 2026-11-03 以後 | 2.1 MB | 2026-11-05 |
+| [MBC_Pybricks_Blocks_v0.12.1.zip](/downloads/MBC_Pybricks_Blocks_v0.12.1.zip) | Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 3.1／3.2 積木模式多出 MBC Expander、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md) | 0.12.1 | Pybricks Code（Chrome） | 327 KB | 2026-12-19 |
+| [MBC_EXP6_Pybricks_Lib.zip](/downloads/MBC_EXP6_Pybricks_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：Pybricks 函式庫＋範例（`MBC_exp6_obj_Lib.py`；插 MBC 感應器時加 `MBC_exp6_mbc_common.py` 和用到的 `MBC_exp6_line／laser／pad／unicam.py`；`Exp6_objMode_Demo.py`、說明書 `EXP6_Library_Manual.pdf`、`examples/` 11 支、`beginner_examples/` 新手範例 5 支（Python 與 Pybricks 積木各一份）＋循行者 8 路插 EXP6 的 PD 循線範例（Python 與積木）） | 2026-12-19 | EXP6 韌體 2026-11-03 以後 | 2.2 MB | 2026-12-19 |
 | [MBC_EXP6_Official_App_Lib.zip](/downloads/MBC_EXP6_Official_App_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：官方 SPIKE App 函式庫＋範例（`SPIKE_Education/` 裡的 `MBC_exp6_SPIKE_App_Lib.py` 與安裝／解除安裝腳本、說明書 `EXP6_Library_Manual.pdf`、`examples/` 10 支（10 是對 MBC 感應器下命令）） | 2026-11-05 | EXP6 韌體 2026-11-03 以後 | 2.1 MB | 2026-11-05 |
 | [MBC_EXP6_Robot_Inventor_Lib.zip](/downloads/MBC_EXP6_Robot_Inventor_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：LEGO MINDSTORMS Robot Inventor（51515）App 的 Python 函式庫＋範例（安裝程式 `Install_MBC_exp6_Lib.py`（USB 線或藍牙都能裝）、移除程式、函式庫原始碼、說明書 `EXP6_Library_Manual.pdf`、`examples/` 10 支；[互動教學](/learn/exp6/robot-inventor.html)） | 2026-11-05 | EXP6 韌體 2026-11-03 以後 | 2.1 MB | 2026-11-05 |
 | [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：Pybricks 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
@@ -75,11 +75,11 @@ MATRIX 用原廠顏色感應器積木（0x22）讀，不用下載任何東西。
 
 ## 🧩 Pybricks 積木擴充（Chrome 擴充）
 
-讓 Pybricks Code（code.pybricks.com）的積木模式多出 **MBC EXP6**、**MBC Sensor** 兩個分類，MBC 感應器和 EXP6 都能拖積木寫程式；用 Chrome「載入未封裝項目」安裝，約 3 分鐘。
+讓 Pybricks Code（code.pybricks.com）的積木模式多出 **MBC Expander**、**MBC Sensor** 兩個分類，MBC 感應器和 EXP6 都能拖積木寫程式（支援 Pybricks Code 3.1 和 3.2）；用 Chrome「載入未封裝項目」安裝，約 3 分鐘。
 
 | 檔案 | 說明 |
 | :--- | :--- |
-| [MBC_Pybricks_Blocks_v0.11.2.zip](/downloads/MBC_Pybricks_Blocks_v0.11.2.zip) | v0.11.2（2026-12-02），305 KB，MD5 `002a425619bc7224d150b21f2369c500`。安裝步驟、截圖與常見問題見 [Pybricks 積木擴充說明](/pybricks-blocks.md) |
+| [MBC_Pybricks_Blocks_v0.12.1.zip](/downloads/MBC_Pybricks_Blocks_v0.12.1.zip) | v0.12.1（2026-12-19），327 KB，MD5 `c70d6607af8895f3ffa51f5fa8b8a326`。安裝步驟、截圖與常見問題見 [Pybricks 積木擴充說明](/pybricks-blocks.md) |
 
 > [!IMPORTANT]
 > **非官方擴充**，跟 Pybricks 團隊、樂高集團無關（Unofficial, not affiliated with Pybricks or LEGO.）。擴充的問題請用擴充右上角「回報 MBC」按鈕，回報是寄給 MBC Robot（contactmbcrobot@gmail.com），不是 Pybricks 團隊。

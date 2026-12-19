@@ -2,14 +2,14 @@
   "_說明": "下載區打包清單（node _build/pack-downloads.mjs）。out = 網站內輸出路徑；src = 正本資料夾（絕對路徑可用 ${MBC} = 02_MBC產品開發）；include = 要包的檔案／資料夾（相對 src，省略 = 全部，*.bak*、__pycache__ 一律排除）；legacy = 既有舊檔（不重打包，只列在下載頁）；label = 下載頁顯示文字。 rename = zip 內改名對照（中文資料夾／檔名 → ASCII，避免跨平台解壓亂碼）。",
   "items": [
     {
-      "out": "downloads/MBC_Pybricks_Blocks_v0.11.2.zip",
+      "out": "downloads/MBC_Pybricks_Blocks_v0.12.1.zip",
       "src": null,
       "legacy": false,
-      "version": "0.11.2",
+      "version": "0.12.1",
       "firmware": "Pybricks Code（Chrome）",
       "label": {
-        "zh": "Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md)",
-        "en": "Pybricks blocks extension (Chrome extension, unofficial): adds MBC EXP6 and MBC Sensor categories to Pybricks Code block mode, [install guide](/en/pybricks-blocks.md)"
+        "zh": "Pybricks 積木擴充（Chrome 擴充，非官方）：Pybricks Code 3.1／3.2 積木模式多出 MBC Expander、MBC Sensor 兩個分類，[安裝說明](/pybricks-blocks.md)",
+        "en": "Pybricks blocks extension (Chrome extension, unofficial): adds MBC Expander and MBC Sensor categories to Pybricks Code 3.1 / 3.2 block mode, [install guide](/en/pybricks-blocks.md)"
       }
     },
     {
@@ -36,7 +36,7 @@
           "skip": "^MBC_exp6_obj_Lib\\.py$"
         }
       ],
-      "version": "2026-11-04",
+      "version": "2026-12-19",
       "firmware": "EXP6 2026-11-03+",
       "legacy": false,
       "label": {
