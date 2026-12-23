@@ -11,7 +11,7 @@
 <!-- ui: soon -->
 </div></section>
 <section class="sec" id="hosts"><div class="wrap">
-<div class="sec-h"><h2>我的主機能不能用</h2><span class="small mute">點主機，只列出能用的產品和教學</span></div>
+<div class="sec-h"><h2>我的主機能不能用</h2><span class="small mute">點主機，看有哪些產品和教學</span></div>
 <!-- ui: hosts -->
 </div></section>
 <section class="sec" id="results"><div class="wrap">

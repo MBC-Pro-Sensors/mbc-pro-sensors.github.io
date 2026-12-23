@@ -6,6 +6,8 @@ MBC 通用 I2C 版的循行者、測距者、掌控者、IMU 陀螺儀與神攝�
 > [!IMPORTANT]
 > **上機待測**：擴充 v2.0.5 已在 MakeCode 編譯通過（V1＋V2），但還沒有接實機逐顆積木核對數值。積木名稱以 GitHub 發布版為準：<https://github.com/contactmbcrobot/pxt-mbc-sensors>。實測後本頁會更新。
 
+<!-- ui: ask-host microbit -->
+
 ---
 
 ## 📥 加入擴充

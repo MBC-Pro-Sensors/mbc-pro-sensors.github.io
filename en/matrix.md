@@ -25,6 +25,8 @@ MBC MATRIX-edition sensors plug into a Mini R4 **I2C port** (address `0x22`) and
 | **B. mVision (serial)** | SharpShot Vision (also the legacy school / WRO editions) | Nothing | camera blocks "mVision data 0~9" |
 <!-- /show -->
 
+<!-- ui: ask-host matrix -->
+
 ---
 
 ## A. Stock blocks (0x22)

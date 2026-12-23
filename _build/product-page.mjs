@@ -10,11 +10,13 @@ const T = {
     all: '產品', crumb: '目前位置', msrp: '台灣建議售價', only: '只含產品，不含到校安裝、教學和保養', pick: '選你的主機', none: (h) => `沒有 ${h} 版`, line: 'LINE 詢價', mail: 'Email 詢價',
     dev: '開發中', devAsk: '用 LINE 問上市時間', noPhoto: '開發中，照片之後補上',
     owned: (n) => [`已經有${/^[A-Za-z]/.test(n) ? ' ' : ''}${n}，`, '選主機看教學'], demo: (n) => [`${n}，`, '選主機看範例'], play: '先在網頁上玩，不用接線', more: '接線、設定和常見問題', cont: '繼續用',
+    askFirst: '訂購這個版本前請先問我們，我們會確認能不能出貨、什麼時候出貨',
   },
   en: {
     all: 'Products', crumb: 'You are here', msrp: '', only: '', pick: 'Pick your hub or board', none: (h) => `no ${h} edition`, line: 'Get a quote', mail: 'Where to buy',
     dev: 'In development', devAsk: 'Ask about the release', noPhoto: 'In development, photo to follow',
     owned: (n) => [`Already have the ${n}?`, 'Pick your host'], demo: (n) => [`${n}:`, 'pick your host for examples'], play: 'Try it in the browser, no wiring', more: 'Wiring, setup and questions', cont: 'Continue with',
+    askFirst: 'Check with us before you order this edition. We confirm whether it is ready and when it ships',
   },
 };
 const SPEC = {
@@ -63,14 +65,14 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const list = ui.HOSTS.filter((h) => own.includes(h) || (P.none || x.none || []).includes(h)), first = list.find((h) => own.includes(h));
     const pick = own.length > 1
       ? `<fieldset><legend>${t.pick}</legend><div class="seg">${list.map((h) => (own.includes(h)
-        ? `<button type="button" class="opt" aria-pressed="${h === first}" data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}"${P.photos ? ` data-img="${img((P.photoOf || {})[h] || P.photos[0])}"` : ''}>${ui.hn(h, lang)}</button>`
+        ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}"${P.photos ? ` data-img="${img((P.photoOf || {})[h] || P.photos[0])}"` : ''}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
         : `<button type="button" class="opt" disabled aria-label="${escAttr(t.none(ui.D.hosts[h][lang === 'en' ? 1 : 0]))}">${ui.hn(h, lang)}</button>`)).join('')}</div></fieldset>`
       : '';
     const facts = (x.facts || ['power', 'fit', 'ship']).map((f) => D.facts[lang][f] || f);
     const msrp = PRODUCTS[key].msrp;
     return `<div class="buy"><h1>${name}</h1><p class="lead">${lead}</p>` +
       (soon ? `<p class="pr dev">${t.dev}</p>` : lang === 'zh' && msrp ? `<p class="pr">NT$${ui.money(msrp.twd)}<small>${t.msrp}</small></p><p class="small mute">${t.only}</p>` : '') +
-      pick + (own.length ? `<p class="hint" aria-live="polite">${hint(first)}</p>` : '') +
+      pick + (own.length ? `<div class="hint" aria-live="polite"><p>${hint(first)}</p>${ui.hostsIn(key, 'ask').length ? `<p class="ask"${ui.state(key, first) === 'ask' ? '' : ' hidden'}>${t.askFirst}</p>` : ''}</div>` : '') +
       `<div class="cta"><a class="ubtn lg quote" href="${escAttr(q(own.length > 1 ? first : ''))}"${ext}>${soon ? t.devAsk : t.line}</a>` +
       (soon ? '' : `<a class="ubtn ghost lg" href="${lang === 'en' ? '/en/where-to-buy.html' : `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('詢價：' + name)}`}">${t.mail}</a>`) + '</div>' +
       `<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul></div>`;

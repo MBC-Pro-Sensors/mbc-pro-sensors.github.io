@@ -57,10 +57,14 @@ export function guideStart(siteProducts, lang, avail) {
   return table([T(lang, '產品', 'Product'), ...PLATFORMS.map((p) => p.name[lang])], rows, [':---', ...PLATFORMS.map(() => ':---:')]);
 }
 
-// ---- llms.txt 支援平台節
-export function llmsPlatforms(lang) {
+// ---- llms.txt 支援平台節（ui：site-ui.json，用它的 ask 列出訂購前要先問的版本）
+export function llmsPlatforms(lang, ui) {
   const S = 'https://mbc-pro-sensors.github.io';
+  const N = Object.keys(ui.hosts).length;
+  const ask = Object.entries(ui.ask).filter(([k]) => lang === 'zh' || k !== 'ps2') // PS2 只在台灣賣，英文不列
+    .map(([k, hs]) => `${ui.cards[k][lang][0]}${T(lang, '（', ' (')}${hs.length === N ? T(lang, '全部主機', 'every host') : hs.map((h) => ui.hosts[h][lang === 'en' ? 1 : 0]).join(T(lang, '、', ', '))}${T(lang, '）', ')')}`).join(T(lang, '、', '; '));
   return [
+    ...(ask ? [T(lang, `- 訂購前請先問的版本，我們會確認能不能出貨、什麼時候出貨：${ask}。聯絡：LINE @692vcvuk、contactmbcrobot@gmail.com`, `- Editions to ask about before you order, we confirm whether they are ready and when they ship: ${ask}. Contact: contactmbcrobot@gmail.com`)] : []),
     `- [${T(lang, '產品 × 平台指令參考索引', 'Product × host value reference index')}](${S}/reference.html): ${T(lang, '每款產品每個值在六個平台（SPIKE、EV3、Arduino I2C、mBlock、MATRIX、micro:bit）各怎麼讀。', 'how every value of every product is read on the six hosts (SPIKE, EV3, Arduino I2C, mBlock, MATRIX, micro:bit).')}`,
     `- [${T(lang, 'MBC 通用 I2C 協議 v2', 'MBC universal I2C protocol v2')}](${S}/i2c-protocol.html): ${T(lang, '寫編號讀 int16 小端；共用 F0~F5 版本／狀態、F8 換位址、EF 重開機。', 'write an id, read int16 little-endian; shared F0~F5 version / status, F8 re-address, EF reboot.')}`,
     `- [${T(lang, 'mBlock 5 擴展 v2', 'mBlock 5 extension v2')}](${S}/makeblock.html): ${T(lang, 'UART 38400，3 byte 回應帶檢查碼，整包 FD。', 'UART 38400, 3-byte replies with checksum, FD pack-all.')}`,

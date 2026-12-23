@@ -54,6 +54,8 @@
 | [神攝手](/sensors/unicam/index.md) | 多色追蹤、座標取色、照順序給色號、循線 | 官方 App、Pybricks |
 | [陀螺儀 IMU](/sensors/imu/index.md) | 航向、轉角度 | 不提供 SPIKE 版 |
 
+<!-- ui: ask-host spike -->
+
 <h3 id="ev3">🧱 LEGO MINDSTORMS EV3</h3>
 
 | 產品 | 用途 | 備註 |
@@ -66,6 +68,8 @@
 | [掌控者 PS2](/sensors/ps2/index.md) | 2.4G 手把遙控 | |
 | [神攝手](/sensors/unicam/index.md) | 多色追蹤、座標取色、照順序給色號、循線 | EV3-G、EV3 Classroom、Pybricks |
 | [陀螺儀 IMU](/sensors/imu/index.md) | 航向、轉角度 | 直接用原廠陀螺儀積木 |
+
+<!-- ui: ask-host ev3 -->
 
 <h3 id="arduino">∿ Arduino / ESP32 / 樹莓派（通用 I2C 版）</h3>
 
@@ -80,6 +84,8 @@
 | [掌控者 PS2](/sensors/ps2/index.md) | 2.4G 手把遙控 | `0x42` |
 | [陀螺儀 IMU](/sensors/imu/index.md) | 航向、九軸資料 | `0x6A` |
 | [神攝手](/sensors/unicam/arduino/index.md)（Arduino 版尚未上機驗證） | 多色追蹤、座標取色、循線（micro:bit 也能用） | `0x4C` |
+
+<!-- ui: ask-host arduino -->
 
 <h3 id="matrix">🤖 MATRIX Mini R4</h3>
 
@@ -103,6 +109,8 @@ mBot、mBot Ranger、Orion、Ultimate 2.0（MegaPi）都能用。感應器選 Ma
 | [測距者 8 路](/sensors/tof8/index.md) | 180° 避障 |
 | [掌控者 PS4/PS5](/sensors/ps4/index.md) | 藍牙手把遙控 |
 | [掌控者 PS2](/sensors/ps2/index.md) | 2.4G 手把遙控 |
+
+<!-- ui: ask-host mblock -->
 
 ## 依需求挑選
 

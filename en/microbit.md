@@ -6,6 +6,8 @@ The universal I2C editions of the Pathfinder, Ranger, Controller, IMU gyro and S
 > [!IMPORTANT]
 > **Bench test pending**: extension v2.0.5 compiles in MakeCode for V1 and V2, but the blocks have not yet been checked against real sensors one by one. Block names follow the GitHub release: <https://github.com/contactmbcrobot/pxt-mbc-sensors>. This page will be updated after testing.
 
+<!-- ui: ask-host microbit -->
+
 ---
 
 ## 📥 Add the extension

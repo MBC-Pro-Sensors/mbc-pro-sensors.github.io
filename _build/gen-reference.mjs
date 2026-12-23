@@ -26,6 +26,7 @@ const ONLY = onlyIdx > -1 ? argv[onlyIdx + 1].split(',') : null;
 const common = loadCommon();
 const products = loadProducts(ONLY);
 const siteProducts = loadSiteProducts();
+const siteUi = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8'));
 if (!products.length) { console.error('沒有產品 JSON（先跑 node _build/sync-protocol.mjs）'); process.exit(2); }
 
 const w0 = makeWriter({ check: CHECK, label: 'gen-reference' });
@@ -81,7 +82,7 @@ for (const lang of LANGS) {
   fragment(`${pre}makeblock.md`, 'mblock-blocks', lang, frag.mblockBlocks(all, lang));
   fragment(`${pre}makeblock.md`, 'mblock-products', lang, frag.mblockProducts(all, lang));
   fragment(`${pre}guide.md`, 'guide-start', lang, frag.guideStart(siteProducts, lang, avail));
-  fragment(`${pre}llms.txt`, 'llms-platforms', lang, frag.llmsPlatforms(lang));
+  fragment(`${pre}llms.txt`, 'llms-platforms', lang, frag.llmsPlatforms(lang, siteUi));
   // 側欄每款產品只一行（2026-10-22 三層導覽）：產品底下的平台／軟體小樹由 build.mjs 依目前頁面展開，這裡不再產側欄片段
 }
 // 給 AI 讀的全文檔尾端就是整份協定，跟 llms-protocol.txt 同一份內容

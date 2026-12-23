@@ -63,7 +63,7 @@
   var pd = document.querySelector('.pd');
   if (pd) {
     var big = pd.querySelector('.tile img'), thumbs = pd.querySelectorAll('.thumbs button');
-    var hint = pd.querySelector('.hint'), quote = pd.querySelector('.cta .quote'), opts = pd.querySelectorAll('.seg .opt');
+    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), opts = pd.querySelectorAll('.seg .opt');
     var show = function (src) {
       if (big) big.src = src;
       thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
@@ -73,6 +73,7 @@
       b.addEventListener('click', function () {
         opts.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         if (hint) hint.textContent = b.dataset.hint;
+        if (askP) askP.hidden = !('ask' in b.dataset);
         if (quote) quote.href = b.dataset.href;
         if (b.dataset.img) show(b.dataset.img);
       });
@@ -155,20 +156,26 @@
     var swBox = finder.querySelector('.finder-sws'), cnt = finder.querySelector('.cnt'), result = finder.querySelector('.finder-result');
     var goDoc = result.querySelector('.go-doc'), goPlay = result.querySelector('.go-play');
     var has = function (m, k, h) { return (m[k] || []).indexOf(h) > -1; };
-    var tested = function (k, h) { return !!F.products[k].h[h] && !has(F.un, k, h) && !has(F.cm, k, h); };
+    var asks = function (k, h) { return has(F.ak, k, h); }; // 訂購前要先問：照樣列出來，加「先詢問」
+    var tested = function (k, h) { return !!F.products[k].h[h] && !has(F.un, k, h) && !has(F.cm, k, h) && !asks(k, h); };
     var press = function (btns, attr, v) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === v ? 'true' : 'false'); }); };
     var save = function () { try { localStorage.setItem('mbc.product', S.p); localStorage.setItem('mbc.host', S.h); localStorage.setItem('mbc.sw', S.s); } catch (e) {} };
     var draw = function () {
       // 選到的產品沒有這個主機、這個主機沒有這個軟體 → 換成第一個有的
       var keys = Object.keys(F.products);
-      if (!F.products[S.p] || (only && !tested(S.p, S.h))) S.p = keys.filter(function (k) { return !only || tested(k, S.h); })[0];
+      if (!F.products[S.p] || (only && !tested(S.p, S.h) && !asks(S.p, S.h))) S.p = keys.filter(function (k) { return !only || tested(k, S.h); })[0] || keys.filter(function (k) { return asks(k, S.h); })[0];
       var p = F.products[S.p];
       if (!p.h[S.h]) S.h = Object.keys(p.h)[0];
-      var sws = p.h[S.h], cur = sws.filter(function (x) { return x[0] === S.s; })[0] || sws[0], n = 0;
+      var sws = p.h[S.h], cur = sws.filter(function (x) { return x[0] === S.s; })[0] || sws[0], n = 0, m = 0;
       S.s = cur[0];
-      pBtns.forEach(function (b) { b.hidden = only && !tested(b.dataset.key, S.h); if (!b.hidden) n++; });
+      pBtns.forEach(function (b) {
+        var a = only && asks(b.dataset.key, S.h), tag = b.querySelector('.tag');
+        b.hidden = only && !a && !tested(b.dataset.key, S.h);
+        if (tag) tag.hidden = !a;
+        if (a) m++; else if (!b.hidden) n++;
+      });
       cnt.hidden = !only;
-      cnt.firstElementChild.textContent = F.can.replace('{h}', F.hosts[S.h]).replace('{n}', n);
+      cnt.firstElementChild.textContent = F.can.replace('{h}', F.hosts[S.h]).replace('{n}', n) + (m ? F.canAsk.replace('{m}', m) : '');
       hBtns.forEach(function (b) { b.disabled = !p.h[b.dataset.host]; b.title = b.disabled ? F.no : ''; });
       if (drawn !== S.p + S.h) { // 軟體清單有變才重畫，按鍵盤操作時焦點才不會不見
         drawn = S.p + S.h;
@@ -182,7 +189,7 @@
       }
       press(pBtns, 'key', S.p); press(hBtns, 'host', S.h); press(swBox.querySelectorAll('.opt'), 'sw', S.s);
       result.querySelector('b').textContent = [p.n, F.hosts[S.h], cur[1]].join(' × ');
-      result.querySelector('.mute').textContent = has(F.cm, S.p, S.h) ? F.soon : has(F.un, S.p, S.h) ? F.warn : F.hint;
+      result.querySelector('.mute').textContent = has(F.cm, S.p, S.h) ? F.soon : has(F.un, S.p, S.h) ? F.warn : asks(S.p, S.h) ? F.ask : F.hint;
       goDoc.href = cur[2];
       goPlay.hidden = !cur[3];
       if (cur[3]) goPlay.href = cur[3];

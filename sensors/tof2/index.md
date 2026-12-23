@@ -14,6 +14,8 @@
 | MATRIX Mini R4 | 內建的顏色感應器積木，[說明](/matrix.md) |
 | Arduino、ESP32、micro:bit | 通用 I2C 版即將推出，位址 `0x29`。[Arduino 範例](/sensors/tof2/arduino-examples.md) |
 
+<!-- ui: ask-note tof2 -->
+
 ## 接線和安裝方向
 
 1. 用標準連接線插 SPIKE 的 A～F 孔，或 EV3 的 1～4 號孔，插頭一次插到底

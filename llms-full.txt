@@ -5,6 +5,7 @@
 - **經營公司**：少伯創意機器人有限公司（Shaobo Creative Robotics Company Limited，對外暱稱 MBC Robot），台灣台中
 - **官方文檔**：https://mbc-pro-sensors.github.io/
 - **適用主機**：LEGO® Education SPIKE™ Prime (SPIKE 3 & Robot Inventor), LEGO® MINDSTORMS® EV3, Pybricks, 及通用 Arduino/MCU (I2C)。
+- **訂購前請先問的版本**：清單在 https://mbc-pro-sensors.github.io/llms.txt 的「支援平台與軟體」。
 - **適用領域**：WRO (世界奧林匹亞機器人大賽)、Robofest、Maker 創客競賽、STEM 機器人教育。
 - **四大核心優勢**：
   1. **即插即用**：無需額外轉接板或外掛模組，直接插上 SPIKE 或 EV3 連接埠即可工作。

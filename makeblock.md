@@ -71,8 +71,10 @@ mBot2（CyberPi）沒有 RJ25 連接埠，不支援。
 | [測距者 8 路](/sensors/tof8/mblock.md) | 測距者 8 路 | 最近距離 cm、最近方向、最空曠距離 cm、最空曠方向、正前方距離 cm、最近距離 mm、初始化位元圖、故障位元圖、正前方距離 mm、第 N 顆距離 cm、第 N 顆距離 mm | — |
 <!-- /gen -->
 
+<!-- ui: ask-host mblock -->
+
 > [!NOTE]
-> IMU 陀螺儀的 MakeBlock 版是 2026 年 10 月新增，訂購前請先 [LINE 詢問](https://line.me/R/ti/p/@692vcvuk)確認出貨版本。[神攝手](/sensors/unicam/mblock/index.md)的 mBlock 版用 v2.2.0 的「神攝手」分類（含相機模式 5 物體偵測），mBlock 版尚未上機驗證；v2.2.0 裡的「神攝手舊版」分類（積木前綴「神攝手舊版」「神攝手舊版 WRO」，v2.0.0／v2.1.0 叫「神攝手」「神攝手 WRO」）是給[舊版神攝手](/sensors/esp32cam/index.md)用的（停止支援）。
+> [神攝手](/sensors/unicam/mblock/index.md)的 mBlock 版用 v2.2.0 的「神攝手」分類（含相機模式 5 物體偵測），mBlock 版尚未上機驗證；v2.2.0 裡的「神攝手舊版」分類（積木前綴「神攝手舊版」「神攝手舊版 WRO」，v2.0.0／v2.1.0 叫「神攝手」「神攝手 WRO」）是給[舊版神攝手](/sensors/esp32cam/index.md)用的（停止支援）。
 
 ---
 

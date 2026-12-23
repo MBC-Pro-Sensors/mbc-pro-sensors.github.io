@@ -1,3 +1,4 @@
+- Editions to ask about before you order, we confirm whether they are ready and when they ship: Ranger 2-Way (mBlock, MATRIX); Ranger 8-Way (SPIKE, EV3, mBlock, micro:bit); Controller PS4/PS5 (every host); IMU 9-Axis Gyro (mBlock, micro:bit). Contact: contactmbcrobot@gmail.com
 - [Product × host value reference index](https://mbc-pro-sensors.github.io/reference.html): how every value of every product is read on the six hosts (SPIKE, EV3, Arduino I2C, mBlock, MATRIX, micro:bit).
 - [MBC universal I2C protocol v2](https://mbc-pro-sensors.github.io/i2c-protocol.html): write an id, read int16 little-endian; shared F0~F5 version / status, F8 re-address, EF reboot.
 - [mBlock 5 extension v2](https://mbc-pro-sensors.github.io/makeblock.html): UART 38400, 3-byte replies with checksum, FD pack-all.

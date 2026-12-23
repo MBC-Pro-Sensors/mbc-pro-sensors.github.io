@@ -188,7 +188,6 @@
     "imu": {
       "zh": {
         "none": ["spike"],
-        "hints": { "mblock": "買 MakeBlock 版，接 mBot 等主板的 RJ25 孔，要買請先用 LINE 問有沒有現貨" },
         "facts": ["power", "沒有 SPIKE 版，SPIKE 主機本身就有陀螺儀", "fit", "ship"],
         "why": "一般陀螺儀要裝平，|時間一久還會飄",
         "a": ["單靠陀螺儀，角度會越走越偏", "每次一點點誤差加在一起，走完一圈就對不準"],
@@ -197,7 +196,6 @@
       },
       "en": {
         "none": ["spike"],
-        "hints": { "mblock": "Get the MakeBlock edition for the RJ25 ports of mBot and other boards. Ask us about stock before you order" },
         "facts": ["power", "No SPIKE edition, because the SPIKE hub already has a gyro inside", "fit", "ship"],
         "why": "A plain gyro must sit level, and it still drifts",
         "a": ["With a gyro alone the angle slowly drifts off", "Small errors add up, and after one lap the robot no longer lines up"],

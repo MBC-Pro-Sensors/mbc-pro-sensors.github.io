@@ -26,6 +26,8 @@ Each edition has its own connector and firmware, so buy the one that matches you
 | MATRIX Mini R4 | Built-in color sensor blocks, [how it works](/en/matrix.md) |
 | mBot and other Makeblock boards | mBlock 5, [blocks and wiring](/en/makeblock.md) |
 
+<!-- ui: ask-note imu -->
+
 ## Wiring and calibration
 
 1. EV3 edition: plug it into port 1 to 4, all the way in one go. If the EV3 detects a different sensor, unplug it and plug it back in

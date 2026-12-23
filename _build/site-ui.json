@@ -2,33 +2,34 @@
   "_about": "2026-12 改版的短文案：產品卡、主機、比賽成績。首頁、教學、購買、支援共用。價格在 products.json（msrp），比賽規則由主辦單位公布，這兩樣都不寫在這裡。",
   "order": ["line8", "line16", "tof2", "tof8", "unicam", "ps4", "ps2", "exp6", "imu"],
   "soon": ["servo6", "ov3660"],
+  "_cards": "三段是品名、賣點、主機。主機那段的 {ok}＝可以直接訂的主機，{hosts}＝全部主機一句話，兩個都照下面的 ask、unverified、coming 產生",
   "cards": {
     "line8": {
-      "zh": ["循行者 8 路", "8 個點同時看線，一鍵 5 秒校準", "6 種主機都有版本"],
-      "en": ["Pathfinder 8-Way", "Sees the line at 8 points, calibrates in 5 seconds", "Editions for all 6 hosts"]
+      "zh": ["循行者 8 路", "8 個點同時看線，一鍵 5 秒校準", "{hosts}"],
+      "en": ["Pathfinder 8-Way", "Sees the line at 8 points, calibrates in 5 seconds", "{hosts}"]
     },
     "line16": {
-      "zh": ["循行者 16 路", "16 個點，急彎和十字路口一次看完", "6 種主機都有版本"],
-      "en": ["Pathfinder 16-Way", "16 points take in sharp turns and intersections at once", "Editions for all 6 hosts"]
+      "zh": ["循行者 16 路", "16 個點，急彎和十字路口一次看完", "{hosts}"],
+      "en": ["Pathfinder 16-Way", "16 points take in sharp turns and intersections at once", "{hosts}"]
     },
     "tof2": {
-      "zh": ["測距者 2 路", "左右兩點雷射，量到 120 公分", "4 種主機有版本，I2C 版即將推出"],
-      "en": ["Ranger 2-Way", "Two laser points, left and right, up to 120 cm", "Editions for 4 hosts, I2C edition coming soon"]
+      "zh": ["測距者 2 路", "左右兩點雷射，量到 120 公分", "{hosts}"],
+      "en": ["Ranger 2-Way", "Two laser points, left and right, up to 120 cm", "{hosts}"]
     },
     "tof8": {
-      "zh": ["測距者 8 路", "前方 180° 一次看完", "6 種主機都有版本"],
-      "en": ["Ranger 8-Way", "Covers the 180° in front in one reading", "Editions for all 6 hosts"]
+      "zh": ["測距者 8 路", "前方 180° 一次看完", "{hosts}"],
+      "en": ["Ranger 8-Way", "Covers the 180° in front in one reading", "{hosts}"]
     },
     "unicam": {
       "zh": ["神攝手", "會認顏色和形狀的相機", "SPIKE、EV3 已上機驗證"],
       "en": ["SharpShot Vision", "A camera that recognizes colors and shapes", "Hardware-verified on SPIKE and EV3"]
     },
     "ps4": {
-      "zh": ["掌控者 PS4／PS5", "斷線 0.3 秒自動停車", "6 種主機都有版本"],
-      "en": ["Controller PS4/PS5", "Stops the robot 0.3 s after signal loss", "Editions for all 6 hosts"]
+      "zh": ["掌控者 PS4／PS5", "斷線 0.3 秒自動停車", "{hosts}"],
+      "en": ["Controller PS4/PS5", "Stops the robot 0.3 s after signal loss", "{hosts}"]
     },
     "ps2": {
-      "zh": ["掌控者 PS2", "無線手把，雙搖桿加 16 鍵", "6 種主機都有版本，只在台灣販售"],
+      "zh": ["掌控者 PS2", "無線手把，雙搖桿加 16 鍵", "{hosts}，只在台灣販售"],
       "en": ["Controller 2.4G (PS2)", "Wireless gamepad with two sticks and 16 buttons", "Sold in Taiwan only"]
     },
     "exp6": {
@@ -36,8 +37,8 @@
       "en": ["EXP6 6-Port Motor Expander", "Turns one port into six", "SPIKE Prime and 51515 only, battery not included"]
     },
     "imu": {
-      "zh": ["陀螺儀 IMU 九軸", "走直線、轉角度都準", "EV3、Arduino 等 5 種主機，沒有 SPIKE 版"],
-      "en": ["IMU 9-Axis Gyro", "Drives straight and turns to the exact angle", "5 hosts including EV3 and Arduino, no SPIKE edition"]
+      "zh": ["陀螺儀 IMU 九軸", "走直線、轉角度都準", "{ok}，沒有 SPIKE 版"],
+      "en": ["IMU 9-Axis Gyro", "Drives straight and turns to the exact angle", "{ok}, no SPIKE edition"]
     }
   },
   "pickNames": {
@@ -60,6 +61,14 @@
   },
   "coming": { "tof2": ["arduino", "microbit"] },
   "unverified": { "unicam": ["arduino", "mblock", "matrix", "microbit"] },
+  "_ask": "有版本，訂購前要請客人先問。測好一款就把那個主機刪掉，網站會自己改，型錄要重印",
+  "ask": {
+    "tof2": ["mblock", "matrix"],
+    "tof8": ["spike", "ev3", "mblock", "microbit"],
+    "ps4": ["spike", "ev3", "arduino", "mblock", "matrix", "microbit"],
+    "ps2": ["spike", "ev3", "arduino", "mblock", "matrix", "microbit"],
+    "imu": ["mblock", "microbit"]
+  },
   "results": [
     {
       "video": "eqOu4tsxHf0", "thumb": true, "product": "line8",

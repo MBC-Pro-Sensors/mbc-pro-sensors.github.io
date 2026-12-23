@@ -31,6 +31,7 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 - [LEGO MINDSTORMS EV3](https://mbc-pro-sensors.github.io/sensors/line8/ev3-hub.html): 支援 EV3-G 官方軟體、EV3 Classroom 與 clev3r (BASIC)。
 - [通用微控制器 (Arduino / ESP32 / R4 / micro:bit via I2C v2)](https://mbc-pro-sensors.github.io/sensors/line8/arduino-i2c.html): I2C 協議 v2（寫值編號、讀 int16 小端），供創客靈活整合。
 <!-- gen:llms-platforms -->
+- 訂購前請先問的版本，我們會確認能不能出貨、什麼時候出貨：測距者 2 路（mBlock、MATRIX）、測距者 8 路（SPIKE、EV3、mBlock、micro:bit）、掌控者 PS4／PS5（全部主機）、掌控者 PS2（全部主機）、陀螺儀 IMU 九軸（mBlock、micro:bit）。聯絡：LINE @692vcvuk、contactmbcrobot@gmail.com
 - [產品 × 平台指令參考索引](https://mbc-pro-sensors.github.io/reference.html): 每款產品每個值在六個平台（SPIKE、EV3、Arduino I2C、mBlock、MATRIX、micro:bit）各怎麼讀。
 - [MBC 通用 I2C 協議 v2](https://mbc-pro-sensors.github.io/i2c-protocol.html): 寫編號讀 int16 小端；共用 F0~F5 版本／狀態、F8 換位址、EF 重開機。
 - [mBlock 5 擴展 v2](https://mbc-pro-sensors.github.io/makeblock.html): UART 38400，3 byte 回應帶檢查碼，整包 FD。

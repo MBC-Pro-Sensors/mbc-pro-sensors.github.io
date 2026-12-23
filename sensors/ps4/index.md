@@ -26,6 +26,8 @@
 | MATRIX Mini R4 | 內建的顏色感應器積木，[說明](/matrix.md) |
 | mBot 等 Makeblock 主板 | mBlock 5，[積木與接法](/makeblock.md) |
 
+<!-- ui: ask-note ps4 -->
+
 ## 接線和配對
 
 1. SPIKE 版插 A～F 任一孔，EV3 版插 1～4 號孔，開機。通用 I2C 版：接收器 TX 接 SCL（UNO 的 A5）、RX 接 SDA（UNO 的 A4）、VCC 接 5V、GND 接 GND，[接線圖和範例](/sensors/ps4/arduino-examples.md)

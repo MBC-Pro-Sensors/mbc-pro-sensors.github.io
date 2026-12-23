@@ -770,7 +770,8 @@ function productLd(key, lang, url, name, description) {
       url: SITE + url,
       price: String(p.msrp.twd),
       priceCurrency: 'TWD',
-      availability: 'https://schema.org/' + (p.zh.badge.includes('即將推出') ? 'PreOrder' : 'InStock'),
+      // 每個版本都要先問的產品（site-ui.json 的 ask）不寫 InStock
+      availability: 'https://schema.org/' + (p.zh.badge.includes('即將推出') ? 'PreOrder' : ui.hostsIn(key, 'ok').length ? 'InStock' : 'LimitedAvailability'),
       seller: { '@id': SITE + '/#organization' },
       // 台灣零售（使用者 2026-11-02 定）：運費固定 150 元；到貨 30 天內故障換新，不良品運費我們付、其他退貨運費買家付。
       // 海外運費每單報價、退貨照各國經銷商 → 英文頁不寫（上面已經整個不輸出）
@@ -1005,7 +1006,8 @@ for (const file of pages) {
   }
   const layout = isProductPage || src.includes('<!-- layout: site -->') ? 'site' : 'docs';
   // 網站版型的標題不當連結（id 還在，別頁照樣連得到）：手機上才不會有一排按不準的小連結
-  if (layout === 'site') html = ui.expand(html, lang, file).replace(/<a href="#[^"]*" data-id="[^"]*" class="anchor"><span>([\s\S]*?)<\/span><\/a>/g, '$1');
+  html = ui.expand(html, lang, file);
+  if (layout === 'site') html = html.replace(/<a href="#[^"]*" data-id="[^"]*" class="anchor"><span>([\s\S]*?)<\/span><\/a>/g, '$1');
   // edition chooser pages (SPIKE / EV3 hub) are navigation only: keep them out of the index and the sitemap;
   // micro:bit 範例頁在擴充上機驗證前也先不收錄
   // 只有一種軟體的平台頁（產品頁直接連軟體頁）標 <!-- noindex -->
@@ -1013,6 +1015,8 @@ for (const file of pages) {
   // 右側目錄：文件頁（非產品 index，產品 index 的 h2 已摺成 details）
   const toc = layout === 'docs' && !isProductIndex && !src.includes('<!-- toc: none -->') ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
 
+  // 首頁的產品清單跟產品卡同一份資料，home.json 只留清單名稱
+  if (home) home.jsonLd['@graph'].find((x) => x['@type'] === 'ItemList').itemListElement = ui.itemList(lang, SITE);
   const jsonLd = home ? home.jsonLd : {
     '@context': 'https://schema.org',
     '@graph': [

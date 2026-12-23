@@ -15,6 +15,8 @@ Each edition has its own connector and firmware. Order the one for your hub, or 
 | MATRIX Mini R4 | Built-in color sensor blocks, [how it works](/en/matrix.md) |
 | mBot and other Makeblock boards | mBlock 5, [blocks and wiring](/en/makeblock.md) |
 
+<!-- ui: ask-note tof8 -->
+
 ## Wiring
 
 1. Plug the SPIKE edition into any port from A to F, or the EV3 edition into port 1 to 4, with a standard cable. Push the plug all the way in

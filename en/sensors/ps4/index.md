@@ -26,6 +26,8 @@ Each edition has its own connector and firmware. Order the one for your hub.
 | MATRIX Mini R4 | Built-in color sensor blocks, [how it works](/en/matrix.md) |
 | mBot and other Makeblock boards | mBlock 5, [blocks and wiring](/en/makeblock.md) |
 
+<!-- ui: ask-note ps4 -->
+
 ## Wiring and pairing
 
 1. Plug the SPIKE edition into any port from A to F, or the EV3 edition into port 1 to 4, and switch the hub on. Universal I2C edition: receiver TX to SCL (A5 on the UNO), RX to SDA (A4 on the UNO), VCC to 5V, GND to GND. [Wiring diagram and examples](/en/sensors/ps4/arduino-examples.md)

@@ -14,6 +14,8 @@ Each edition has its own connector and firmware. Order the one for your hub.
 | MATRIX Mini R4 | Built-in color sensor blocks, [how it works](/en/matrix.md) |
 | Arduino, ESP32 and micro:bit | The universal I2C edition is coming soon, address `0x29`. [Arduino examples](/en/sensors/tof2/arduino-examples.md) |
 
+<!-- ui: ask-note tof2 -->
+
 ## Wiring and mounting
 
 1. Plug the sensor into port A to F on SPIKE or port 1 to 4 on EV3 with a standard cable. Push the plug all the way in

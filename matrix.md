@@ -25,6 +25,8 @@ MBC 的 MATRIX 版感應器接在 Mini R4 的 **I2C 孔**（位址 `0x22`），�
 | **B. mVision（串口）** | 神攝手（舊版學校版／WRO 版也是） | 不用裝 | 攝影機積木「mVision 資料 0~9」 |
 <!-- /show -->
 
+<!-- ui: ask-host matrix -->
+
 ---
 
 ## A. 原廠積木（0x22）

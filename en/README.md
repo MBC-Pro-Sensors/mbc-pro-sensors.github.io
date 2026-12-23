@@ -11,7 +11,7 @@
 <!-- ui: soon -->
 </div></section>
 <section class="sec" id="hosts"><div class="wrap">
-<div class="sec-h"><h2>Will it work with my hub or board?</h2><span class="small mute">Pick yours to see only the products and tutorials that work with it</span></div>
+<div class="sec-h"><h2>Will it work with my hub or board?</h2><span class="small mute">Pick yours to see its products and tutorials</span></div>
 <!-- ui: hosts -->
 </div></section>
 <section class="sec" id="results"><div class="wrap">

@@ -74,8 +74,10 @@ mBot2 (CyberPi) has no RJ25 ports and is not supported.
 | [Laser Ranger 8-ch](/en/sensors/tof8/mblock.md) | Ranger 8 | nearest distance cm, nearest direction, farthest distance cm, farthest direction, front distance cm, nearest distance mm, init bitmap, fault bitmap, front distance mm, sensor N distance cm, sensor N distance mm | — |
 <!-- /gen -->
 
+<!-- ui: ask-host mblock -->
+
 > [!NOTE]
-> The MakeBlock edition of the IMU gyro is new (October 2026). Please [contact us](/en/contact.md) before ordering to confirm the edition. The [SharpShot Vision](/en/sensors/unicam/mblock/index.md) uses the "SharpShot Vision" category of v2.2.0 (including camera mode 5 object detection); the mBlock edition is not yet hardware-verified; the "SharpShot Vision (legacy)" category of v2.2.0 (block prefixes "SharpShot Vision (legacy)" / "SharpShot Vision WRO (legacy)", called "Vision" / "Vision WRO" in v2.0.0 / v2.1.0) is for the [legacy SharpShot Vision](/en/sensors/esp32cam/index.md) (no longer supported). The PS2 controller is sold in Taiwan only.
+> The [SharpShot Vision](/en/sensors/unicam/mblock/index.md) uses the "SharpShot Vision" category of v2.2.0 (including camera mode 5 object detection); the mBlock edition is not yet hardware-verified; the "SharpShot Vision (legacy)" category of v2.2.0 (block prefixes "SharpShot Vision (legacy)" / "SharpShot Vision WRO (legacy)", called "Vision" / "Vision WRO" in v2.0.0 / v2.1.0) is for the [legacy SharpShot Vision](/en/sensors/esp32cam/index.md) (no longer supported). The PS2 controller is sold in Taiwan only.
 
 ---
 

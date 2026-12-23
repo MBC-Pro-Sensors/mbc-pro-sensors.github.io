@@ -26,6 +26,8 @@
 | MATRIX Mini R4 | 內建的顏色感應器積木，[說明](/matrix.md) |
 | mBot 等 Makeblock 主板 | mBlock 5，[積木與接法](/makeblock.md) |
 
+<!-- ui: ask-note imu -->
+
 ## 接線和校準
 
 1. EV3 版插 1～4 號孔，插頭一次插到底。EV3 認成別的感應器時，拔掉重插

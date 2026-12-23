@@ -1,3 +1,4 @@
+- 訂購前請先問的版本，我們會確認能不能出貨、什麼時候出貨：測距者 2 路（mBlock、MATRIX）、測距者 8 路（SPIKE、EV3、mBlock、micro:bit）、掌控者 PS4／PS5（全部主機）、掌控者 PS2（全部主機）、陀螺儀 IMU 九軸（mBlock、micro:bit）。聯絡：LINE @692vcvuk、contactmbcrobot@gmail.com
 - [產品 × 平台指令參考索引](https://mbc-pro-sensors.github.io/reference.html): 每款產品每個值在六個平台（SPIKE、EV3、Arduino I2C、mBlock、MATRIX、micro:bit）各怎麼讀。
 - [MBC 通用 I2C 協議 v2](https://mbc-pro-sensors.github.io/i2c-protocol.html): 寫編號讀 int16 小端；共用 F0~F5 版本／狀態、F8 換位址、EF 重開機。
 - [mBlock 5 擴展 v2](https://mbc-pro-sensors.github.io/makeblock.html): UART 38400，3 byte 回應帶檢查碼，整包 FD。

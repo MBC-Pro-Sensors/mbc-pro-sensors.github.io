@@ -54,6 +54,8 @@ Pick your product and controller to go straight to setup steps, blocks and examp
 | [SharpShot Vision](/en/sensors/unicam/index.md) | Multi-color tracking, color at points, color order, line following | Official app, Pybricks |
 | [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | No SPIKE edition |
 
+<!-- ui: ask-host spike -->
+
 <h3 id="ev3">🧱 LEGO MINDSTORMS EV3</h3>
 
 | Product | Use | Notes |
@@ -66,6 +68,8 @@ Pick your product and controller to go straight to setup steps, blocks and examp
 | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | |
 | [SharpShot Vision](/en/sensors/unicam/index.md) | Multi-color tracking, color at points, color order, line following | EV3-G, EV3 Classroom, Pybricks |
 | [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | Works with the standard gyro blocks |
+
+<!-- ui: ask-host ev3 -->
 
 <h3 id="arduino">∿ Arduino / ESP32 / Raspberry Pi (Universal I2C)</h3>
 
@@ -80,6 +84,8 @@ The whole family shares one [Universal I2C Protocol](/en/i2c-protocol.md) — le
 | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | `0x42` |
 | [IMU Gyro](/en/sensors/imu/index.md) | Heading, 9-axis data | `0x6A` |
 | [SharpShot Vision](/en/sensors/unicam/arduino/index.md) (Arduino edition not yet hardware-verified) | Multi-color tracking, color at points, line following (micro:bit too) | `0x4C` |
+
+<!-- ui: ask-host arduino -->
 
 <h3 id="matrix">🤖 MATRIX Mini R4</h3>
 
@@ -103,6 +109,8 @@ Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBl
 | [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance |
 | [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control |
 | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control |
+
+<!-- ui: ask-host mblock -->
 
 ## Choose by Need
 
