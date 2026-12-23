@@ -38,7 +38,7 @@ We are looking for distributors who serve robotics teams, schools and training c
 
 ## Product Catalog
 
-📄 [Download the 2026 product catalog (PDF, 2.5 MB)](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf): every product and its editions, without prices, so you can pass it on to your customers.
+📄 [Download the 2026 product catalog (PDF, 2.8 MB)](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf): every product and its editions, without prices, so you can pass it on to your customers.
 
 ## How to Apply
 

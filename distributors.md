@@ -38,7 +38,7 @@
 
 ## 產品型錄
 
-📄 [下載 2026 英文產品型錄（PDF，2.5 MB）](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf)：全系列產品與版本，不含價格，可以直接轉給你的客戶。
+📄 [下載 2026 英文產品型錄（PDF，2.8 MB）](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf)：全系列產品與版本，不含價格，可以直接轉給你的客戶。
 
 ## 如何申請
 

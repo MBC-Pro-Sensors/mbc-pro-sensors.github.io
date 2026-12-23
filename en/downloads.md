@@ -170,7 +170,7 @@ Enclosure license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): fr
 
 | File | Notes |
 | :--- | :--- |
-| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 product catalog (English, without prices, 2.5 MB) |
+| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 product catalog (English, without prices, 2.8 MB) |
 | [PS2_Controller_Command_Guide_EN_Taiwan_only.pdf](/examples/ps2/PS2_Controller_Command_Guide_EN_Taiwan_only.pdf) | Controller PS2 command guide (English; the PS2 is sold in Taiwan only) |
 | [PS2_Controller_Command_Guide_ZH.pdf](/examples/ps2/PS2_Controller_Command_Guide_ZH.pdf) | Controller PS2 command guide (Chinese) |
 

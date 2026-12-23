@@ -170,7 +170,7 @@ SPIKE 官方 App（.llsp3）、MBC 積木網站（.abp）與 EV3 官方軟體（
 
 | 檔案 | 說明 |
 | :--- | :--- |
-| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 產品型錄（英文，不含價格，2.5 MB） |
+| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 產品型錄（英文，不含價格，2.8 MB） |
 | [PS2_Controller_Command_Guide_ZH.pdf](/examples/ps2/PS2_Controller_Command_Guide_ZH.pdf) | 掌控者 PS2 指令說明（中文） |
 | [PS2_Controller_Command_Guide_EN_Taiwan_only.pdf](/examples/ps2/PS2_Controller_Command_Guide_EN_Taiwan_only.pdf) | 掌控者 PS2 指令說明（英文；PS2 只在台灣販售） |
 
