@@ -93,7 +93,7 @@ Want to protect the circuit board? The LEGO-compatible enclosure for the EXP6 6-
 >
 > **LEGO parts needed**: 8 × 3L axle (24 mm) for the 8 cross holes in the four corners. The enclosure is 1.5 LEGO units thick, so a 3L axle sticks out 12.3 mm: enough for one beam, and adding one half-height (3.9 mm) thin beam brings you back to the LEGO grid (a 2L axle sticks out only 4.3 mm, enough for just one half-height thin beam); use 4L axles to connect on both sides. The shells are held together by the end rails, not by the axles; to mount it use at least 4 (one per corner), ideally all 8.
 
-Enclosure version: 2026-12-23 (total thickness reduced from 2 to 1.5 LEGO units; not yet test-printed – please print one set as a trial fit first).
+Enclosure version: 2026-12-23 (total thickness reduced from 2 to 1.5 LEGO units; still in testing – please print one set as a trial fit first).
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 

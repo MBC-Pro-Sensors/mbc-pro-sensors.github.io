@@ -90,7 +90,7 @@ Want to protect the circuit board? The LEGO-compatible enclosure for the Pathfin
 >
 > **View in 3D online**: [open the Pathfinder 8-Way enclosure in Onshape](https://cad.onshape.com/documents/63e4a63bedcc7e488a650c06) to rotate and measure it in your browser with no software to install (Onshape asks you to sign in with a free account).
 
-Enclosure version: 2026-12-23 (both ends now close with a rail; front and back edges flush, sharp corner tips blunted; top and bottom shells cannot be mixed with the 2026-12-04 version; not yet test-printed – please print one set as a trial fit first).
+Enclosure version: 2026-12-23 (both ends now close with a rail; front and back edges flush, sharp corner tips blunted; top and bottom shells cannot be mixed with the 2026-12-04 version; still in testing – please print one set as a trial fit first).
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 
