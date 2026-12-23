@@ -75,25 +75,25 @@ EXP6 一定要接自己的鋰電池，馬達和樂高感應器的電都來自這
 
 ## 3D 列印外殼下載
 
-想把電路板保護起來？EXP6 六路馬達擴充器的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。上殼＋下殼合起來厚 2 個樂高單位（15.6 mm），外形 7 × 11 個樂高單位。
+想把電路板保護起來？EXP6 六路馬達擴充器的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。上殼＋下殼合起來厚 1.5 個樂高單位（11.7 mm），外形 7 × 11 個樂高單位。
 
 <img src="/downloads/enclosure/exp6/exp6_preview.png" alt="EXP6 六路馬達擴充器外殼組合預覽" loading="lazy" decoding="async">
 
-1. **版本**：EXP6 只有 SPIKE 版，上殼、下殼各印一件。
+1. **版本**：EXP6 只有 SPIKE 版，上殼、下殼各印一件。外殼照電路板厚 1.0 mm 設計。
 2. **選檔案**：`.stl` 放進切片軟體列印；`.step` 給要修改外形的人（Fusion 360、Onshape、FreeCAD 都能開）；**工程圖 PDF** 給想自己重畫的人，每一層的座標都列出來。
 3. **組裝**：電路板放進下殼（板子正面跟下殼頂面齊平），從上面壓上上殼，上下兩端的外緣軌道（舌頭插進凹槽）會扣住；再用四角的十字孔穿樂高十字軸，固定在你的機器人上。
 
 | 部位 | 說明 | 檔案（列印／修改） | 工程圖 |
 |---|---|---|---|
-| 上殼（SPIKE 版） | 6 個 LPF2 插座開口 | [STL](/downloads/enclosure/exp6/exp6_SPIKE_lid.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_lid.step) | [PDF](/downloads/enclosure/exp6/exp6_SPIKE_lid_drawing.pdf) |
+| 上殼（SPIKE 版） | 7 個 LPF2 插座開口（1～6 號埠＋主機埠）、XT30 電源開口 | [STL](/downloads/enclosure/exp6/exp6_SPIKE_lid.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_lid.step) | [PDF](/downloads/enclosure/exp6/exp6_SPIKE_lid_drawing.pdf) |
 | 下殼（SPIKE 版） | 板子放這裡 | [STL](/downloads/enclosure/exp6/exp6_SPIKE_base.stl) · [STEP](/downloads/enclosure/exp6/exp6_SPIKE_base.step) | [PDF](/downloads/enclosure/exp6/exp6_SPIKE_base_drawing.pdf) |
 | **全部打包** | STL＋STEP＋工程圖＋說明 | [ZIP](/downloads/enclosure/exp6/exp6_enclosure_all.zip) | |
 
 > **列印說明**：PLA、噴嘴 0.4 mm、層高 0.2 mm、牆 3 圈、填充 20%，**不用支撐**。STL 檔是組裝方向：**上殼在切片軟體翻面（繞 X 軸轉 180°），頂面貼床**；下殼照檔案方向、底面貼床。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
 >
-> **需要的樂高零件**：3L 十字軸（24 mm）×8（四角共 8 個十字孔）。外殼厚 2 個樂高單位，3L 軸穿過後還多出 1 個單位可以接樑（2L 太短）；兩面都要接樂高就用 4L 十字軸。上下殼靠兩端軌道就合得住，不靠十字軸；鎖到樂高至少 4 根（四角各 1 根）、建議 8 根都穿。
+> **需要的樂高零件**：3L 十字軸（24 mm）×8（四角共 8 個十字孔）。外殼厚 1.5 個樂高單位，3L 軸穿過後露出 12.3 mm，可以接 1 根樑，再疊 1 片半高薄樑（3.9 mm）就補回樂高整數格（2L 只露出 4.3 mm，只夠接 1 片半高薄樑）；兩面都要接樂高就用 4L 十字軸。上下殼靠兩端軌道就合得住，不靠十字軸；鎖到樂高至少 4 根（四角各 1 根）、建議 8 根都穿。
 
-外殼版本：2026-12-05（2026-12-07 實物試印確認可用）。
+外殼版本：2026-12-23（總厚從 2 個樂高單位改成 1.5 個；這一版還沒實際試印，建議先印一組試裝）。
 
 授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 

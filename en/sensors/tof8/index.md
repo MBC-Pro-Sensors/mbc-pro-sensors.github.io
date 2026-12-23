@@ -131,7 +131,7 @@ if (iicRead(0x29, 0x11, d, 6)) {
 ## 3D-printable enclosure (experimental)
 
 > [!WARNING]
-> **Experimental – not yet test-printed.** The dimensions and the fit have been checked on the computer, but MBC has not printed and assembled one yet. Please print one set as a trial fit first, and [let us know](/en/contact.md) if anything is off.
+> **Experimental – not yet test-printed.** The dimensions and the fit have been checked on the computer, but MBC has not printed and assembled this version yet. Please print one set as a trial fit first, and [let us know](/en/contact.md) if anything is off.
 
 Want to protect the circuit board? The LEGO-compatible enclosure for the SPIKE edition of the Ranger 8-Way is a free download: print it on your own 3D printer. Top and bottom shells together are 1 LEGO unit thick (7.8 mm); the outline is 11 × 6 LEGO units.
 
@@ -151,7 +151,7 @@ Want to protect the circuit board? The LEGO-compatible enclosure for the SPIKE e
 >
 > **LEGO parts needed**: 2 × 2L axle (16 mm, e.g. #32062). The enclosure is 1 LEGO unit thick, so a 2L axle sticks out by one unit for a beam; use 3L axles (e.g. #4519) to connect on both sides. The shells are held together by the rail, not by the axles; to mount it use at least 1, ideally both.
 
-Enclosure version: 2026-12-05 (experimental, not yet test-printed).
+Enclosure version: 2026-12-23 (experimental, not yet test-printed). The community design below is based on the MBC 2026-12-05 version.
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 

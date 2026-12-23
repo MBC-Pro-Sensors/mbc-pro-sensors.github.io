@@ -74,7 +74,7 @@ Want to protect the circuit board? The LEGO-compatible enclosure for the Pathfin
 
 1. **Pick the edition**: choose the one with the **same socket as your controller** (SPIKE / EV3 / mBot / PH2.0). Each top shell has a different socket opening, so they are not interchangeable; EV3 and mBot share one top shell. The bottom shell is identical for all editions, so you only need one.
 2. **Pick the file**: `.stl` goes into your slicer for printing; `.step` is for anyone who wants to modify the shape (opens in Fusion 360, Onshape, FreeCAD); the **drawing PDF** is for anyone who wants to redraw it, with the coordinates of every layer listed.
-3. **Assemble**: put the board into the bottom shell, then press the top shell on from above. Both ends snap shut like a tin-box lid. Then push LEGO axles through the cross holes on the board to mount it on your robot.
+3. **Assemble**: put the board into the bottom shell, then press the top shell on from above. The rails at both ends (a tongue that slides into a groove) hold it shut. Then push LEGO axles through the cross holes on the board to mount it on your robot.
 
 | Edition | Socket | Files (print / modify) | Drawing |
 |---|---|---|---|
@@ -86,11 +86,11 @@ Want to protect the circuit board? The LEGO-compatible enclosure for the Pathfin
 
 > **Printing notes**: PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 20 % infill, **no supports**. The STL files are in assembly orientation: **flip the top shell in your slicer (rotate 180° about X) so its top face is on the bed**; print the bottom shell as-is, bottom face on the bed. The cross holes are calibrated from real FDM test prints (tolerance 0.00 mm). Every printer is a little different; if the fit is too tight or too loose, adjust it in the STEP file.
 >
-> **LEGO parts needed**: 4 × 2L axle (16 mm). The enclosure is 1 LEGO unit thick, so a 2L axle sticks out by one unit for a beam; use 3L axles to connect on both sides. The shells are held together by the tin-box fit, not by the axles; to mount it use at least 2 (the two outer holes), ideally all 4.
+> **LEGO parts needed**: 4 × 2L axle (16 mm). The enclosure is 1 LEGO unit thick, so a 2L axle sticks out by one unit for a beam; use 3L axles to connect on both sides. The shells are held together by the end rails, not by the axles; to mount it use at least 2 (the two outer holes), ideally all 4.
 >
 > **View in 3D online**: [open the Pathfinder 16-Way enclosure in Onshape](https://cad.onshape.com/documents/f96ecafdb21dd8cf35b018a1) to rotate and measure it in your browser with no software to install (Onshape asks you to sign in with a free account).
 
-Enclosure version: 2026-12-04 (confirmed by a physical test print on 2026-11-24; EV3 / mBot and PH2.0 top shells got deeper solder-joint clearance on 12-04).
+Enclosure version: 2026-12-23 (both ends now close with a rail; front and back edges flush, sharp corner tips blunted; top and bottom shells cannot be mixed with the 2026-12-04 version; not yet test-printed – please print one set as a trial fit first).
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 
