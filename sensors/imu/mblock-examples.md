@@ -551,5 +551,5 @@ void loop() {}   // 這裡什麼都沒有：上面的積木不會結束
 ## 下一步
 
 - 全部 IMU 陀螺儀積木、各主板可用的連接埠：[MakeBlock 積木擴展](/makeblock.md)；這款產品的 mBlock 積木表：[IMU 陀螺儀 × mBlock 5](/sensors/imu/mblock.md)
-- 同樣的 5 個範例在樂高上怎麼寫：[SPIKE 新手範例](/sensors/imu/ev3-examples.md)、[EV3 新手範例](/sensors/imu/ev3-examples.md)
+- 同樣的 5 個範例在樂高上怎麼寫：[EV3 新手範例](/sensors/imu/ev3-examples.md)
 - 想用 Arduino 直接接感應器（I2C 版，不經 mBot）：[Arduino 範例](/sensors/imu/arduino-examples.md)
