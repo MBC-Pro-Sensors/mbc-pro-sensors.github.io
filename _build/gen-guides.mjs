@@ -1,5 +1,5 @@
 // 說明頁三層導覽產生器（產品 → 主機平台 → 軟體；設計見 _build/guides/DESIGN.md）
-//   sensors/<p>/<host>/index.md        平台頁：買哪個版本、接線圖、② 選你用的軟體（<!-- sw-grid -->）
+//   sensors/<p>/<host>/index.md        平台頁：買哪個版本、接線圖、選你用的軟體（<!-- sw-grid -->）
 //   sensors/<p>/<host>/<sw>.md         軟體頁：安裝與設定（build 時 include）→ 讀值 → 命令 → 範例（build 時從範例頁抽）→ 常見問題 → 下載
 //   英文到 en/sensors/…；_build/generated/guides-index.json（build.mjs 的切換列、格子、側欄、首頁選擇器、舊頁 moved 對照）
 //   舊頁（spike-hub、ev3-official、arduino-i2c…）頁首補 <!-- moved: 新頁 --> 標記與一行提示（不刪內容）
@@ -400,12 +400,6 @@ function swPage(key, host, sw, lang, sp, protos, avail) {
   out.push(T(lang, `還有問題？到 [聯絡我們](/contact.md) 附上你用的軟體和程式截圖。`, `Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of the program.`), '');
   // 下載
   out.push(`## ${T(lang, '下載', 'Downloads')}`, '', downloads(key, host, sw, lang, protos), '');
-  // 本頁依據
-  out.push(`## ${T(lang, '本頁依據', 'Sources')}`, '');
-  out.push(`- ${T(lang, '主機與軟體清單', 'Host and software list')}：\`_build/guides.json\``);
-  if (protos.length) out.push(`- ${T(lang, '值與命令', 'Values and commands')}：${protos.map((p) => `\`_build/protocol/${p.id}.json\``).join('、')}${T(lang, '（單一真相來源）', ' (single source of truth)')}`);
-  out.push(`- ${T(lang, '安裝與設定', 'Setup')}：\`_build/guides/software/${host}-${sw}.${lang}.md\`、\`_build/guides/product/${key}/${host}-${sw}.${lang}.md\``);
-  if (def.examplesFrom) out.push(`- ${T(lang, '範例', 'Examples')}：\`sensors/${key}/${def.examplesFrom}${cam ? '(-wro)' : ''}.md\``);
   return out.join('\n') + '\n';
 }
 
@@ -420,13 +414,13 @@ function hostPage(key, host, lang, sp, protos, avail) {
   out.push(`# ${name} × ${h.fullName[lang]}`, '');
   if (topNotice(key, lang)) out.push(topNotice(key, lang), '');
   out.push(T(lang, `${name}用在 ${h.fullName[lang]}：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。`, `Using the ${name} with ${h.fullName[lang]}: check the edition and the wiring, then pick your software; its page covers that software only.`), '');
-  // 平台頁頂圖：images/illust/host-<主機>.webp（沒有就 svg）
+  // 平台頁頂圖：guides.json 的 illust（主機實體照片 images/home/h-<主機>.webp）
   const top = [h.illust && h.illust.replace(/\.svg$/, '.webp'), h.illust].find((x) => x && exists(x));
   if (top) out.push(`<figure class="guide-hero"><img src="${top}" alt="${h.fullName[lang]}"></figure>`, '');
   out.push(`## ${T(lang, '要買哪個版本', 'Which edition')}`, '', editionText(key, host, lang, { addr: p0 ? p0.addr : '', product: name }), '');
   const fig = wiringFig(key, host, name, lang);
   if (fig) out.push(`## ${T(lang, '怎麼接', 'Wiring')}`, '', fig, '');
-  out.push(`## ${T(lang, '② 選你用的軟體', '② Pick your software')}`, '', '<!-- sw-grid -->', '');
+  out.push(`## ${T(lang, '選你用的軟體', 'Pick your software')}`, '', '<!-- sw-grid -->', '');
   out.push(`## ${T(lang, '其他資料', 'More')}`, '');
   out.push(`- [${T(lang, `${name}產品介紹、規格與校準`, `${name}: overview, specs and calibration`)}](${productMd(lang, key)})`);
   out.push(`- [${T(lang, '下載中心', 'Download centre')}](${pageHref(lang, '/downloads.md')})`);

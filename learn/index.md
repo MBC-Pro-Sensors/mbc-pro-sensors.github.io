@@ -1,22 +1,30 @@
-<!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
-# 🧩 互動教學
-
-不用接主機、不用裝軟體，打開就能在網頁上學：左邊選要用的功能，右邊的程式或積木跟著長出來，旁邊的模擬感應器可以拖拉，看程式讀到什麼數值。學會了再照產品說明接上主機。
-
-<!-- layout: wide -->
-<!-- learn-hub -->
-
-**各主機能用的寫法：**
-
-| 主機 | 寫法 |
-|---|---|
-| SPIKE Prime／Robot Inventor | MicroPython（Pybricks）、Pybricks 積木、MBC 積木網站、樂高官方 SPIKE App |
-| EV3 | Pybricks／EV3 MicroPython、clev3r、EV3 Classroom、EV3-G 官方軟體 |
-| Arduino（Uno 等） | Arduino IDE |
-| mBot／MegaPi | mBlock 5 |
-| MATRIX Mini R4 | MATRIXblock |
-| micro:bit | MakeCode |
-
-
-> [!TIP]
-> 還沒有產品、想先看看能做什麼？到[選購指南](/guide.md)比較各款感應器，或回[首頁](/README.md)用「選產品、選主機、選軟體」直接找程式。
+<!-- layout: site -->
+<!-- title: 找教學：選產品、主機、軟體 | MBC-Pro Sensors -->
+<!-- description: 選產品、選主機、選軟體，三步找到接線說明和範例程式。SPIKE、EV3、Arduino、mBlock、MATRIX、micro:bit 都有，互動教學不用接線就能在網頁上玩。 -->
+<section class="wrap ph">
+<h1>找教學</h1>
+<p>選產品、主機、軟體，直接到那一頁</p>
+</section>
+<section class="wrap">
+<!-- ui: finder -->
+</section>
+<section class="wrap block" id="play">
+<div class="split">
+<div>
+<h2>不用接線，先在網頁上玩</h2>
+<p>一步一步放積木，旁邊的程式和感應器讀值會跟著變。9 款產品都有</p>
+<a class="ubtn" href="/learn/line8/mbc-blocks.html">打開互動教學</a>
+</div>
+<div class="frame"><img src="/images/home/learn-shot.webp" alt="互動教學畫面：左邊放積木，右邊是程式和模擬的感應器" width="1486" height="555" loading="lazy"></div>
+</div>
+<!-- ui: learn-list -->
+</section>
+<section class="wrap block">
+<h2>教學文章</h2>
+<div class="rows">
+<a href="/articles/spike-line-following-wobble.md"><b>循線一加速就抖、過彎就脫線</b><span>5 個原因和解法</span></a>
+<a href="/articles/spike-pid-line-following.md"><b>用 Pybricks 寫 PID 循線</b><span>附可以直接改的程式</span></a>
+<a href="/articles/spike-prime-more-ports.md"><b>SPIKE Prime 孔位不夠怎麼辦</b><span>4 種常見解法</span></a>
+</div>
+<p class="small mute old">找神攝手舊版（學校版、WRO 版）的教學，<a class="link" href="/sensors/esp32cam/index.md">到這裡</a></p>
+</section>

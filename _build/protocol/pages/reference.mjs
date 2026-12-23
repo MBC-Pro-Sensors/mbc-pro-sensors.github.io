@@ -1,7 +1,7 @@
 // sensors/<p>/reference.md：每個值一節（示意圖＋資訊表＋六平台怎麼讀）、命令、F3 旗標、共用暫存器連結、假設
 import { PLATFORMS } from '../../gen-lib.mjs';
 import { HIDE_BIG } from '../../site-flags.mjs';
-import { AI_NOTE, genNote, backLink, chips, figure, howTo, valueInfo, examplesLine, assumptions, flagsTable, commonRef, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figure, howTo, valueInfo, examplesLine, flagsTable, commonRef, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
 
 export function render(product, common, ctx, lang) {
   const name = L(product.name, lang);
@@ -82,7 +82,6 @@ export function render(product, common, ctx, lang) {
   out.push(table([T(lang, '編號', 'Id'), T(lang, '名稱', 'Name'), T(lang, '說明', 'Meaning')],
     [...common.values, ...common.commands].map((cv) => [`[\`${cv.id}\`](${commonRef(ctx, lang, cv.id)})`, L(cv.name, lang), L(cv.desc, lang)])));
 
-  out.push('', assumptions(product, lang));
   return out.join('\n') + '\n';
 }
 

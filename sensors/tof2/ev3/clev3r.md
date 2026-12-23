@@ -37,7 +37,7 @@ Sensor.SetMode(1, 4)
 leftCm = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 1 · int8 · #67 新：IR-SEEK 8×int8 = [左, 右, 左, 右, 左, 右, 左, 右]（index 0/2/4/6 = 左；原本 index 2~7 = 0）；模式 2 · int8 · IR-REMOTE [左, 右, 0, 0]（INO:137-139）；模式 4 · int8 · IR-S-ALT 同模式 2（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 1 · int8 · IR-SEEK 8×int8 = [左, 右, 左, 右, 左, 右, 左, 右]（index 0/2/4/6 = 左；原本 index 2~7 = 0）；模式 2 · int8 · IR-REMOTE [左, 右, 0, 0]；模式 4 · int8 · IR-S-ALT 同模式 2（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -61,7 +61,7 @@ Sensor.SetMode(1, 4)
 rightCm = Sensor.ReadRawValue(1, 1)
 ```
 
-<p class="ref-note">模式 1 · int8 · #67 新：index 1/3/5/7 = 右；模式 2 · int8；模式 4 · int8（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 1 · int8 · index 1/3/5/7 = 右；模式 2 · int8；模式 4 · int8（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -81,7 +81,7 @@ Sensor.SetMode(1, 5)
 leftMm = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 5 · int16 · #67 新：IR-CAL 2×int16 = [左 mm, 右 mm]（原本 word0 = 左'+256×右'）</p>
+<p class="ref-note">模式 5 · int16 · IR-CAL 2×int16 = [左 mm, 右 mm]（原本 word0 = 左'+256×右'）</p>
 
 </section>
 
@@ -101,7 +101,7 @@ Sensor.SetMode(1, 5)
 rightMm = Sensor.ReadRawValue(1, 1)
 ```
 
-<p class="ref-note">模式 5 · int16 · #67 新</p>
+<p class="ref-note">模式 5 · int16</p>
 
 </section>
 
@@ -113,7 +113,7 @@ rightMm = Sensor.ReadRawValue(1, 1)
 
 | 範圍 | 意思 |
 | :--- | :--- |
-| `0~1200` mm（EV3 模式 0 讀到的是換算值：cm 平均 ×100/120（0~100）） | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致（共識 #8 補上） |
+| `0~1200` mm（EV3 模式 0 讀到的是換算值：cm 平均 ×100/120（0~100）） | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致 |
 
 ```basic
 ' clev3r (BASIC)
@@ -123,7 +123,7 @@ Sensor.SetMode(1, 3)
 avgMm = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 0 · int8 · IR-PROX = (左'+右')>>1，cm 縮放後平均（鎖住，INO:131-133）；模式 3 · int16 · #67 新：IR-REM-A 1×int16 = 左右平均 mm（原本 = 左 0~100）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 0 · int8 · IR-PROX = (左'+右')>>1，cm 縮放後平均；模式 3 · int16 · IR-REM-A 1×int16 = 左右平均 mm（原本 = 左 0~100）（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -144,9 +144,3 @@ avgMm = Sensor.ReadRawValue(1, 0)
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-clev3r.zh.md`、`_build/guides/product/tof2/ev3-clev3r.zh.md`
-- 範例：`sensors/tof2/ev3-examples.md`

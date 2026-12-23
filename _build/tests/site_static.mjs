@@ -4,7 +4,7 @@
 // 有錯結束碼 1。檢查：
 //   軟體頁（sensors/<p>/<host>/<sw>.html，中英）：切換列存在、data-p/h/s、三段目前值、aria-current、下拉連結目標存在且符合規則、
 //     麵包屑、h2「安裝與設定／讀值／範例」（沒有範例要有說明）、範例區只有本軟體的 <details>
-//   平台頁：② 軟體格子＝這款這個主機的軟體，連結存在
+//   平台頁：軟體格子＝這款這個主機的軟體，連結存在
 //   產品頁：① 選你的主機 格子＝這款可用的主機
 //   全部頁：未展開的建置指令（<!-- setup: / examples: / include… / sw-grid / platform-grid / product-hero / finder -->）、{{佔位}}、安裝步驟的備用文字
 import fs from 'node:fs';
@@ -98,7 +98,7 @@ for (const lang of ['zh', 'en']) {
         else {
           nPlat++;
           const grid = (html.match(/<div class="pick-grid pick-sw[^"]*">([\s\S]*?)<\/div>/) || [])[1];
-          if (!grid) bad(rel, '沒有「② 選你用的軟體」格子');
+          if (!grid) bad(rel, '沒有「選你用的軟體」格子');
           else {
             const tiles = [...grid.matchAll(/<a class="pick-tile[^"]*" href="([^"]+)" data-sw="([^"]+)"/g)].map((m) => ({ href: m[1], sw: m[2] }));
             if (tiles.map((t) => t.sw).join(',') !== sws.join(',')) bad(rel, `軟體格子 ${tiles.map((t) => t.sw)} ≠ ${sws}`);

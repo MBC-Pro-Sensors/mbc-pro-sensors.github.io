@@ -499,9 +499,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [All examples imu_arduino_examples_en.zip](/examples/imu/arduino-en/imu_arduino_examples_en.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/imu.json` (single source of truth)
-- Setup：`_build/guides/software/arduino-ide.en.md`、`_build/guides/product/imu/arduino-ide.en.md`
-- Examples：`sensors/imu/arduino-examples.md`

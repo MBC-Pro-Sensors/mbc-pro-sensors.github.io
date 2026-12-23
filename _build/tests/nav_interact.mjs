@@ -1,8 +1,8 @@
-// 切換列與首頁選擇器的「真的點擊」測試（Input.dispatchMouseEvent／dispatchKeyEvent，不是只看 href）
+// 切換列與教學頁選擇器的「真的點擊」測試（Input.dispatchMouseEvent／dispatchKeyEvent，不是只看 href）
 //   用 chrome-mbc（CDP 9223）；先在背景跑 py -3 -m http.server 8772 --directory _site
 //   node _build/tests/nav_interact.mjs [--base http://localhost:8772] [--shots 截圖資料夾]
 // 測：切換列換產品／主機／軟體（≥10 組）、鍵盤 Tab／Enter／Esc、localStorage mbc.product/host/sw、
-//     產品頁「繼續用 …」、首頁三步選擇器（桌機 1280 與手機 390）、停用 JS 時的對照表
+//     產品頁「繼續用 …」、教學頁三步選擇器（桌機 1280 與手機 390）、停用 JS 時的對照表
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,9 +14,13 @@ const opt = (k, d) => { const i = argv.indexOf(k); return i > -1 ? argv[i + 1] :
 const BASE = opt('--base', 'http://localhost:8772').replace(/\/$/, '');
 const SHOTS = opt('--shots', '');
 const GI = JSON.parse(fs.readFileSync(path.join(BUILD, 'generated', 'guides-index.json'), 'utf8'));
+const PRODUCTS = JSON.parse(fs.readFileSync(path.join(BUILD, 'products.json'), 'utf8'));
+const UI = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8'));
 const hostsOf = (p) => Object.fromEntries(GI.products[p].hosts.map((h) => [h.id, h.sws]));
 const pre = (en) => (en ? '/en' : '');
+const UNICAM = Object.fromEntries(fs.readdirSync(path.join(BUILD, '..', 'sensors', 'unicam'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => [d.name, fs.readdirSync(path.join(BUILD, '..', 'sensors', 'unicam', d.name)).map((f) => f.replace(/\.md$/, '.html').replace(/^index\.html$/, ''))[0]]));
 function bestFor(en, p, h, s) {
+  if (p === 'unicam') return UNICAM[h] ? `${pre(en)}/sensors/unicam/${h}/${UNICAM[h]}` : `${pre(en)}/sensors/unicam/`; // 神攝手不在 guides-index，每個主機一頁
   const hs = hostsOf(p)[h];
   if (!hs) return `${pre(en)}/sensors/${p}/`;
   if (s && hs.includes(s)) return `${pre(en)}/sensors/${p}/${h}/${s}.html`;
@@ -52,7 +56,7 @@ const cases = [
   ['/sensors/line8/spike/official.html', 'p', 'exp6', '換到 EXP6 保留官方 App'],
   ['/sensors/exp6/spike/mbcblocks.html', 'p', 'servo6', 'Servo6 沒有 MBC 積木網站 → 平台頁'],
   ['/sensors/line8/arduino/ide.html', 'p', 'tof2', '換產品保留 Arduino IDE'],
-  ['/sensors/imu/matrix/matrixblock.html', 'p', 'esp32cam', '神攝手 MATRIX 只有 mVision → 直接到 mVision'],
+  ['/sensors/imu/matrix/matrixblock.html', 'p', 'unicam', '神攝手 MATRIX 只有 mVision → 直接到 mVision'],
   ['/sensors/line8/mblock/mblock5.html', 'h', 'microbit', '換主機到只有一種軟體的 micro:bit'],
   ['/en/sensors/line8/spike/pybricks.html', 'p', 'tof2', '英文頁換產品'],
   ['/en/sensors/ps4/ev3/pybricks.html', 'h', 'arduino', '英文頁換主機'],
@@ -134,16 +138,19 @@ await tab.goto(BASE + '/sensors/exp6/');
 cont = await tab.eval(`(() => { const c = document.querySelector('.pick-continue'); return { hidden: c ? c.hidden : null, n: c ? c.children.length : -1 } })()`);
 ok('這款沒有 EV3 → 不顯示「繼續用」', cont.hidden === true && cont.n === 0, JSON.stringify(cont));
 
-// ---------- 4. 首頁三步選擇器（桌機、手機）
+// ---------- 4. 教學頁三步選擇器（桌機、手機）
+const PICKED = `(() => { const v = (s, k) => { const e = document.querySelector(s + ' [aria-pressed="true"]'); return e ? e.dataset[k] : null; }; return { p: v('.finder-prods', 'key'), h: v('.finder-hosts', 'host'), s: v('.finder-sws', 'sw'), doc: document.querySelector('.finder-result .go-doc').getAttribute('href'), play: document.querySelector('.finder-result .go-play').getAttribute('href'), shown: [...document.querySelectorAll('.finder-prods .opt')].filter((b) => b.getClientRects().length).length, cnt: getComputedStyle(document.querySelector('.finder .cnt')).display !== 'none' && !document.querySelector('.finder .cnt').hidden } })()`;
+// 主機篩選（#spike）只列這個主機上機過的：索引有這個主機、不在未驗證／未推出名單
+const onHost = (h) => UI.order.filter((k) => (k === 'unicam' ? h in UNICAM : !!hostsOf(k)[h]) && !(UI.unverified[k] || []).includes(h) && !(UI.coming[k] || []).includes(h)).length;
 for (const [label, setVp] of [['桌機 1280', desktop], ['手機 390', mobile]]) {
   await setVp();
-  await tab.goto(BASE + '/');
+  await tab.goto(BASE + '/learn/');
   await tab.eval('localStorage.clear(), 1');
-  await tab.goto(BASE + '/');
+  await tab.goto(BASE + '/learn/');
   const tableClosed = await tab.eval(`!document.querySelector('.finder-table').open && getComputedStyle(document.querySelector('.finder-pick')).display !== 'none'`);
   ok(`${label}：有 JS 時顯示三步選擇、對照表收起`, tableClosed);
-  const allDisabled = await tab.eval(`[...document.querySelectorAll('.finder-hosts button')].every(b => b.disabled)`);
-  ok(`${label}：還沒選產品時主機都不能選`, allDisabled);
+  const first = await tab.eval(PICKED);
+  ok(`${label}：一打開就有選好的組合，按鈕直接能用`, first.p === 'line8' && first.h === 'spike' && first.s === 'pybricks' && first.doc === '/sensors/line8/spike/pybricks.html' && /^\/learn\/line8\//.test(first.play), JSON.stringify(first));
   await tab.click('.finder-prods button[data-key="exp6"]'); await sleep(120);
   const hs = await tab.eval(`[...document.querySelectorAll('.finder-hosts button')].map(b => b.dataset.host + ':' + (b.disabled ? 'off' : 'on'))`);
   const wantHs = GI.hosts.map((h) => h.id + ':' + (hostsOf('exp6')[h.id] ? 'on' : 'off'));
@@ -151,36 +158,46 @@ for (const [label, setVp] of [['桌機 1280', desktop], ['手機 390', mobile]])
   const greyed = await tab.eval(`(() => { const b = document.querySelector('.finder-hosts button[data-host="ev3"]'); const cs = getComputedStyle(b); return { op: cs.opacity, cursor: cs.cursor, title: b.title } })()`);
   ok(`${label}：灰掉的主機看得出來（透明度／游標／提示）`, +greyed.op < 1 || greyed.cursor === 'not-allowed', JSON.stringify(greyed));
   await tab.click('.finder-hosts button[data-host="ev3"]'); await sleep(100);
-  const ev3Picked = await tab.eval(`document.querySelector('.finder-hosts button[data-host="ev3"]').getAttribute('aria-checked')`);
+  const ev3Picked = await tab.eval(`document.querySelector('.finder-hosts button[data-host="ev3"]').getAttribute('aria-pressed')`);
   ok(`${label}：點灰掉的主機沒有反應`, ev3Picked !== 'true', ev3Picked);
   await tab.click('.finder-hosts button[data-host="spike"]'); await sleep(120);
   const sws = await tab.eval(`[...document.querySelectorAll('.finder-sws button')].map(b => b.dataset.sw)`);
   ok(`${label}：SPIKE 列出 EXP6 的軟體`, sws.join() === hostsOf('exp6').spike.join(), sws.join());
   await tab.click('.finder-sws button[data-sw="pybricks"]'); await sleep(120);
-  const res = await tab.eval(`(() => { const a = document.querySelector('.finder-result a'); return a ? { href: a.getAttribute('href'), text: a.textContent } : null })()`);
+  const res = await tab.eval(`(() => { const a = document.querySelector('.finder-result .go-doc'); return a ? { href: a.getAttribute('href'), text: a.textContent } : null })()`);
   ok(`${label}：結果連結正確`, res && res.href === '/sensors/exp6/spike/pybricks.html', JSON.stringify(res));
   await shot(`finder-${label.includes('手機') ? 'mobile' : 'desktop'}`);
   // 換產品：主機不支援時清掉、只有一種軟體自動選
   await tab.click('.finder-prods button[data-key="tof2"]'); await sleep(100);
   await tab.click('.finder-hosts button[data-host="arduino"]'); await sleep(120);
-  const auto = await tab.eval(`(() => { const a = document.querySelector('.finder-result a'); return a ? a.getAttribute('href') : null })()`);
+  const auto = await tab.eval(`(() => { const a = document.querySelector('.finder-result .go-doc'); return a ? a.getAttribute('href') : null })()`);
   ok(`${label}：只有一種軟體時自動選好`, auto === '/sensors/tof2/arduino/ide.html', auto);
-  if (res) { await clickNav('.finder-result a'); ok(`${label}：按「前往」到軟體頁`, (await path_()) === '/sensors/tof2/arduino/ide.html', await path_()); }
+  if (res) { await clickNav('.finder-result .go-doc'); ok(`${label}：按「看說明和範例」到軟體頁`, (await path_()) === '/sensors/tof2/arduino/ide.html', await path_()); }
   ls = await tab.eval(`[localStorage.getItem('mbc.product'), localStorage.getItem('mbc.host'), localStorage.getItem('mbc.sw')]`);
   ok(`${label}：選擇器記住選擇`, ls.join() === 'tof2,arduino,ide', ls.join());
+  // 首頁「我的主機能不能用」連過來：網址帶主機，只列能用的；按「看全部」還原
+  for (const h of GI.hosts.map((x) => x.id)) {
+    await tab.goto(BASE + '/'); await tab.goto(BASE + '/learn/#' + h);
+    const f = await tab.eval(PICKED);
+    ok(`${label}：#${h} 只列能用的 ${onHost(h)} 款`, f.shown === onHost(h) && f.h === h && f.cnt, JSON.stringify(f));
+  }
+  await tab.click('.finder .cnt button'); await sleep(120);
+  const all = await tab.eval(PICKED);
+  ok(`${label}：按「看全部」回到 ${UI.order.length} 款`, all.shown === UI.order.length && !all.cnt, JSON.stringify(all));
 }
 await desktop();
 
 // ---------- 5. 停用 JS：對照表
 await tab.send('Emulation.setScriptExecutionDisabled', { value: true });
-await tab.goto(BASE + '/');
+await tab.goto(BASE + '/learn/');
 const nojs = await tab.eval(`(() => { const t = document.querySelector('.finder-table'); const links = [...t.querySelectorAll('a')].map(a => a.getAttribute('href')); return { open: t.open, pickHidden: getComputedStyle(document.querySelector('.finder-pick')).display === 'none', links } })()`, false).catch((e) => ({ err: e.message }));
 await tab.send('Emulation.setScriptExecutionDisabled', { value: false });
 if (nojs.err) ok('停用 JS：對照表', false, nojs.err);
 else {
   let miss = 0;
   for (const l of nojs.links) { const r = await fetch(BASE + encodeURI(l), { method: 'HEAD' }); if (r.status !== 200) miss++; }
-  const wantN = Object.keys(GI.products).reduce((n, p) => n + 1 + GI.products[p].hosts.reduce((m, h) => m + h.sws.length, 0), 0);
+  // 現在賣的和即將推出的都要在；舊版（products.json 的 legacy）不放。神攝手每個主機一頁
+  const wantN = Object.keys(GI.products).filter((p) => !(PRODUCTS[p] || {}).legacy).reduce((n, p) => n + 1 + GI.products[p].hosts.reduce((m, h) => m + h.sws.length, 0), 0) + 1 + Object.keys(UNICAM).length;
   ok('停用 JS：三步選擇藏起、對照表展開、連結全部 200', nojs.open && nojs.pickHidden && miss === 0 && nojs.links.length === wantN, `連結 ${nojs.links.length}（預期 ${wantN}），非 200 ${miss}`);
 }
 await tab.goto(BASE + '/');

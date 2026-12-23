@@ -1,58 +1,53 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # Ranger 2-Way Laser Ranging (TOF2)
 
-<!-- product-hero -->
+## Editions and software
 
-<!-- platform-grid -->
+Each edition has its own connector and firmware. Order the one for your hub.
 
----
+| Host | Software |
+|---|---|
+| SPIKE Prime and Robot Inventor (51515) | Official app, MBC blocks site and Pybricks, [5 beginner examples each, in Chinese](/sensors/tof2/spike-examples.md). Tested on Pybricks 4.1.2 (2026-11-02) |
+| SPIKE Essential | Not supported |
+| EV3 | EV3-G, EV3 Classroom, clev3r and Pybricks v4, all tested on a real brick (2026-11-02). ev3dev and EV3 MicroPython v2 also work, with the same mode table as the stock firmware. [Beginner examples](/en/sensors/tof2/ev3-examples.md) |
+| mBot and other Makeblock boards | mBlock 5, [blocks and wiring](/en/makeblock.md) |
+| MATRIX Mini R4 | Built-in color sensor blocks, [how it works](/en/matrix.md) |
+| Arduino, ESP32 and micro:bit | The universal I2C edition is coming soon, address `0x29`. [Arduino examples](/en/sensors/tof2/arduino-examples.md) |
 
-> **Lightweight and agile: say goodbye to bulky ultrasonics. A micro-laser that accurately captures which way an object leaves.**
+## Wiring and mounting
 
-## 🚀 Product Overview
+1. Plug the sensor into port A to F on SPIKE or port 1 to 4 on EV3 with a standard cable. Push the plug all the way in
+2. When the indicator LED lights up after power-on, the sensor is ready
+3. Mount it at the front of the robot with the lasers facing forward. Left and right are as seen from behind the sensor: J5 is left, J3 is right. Facing the sensor, they are the other way round
 
-Traditional ultrasonic sensors are not only bulky, they also react slowly and are easily fooled by echoes (ghost readings). In high-speed robot applications they simply cannot keep up.
+## Which side the object left from
 
-The Ranger 2-Way uses **laser time-of-flight (ToF)**: it measures at the speed of light, so it reacts far faster than ultrasonics. The module is tiny and fits almost anywhere on a robot. Best of all, its two laser beams let the robot tell whether an object **left to the left or to the right** — something a single ultrasonic sensor can never do.
+The two lasers sit side by side. When an object leaves, look at which side loses it first:
 
-## 🎯 Core Advantages
+- The left laser loses it first: the object left to the right
+- The right laser loses it first: the object left to the left
 
-- ⚡ **Laser-speed reaction**: not limited by the speed of sound, detection is far faster than ultrasonics
-- 🎯 **Direction judgment**: the dual-beam layout tells which side the object finally left the sensing range from
-- 📦 **Extremely compact**: much smaller than an ultrasonic sensor, saving precious mounting space
-- 🔌 **Plug and play**: plug straight into SPIKE / EV3; no extra power supply or setup
-- 🔼 **Seamless upgrade path**: shares the dual 0° layout with the TOF8, so you can upgrade to the TOF8 later without rewriting your core logic
+When the target disappears, your robot knows which way to turn.
 
-## 📊 Which Model Do I Need?
+## Readings
 
-| Scenario | Recommended model |
+| Platform | What you read |
 | :--- | :--- |
-| Simple collision avoidance, distance detection, left / right judgment | ✅ **TOF2 (this model)** |
-| Sumo battles, full 180° obstacle avoidance | ➡️ TOF8 (8-way full view) |
+| SPIKE (Pybricks `PUPDevice(Port.X).read(3)`) | 1st value = left distance, 2nd value = right distance (cm, 0 to 120) |
+| EV3 mode 0 | Average of left and right (0 to 100: 1 unit = 1.2 cm, 100 = no target) |
+| EV3 mode 1 | Left distance, right distance (0 to 100 each, same scale; EV3 blocks: Beacon channel 1 Heading = left, Proximity = right) |
 
-## 📋 Specifications
+## Specifications
+
+<!-- specs -->
 
 | Item | Spec |
 | :--- | :--- |
 | Sensing elements | 2 laser time-of-flight (ToF) ranging units (one left, one right) |
-| Range | 0 ~ 1200 mm (a reading of 120 cm = no target on that side) |
+| Range | 0 to 1200 mm (a reading of 120 cm = no target on that side) |
 | Fault detection | Detects init failures, bus errors and timeouts per sensor |
 
-## 🧩 Supported Platforms
-
-| Platform | How |
-| :--- | :--- |
-| LEGO SPIKE Prime / Robot Inventor | Official app, Pybricks (👉 [SPIKE beginner examples: official app / MBC blocks site / Pybricks, 5 each — in Chinese](/sensors/tof2/spike-examples.md)); tested on Pybricks 4.1.2 (2026-11-02) |
-| LEGO SPIKE Essential | Not supported |
-| LEGO MINDSTORMS EV3 | EV3 official software, Pybricks ([EV3 beginner examples](/en/sensors/tof2/ev3-examples.md)); EV3-G / EV3 Classroom / clev3r: tested on the stock EV3 firmware (2026-11-02); Pybricks v4: tested (2026-11-02); ev3dev / EV3 MicroPython v2: supported (same mode table as the stock firmware) |
-| MakeBlock (mBot etc.) | Dedicated edition, [blocks & wiring](/en/makeblock.md) |
-| Arduino / ESP32 (Universal I2C edition, coming soon) | Address `0x29`, [Arduino Examples](/en/sensors/tof2/arduino-examples.md) |
-
-> [!IMPORTANT]
-> Each platform is a **different factory edition**; please order the one that matches your controller.
-
-
-## 📥 Example Downloads
+## Example files
 
 | Hub | Files |
 | :--- | :--- |
@@ -64,30 +59,20 @@ The Ranger 2-Way uses **laser time-of-flight (ToF)**: it measures at the speed o
 
 > Import the library file into the same Pybricks project without renaming it.
 
-## 📤 Output Data
+## Questions
 
-| Platform | What you read |
-| :--- | :--- |
-| SPIKE (Pybricks `PUPDevice(Port.X).read(3)`) | 1st value = left distance, 2nd value = right distance (cm, 0 ~ 120) |
-| EV3 mode 0 | Average of left and right (0 ~ 100: 1 unit = 1.2 cm, 100 = no target) |
-| EV3 mode 1 | Left distance, right distance (0 ~ 100 each, same scale; EV3 blocks: Beacon channel 1 Heading = left, Proximity = right) |
+### It reads 120 cm
 
-## 🔌 Hardware Wiring
+Nothing is within range on that side. This is normal. EV3 reads 100.
 
-1. Plug into SPIKE (Port A~F) or EV3 (Port 1~4) with a standard connection cable, pushing the plug all the way in.
-2. After powering on, check that the sensor indicator LED is lit — you are ready to go.
-3. Mount the sensor at the front of the robot with the lasers facing forward. **Left and right are as seen from behind the sensor, looking the way it faces (left = J5, right = J3)**; facing the sensor, they are the other way round.
+### Left and right differ slightly against a flat wall
 
-## 💡 How Direction Judgment Works
+The two beams have a tiny difference in angle, which is normal. If you only need the distance, use the average. EV3 mode 0 already does this.
 
-The two laser points sit side by side (left and right as seen from behind the sensor, looking the way it faces: left = J5, right = J3). When an object leaves the sensing range:
-- **Left laser loses the signal first** → the object left to the **right**
-- **Right laser loses the signal first** → the object left to the **left**
+### One side never reports
 
-This lets your robot decide "which way to turn after the target disappears".
+Try another cable and another port. If it still does not report, [contact us](/en/support.md) for service.
 
-## ❓ FAQ
+### 2-Way or 8-Way
 
-- **❓ Reading 120 cm?** → Nothing is within range on that side — this is normal (EV3 reads 100).
-- **❓ Left and right read slightly differently against a flat wall?** → Tiny angle differences between the two beams cause small deviations; use the average (EV3 mode 0 already does) when you only need "how far".
-- **❓ One side never reports?** → Check the init / fault bitmaps (I2C edition) or swap the cable and port, then [contact us](/en/contact.md) for service.
+For simple collision avoidance, distance and left/right detection, choose the 2-Way. For sumo and for a full 180° view, choose the [8-Way](/en/sensors/tof8/).

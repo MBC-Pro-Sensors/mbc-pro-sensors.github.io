@@ -41,8 +41,8 @@ Hosts: **Arduino UNO / Nano / Mega / R4, ESP32, micro:bit, Raspberry Pi** and an
 
 - Connect **SCL, SDA, VCC, GND** as printed on the header (on the 4-pin SPIKE/EV3 style cable: TX pin = SCL, RX pin = SDA).
 - **100 kHz** (recommended, Arduino default) or 400 kHz.
-- STM32 products (line followers, rangers, PS2, IMU) are 5 V tolerant; **ESP32 products (PS4/PS5 receiver, camera) are not 5 V tolerant** — pull-ups must go to 3.3 V on a 5 V host.
-- STM32 products use clock stretching; Arduino and ESP32 handle it. **Raspberry Pi hardware I2C has known clock-stretching issues**: drop to 10–50 kHz or use `i2c-gpio`. micro:bit V2: report unstable readings, the firmware has a no-stretch option.
+- The line followers, rangers, PS2 receiver and IMU are 5 V tolerant; **the PS4/PS5 receiver and the camera are not 5 V tolerant** — pull-ups must go to 3.3 V on a 5 V host.
+- The line followers, rangers, PS2 receiver and IMU use clock stretching; Arduino and ESP32 boards handle it. **Raspberry Pi hardware I2C has known clock-stretching issues**: drop to 10–50 kHz or use `i2c-gpio`. micro:bit V2: report unstable readings, the firmware has a no-stretch option.
 
 ---
 

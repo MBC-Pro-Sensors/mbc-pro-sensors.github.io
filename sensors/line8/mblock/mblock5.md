@@ -239,7 +239,7 @@
 
 ### 5 秒動態校準 <small>calibAuto</small>
 
-5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1
+5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1
 
 <pre class="blocks">循行者 連接埠 [1 v] 5 秒動態校準 :: sensing</pre>
 
@@ -278,9 +278,3 @@
 - [MBC_Pro_Sensors_mBlock5_v1.0.0.mext（舊版，2026-10 以前出貨的感應器）](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/mblock-mblock5.zh.md`、`_build/guides/product/line8/mblock-mblock5.zh.md`
-- 範例：`sensors/line8/mblock-examples.md`

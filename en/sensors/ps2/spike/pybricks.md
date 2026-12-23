@@ -48,7 +48,7 @@ pad.update()   # refresh once per loop
 buttons16 = pad.buttons_psx()
 ```
 
-<p class="ref-note">mode 0 (edu) byte 6 🔒; mode 5 v[0] 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note: App 原始藍 = button16（.ino:201-211）; Pybricks reflection() 編碼：11 鍵 complexXY = SELECT<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上，a = /25、b = (餘+1)×10−1，3 個 int16 = a×256+b → reflection() = complexXY；L2、R2、L3、R3、START 讀不到（.ino:334-358）。2026-10-30 起（方案 A，使用者定案）：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x <code>int(reflection())</code> = complexXY（不變）、<code>round(reflection()×10) % 10</code> = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; v2 = button16（PSX）; v6 = button16（PSX）</p>
+<p class="ref-note">mode 0 (edu) byte 6 🔒; mode 5 v[0] 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note: App 原始藍 = button16（.ino:201-211）; Pybricks reflection() 編碼：11 鍵 complexXY = SELECT<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上，a = /25、b = (餘+1)×10−1，3 個 int16 = a×256+b → reflection() = complexXY；L2、R2、L3、R3、START 讀不到（.ino:334-358）。2026-10-30 起：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x <code>int(reflection())</code> = complexXY（不變）、<code>round(reflection()×10) % 10</code> = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; v2 = button16（PSX）; v6 = button16（PSX）</p>
 
 </section>
 
@@ -220,7 +220,7 @@ pad.update()   # refresh once per loop
 connected = pad.connected()
 ```
 
-<p class="ref-note">mode 3 byte 0. Note: #67 改：LIGHT 3×int8 = [已連線, 電量, 0]（原本 = 4 組按鍵）</p>
+<p class="ref-note">mode 3 byte 0. Note: LIGHT 3×int8 = [已連線, 電量, 0]（原本 = 4 組按鍵）</p>
 
 </section>
 
@@ -252,7 +252,7 @@ pad.update()   # refresh once per loop
 battery = pad.battery()
 ```
 
-<p class="ref-note">mode 3 byte 1. Note: #67 改：PS2 送 0</p>
+<p class="ref-note">mode 3 byte 1. Note: PS2 送 0</p>
 
 </section>
 
@@ -314,9 +314,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [ps2_pybricks_spike_v4.x.zip](/examples/ps2/ps2_pybricks_spike_v4.x.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps2.json` (single source of truth)
-- Setup：`_build/guides/software/spike-pybricks.en.md`、`_build/guides/product/ps2/spike-pybricks.en.md`
-- Examples：`sensors/ps2/spike-examples.md`

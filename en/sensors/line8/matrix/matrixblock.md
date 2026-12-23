@@ -118,8 +118,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line8.json` (single source of truth)
-- Setup：`_build/guides/software/matrix-matrixblock.en.md`、`_build/guides/product/line8/matrix-matrixblock.en.md`

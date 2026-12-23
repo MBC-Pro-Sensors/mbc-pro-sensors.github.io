@@ -385,9 +385,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [All examples esp32cam_arduino_examples_en.zip](/examples/esp32cam/arduino-en/esp32cam_arduino_examples_en.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json` (single source of truth)
-- Setup：`_build/guides/software/arduino-ide.en.md`、`_build/guides/product/esp32cam/arduino-ide.en.md`
-- Examples：`sensors/esp32cam/arduino-examples(-wro).md`

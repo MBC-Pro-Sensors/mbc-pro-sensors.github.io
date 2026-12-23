@@ -38,7 +38,7 @@ leftCm = sensor.read(2)[0]   # left distance (cm)：cm×100/120 (0~100)
 leftCm = sensor.read(4)[0]   # left distance (cm)：cm×100/120 (0~100)
 ```
 
-<p class="ref-note">mode 1 · int8 · #67 新：IR-SEEK 8×int8 = [左, 右, 左, 右, 左, 右, 左, 右]（index 0/2/4/6 = 左；原本 index 2~7 = 0）; mode 2 · int8 · IR-REMOTE [左, 右, 0, 0]（INO:137-139）; mode 4 · int8 · IR-S-ALT 同模式 2 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 1 · int8 · IR-SEEK 8×int8 = [左, 右, 左, 右, 左, 右, 左, 右]（index 0/2/4/6 = 左；原本 index 2~7 = 0）; mode 2 · int8 · IR-REMOTE [左, 右, 0, 0]; mode 4 · int8 · IR-S-ALT 同模式 2 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -63,7 +63,7 @@ rightCm = sensor.read(2)[1]   # right distance (cm)：cm×100/120 (0~100)
 rightCm = sensor.read(4)[1]   # right distance (cm)：cm×100/120 (0~100)
 ```
 
-<p class="ref-note">mode 1 · int8 · #67 新：index 1/3/5/7 = 右; mode 2 · int8; mode 4 · int8 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 1 · int8 · index 1/3/5/7 = 右; mode 2 · int8; mode 4 · int8 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -86,7 +86,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 leftMm = sensor.read(5)[0]   # left distance (mm)：0~1200 mm
 ```
 
-<p class="ref-note">mode 5 · int16 · #67 新：IR-CAL 2×int16 = [左 mm, 右 mm]（原本 word0 = 左'+256×右'）</p>
+<p class="ref-note">mode 5 · int16 · IR-CAL 2×int16 = [左 mm, 右 mm]（原本 word0 = 左'+256×右'）</p>
 
 </section>
 
@@ -109,7 +109,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 rightMm = sensor.read(5)[1]   # right distance (mm)：0~1200 mm
 ```
 
-<p class="ref-note">mode 5 · int16 · #67 新</p>
+<p class="ref-note">mode 5 · int16</p>
 
 </section>
 
@@ -133,7 +133,7 @@ avgMm = sensor.read(0)[0]   # average distance (mm)：cm average ×100/120 (0~10
 avgMm = sensor.read(3)[0]   # average distance (mm)：0~1200 mm
 ```
 
-<p class="ref-note">mode 0 · int8 · IR-PROX = (左'+右')>>1，cm 縮放後平均（鎖住，INO:131-133）; mode 3 · int16 · #67 新：IR-REM-A 1×int16 = 左右平均 mm（原本 = 左 0~100） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int8 · IR-PROX = (左'+右')>>1，cm 縮放後平均; mode 3 · int16 · IR-REM-A 1×int16 = 左右平均 mm（原本 = 左 0~100） (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -154,9 +154,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof2.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-pybricks.en.md`、`_build/guides/product/tof2/ev3-pybricks.en.md`
-- Examples：`sensors/tof2/ev3-examples.md`

@@ -150,7 +150,7 @@
         "en": "change I2C address"
       },
       "desc": {
-        "zh": "[F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址（共識 B-5）",
+        "zh": "[F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址",
         "en": "[F8][new 0x08~0x77][~new], saved to EEPROM, takes effect after reboot; [F8][0x00][0xFF] = back to factory address"
       },
       "params": [

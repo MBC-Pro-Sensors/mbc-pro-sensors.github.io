@@ -40,7 +40,7 @@ hue = sensor.read(3)[0]   # 色相：-1~100
 hue = sensor.read(5)[0]   # 色相：-1~100
 ```
 
-<p class="ref-note">模式 0 · int8 · IR-PROX 1×int8；模式 1 · int8 · IR-SEEK [色相, 飽和, 明度, 動態, X, Y, W, H]；模式 2 · int8 · IR-REMOTE [色相, 飽和, 明度, 動態]；模式 3 · int16 · IR-REM-A 1×int16（#65 已修成正確符號延伸，−1 = 0xFFFF）；模式 5 · int16 · IR-CAL [色相, 飽和] 2×int16（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 0 · int8 · IR-PROX 1×int8；模式 1 · int8 · IR-SEEK [色相, 飽和, 明度, 動態, X, Y, W, H]；模式 2 · int8 · IR-REMOTE [色相, 飽和, 明度, 動態]；模式 3 · int16 · IR-REM-A 1×int16（−1 = 0xFFFF）；模式 5 · int16 · IR-CAL [色相, 飽和] 2×int16（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -284,9 +284,3 @@ spotVivid = sensor.read(0)[0:12]   # 色點 1~12 鮮豔度
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-pybricks.zh.md`、`_build/guides/product/esp32cam/ev3-pybricks.zh.md`
-- 範例：`sensors/esp32cam/ev3-examples(-wro).md`

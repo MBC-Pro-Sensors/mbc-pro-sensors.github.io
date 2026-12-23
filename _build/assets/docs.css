@@ -1,0 +1,184 @@
+/* 說明文件頁的外殼與配色（2026-12 改版）。載在 site.css 後面：
+   site.css 管教學內文裡的各種元件，這裡管版面、左側選單、切換列和共用的樣子。 */
+body.docs.theme-light { margin: 0; background: var(--mat); color: var(--ink); font: 400 17px/1.75 var(--font); }
+body.docs > .dm { display: block; }
+.dm-in { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 48px; width: min(1200px, 100% - 48px); margin: 0 auto; padding: 32px 0 96px; align-items: start; }
+
+/* 左側選單：產品頁列這款產品的主機和軟體，其他頁列同一組的頁面 */
+.side { position: sticky; top: 0; max-height: 100vh; padding: 0 8px 24px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; font-size: 15px; line-height: 1.4; box-sizing: border-box; }
+.side a { color: inherit; text-decoration: none; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side .me { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; }
+.side .me img { flex: none; width: 72px; height: 54px; object-fit: contain; background: var(--mat-2); border-radius: var(--r-s); }
+.side .me b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.side .me .link { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.side-btn { display: none; }
+.side .search { margin: 0 0 8px; padding: 0; border: 0; }
+.side .search input[type="search"] { width: 100%; height: 44px; margin: 0; padding: 0 12px !important; box-sizing: border-box; font: 400 15px/1.4 var(--font); color: var(--ink) !important; background: var(--mat) !important; border: 1px solid var(--ink-3) !important; border-radius: var(--r-s) !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+.side .search input[type="search"]::placeholder { color: var(--ink-3); opacity: 1; }
+.side .search input[type="search"]:focus { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.side .results-panel { display: none; }
+.side .results-panel.show { display: block; }
+.side .matching-post { margin: 0 !important; padding: 10px 0 !important; border-bottom: 1px solid var(--rule) !important; }
+.side .matching-post h2 { margin: 0 0 2px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.side .matching-post p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.side .matching-post em { font-style: normal; font-weight: 600; color: var(--teal-ink); }
+.side .search p.empty { margin: 8px 0; font-size: 14px; color: var(--ink-3); text-align: left; }
+.side .side-t { margin: 16px 0 4px; font-size: 16px; font-weight: 600; }
+.side .hn { display: flex; align-items: center; gap: 10px; min-height: 40px; margin-top: 8px; font-size: 16px; font-weight: 600; }
+.side .hn::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+.side li a { display: flex; align-items: center; min-height: 36px; padding: 4px 12px 4px 20px; border-radius: var(--r-s); color: var(--ink-2); box-sizing: border-box; }
+.side .side-t + ul li a { padding-left: 12px; margin-left: -12px; }
+.side li a:hover, .side .one a:hover { color: var(--teal-ink); }
+.side a.on, .side .hn[aria-current] { background: var(--teal-soft); color: var(--ink); font-weight: 600; border-radius: var(--r-s); }
+.side .one { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.side .one .hn { min-height: 40px; margin: 0; padding-right: 8px; font-size: 15px; font-weight: 500; }
+.side .more { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.side .more a { padding-left: 0; } .side .more a.on { padding-left: 12px; }
+.side a:focus-visible, .side-btn:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 0; border-radius: var(--r-s); }
+
+/* 內文 */
+body.docs .doc-wrap { max-width: none; margin: 0; padding: 0; min-width: 0; }
+body.docs .doc-wrap > .markdown-section { max-width: none; margin: 0; padding: 0; color: var(--ink); }
+body.docs .doc-wrap.wide { max-width: none; margin: 0; padding: 0; }
+/* 頁首的跳轉列：長頁面不用目錄欄，直接點要看的那一段 */
+body.docs .markdown-section .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 32px; }
+body.docs .markdown-section .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule); border-radius: var(--r-s); color: var(--ink); font-size: 15px; text-decoration: none; }
+body.docs .markdown-section .jump a:hover { border-color: var(--ink); }
+body.docs .doc-wrap:not(.wide):not(.has-toc) > .markdown-section { max-width: 760px; }
+body.docs .markdown-section :is(h1, h2, h3, h4, h5) { color: var(--ink); font-weight: 600; letter-spacing: 0; text-wrap: balance; text-shadow: none; }
+body.docs .markdown-section h1 { margin: 0 0 16px; padding: 0; border: 0; font-size: 36px; line-height: 1.3; background: none; -webkit-text-fill-color: currentColor; }
+body.docs .markdown-section h2 { margin: 56px 0 12px; padding: 0; border: 0; font-size: 26px; line-height: 1.35; }
+body.docs .markdown-section h3 { margin: 36px 0 8px; padding: 0; border: 0; font-size: 20px; line-height: 1.45; }
+body.docs .markdown-section h4 { margin: 24px 0 8px; font-size: 17px; line-height: 1.5; }
+body.docs .markdown-section strong { font-weight: 600; color: inherit; }
+body.docs .markdown-section a { color: var(--teal-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body.docs .markdown-section :is(h1, h2, h3, h4) a { font-weight: 600; text-decoration: none; }
+body.docs .markdown-section :is(p, ul, ol) { line-height: 1.75; }
+body.docs .markdown-section code { padding: 2px 6px; border-radius: 4px; background: var(--mat-2); color: var(--ink); font-size: .9em; }
+body.docs .markdown-section pre { margin: 16px 0; padding: 0; border: 0; border-radius: var(--r); background: var(--mat-2); box-shadow: none; }
+body.docs .markdown-section pre > code { padding: 20px 24px; background: transparent; color: var(--ink); font-size: 14px; line-height: 1.8; }
+body.docs .markdown-section hr { margin: 40px 0; border: 0; border-top: 1px solid var(--rule); }
+body.docs .markdown-section blockquote { margin: 16px 0; padding: 14px 20px; border: 0; border-radius: var(--r); background: var(--mat-2); color: var(--ink); box-shadow: none; }
+body.docs .markdown-section blockquote.callout { background: color-mix(in srgb, var(--c) 9%, #fff); }
+body.docs .markdown-section table { border-collapse: collapse; border-radius: 0; box-shadow: none; font-size: 16px; }
+body.docs .markdown-section table th { background: transparent; color: var(--ink-3); font-size: 14px; font-weight: 500; text-align: left; border: 0; border-bottom: 1px solid var(--ink); }
+body.docs .markdown-section table td { border: 0; border-bottom: 1px solid var(--rule); }
+body.docs .markdown-section table tr:nth-child(n) { background: transparent; border: 0; }
+/* 欄位靠左對齊內文；檔名和程式名可以在任何字元換行，不會把其他欄擠出畫面 */
+body.docs .markdown-section table:not(.mbc-blockref) :is(th, td) { padding: 10px 16px 10px 0; vertical-align: top; }
+body.docs .markdown-section table:not(.mbc-blockref) th { word-break: keep-all; vertical-align: bottom; }
+body.docs .markdown-section table:not(.mbc-blockref) :is(th, td):last-child { padding-right: 0; }
+body.docs .markdown-section td:has(> strong:only-child) { min-width: 6.5em; }
+body.docs .markdown-section td code, body.docs .markdown-section td > a[href*="."] { overflow-wrap: anywhere; }
+body.docs .markdown-section td:first-child:has(> a[href^="/downloads/"], > a[href^="/examples/"]) { min-width: 200px; }
+body.docs .markdown-section .old-tag { display: inline-block; padding: 1px 8px; border-radius: 4px; background: var(--mat-3); color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+/* 切換列當麵包屑用：產品 › 主機 › 軟體，每一段點開可以換 */
+/* 點目錄跳到段落時，標題停在切換列下面，不要被蓋住 */
+body.docs .markdown-section :is(h1, h2, h3, h4)[id] { scroll-margin-top: 16px; }
+body.docs .markdown-section:has(.gsw) :is(h2, h3, h4)[id] { scroll-margin-top: 76px; }
+.markdown-section .gsw { top: 0; margin: 0 0 24px; padding: 6px 0; background: var(--mat); border-bottom: 1px solid var(--rule); }
+.markdown-section .gsw-in { gap: 0 4px; }
+.markdown-section .gsw-seg > summary { min-height: 44px; padding: 4px 26px 4px 10px; border: 0; border-radius: var(--r-s); background: transparent; box-shadow: none !important; font-size: 16px; font-weight: 500; }
+.markdown-section .gsw-seg > summary:hover, .markdown-section .gsw-seg[open] > summary { background: var(--mat-2); }
+.markdown-section .gsw-seg > summary::after { right: 10px; width: 6px; height: 6px; border-width: 0 1.5px 1.5px 0; transition: none; }
+.markdown-section .gsw-seg > summary:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 0; }
+.markdown-section .gsw-p > summary { margin-left: -10px; }
+.markdown-section .gsw-k { display: none; }
+.markdown-section .gsw-h .gsw-v::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: var(--pc); }
+.markdown-section .gsw-sep { font-weight: 400; }
+.markdown-section .gsw-menu { top: calc(100% + 2px); padding: 8px; border-radius: var(--r); box-shadow: 0 8px 24px rgba(20, 24, 27, .14); }
+.markdown-section .gsw-menu a { font-size: 16px; font-weight: 500; text-decoration: none; border-radius: var(--r-s); }
+.markdown-section .gsw-menu a small { font-size: 14px; color: var(--ink-3); }
+.markdown-section .gsw-menu a[aria-current="page"] { background: var(--teal-soft); color: var(--ink); }
+/* 有切換列的頁面，舊的麵包屑只留給搜尋引擎和螢幕報讀器 */
+.markdown-section:has(.gsw) .breadcrumbs { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.markdown-section .breadcrumbs { margin: 0 0 24px; font-size: 14px; color: var(--ink-3); }
+
+/* 本頁目錄 */
+body.docs .toc { font-size: 14px; }
+body.docs .toc details { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+body.docs .toc summary { min-height: 44px; font-size: 14px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; text-transform: none; }
+body.docs .toc ol { margin: 0; }
+body.docs .toc li a { display: flex; align-items: center; min-height: 32px; padding: 3px 0; border: 0; color: var(--ink-2); font-weight: 400; }
+body.docs .toc li.toc-h3 a { padding-left: 14px; font-size: 14px; color: var(--ink-3); }
+body.docs .toc li a.active { color: var(--ink); font-weight: 600; background: transparent; }
+@media (min-width: 1200px) {
+  body.docs .doc-wrap.has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 48px; max-width: none; }
+  body.docs .toc { top: 0; max-height: 100vh; scrollbar-width: thin; }
+  body.docs .toc details { margin: 0; padding: 0 0 24px; }
+  body.docs .toc summary { font-size: 14px; letter-spacing: 0; text-transform: none; }
+}
+
+/* 平板和手機：左側選單收成一列，點開才列出全部 */
+@media (max-width: 1000px) {
+  .dm-in { grid-template-columns: minmax(0, 1fr); gap: 0; width: min(760px, 100% - 40px); padding: 12px 0 72px; }
+  .side { position: static; display: flex; flex-wrap: wrap; align-items: center; max-height: none; padding: 0; overflow: visible; }
+  .side .me { flex: 1; min-width: 0; gap: 10px; padding: 0; }
+  .side .me img { width: 60px; height: 45px; }
+  .side .me .link { min-height: 44px; margin: -10px 0; }
+  .side-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; margin: 0; padding: 8px 12px; border: 0; border-radius: var(--r-s); background: var(--mat-2); color: var(--ink); font: 500 16px/1.4 var(--font); cursor: pointer; }
+  .side > .side-btn:first-child { flex: 1; }
+  .side-in { display: none; flex-basis: 100%; padding: 12px 0 20px; border-bottom: 1px solid var(--rule); }
+  .side.open .side-in { display: block; } .side.open .side-btn .ico { transform: rotate(180deg); }
+  .side .side-t { display: none; }
+  .side li a, .side .hn, .side .one .hn { min-height: 44px; font-size: 16px; }
+  .markdown-section .gsw { margin: 8px 0 20px; }
+  body.docs .doc-wrap > .markdown-section { padding: 16px 0 0; }
+  .side + .doc-wrap > .markdown-section:has(> .gsw:first-child) { padding-top: 0; }
+  body.docs .toc summary, body.docs .toc li a { min-height: 44px; }
+}
+/* 舊說明頁寫在標籤上的陰影、發光：一律不要；最上面的主機圖列改成一般的灰底框 */
+body.docs .markdown-section [style*="box-shadow"] { box-shadow: none !important; }
+body.docs .markdown-section img[style*="drop-shadow"] { filter: none !important; }
+/* 舊說明頁：深色程式碼框裡的 pre 不要再鋪淺底（字會看不到）；手機上卡片不要被長程式碼撐出畫面 */
+body.docs .markdown-section div[style*="background: #1e1e1e"] pre { margin: 0; background: transparent !important; }
+body.docs .markdown-section :is([class*="grid"], [style*="grid-template-columns"]) > *, body.docs .markdown-section .func-card { min-width: 0; }
+body.docs .markdown-section div[style*="display: flex"]:is([style*="padding: 15px 35px"], [style*="padding: 25px 45px"]) { border: 0 !important; border-radius: var(--r) !important; background: var(--mat-2) !important; }
+/* 圖片列放不下時縮感應器那張圖，兩台主機並排的那一格不縮；函數卡的「回傳幾個值」小標籤放不下就換行 */
+body.docs .markdown-section div[style*="display: flex"]:is([style*="padding: 15px 35px"], [style*="padding: 25px 45px"]) > img { flex: 0 1 auto; min-width: 0; }
+body.docs .markdown-section div[style*="display: flex"]:is([style*="padding: 15px 35px"], [style*="padding: 25px 45px"]) > div { flex: none; }
+body.docs .markdown-section div[style*="display: flex"][style*="padding: 25px 45px"] > div > img { width: 148px; height: auto; }
+body.docs .markdown-section .func-card > div[style*="space-between"] { flex-wrap: wrap; gap: 4px 8px; }
+@media (max-width: 760px) {
+  body.docs .markdown-section div[style*="display: flex"]:is([style*="padding: 15px 35px"], [style*="padding: 25px 45px"]) { flex-wrap: wrap; justify-content: center; gap: 8px 12px !important; padding: 16px !important; }
+  body.docs .markdown-section div[style*="display: flex"]:is([style*="padding: 15px 35px"], [style*="padding: 25px 45px"]) img { max-height: 60px !important; }
+  body.docs .markdown-section div[style*="display: flex"][style*="padding: 25px 45px"] > div > img { width: 74px; }
+  /* 長檔名、標題裡的長程式碼：放不下就換行，不要被切掉 */
+  body.docs .markdown-section :is(p, li) > a, body.docs .markdown-section :is(h2, h3, h4) code { overflow-wrap: anywhere; white-space: normal; }
+  body.docs .markdown-section h1 { font-size: 28px; } body.docs .markdown-section h2 { margin-top: 48px; font-size: 24px; } body.docs .markdown-section h3 { font-size: 19px; }
+  body.docs .markdown-section pre > code { padding: 16px; font-size: 13px; }
+  .markdown-section .gsw { margin-inline: 0; }
+  /* 下載檔的表格：手機改成一檔一塊，不用左右捲 */
+  body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) :is(tbody, tr, td), body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) { display: block; width: auto; min-width: 0; }
+  body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) thead { display: none; }
+  body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) tr:nth-child(n) { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  body.docs .markdown-section table:not(.mbc-blockref):has(td:first-child > a[href^="/downloads/"]) td { padding: 2px 0; border: 0; text-align: left; }
+  body.docs .markdown-section table:not(.mbc-blockref):has(td:nth-child(6)):has(td:first-child > a[href^="/downloads/"]) td:nth-child(n+3) { display: inline; font-size: 14px; color: var(--ink-3); }
+  body.docs .markdown-section table:has(td:nth-child(6)):has(td:first-child > a[href^="/downloads/"]) td:nth-child(n+4)::before { content: "｜"; }
+  .markdown-section .gsw-seg > summary { padding: 4px 22px 4px 6px; font-size: 15px; }
+  .markdown-section .gsw-p > summary { margin-left: -6px; }
+}
+
+/* ---------- 內文元件：同一種圓角、不用陰影、不用左側色條 ---------- */
+body.docs .markdown-section .anchor, body.docs .markdown-section .anchor span, body.docs .markdown-section :is(h1, h2, h3, h4) > a { color: var(--ink); }
+body.docs .markdown-section h2 + h3 { margin-top: 20px; }
+/* 互動教學入口 */
+body.docs .markdown-section .learn-box { margin: 0 0 28px; padding: 20px 24px; border: 0; border-radius: var(--r); background: var(--mat-2); box-shadow: none; }
+body.docs .markdown-section .learn-box .lb-title { font-size: 18px; color: var(--ink); }
+body.docs .markdown-section .learn-box .lb-title .i { color: var(--ink); }
+body.docs .markdown-section .learn-box .lb-tag { display: none; }
+body.docs .markdown-section .learn-box .lb-sub { margin: 4px 0 14px; color: var(--ink-2); }
+body.docs .markdown-section .learn-box .lb-links a { padding: 8px 18px; border-radius: var(--r-s); background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-weight: 600; font-size: 16px; }
+body.docs .markdown-section .learn-box .lb-links a:hover { background: var(--mat-3); }
+body.docs .markdown-section .learn-box :is(.lb-ed, .lb-all a) { font-weight: 500; }
+body.docs .markdown-section blockquote p { font-weight: 400; }
+body.docs .markdown-section blockquote .callout-title { font-weight: 600; font-size: 14px; }
+body.docs .markdown-section :is(th, td) { min-width: 3.6em; }
+@media (max-width: 1199px) {
+  body.docs .toc summary { width: 100%; justify-content: space-between; padding: 0; border-bottom: 1px solid var(--rule); list-style: none; font-size: 15px; color: var(--ink-2); }
+  body.docs .toc summary::-webkit-details-marker { display: none; }
+  body.docs .toc summary::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  body.docs .toc details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+}

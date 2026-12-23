@@ -6,7 +6,7 @@
 
 測距者 2 路 (TOF2)用在 BBC micro:bit V1／V2：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-microbit.webp" alt="BBC micro:bit V1／V2"></figure>
+<figure class="guide-hero"><img src="/images/home/h-microbit.webp" alt="BBC micro:bit V1／V2"></figure>
 
 ## 要買哪個版本
 
@@ -16,7 +16,7 @@
 
 <figure class="ref-fig"><img src="/images/figures/tof2/wiring-microbit.svg" alt="測距者 2 路 (TOF2) × BBC micro:bit V1／V2" loading="lazy"></figure>
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

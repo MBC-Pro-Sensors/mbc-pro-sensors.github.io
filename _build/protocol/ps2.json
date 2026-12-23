@@ -82,7 +82,7 @@
         {
           "mode": 5,
           "v": 0,
-          "note": "Pybricks reflection() 編碼：11 鍵 complexXY = SELECT<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上，a = /25、b = (餘+1)×10−1，3 個 int16 = a×256+b → reflection() = complexXY；L2、R2、L3、R3、START 讀不到（.ino:334-358）。2026-10-30 起（方案 A，使用者定案）：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x `int(reflection())` = complexXY（不變）、`round(reflection()×10) % 10` = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY"
+          "note": "Pybricks reflection() 編碼：11 鍵 complexXY = SELECT<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上，a = /25、b = (餘+1)×10−1，3 個 int16 = a×256+b → reflection() = complexXY；L2、R2、L3、R3、START 讀不到（.ino:334-358）。2026-10-30 起：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x `int(reflection())` = complexXY（不變）、`round(reflection()×10) % 10` = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY"
         },
         {
           "mode": 6,
@@ -156,7 +156,7 @@
           "mode": 3,
           "index": 0,
           "format": "int16",
-          "note": "#67 改：IR-REM-A 1×int16 = 方向 | 形狀<<4 | 已連線<<8（bit0-3 = 方向）",
+          "note": "IR-REM-A 1×int16 = 方向 | 形狀<<4 | 已連線<<8（bit0-3 = 方向）",
           "bits": [
             0,
             4
@@ -212,7 +212,7 @@
         "ch22": {
           "cmd": 4,
           "offset": 0,
-          "note": "#67 新增：R = 方向鍵 | 形狀鍵<<4（上 1、右 2、下 4、左 8、▲16、●32、✕64、■128）"
+          "note": "R = 方向鍵 | 形狀鍵<<4（上 1、右 2、下 4、左 8、▲16、●32、✕64、■128）"
         }
       },
       "mvision": null,
@@ -258,7 +258,7 @@
           "mode": 3,
           "index": 0,
           "format": "int16",
-          "note": "#67 改：bit4-7 = 形狀（同一個 int16）",
+          "note": "bit4-7 = 形狀（同一個 int16）",
           "bits": [
             4,
             4
@@ -403,7 +403,7 @@
         "ch22": {
           "cmd": 5,
           "offset": 0,
-          "note": "#67 新增：G = 肩鍵 | 功能鍵<<4（L2 1、R2 2、L1 4、R1 8、SELECT 16、L3 32、R3 64、START 128）"
+          "note": "G = 肩鍵 | 功能鍵<<4（L2 1、R2 2、L1 4、R1 8、SELECT 16、L3 32、R3 64、START 128）"
         }
       },
       "mvision": null,
@@ -531,7 +531,7 @@
           "mode": 3,
           "index": 0,
           "format": "int16",
-          "note": "#67 改：bit8 = 已連線（+256）",
+          "note": "bit8 = 已連線（+256）",
           "bits": [
             8,
             1
@@ -543,14 +543,14 @@
           "mode": 3,
           "byte": 0,
           "format": "u8",
-          "note": "#67 改：LIGHT 3×int8 = [已連線, 電量, 0]（原本 = 4 組按鍵）"
+          "note": "LIGHT 3×int8 = [已連線, 電量, 0]（原本 = 4 組按鍵）"
         }
       ],
       "matrix": {
         "ch22": {
           "cmd": 10,
           "offset": 0,
-          "note": "#67 新增：K = 已連線 1／0"
+          "note": "K = 已連線 1／0"
         }
       },
       "mvision": null,
@@ -588,7 +588,7 @@
           "mode": 3,
           "byte": 1,
           "format": "u8",
-          "note": "#67 改：PS2 送 0"
+          "note": "PS2 送 0"
         }
       ],
       "matrix": {
@@ -832,7 +832,7 @@
           "cmd": 6,
           "count": 4,
           "scale": "0~99（50 = 中間）",
-          "note": "#67 新增：B、C、M、Y = LX、LY、RX、RY"
+          "note": "B、C、M、Y = LX、LY、RX、RY"
         }
       },
       "mvision": null,
@@ -949,14 +949,5 @@
         "en": "same as value 06"
       }
     }
-  ],
-  "assumptions": [
-    "hw[0] = 1（PS2）、電量 07 恆 0、系統鍵 0A 恆 0、手把類型 0B 只會出現 0／1／2（I2C 定案 §2、§4）。",
-    "08／09 L2／R2 類比照定案寫 0~255：DS2 類比模式有壓力值；沒有壓力值時按下 = 255、放開 = 0（沿用 v1 0x14 的做法，盤點 .ino:598-603）。",
-    "E5 震動、E6 燈條照 I2C 定案 §3 列在 PS2／PS4 共用命令表；PS2 收到回 ACK 後忽略（跟 v1 0x10／0x23 一樣）。",
-    "搖桿 10~13 在 I2C／mBlock 是 ±100（由 raw (v−128)×100/128、Y 上為正）；EV3／0x22 維持 0~99（50 中間）、SPIKE 維持 1~9（5 中間）照盤點，不改鎖住模式。",
-    "EV3：模式 0、1、2、4 鎖住（照盤點）；模式 3 改 方向|形狀<<4|已連線<<8（原本沒有 bit8）；模式 5 改成 ID 格式 B（原本 = 按鍵／搖桿合併版）。",
-    "SPIKE：0/5/7/9 鎖住，1、2、4、6 維持不動；模式 3 改 [已連線, 電量(0), 0]（原本 = 4 組按鍵）；模式 8 改 v[0] = ID|hw[0]<<8（原本 = 搖桿）。模式 9 v[6] button16 = PSX 排列（D3）。",
-    "SPIKE 模式 5 只容得下 11 鍵（L2、R2、L3、R3、START 讀不到），鎖住不改。"
   ]
 }

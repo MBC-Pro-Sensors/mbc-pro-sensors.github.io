@@ -36,7 +36,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 linePos = sensor.read(0)[0]   # line position：-16~+16
 ```
 
-<p class="ref-note">mode 0 · int8 · IR-PROX（F16:739-741） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int8 · IR-PROX (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -60,7 +60,7 @@ linePosFine = sensor.read(2)[0]   # fine position：-100~+100
 linePosFine = sensor.read(4)[0]   # fine position：-100~+100
 ```
 
-<p class="ref-note">mode 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F16:745-751）; mode 4 · int8 · #67 新：IR-S-ALT 內容同模式 2（原本不送） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8; mode 4 · int8 · IR-S-ALT 內容同模式 2（原本不送） (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -84,7 +84,7 @@ lineWidth = sensor.read(2)[1]   # line width：0~16 路
 lineWidth = sensor.read(4)[1]   # line width：0~16 路
 ```
 
-<p class="ref-note">mode 2 · int8; mode 4 · int8 · #67 新：同模式 2 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8; mode 4 · int8 · 同模式 2 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -107,7 +107,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 bitmap = sensor.read(3)[0]   # line bitmap：0~65535 bit
 ```
 
-<p class="ref-note">mode 3 · int16 · #67 新：IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）</p>
+<p class="ref-note">mode 3 · int16 · IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）</p>
 
 </section>
 
@@ -132,7 +132,7 @@ light = sensor.read(2)[2:4]   # channel 1~16 reflect
 light = sensor.read(4)[2:4]   # channel 1~16 reflect
 ```
 
-<p class="ref-note">mode 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9，F16:716-723）; mode 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）; mode 4 · int8 · #67 新：同模式 2 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9）; mode 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）; mode 4 · int8 · 同模式 2 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -162,9 +162,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [line16_ev3_python_with_lib.py](/examples/line16/ev3/line16_ev3_python_with_lib.py)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line16.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-pybricks.en.md`、`_build/guides/product/line16/ev3-pybricks.en.md`
-- Examples：`sensors/line16/ev3-examples.md`

@@ -1,7 +1,21 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- layout: wide -->
+<!-- toc: none -->
 # 📦 Downloads
 
 Every MBC library, block extension, example pack and catalog on one page. Check the **version and the firmware it matches** first: products shipped from October 2026 run protocol v2 firmware, and files marked "legacy" only work with firmware shipped before 2026-10.
+
+<nav class="jump" aria-label="On this page">
+<a href="#📚-libraries-and-extensions-packed-downloads">Libraries</a>
+<a href="#🤖-mblock-5-makeblock-mbot-etc">mBlock 5</a>
+<a href="#🟠-microbit-makecode-extension">micro:bit</a>
+<a href="#🟢-matrix-mini-r4">MATRIX</a>
+<a href="#∿-arduino-examples-zip-56-sketches-each">Arduino examples</a>
+<a href="#🧩-pybricks-blocks-extension-chrome-extension">Pybricks blocks</a>
+<a href="#🧱-spike-ev3-pybricks-examples-zip">Pybricks examples</a>
+<a href="#🧩-3d-printable-enclosures-stl-step-drawings">3D-printed shells</a>
+<a href="#📄-catalog-and-manuals">Catalog</a>
+</nav>
 
 > [!TIP]
 > Not sure which firmware your sensor has? Run the product's `01_hello` Arduino example, or use the "protocol version" block in mBlock / micro:bit: **2** means new firmware.
@@ -17,14 +31,14 @@ Every MBC library, block extension, example pack and catalog on one page. Check 
 | [MBC_EXP6_Pybricks_Lib.zip](/downloads/MBC_EXP6_Pybricks_Lib.zip) | EXP6 expander: Pybricks library + examples (`MBC_exp6_obj_Lib.py`; for MBC sensors add `MBC_exp6_mbc_common.py` and the `MBC_exp6_line/laser/pad/unicam.py` files you use; `Exp6_objMode_Demo.py`, manual `EXP6_Library_Manual.pdf`, 11 `examples/`, `beginner_examples/` with 5 beginner examples (Python and Pybricks blocks each) + a PD line-following example with a Line Follower 8-ch on the EXP6 (Python and blocks)) | 2026-12-19 | EXP6 firmware 2026-11-03 or later | 2.2 MB | 2026-12-19 |
 | [MBC_EXP6_Official_App_Lib.zip](/downloads/MBC_EXP6_Official_App_Lib.zip) | EXP6 expander: official SPIKE App library + examples (`MBC_exp6_SPIKE_App_Lib.py` with install / uninstall scripts in `SPIKE_Education/`, manual `EXP6_Library_Manual.pdf`, 10 `examples/` (10 sends commands to an MBC sensor)) | 2026-11-05 | EXP6 firmware 2026-11-03 or later | 2.1 MB | 2026-11-05 |
 | [MBC_EXP6_Robot_Inventor_Lib.zip](/downloads/MBC_EXP6_Robot_Inventor_Lib.zip) | EXP6 expander: Python library + examples for the LEGO MINDSTORMS Robot Inventor (51515) App (installer `Install_MBC_exp6_Lib.py` (install over USB or Bluetooth), uninstaller, library source, manual `EXP6_Library_Manual.pdf`, 10 `examples/`; [interactive tutorial](/en/learn/exp6/robot-inventor.html)) | 2026-11-05 | EXP6 firmware 2026-11-03 or later | 2.1 MB | 2026-11-05 |
-| [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">legacy</span> | Servo4 expander: Pybricks library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
-| [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">legacy</span> | Servo4 expander: official SPIKE App library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
+| [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span class="old-tag">legacy</span> | Servo4 expander: Pybricks library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
+| [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span class="old-tag">legacy</span> | Servo4 expander: official SPIKE App library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
 | [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | Line Follower 8-ch: SPIKE Pybricks library + examples (`MBC_sensors.py`, `MBC_line8_obj_Lib.py` plus 2 block-style and 2 Python examples) | 4.x | Pybricks 4.1 | 31 KB | 2026-10-25 |
 | [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | Ranger 8-ch TOF8: SPIKE Pybricks library (`MBC_sensors.py`, `MBC_laser8_obj_Lib.py`) | 1.0 | Pybricks 4.1 | 21 KB | 2026-10-25 |
-| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">legacy</span> | mBlock 5 extension v1.0.0 (legacy, 15 blocks) — for firmware shipped before 2026-10 | 1.0.0 | mBlock v1 (before 2026-10) | 1.9 MB | 2026-10-21 |
+| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">legacy</span> | mBlock 5 extension v1.0.0 (legacy, 15 blocks) — for firmware shipped before 2026-10 | 1.0.0 | mBlock v1 (before 2026-10) | 1.9 MB | 2026-10-21 |
 <!-- /gen -->
 
-> This table is generated from the `_build/pack-downloads.mjs` list (`_build/generated/downloads.json`) and is overwritten whenever the packs are rebuilt.
+<!-- The table above follows the list in _build/pack-downloads.mjs (_build/generated/downloads.json); update it after repacking -->
 
 ---
 
@@ -35,7 +49,7 @@ Every MBC library, block extension, example pack and catalog on one page. Check 
 | [MBC_Pro_Sensors_mBlock5_v2.2.0_import.mext](/downloads/MBC_Pro_Sensors_mBlock5_v2.2.0_import.mext) | **In development: import it yourself (advanced)** | v2.2.0 = all v2.1.0 blocks + 15 SharpShot Vision object-detection blocks (132 in total); the category is renamed "SharpShot Vision" and the School / WRO edition categories "SharpShot Vision (legacy)" (for the [SharpShot Vision](/en/sensors/unicam/mblock/index.md); its mBlock edition is not yet hardware-verified). Import it the same way as the v2.0.0 row |
 | [MBC_Pro_Sensors_mBlock5_v2.1.0_import.mext](/downloads/MBC_Pro_Sensors_mBlock5_v2.1.0_import.mext) | **In development: import it yourself (advanced)** | v2.1.0 = all v2.0.0 blocks + a "Vision Universal" category of 22 blocks (for the [SharpShot Vision](/en/sensors/unicam/mblock/index.md); its mBlock edition is not yet hardware-verified). Import it the same way as the next row |
 | [MBC_Pro_Sensors_mBlock5_v2.0.0_import.mext](/downloads/MBC_Pro_Sensors_mBlock5_v2.0.0_import.mext) | **In development: import it yourself (advanced)** | v2.0.0, 95 blocks (Pathfinder, Ranger, Controller, IMU, Vision, MBC common), for protocol v2 firmware. This is an *import file*: sign in to [ext.mblock.cc](https://ext.mblock.cc) → My extensions → Import data → upload → Download the final `.mext`. Once listed, just search "MBC" in the mBlock Extension Center |
-| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">legacy</span> | Legacy | v1.0.0, 15 blocks, for firmware shipped before 2026-10; drop straight into mBlock |
+| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">legacy</span> | Legacy | v1.0.0, 15 blocks, for firmware shipped before 2026-10; drop straight into mBlock |
 
 Install steps and block reference: [MakeBlock (mBot) block extension](/en/makeblock.md).
 
@@ -156,7 +170,7 @@ Enclosure license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): fr
 
 | File | Notes |
 | :--- | :--- |
-| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 product catalog (English, 2.1 MB) |
+| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 product catalog (English, without prices, 2.5 MB) |
 | [PS2_Controller_Command_Guide_EN_Taiwan_only.pdf](/examples/ps2/PS2_Controller_Command_Guide_EN_Taiwan_only.pdf) | Controller PS2 command guide (English; the PS2 is sold in Taiwan only) |
 | [PS2_Controller_Command_Guide_ZH.pdf](/examples/ps2/PS2_Controller_Command_Guide_ZH.pdf) | Controller PS2 command guide (Chinese) |
 

@@ -8,13 +8,13 @@
 
 MBC EXP6 六路馬達擴充器（適用 SPIKE™）用在 SPIKE Prime／Robot Inventor：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-spike.webp" alt="SPIKE Prime／Robot Inventor"></figure>
+<figure class="guide-hero"><img src="/images/home/h-spike.webp" alt="SPIKE Prime／Robot Inventor"></figure>
 
 ## 要買哪個版本
 
 EXP6 的「Host 通訊線」插 SPIKE Prime 主機任一孔（SPIKE Prime；Robot Inventor（51515）主機只能用 Robot Inventor App 的 Python；不支援 EV3），**另外一定要接鋰電池（不含電池，需自備）**給馬達和感應器。
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

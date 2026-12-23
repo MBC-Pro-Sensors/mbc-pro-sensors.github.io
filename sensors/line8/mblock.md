@@ -44,7 +44,7 @@
 | 循行者 連接埠 ［埠］ 黑色校準 | [`E2`](/sensors/line8/reference.md#ce2) | 把目前讀值記為黑（感應器壓在黑線上），約 50 ms；寫入 EEPROM（執行中 F3 bit2 = 1） |
 | 循行者 連接埠 ［埠］ 白色校準 | [`E3`](/sensors/line8/reference.md#ce3) | 把目前讀值記為白（感應器壓在白底上），約 50 ms；寫入 EEPROM（執行中 F3 bit2 = 1） |
 | 循行者 連接埠 ［埠］ 設定門檻 ［門檻］ | [`E4`](/sensors/line8/reference.md#ce4) | 二值化門檻 1~99（RAM，重開機回預設 50）；SPIKE 參數超出範圍回失敗（狀態 2） |
-| 循行者 連接埠 ［埠］ 5 秒動態校準 | [`E7`](/sensors/line8/reference.md#ce7) | 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1（執行中 F3 bit2 = 1） |
+| 循行者 連接埠 ［埠］ 5 秒動態校準 | [`E7`](/sensors/line8/reference.md#ce7) | 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1（執行中 F3 bit2 = 1） |
 | 循行者 連接埠 ［埠］ 更新全部數值 | `FD` | 一次讀整張值表進快取（FD 整包）；接下來 10 ms 內的讀值積木直接用快取，不再逐一詢問 |
 
 ## 狀態積木
@@ -73,14 +73,3 @@
 | 共用編號 | `F0` 裝置 ID、`F1` 協議版本、`F2` 韌體版本、`F3` 狀態旗標 |
 
 <figure class="ref-fig"><img src="/images/figures/common/packet-fd.svg" alt="FD pack-all packet" loading="lazy"></figure>
-
-## 本頁依據與假設
-
-本頁由 `_build/gen-reference.mjs` 從 `_build/protocol/line8.json`（單一真相來源，轉錄自 2026-10-21 協定定案）產生。
-
-- B-11：細位置 02 與線位置 01 同號（負 = 左）；v1 韌體註解寫反，程式碼同號。
-- B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。
-- SPIKE 教育版模式 0 的 byte 8~15 補 0（#65 已改，使用者保留）。
-- EV3 模式 4 與模式 2 相同內容；模式 3 改壓線位元圖（#67）。
-- mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體，0x0B 回 1。
-- 積木文字以擴展 v2.0.0 產生器 `build_mext.js` 的表為準；本頁由同一份 JSON 產生。

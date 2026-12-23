@@ -183,7 +183,7 @@ cam = MBC_CAM_SCHOOL(Port.A)
 blobX = cam.blob_x()
 ```
 
-<p class="ref-note">模式 0 (edu) byte 2 🔒；模式 0 (toy) byte 2 🔒；模式 6 v[0]；模式 7 v[2] 🔒；模式 9 v[2] lo 🔒。備註：byte 3 = 0; ×4 查表編碼（10-bit）; #67 改：模式 6 = [X, Y, 面積]（3×int16）; X×100+Y → Pybricks ambient() 顯示 X.Y。Pybricks 4.1 起 ambient() 只剩 1 位小數，這個值的個位數讀不到：請改裝 MBC 函式庫（讀模式 9）</p>
+<p class="ref-note">模式 0 (edu) byte 2 🔒；模式 0 (toy) byte 2 🔒；模式 6 v[0]；模式 7 v[2] 🔒；模式 9 v[2] lo 🔒。備註：byte 3 = 0; ×4 查表編碼（10-bit）; 模式 6 = [X, Y, 面積]（3×int16）; X×100+Y → Pybricks ambient() 顯示 X.Y。Pybricks 4.1 起 ambient() 只剩 1 位小數，這個值的個位數讀不到：請改裝 MBC 函式庫（讀模式 9）</p>
 
 </section>
 
@@ -318,7 +318,7 @@ cam = MBC_CAM_SCHOOL(Port.A)
 blobArea = cam.area()
 ```
 
-<p class="ref-note">模式 0 (edu) byte 6 🔒；模式 0 (toy) byte 6 🔒；模式 6 v[2]；模式 9 v[4] 🔒。備註：鎖住：這裡是 map(像素面積, 0~5000, 0~100)，不是 W×H；byte 7 = 0; 同上 0~100 再 ×4 查表編碼; W×H; #67 新增：byte 8~9 = W×H（原本 0）；其餘 byte 不動</p>
+<p class="ref-note">模式 0 (edu) byte 6 🔒；模式 0 (toy) byte 6 🔒；模式 6 v[2]；模式 9 v[4] 🔒。備註：鎖住：這裡是 map(像素面積, 0~5000, 0~100)，不是 W×H；byte 7 = 0; 同上 0~100 再 ×4 查表編碼; W×H; byte 8~9 = W×H（原本 0）；其餘 byte 不動</p>
 
 </section>
 
@@ -418,9 +418,3 @@ spotVivid = cam.get_slot(1)[2]   # list，第 1 路 = [0]
 - [共用函式庫（新專案用，一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/esp32cam/pybricks/MBC_sensors.py)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-pybricks.zh.md`、`_build/guides/product/esp32cam/spike-pybricks.zh.md`
-- 範例：`sensors/esp32cam/spike-examples(-wro).md`

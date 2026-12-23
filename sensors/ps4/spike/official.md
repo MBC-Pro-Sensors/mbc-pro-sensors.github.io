@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- |
 | SPIKE Prime（教育版） | 十六鍵 | 「原始藍」 | 讀到的數（按住 ■ 時讀到負數，先加 65536） |
 
-<p class="ref-note">韌體備註：PSX 排列（#65 已改，原本是 Bluepad32 排列）</p>
+<p class="ref-note">韌體備註：PSX 排列</p>
 
 </section>
 
@@ -157,9 +157,3 @@ SPIKE 接頭是唯讀的，這個軟體不能送命令：校準用感應器上�
 - [ps4_demo_spike_prime_v3.4.3.llsp3](/examples/ps4/spike/ps4_demo_spike_prime_v3.4.3.llsp3)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/ps4.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-official.zh.md`、`_build/guides/product/ps4/spike-official.zh.md`
-- 範例：`sensors/ps4/spike-examples.md`

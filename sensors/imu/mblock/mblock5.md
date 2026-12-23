@@ -318,9 +318,3 @@
 - [MBC_Pro_Sensors_mBlock5_v1.0.0.mext（舊版，2026-10 以前出貨的感應器）](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/imu.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/mblock-mblock5.zh.md`、`_build/guides/product/imu/mblock-mblock5.zh.md`
-- 範例：`sensors/imu/mblock-examples.md`

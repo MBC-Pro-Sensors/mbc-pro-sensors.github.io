@@ -183,7 +183,7 @@ cam = MBC_CAM_SCHOOL(Port.A)
 blobX = cam.blob_x()
 ```
 
-<p class="ref-note">mode 0 (edu) byte 2 🔒; mode 0 (toy) byte 2 🔒; mode 6 v[0]; mode 7 v[2] 🔒; mode 9 v[2] lo 🔒. Note: byte 3 = 0; ×4 查表編碼（10-bit）; #67 改：模式 6 = [X, Y, 面積]（3×int16）; X×100+Y → Pybricks ambient() 顯示 X.Y. From Pybricks 4.1 ambient() keeps only one decimal, so the ones digit of this value is lost: install the MBC library (mode 9) instead</p>
+<p class="ref-note">mode 0 (edu) byte 2 🔒; mode 0 (toy) byte 2 🔒; mode 6 v[0]; mode 7 v[2] 🔒; mode 9 v[2] lo 🔒. Note: byte 3 = 0; ×4 查表編碼（10-bit）; 模式 6 = [X, Y, 面積]（3×int16）; X×100+Y → Pybricks ambient() 顯示 X.Y. From Pybricks 4.1 ambient() keeps only one decimal, so the ones digit of this value is lost: install the MBC library (mode 9) instead</p>
 
 </section>
 
@@ -318,7 +318,7 @@ cam = MBC_CAM_SCHOOL(Port.A)
 blobArea = cam.area()
 ```
 
-<p class="ref-note">mode 0 (edu) byte 6 🔒; mode 0 (toy) byte 6 🔒; mode 6 v[2]; mode 9 v[4] 🔒. Note: 鎖住：這裡是 map(像素面積, 0~5000, 0~100)，不是 W×H；byte 7 = 0; 同上 0~100 再 ×4 查表編碼; W×H; #67 新增：byte 8~9 = W×H（原本 0）；其餘 byte 不動</p>
+<p class="ref-note">mode 0 (edu) byte 6 🔒; mode 0 (toy) byte 6 🔒; mode 6 v[2]; mode 9 v[4] 🔒. Note: 鎖住：這裡是 map(像素面積, 0~5000, 0~100)，不是 W×H；byte 7 = 0; 同上 0~100 再 ×4 查表編碼; W×H; byte 8~9 = W×H（原本 0）；其餘 byte 不動</p>
 
 </section>
 
@@ -418,9 +418,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [Shared library (for new projects, one file for every MBC sensor) MBC_sensors.py](/examples/esp32cam/pybricks/MBC_sensors.py)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json` (single source of truth)
-- Setup：`_build/guides/software/spike-pybricks.en.md`、`_build/guides/product/esp32cam/spike-pybricks.en.md`
-- Examples：`sensors/esp32cam/spike-examples(-wro).md`

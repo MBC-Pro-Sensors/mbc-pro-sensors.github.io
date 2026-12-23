@@ -31,7 +31,7 @@ Sensor.SetMode(1, 0)
 headingGyro3D = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 0 · int16 · GYRO-ANG 1×int16（盤點：mode0 = 陀螺 3D，INO:232-234） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int16 · GYRO-ANG 1×int16 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -49,7 +49,7 @@ Sensor.SetMode(1, 1)
 headingFused = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 1 · int16 · GYRO-RATE 1×int16 = 融合航向（EV3 定案：不改） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 1 · int16 · GYRO-RATE 1×int16 = 融合航向 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -105,7 +105,7 @@ Sensor.SetMode(1, 2)
 yawRate = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 2 · int16 · GYRO-FAS 1×int16（#67 新增，原本 0）</p>
+<p class="ref-note">mode 2 · int16 · GYRO-FAS 1×int16</p>
 
 </section>
 
@@ -125,7 +125,7 @@ Sensor.SetMode(1, 6)
 pitch = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 6 · int16 · TILT-ANG 1×int16（#67 新增，原本 0）</p>
+<p class="ref-note">mode 6 · int16 · TILT-ANG 1×int16</p>
 
 </section>
 
@@ -145,7 +145,7 @@ Sensor.SetMode(1, 5)
 pitchRate = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 5 · int16 · TILT-RATE 1×int16（#67：取代 #65 統一時放的 ID，ID 移到模式 4）</p>
+<p class="ref-note">mode 5 · int16 · TILT-RATE 1×int16</p>
 
 </section>
 
@@ -170,9 +170,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/imu.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-clev3r.en.md`、`_build/guides/product/imu/ev3-clev3r.en.md`
-- Examples：`sensors/imu/ev3-examples.md`

@@ -6,7 +6,7 @@
 
 掌控者 PS4/PS5用在 BBC micro:bit V1／V2：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-microbit.webp" alt="BBC micro:bit V1／V2"></figure>
+<figure class="guide-hero"><img src="/images/home/h-microbit.webp" alt="BBC micro:bit V1／V2"></figure>
 
 ## 要買哪個版本
 
@@ -16,7 +16,7 @@
 
 <figure class="ref-fig"><img src="/images/figures/ps4/wiring-microbit.svg" alt="掌控者 PS4/PS5 × BBC micro:bit V1／V2" loading="lazy"></figure>
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

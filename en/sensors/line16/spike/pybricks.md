@@ -47,7 +47,7 @@ line = MBC_LINE16(Port.A)
 linePos = line.pos16()
 ```
 
-<p class="ref-note">mode 0 (edu) byte 1 −16 🔒; mode 0 (toy) byte 0 −16 🔒; mode 1 byte 0 −16; mode 5 v[0] 🔒; mode 9 v[4] lo −16 🔒. Note: Pybricks reflection() 編碼：X = (線位置+16)×100 + 線寬，共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好是整數（3.x、4.x 都是）；舊韌體（R=G=B=a×256+b）在 4.x 帶小數，先 int()；X ≥ 3200 時讀到負數 X−6399（F16:905）</p>
+<p class="ref-note">mode 0 (edu) byte 1 −16 🔒; mode 0 (toy) byte 0 −16 🔒; mode 1 byte 0 −16; mode 5 v[0] 🔒; mode 9 v[4] lo −16 🔒. Note: Pybricks reflection() 編碼：X = (線位置+16)×100 + 線寬，共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好是整數（3.x、4.x 都是）；舊韌體（R=G=B=a×256+b）在 4.x 帶小數，先 int()；X ≥ 3200 時讀到負數 X−6399</p>
 
 </section>
 
@@ -385,9 +385,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [line16_pybricks_spike_v4.x.zip](/examples/line16/line16_pybricks_spike_v4.x.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line16.json` (single source of truth)
-- Setup：`_build/guides/software/spike-pybricks.en.md`、`_build/guides/product/line16/spike-pybricks.en.md`
-- Examples：`sensors/line16/spike-examples.md`

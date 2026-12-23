@@ -36,7 +36,7 @@ sensor = LUMPDevice(Port.S1)   # 感應器插 1 號孔
 nearCm = sensor.read(2)[1]   # 最近距離 cm：cm×100/120（0~100）
 ```
 
-<p class="ref-note">模式 2 · int8 · IR-REMOTE [最近方向−8, 最近', 最空曠方向−8, 最空曠']（INO:154-159）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 2 · int8 · IR-REMOTE [最近方向−8, 最近', 最空曠方向−8, 最空曠']（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -60,7 +60,7 @@ nearDir = sensor.read(2)[0]   # 最近方向：-8~+8
 nearDir = sensor.read(5)[1]   # 最近方向：-8~+8
 ```
 
-<p class="ref-note">模式 2 · int8 · int8 二補數（方位−8）；模式 5 · int16 · #67 新：IR-CAL 2×int16 = [最近 mm, 最近方向 −8~+8]（原本 = 前 4 顆兩兩合併）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 2 · int8 · int8 二補數（方位−8）；模式 5 · int16 · IR-CAL 2×int16 = [最近 mm, 最近方向 −8~+8]（原本 = 前 4 顆兩兩合併）（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -129,7 +129,7 @@ sensor = LUMPDevice(Port.S1)   # 感應器插 1 號孔
 frontCm = sensor.read(0)[0]   # 正前方 cm：cm×100/120（0~100）
 ```
 
-<p class="ref-note">模式 0 · int8 · IR-PROX = (第 4'+第 5')>>1（鎖住，INO:148-150）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 0 · int8 · IR-PROX = (第 4'+第 5')>>1（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -152,7 +152,7 @@ sensor = LUMPDevice(Port.S1)   # 感應器插 1 號孔
 nearMm = sensor.read(5)[0]   # 最近距離 mm：0~1200 mm
 ```
 
-<p class="ref-note">模式 5 · int16 · #67 新：[最近 mm, 最近方向]</p>
+<p class="ref-note">模式 5 · int16 · [最近 mm, 最近方向]</p>
 
 </section>
 
@@ -175,7 +175,7 @@ sensor = LUMPDevice(Port.S1)   # 感應器插 1 號孔
 frontMm = sensor.read(3)[0]   # 正前方距離 mm：mm（0~1200）
 ```
 
-<p class="ref-note">模式 3 · int16 · #67 新：IR-REM-A 1×int16 = 正前方（第 4、5 顆平均）mm（原本 = 第 1 顆 0~100）</p>
+<p class="ref-note">模式 3 · int16 · IR-REM-A 1×int16 = 正前方（第 4、5 顆平均）mm（原本 = 第 1 顆 0~100）</p>
 
 </section>
 
@@ -220,9 +220,3 @@ distCm = sensor.read(4)[0:4]   # 第 1~8 顆距離 cm
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-pybricks.zh.md`、`_build/guides/product/tof8/ev3-pybricks.zh.md`
-- 範例：`sensors/tof8/ev3-examples.md`

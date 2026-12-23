@@ -40,7 +40,7 @@ Sensor.SetMode(1, 4)
 dpad = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 0 · int8 · IR-PROX = 方向鍵（.ino:130-132）; mode 1 · int8 · IR-SEEK [方向, LX, 形狀, LY, 肩, RX, 功能, RY]（按鍵與搖桿交錯）; mode 3 · int16 · #67 改：IR-REM-A 1×int16 = 方向 | 形狀<<4 | 已連線<<8（bit0-3 = 方向）; mode 4 · int8 · IR-S-ALT [方向, LX, 形狀, LY] (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int8 · IR-PROX = 方向鍵（.ino:130-132）; mode 1 · int8 · IR-SEEK [方向, LX, 形狀, LY, 肩, RX, 功能, RY]（按鍵與搖桿交錯）; mode 3 · int16 · IR-REM-A 1×int16 = 方向 | 形狀<<4 | 已連線<<8（bit0-3 = 方向）; mode 4 · int8 · IR-S-ALT [方向, LX, 形狀, LY] (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -65,7 +65,7 @@ Sensor.SetMode(1, 4)
 shape = Sensor.ReadRawValue(1, 2)
 ```
 
-<p class="ref-note">mode 1 · int8; mode 3 · int16 · #67 改：bit4-7 = 形狀（同一個 int16）; mode 4 · int8 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 1 · int8; mode 3 · int16 · bit4-7 = 形狀（同一個 int16）; mode 4 · int8 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -124,7 +124,7 @@ w = Sensor.ReadRawValue(1, 0)
 connected = Math.Remainder(Math.Floor(w / 256), 2)   ' bit 8
 ```
 
-<p class="ref-note">mode 3 · int16 · #67 改：bit8 = 已連線（+256）</p>
+<p class="ref-note">mode 3 · int16 · bit8 = 已連線（+256）</p>
 
 </section>
 
@@ -173,9 +173,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps2.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-clev3r.en.md`、`_build/guides/product/ps2/ev3-clev3r.en.md`
-- Examples：`sensors/ps2/ev3-examples.md`

@@ -63,7 +63,8 @@ for (const p of products) {
 // 2. 全站索引與純文字協定（全部產品 JSON，不受 --only 影響）
 const all = loadProducts(null);
 for (const lang of LANGS) w.write(`${lang === 'en' ? 'en/' : ''}reference.md`, frag.referenceIndex(all, siteProducts, ctx, lang));
-w.write('llms-protocol.txt', frag.llmsProtocol(all, common));
+const protocolText = frag.llmsProtocol(all, common);
+w.write('llms-protocol.txt', protocolText);
 
 // 3. 標記式片段
 const missing = [];
@@ -83,6 +84,8 @@ for (const lang of LANGS) {
   fragment(`${pre}llms.txt`, 'llms-platforms', lang, frag.llmsPlatforms(lang));
   // 側欄每款產品只一行（2026-10-22 三層導覽）：產品底下的平台／軟體小樹由 build.mjs 依目前頁面展開，這裡不再產側欄片段
 }
+// 給 AI 讀的全文檔尾端就是整份協定，跟 llms-protocol.txt 同一份內容
+if (w.patch('llms-full.txt', 'llms-protocol', protocolText.trim()) === null) missing.push('llms-full.txt 缺 <!-- gen:llms-protocol -->');
 if (missing.length && !CHECK) {
   console.log(`以下頁面還沒放標記，片段只寫到 _build/generated/fragments/（${missing.length}）：`);
   missing.forEach((m) => console.log('  ' + m));

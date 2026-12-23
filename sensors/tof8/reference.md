@@ -57,7 +57,7 @@
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-模式 2 byte 0；模式 3 byte 1；模式 4 v[0] hi；模式 7 v[2] 🔒；模式 9 v[4] hi 🔒。備註：[最近方向, 最近距離, 第 1 顆]（第 4 byte 第 8 顆被描述表砍掉）; Pybricks ambient() = int16[2]/100 = 最近 cm（INO:348-361）
+模式 2 byte 0；模式 3 byte 1；模式 4 v[0] hi；模式 7 v[2] 🔒；模式 9 v[4] hi 🔒。備註：[最近方向, 最近距離, 第 1 顆]（第 4 byte 第 8 顆被描述表砍掉）; Pybricks ambient() = int16[2]/100 = 最近 cm
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -84,7 +84,7 @@ nearCm = laser.min_distance()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 2 · int8 · IR-REMOTE [最近方向−8, 最近', 最空曠方向−8, 最空曠']（INO:154-159）（已鎖住的模式，韌體與主機端都不再改）
+模式 2 · int8 · IR-REMOTE [最近方向−8, 最近', 最空曠方向−8, 最空曠']（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -170,7 +170,7 @@ mbc.onTof8Near(10, function () {
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-模式 1 byte 0 −8；模式 3 byte 0 −8；模式 4 v[0] lo −8；模式 5 v[0] 🔒；模式 6 v[2]；模式 9 v[4] lo −8 🔒。備註：原始方位 0~16（8 = 正前）; Pybricks reflection() 編碼：x = 方位−8，負數 +6399，a = x/25、b = 10×(x mod 25)+9，3 個 int16 = a×256+b → reflection() 向零截斷 = −8~+8（INO:319-336）; #67 新：HSV 3×int16 = [最近 mm, 正前方 mm, 最近方向 −8~+8]
+模式 1 byte 0 −8；模式 3 byte 0 −8；模式 4 v[0] lo −8；模式 5 v[0] 🔒；模式 6 v[2]；模式 9 v[4] lo −8 🔒。備註：原始方位 0~16（8 = 正前）; Pybricks reflection() 編碼：x = 方位−8，負數 +6399，a = x/25、b = 10×(x mod 25)+9，3 個 int16 = a×256+b → reflection() 向零截斷 = −8~+8; HSV 3×int16 = [最近 mm, 正前方 mm, 最近方向 −8~+8]
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -197,7 +197,7 @@ nearDir = laser.min_direction()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 2 · int8 · int8 二補數（方位−8）；模式 5 · int16 · #67 新：IR-CAL 2×int16 = [最近 mm, 最近方向 −8~+8]（原本 = 前 4 顆兩兩合併）（已鎖住的模式，韌體與主機端都不再改）
+模式 2 · int8 · int8 二補數（方位−8）；模式 5 · int16 · IR-CAL 2×int16 = [最近 mm, 最近方向 −8~+8]（原本 = 前 4 顆兩兩合併）（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -497,7 +497,7 @@ SPIKE 模式沒有送這個值（已鎖住的模式不再改）。需要時改�
 <details class="plat plat-ev3" data-host="ev3" open>
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 0 · int8 · IR-PROX = (第 4'+第 5')>>1（鎖住，INO:148-150）（已鎖住的模式，韌體與主機端都不再改）
+模式 0 · int8 · IR-PROX = (第 4'+第 5')>>1（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -575,7 +575,7 @@ let frontCm = mbc.tof8Front(MbcDistUnit.Cm)   // 正前方 cm：0~120 cm
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-模式 6 v[0]。備註：#67 新：[最近 mm, 正前方 mm, 方向]
+模式 6 v[0]。備註：[最近 mm, 正前方 mm, 方向]
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -601,7 +601,7 @@ nearMm = laser.nearest_mm()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 5 · int16 · #67 新：[最近 mm, 最近方向]
+模式 5 · int16 · [最近 mm, 最近方向]
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -857,7 +857,7 @@ let fault = mbc.readValue(0x29, 0x08)   // 故障位元圖：0~255 bit
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-模式 6 v[1]。備註：#67 新：正前方 mm
+模式 6 v[1]。備註：正前方 mm
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -883,7 +883,7 @@ frontMm = laser.front_mm()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 3 · int16 · #67 新：IR-REM-A 1×int16 = 正前方（第 4、5 顆平均）mm（原本 = 第 1 顆 0~100）
+模式 3 · int16 · IR-REM-A 1×int16 = 正前方（第 4、5 顆平均）mm（原本 = 第 1 顆 0~100）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -962,7 +962,7 @@ let frontMm = mbc.tof8Front(MbcDistUnit.Mm)   // 正前方距離 mm：0~1200 mm
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-模式 0 (edu) byte 0 🔒；模式 0 (toy) byte 0 🔒；模式 3 byte 2；模式 4 v[1]；模式 8 v[0]；模式 9 v[0] 🔒。備註：16 B = [第 1~8 顆, 0×8]：App 顏色 = 第 1 顆、反射光 = 第 2 顆、原始紅 = 第 3+256×第 4 …; byte0/1 = 第 1、2 顆 ×10/120（0~10）；byte2~7 = 第 3~8 顆兩顆一組 4-bit 再查表編碼（spikeEncodeU8，INO:259-284）; byte2 = 第 1 顆（byte3 = 第 8 顆被描述表砍掉）; v1 = 第 1 顆 + 256×第 8 顆; 只送 4 B：v0 = 第 1+256×第 2、v1 = 第 3+256×第 4; 每 int16 兩顆：lo = 第 2k+1 顆、hi = 第 2k+2 顆（v0~v3 = 第 1~8 顆）
+模式 0 (edu) byte 0 🔒；模式 0 (toy) byte 0 🔒；模式 3 byte 2；模式 4 v[1]；模式 8 v[0]；模式 9 v[0] 🔒。備註：16 B = [第 1~8 顆, 0×8]：App 顏色 = 第 1 顆、反射光 = 第 2 顆、原始紅 = 第 3+256×第 4 …; byte0/1 = 第 1、2 顆 ×10/120（0~10）；byte2~7 = 第 3~8 顆兩顆一組 4-bit 再查表編碼（spikeEncodeU8）; byte2 = 第 1 顆（byte3 = 第 8 顆被描述表砍掉）; v1 = 第 1 顆 + 256×第 8 顆; 只送 4 B：v0 = 第 1+256×第 2、v1 = 第 3+256×第 4; 每 int16 兩顆：lo = 第 2k+1 顆、hi = 第 2k+2 顆（v0~v3 = 第 1~8 顆）
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -1043,7 +1043,7 @@ Serial.println();
 0x22 R~K。
 
 ```cpp
-// A. 原廠 0x22 積木：R~K = 第 1~8 顆距離 cm（#67 改（使用者最終定案）：R、G、B = 第 1、2、3 顆；C = min(第 4, 第 5 顆)（正前方取較近）；M、Y、K = 第 6、7、8 顆；全部 cm 0~120；11、12 = 0）
+// A. 原廠 0x22 積木：R~K = 第 1~8 顆距離 cm（R、G、B = 第 1、2、3 顆；C = min(第 4, 第 5 顆)（正前方取較近）；M、Y、K = 第 6、7、8 顆；全部 cm 0~120；11、12 = 0）
 int raw = MiniR4.I2C1.MXColor.getColor(R);   // 第 1 組
 ```
 
@@ -1237,16 +1237,5 @@ let st = mbc.status(0x29)   // F3
 | [`F3`](/i2c-protocol.md#rf3) | 狀態旗標 | b0 就緒，其餘各產品定義（見各產品 flags） |
 | [`F4`](/i2c-protocol.md#rf4) | 更新序號 | 每 10 ms 快照 +1，0~255 循環（2.56 秒一圈，不能拿來偵測重開機；不動 = 模組忙） |
 | [`F5`](/i2c-protocol.md#rf5) | 開機秒數 | 開機後秒數，到 32767 停住（約 9 小時）；數字變小 = 重開機過 |
-| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址（共識 B-5） |
+| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址 |
 | [`EF`](/i2c-protocol.md#ref) | 重新開機 | [EF][0xA5]；mBlock 先回 ACK 再重開 |
-
-## 本頁依據與假設
-
-本頁由 `_build/gen-reference.mjs` 從 `_build/protocol/tof8.json`（單一真相來源，轉錄自 2026-10-21 協定定案）產生。
-
-- 正前方 mm（EV3 模式 3、SPIKE 模式 6 v[1]）在定案 §5 沒有獨立 I2C 編號 → 掛在 05 正前方 cm 底下，用 scale:mm 標示，不自己加編號。
-- 0x22（使用者 2026-10-21 最終定案）：只用一個位址，R~K 由左到右 7 個 cm：第 1、2、3 顆、min(第 4, 第 5)、第 6、7、8 顆；11、12 不放資料；最近距離／方向由主機自己比較。此排法只用在 0x22，EV3／SPIKE不動。
-- SPIKE：0/5/7/9 鎖住，1、2、3、4、8 維持不動；模式 6 改 [最近 mm, 正前方 mm, 最近方向 −8~+8]（原本 = 第 2~7 顆兩兩合併）；模式 8 v[0] 改 ID|hw[0]<<8。
-- 最空曠方向 04 範圍 −7~+7（maxDirection 永遠不會是 0／16，盤點 INO:1086-1088）；最近方向 02 ±8 = 沒目標、沿用上次偏向側，開機預設 −8。
-- 沒有寫入命令；F8 換位址／EF 重開機用共用的。
-- 主對話 2026-10-21：補 09 正前方 mm（定案 §5 只有 05 正前方 cm，但 EV3 模式 3、SPIKE 模式 6 都送 mm，I2C／mBlock 應有同一個值）。

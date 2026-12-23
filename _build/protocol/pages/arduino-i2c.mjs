@@ -1,5 +1,5 @@
 // sensors/<p>/arduino-i2c.md：I2C v2 值表＋命令表＋接線＋單檔小幫手
-import { AI_NOTE, genNote, backLink, chips, figureFile, assumptions, pageFile, commonRef, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, notes, pageFile, commonRef, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
 import * as i2c from '../snippets/i2c.mjs';
 
 export function render(product, common, ctx, lang) {
@@ -91,6 +91,6 @@ ${lines.join('\n')}
 
 // ${T(lang, '下面貼上「單檔小幫手函式」第 ② 段', 'paste part ② of the helper functions below')}`, 'cpp'));
 
-  out.push('', assumptions(product, lang, [T(lang, '接線表的腳位以各主機板常見預設為準（ESP32 可用 `Wire.begin(sda, scl)` 改）。', 'Pin table uses each board\'s common defaults (ESP32: change with `Wire.begin(sda, scl)`).')]));
+  out.push('', notes(lang, [T(lang, '接線表的腳位以各主機板常見預設為準（ESP32 可用 `Wire.begin(sda, scl)` 改）。', 'Pin table uses each board\'s common defaults (ESP32: change with `Wire.begin(sda, scl)`).')]));
   return out.join('\n') + '\n';
 }

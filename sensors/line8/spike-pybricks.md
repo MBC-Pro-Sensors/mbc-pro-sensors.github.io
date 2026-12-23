@@ -202,16 +202,16 @@
         </div>
       </div>
     </div>
-    <!-- 🔦 8 路紅外線光值 -->
+    <!-- 🔦 8 路灰度值 -->
     <div style="margin-bottom: 12px;">
-      <div style="font-size: 0.82rem; color: #0abab5; font-weight: bold; margin-bottom: 8px; padding-left: 2px;">🔦 8 路紅外線光值</div>
+      <div style="font-size: 0.82rem; color: #0abab5; font-weight: bold; margin-bottom: 8px; padding-left: 2px;">🔦 8 路灰度值</div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
         <div class="func-card" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(10,186,181,0.15); border-radius: 10px; padding: 16px; transition: all 0.3s ease;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
             <code style="color: #0abab5; font-size: 0.95rem; font-weight: bold;">line_ir_calibration()</code>
             <span style="background: rgba(217,163,0,0.15); color: #d9a300; padding: 3px 10px; border-radius: 20px; font-family: monospace; font-size: 0.75rem; white-space: nowrap;">list[8]</span>
           </div>
-          <p style="margin: 0; font-size: 0.82rem; color: #aaa; line-height: 1.5;">回傳 8 路校正後紅外線反射光值陣列（每值 0~100）。從車子後面往前看：index 0 = 最左側 (ch1)，index 7 = 最右側 (ch8)。</p>
+          <p style="margin: 0; font-size: 0.82rem; color: #aaa; line-height: 1.5;">回傳 8 路校正後的反射光值陣列（每值 0~100）。從車子後面往前看：index 0 = 最左側 (ch1)，index 7 = 最右側 (ch8)。</p>
         </div>
         <div class="func-card" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(10,186,181,0.15); border-radius: 10px; padding: 16px; transition: all 0.3s ease;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">

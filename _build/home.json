@@ -1,8 +1,8 @@
 {
   "/": {
-    "title": "MBC-Pro Sensors — 機器人競賽級感應器 (SPIKE Prime / EV3 / Pybricks 循線、測距、擴充模組)",
-    "description": "MBC-Pro Sensors 為樂高機器人（LEGO SPIKE Prime, EV3, Pybricks）量身打造競賽級即插即用感應器：Line8 8路循線、Line16 16路循線、EXP6 6路擴充器、TOF8 180度雷射避障、PS4/PS5 藍牙手把接收器。完美相容官方積木與 Python，WRO 競賽首選。",
-    "keywords": "WRO循線感應器, 樂高8路循線, 樂高16路循線, LEGO SPIKE Prime 第三方感測器, SPIKE 循線, SPIKE 3 循線, 適用 SPIKE 的擴充板, EXP6, LEGO EV3 循跡, Pybricks line sensor, 樂高避障感測器, TOF8 雷射測距, 樂高 PS4 手把, MBC-Pro Sensors, 樂高 PS5 手把, 樂高陀螺儀, Matrix Mini R4 感測器, Arduino 循線感應器 I2C",
+    "title": "MBC-Pro Sensors｜機器人競賽感應器：SPIKE、EV3 循線、測距、相機、擴充器",
+    "description": "給機器人競賽隊伍用的感應器，插上 SPIKE、EV3 就能用，官方積木直接讀：循行者 8／16 路循線、測距者雷射測距、神攝手相機、掌控者手把接收器、EXP6 馬達擴充器、陀螺儀。也支援 Arduino、mBlock、MATRIX、micro:bit。",
+    "keywords": "機器人循線感應器, 樂高8路循線, 樂高16路循線, LEGO SPIKE Prime 第三方感測器, SPIKE 循線, SPIKE 3 循線, 適用 SPIKE 的擴充板, EXP6, LEGO EV3 循跡, Pybricks line sensor, 樂高避障感測器, TOF8 雷射測距, 樂高 PS4 手把, MBC-Pro Sensors, 樂高 PS5 手把, 樂高陀螺儀, Matrix Mini R4 感測器, Arduino 循線感應器 I2C",
     "jsonLd": {
       "@context": "https://schema.org",
       "@graph": [
@@ -11,7 +11,7 @@
           "@id": "https://mbc-pro-sensors.github.io/#website",
           "url": "https://mbc-pro-sensors.github.io/",
           "name": "MBC-Pro Sensors",
-          "description": "專為樂高機器人（LEGO SPIKE Prime, EV3, Pybricks）打造的競賽級即插即用感應器與擴充模組",
+          "description": "給機器人競賽隊伍用的感應器和擴充器，插上 LEGO SPIKE Prime、EV3 就能用",
           "inLanguage": [
             "zh-TW",
             "en"
@@ -22,84 +22,96 @@
           "@id": "https://mbc-pro-sensors.github.io/#organization",
           "name": "MBC-Pro Sensors",
           "legalName": "Shaobo Creative Robotics Company Limited",
-          "alternateName": ["MBC Robot", "少伯創意機器人有限公司"],
-          "sameAs": ["https://www.youtube.com/@mbc_robot", "https://www.instagram.com/mbc.pro.sensors/", "https://www.threads.com/@mbc.pro.sensors", "https://www.facebook.com/mbcprosensors/", "https://github.com/MBC-Pro-Sensors"],
+          "alternateName": [
+            "MBC Robot",
+            "少伯創意機器人有限公司"
+          ],
+          "sameAs": [
+            "https://www.youtube.com/@mbc_robot",
+            "https://www.instagram.com/mbc.pro.sensors/",
+            "https://www.threads.com/@mbc.pro.sensors",
+            "https://www.facebook.com/mbcprosensors/",
+            "https://github.com/MBC-Pro-Sensors"
+          ],
           "url": "https://mbc-pro-sensors.github.io/",
           "logo": "https://mbc-pro-sensors.github.io/images/brand/mbc-logo.png",
           "email": "contactmbcrobot@gmail.com"
         },
         {
           "@type": "ItemList",
-          "name": "MBC-Pro Sensors 核心競賽感應器系列",
+          "name": "MBC-Pro Sensors 機器人競賽感應器",
           "itemListElement": [
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "循行者 8 路 (Line8)",
-              "description": "8通道紅外線高精度循線感應器陣列，內建抗光害與動態校準算法，相容 LEGO SPIKE Prime、EV3 與 Pybricks。",
+              "name": "循行者 8 路",
+              "description": "8 個點同時看線，一鍵 5 秒校準（6 種主機都有版本）",
               "url": "https://mbc-pro-sensors.github.io/sensors/line8/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/line8/line8-product-spike.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-line8.webp"
             },
             {
               "@type": "ListItem",
               "position": 2,
-              "name": "循行者 16 路 (Line16)",
-              "description": "16通道超寬視野紅外線循線感測器，專為 WRO 高速急彎與複雜十字路口設計，釋放主機孔位。",
+              "name": "循行者 16 路",
+              "description": "16 個點，急彎和十字路口一次看完（6 種主機都有版本）",
               "url": "https://mbc-pro-sensors.github.io/sensors/line16/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/line16/line16-product-spike.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-line16.webp"
             },
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "MBC EXP6 六路馬達擴充器（適用 SPIKE™）",
-              "description": "突破 SPIKE Prime 6孔限制，具備獨立隔離電源保護，可同時擴充多組馬達與感應器。",
-              "url": "https://mbc-pro-sensors.github.io/sensors/exp6/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/exp6/exp6-product.webp"
+              "name": "測距者 2 路",
+              "description": "左右兩點雷射，量到 120 公分（6 種主機都有版本）",
+              "url": "https://mbc-pro-sensors.github.io/sensors/tof2/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-tof2.webp"
             },
             {
               "@type": "ListItem",
               "position": 4,
-              "name": "測距者 8 路 (TOF8)",
-              "description": "8 點 ToF 雷射測距陣列，前方 180 度無死角，專為相撲機器人與極速避障打造，告別超音波鬼影。",
+              "name": "測距者 8 路",
+              "description": "前方 180° 一次看完（6 種主機都有版本）",
               "url": "https://mbc-pro-sensors.github.io/sensors/tof8/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/tof8/tof8-product.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-tof8.webp"
             },
             {
               "@type": "ListItem",
               "position": 5,
-              "name": "掌控者 PS4/PS5 藍牙接收器",
-              "description": "支援 PS4 / PS5 手把的樂高專用藍牙接收器：只綁定自己的手把、斷訊自動停車，比賽場地內穩定連線。",
+              "name": "神攝手",
+              "description": "會認顏色和形狀的相機（SPIKE、EV3 已上機驗證）",
+              "url": "https://mbc-pro-sensors.github.io/sensors/unicam/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-unicam.webp"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "掌控者 PS4／PS5",
+              "description": "斷線 0.3 秒自動停車（6 種主機都有版本）",
               "url": "https://mbc-pro-sensors.github.io/sensors/ps4/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/ps4/ps4-product.webp"
-            }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "為什麼 WRO 競賽選手推薦使用 Line8 或 Line16 代替樂高原廠顏色感應器？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "樂高原廠顏色感測器為單點採樣，視角極窄且易受場地反光與陰影干擾，高速過彎時機器人容易左右擺頭甚至脫軌。MBC-Pro 循行者系列具備 8 或 16 通道陣列，內建自動濾波校準晶片，直接輸出軌道偏差數值，僅需佔用 1 個主機孔位即可實現極速穩定循線。"
-              }
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-ps4.webp"
             },
             {
-              "@type": "Question",
-              "name": "MBC-Pro 感應器支援樂高 SPIKE Prime 官方積木編程嗎？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "支援。MBC-Pro 感應器支援樂高官方 Scratch 積木直讀，初學者可直接拖曳標準方塊讀取數值；進階使用者更可使用 Pybricks (MicroPython) 進行毫秒級高速輪詢。"
-              }
+              "@type": "ListItem",
+              "position": 7,
+              "name": "掌控者 PS2",
+              "description": "無線手把，雙搖桿加 16 鍵（6 種主機都有版本，只在台灣販售）",
+              "url": "https://mbc-pro-sensors.github.io/sensors/ps2/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-ps2.webp"
             },
             {
-              "@type": "Question",
-              "name": "SPIKE Prime 主機孔位不夠接多個馬達與感測器怎麼辦？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "可以使用 MBC-Pro EXP6 6路擴充器。EXP6 帶有獨立隔離電源保護，可外接多個馬達與感測器，徹底突破 SPIKE Prime 僅有 6 個埠的物理限制。"
-              }
+              "@type": "ListItem",
+              "position": 8,
+              "name": "EXP6 六路馬達擴充器",
+              "description": "一個孔變六個孔（只支援 SPIKE Prime 與 51515，需自備電池）",
+              "url": "https://mbc-pro-sensors.github.io/sensors/exp6/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-exp6.webp"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "陀螺儀 IMU 九軸",
+              "description": "走直線、轉角度都準（EV3、Arduino 等 5 種主機，沒有 SPIKE 版）",
+              "url": "https://mbc-pro-sensors.github.io/sensors/imu/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-imu.webp"
             }
           ]
         }
@@ -108,7 +120,7 @@
   },
   "/en/": {
     "title": "MBC-Pro Sensors | Competition Sensors for SPIKE Prime & EV3",
-    "description": "Plug-and-play competition sensors for SPIKE Prime, EV3 and Pybricks: 8/16-channel line followers, laser ranging, a 6-port expander and PS4/PS5 receivers.",
+    "description": "Sensors for robotics competition teams. Plug into SPIKE Prime or EV3 and read them with the official blocks: 8/16-channel line followers, laser ranging, camera, gamepad receivers, motor expander and gyro.",
     "keywords": "LEGO line follower sensor, SPIKE Prime third-party sensor, SPIKE Prime port expander, EV3 line sensor, Pybricks line sensor, WRO line following, LEGO laser distance sensor, LEGO PS4 PS5 controller, LEGO gyro sensor, Matrix Mini R4 sensor, Arduino I2C line sensor",
     "jsonLd": {
       "@context": "https://schema.org",
@@ -117,7 +129,7 @@
           "@type": "WebPage",
           "@id": "https://mbc-pro-sensors.github.io/en/#webpage",
           "url": "https://mbc-pro-sensors.github.io/en/",
-          "name": "MBC-Pro Sensors — Competition-grade sensors for LEGO robotics",
+          "name": "MBC-Pro Sensors | Sensors for robotics competition teams",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://mbc-pro-sensors.github.io/#website"
@@ -133,42 +145,74 @@
             {
               "@type": "ListItem",
               "position": 1,
-              "name": "Pathfinder 8-Way Line Sensor (Line8)",
-              "description": "8-channel IR line-following array with built-in ambient-light rejection and auto-calibration for LEGO SPIKE Prime, EV3 and Pybricks.",
+              "name": "Pathfinder 8-Way",
+              "description": "Sees the line at 8 points, calibrates in 5 seconds (Editions for all 6 hosts)",
               "url": "https://mbc-pro-sensors.github.io/en/sensors/line8/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/line8/line8-product-spike.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-line8.webp"
             },
             {
               "@type": "ListItem",
               "position": 2,
-              "name": "Pathfinder 16-Way Line Sensor (Line16)",
-              "description": "16-channel wide-view line sensor built for high-speed WRO turns and complex intersections, using a single hub port.",
+              "name": "Pathfinder 16-Way",
+              "description": "16 points take in sharp turns and intersections at once (Editions for all 6 hosts)",
               "url": "https://mbc-pro-sensors.github.io/en/sensors/line16/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/line16/line16-product-spike.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-line16.webp"
             },
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)",
-              "description": "Breaks the 6-port limit of SPIKE Prime with isolated power protection, so you can add more motors and sensors.",
-              "url": "https://mbc-pro-sensors.github.io/en/sensors/exp6/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/exp6/exp6-product.webp"
+              "name": "Ranger 2-Way",
+              "description": "Two laser points, left and right, up to 120 cm (Editions for all 6 hosts)",
+              "url": "https://mbc-pro-sensors.github.io/en/sensors/tof2/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-tof2.webp"
             },
             {
               "@type": "ListItem",
               "position": 4,
-              "name": "Ranger 8-Way ToF Laser Distance Sensor (TOF8)",
-              "description": "180° laser ranging array for LEGO sumo and fast obstacle avoidance — no more ultrasonic ghost readings.",
+              "name": "Ranger 8-Way",
+              "description": "Covers the 180° in front in one reading (Editions for all 6 hosts)",
               "url": "https://mbc-pro-sensors.github.io/en/sensors/tof8/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/tof8/tof8-product.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-tof8.webp"
             },
             {
               "@type": "ListItem",
               "position": 5,
-              "name": "Controller PS4/PS5 Bluetooth Receiver",
-              "description": "LEGO gamepad receiver for PS4 / PS5 gamepads: bonds to your gamepad only, stops on signal loss, stable across a competition venue.",
+              "name": "SharpShot Vision",
+              "description": "A camera that recognizes colors and shapes (Hardware-verified on SPIKE and EV3)",
+              "url": "https://mbc-pro-sensors.github.io/en/sensors/unicam/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-unicam.webp"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Controller PS4/PS5",
+              "description": "Stops the robot 0.3 s after signal loss (Editions for all 6 hosts)",
               "url": "https://mbc-pro-sensors.github.io/en/sensors/ps4/",
-              "image": "https://mbc-pro-sensors.github.io/images/sensors/ps4/ps4-product.webp"
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-ps4.webp"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Controller 2.4G (PS2)",
+              "description": "Wireless gamepad with two sticks and 16 buttons (Sold in Taiwan only)",
+              "url": "https://mbc-pro-sensors.github.io/en/sensors/ps2/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-ps2.webp"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "EXP6 6-Port Motor Expander",
+              "description": "Turns one port into six (SPIKE Prime and 51515 only, battery not included)",
+              "url": "https://mbc-pro-sensors.github.io/en/sensors/exp6/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-exp6.webp"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "IMU 9-Axis Gyro",
+              "description": "Drives straight and turns to the exact angle (5 hosts including EV3 and Arduino, no SPIKE edition)",
+              "url": "https://mbc-pro-sensors.github.io/en/sensors/imu/",
+              "image": "https://mbc-pro-sensors.github.io/images/home/p-imu.webp"
             }
           ]
         }

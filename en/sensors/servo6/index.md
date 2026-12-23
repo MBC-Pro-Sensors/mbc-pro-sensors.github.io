@@ -1,53 +1,45 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™) (In Development)
 
-> [!WARNING]
-> **🚧 In development**: the new Servo4 has 4 ports and its hardware is still being built; it is not on sale yet. Pin-outs, examples and specifications on this page follow the release version. [Contact us](/en/contact.md) for early access or a quote.
+## Before you buy
 
-<!-- product-hero -->
+The hardware is still being made and is not on sale yet. Pinout, examples and specifications may change before release. For early access or a quote, [contact us](/en/support.md).
 
-<!-- platform-grid -->
+- Works with SPIKE Prime only. Robot Inventor (51515) and EV3 are not supported
+- The official app works in Python text mode only, with no blocks
+- Pybricks needs firmware v4.0 or later. On the first run, press **Y** in the console to allow power
+- Servos run from the hub battery, about 0.7 A in total for all four. Check the running current of high-torque servos first
 
----
+## Software
 
-> [!WARNING]
-> **⚠️ Check before you buy**
->
-> | Item | Note |
-> | :--- | :--- |
-> | **Compatible hub** | SPIKE™ Prime only (not Robot Inventor or EV3) |
-> | **Official SPIKE App** | Python text mode only, no block coding |
-> | **Pybricks** | Requires Pybricks firmware **v4.0 or later**; on the first run press **Y** in the console to allow power |
-> | **Servo power** | Taken directly from the hub battery through the expander (no regulator, about 6.4-7.6 V), **about 0.7 A total**; check the running current of high-torque servos first |
+| Hub | Software |
+|---|---|
+| SPIKE Prime | [Official app](/en/sensors/servo6/spike-official.md) (Python text mode), [Pybricks](/en/sensors/servo6/spike-pybricks.md) (v4.0 or later, both sync and async styles) |
+| Robot Inventor (51515), EV3 | Not supported |
 
----
+## Which servos you can use
 
-## 🚀 Overview: servos on SPIKE
+| Item | Details |
+|---|---|
+| Quantity | Four 3-wire servos |
+| Voltage | Must tolerate about 8.4 V, the hub battery when fully charged, for example high-voltage (HV) servos |
+| Do not use | Servos rated 4.8 to 6 V such as the SG90, because the voltage is too high for them |
+| Signal | 500 to 2500 µs, and each port can be calibrated |
+| Positional servos | Use "move to angle". Speed 1 to 99 is 6 to 594 degrees per second, and 100 is immediate |
+| 360° continuous servos | Use "run", −100 to 100 |
 
-LEGO SPIKE Prime has no servo motors, yet grippers, turntables and arms that "turn to an angle and hold" are smallest and cheapest with hobby servos.
+## Wiring and start-up
 
-The **MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)** plugs into any hub port and drives **four 3-wire servos** (they must tolerate the hub battery voltage, about 8.4 V fully charged, e.g. high-voltage HV servos; 4.8-6 V servos such as the SG90 would be over-volted and must not be used; 500-2500 µs signal). Angle, speed, current readback and stall protection are computed on the expander; the hub only sends commands.
+1. Plug the SPIKE cable of the expander into any hub port (A to F)
+2. Plug the 3-pin servo connectors into CN1 to CN4 as marked (signal, VCC, GND)
+3. No battery needed. Once the hub recognizes the expander it sends power, and the green LED changes from fast blinking to steady
+4. Start coding with the guide for the [official app](/en/sensors/servo6/spike-official.md) or [Pybricks](/en/sensors/servo6/spike-pybricks.md)
 
-## 🧠 Hardware highlights
+At power-on the expander sends no pulses, so the servos do not twitch. The first angle command moves straight to the target, and later commands use the speed you set.
 
-- ⚡ **No external battery**: servo power comes from the hub battery (M1/M2 supply line) through a rectifier and an electronic fuse (eFuse, about 0.7 A) with no regulator, so there is no battery box to carry.
-- 🛡️ **Per-channel current sensing**: each of the four channels has its own shunt; read every servo's current at any time. Current above a threshold for a set time counts as a stall and can release that channel automatically to protect servo and gears.
-- 🔌 **Isolated from the hub**: digital isolator on the signal line and an isolated DC-DC for the controller; a short or spike on the servo side cannot reach the hub.
-- 🎯 **Both servo types**: positional servos use "move to angle" (speed 1-99 = 6-594 °/s, 100 = immediate); 360° continuous servos use "run" (-100 to 100).
-- 🔧 **Calibratable**: min/max pulse width and angle range per channel (default 500-2500 µs, 180°), or send a raw pulse width.
-- 🧷 **No heartbeat needed**: every command sets a state; when the hub program ends the servos hold their last position, nothing runs away.
+## Commands
 
-## 🔌 Wiring and start-up
-
-1. **Hub cable**: plug the expander's SPIKE cable into any hub port (A-F).
-2. **Servos**: plug the 3-pin servo connectors into CN1-CN4 as marked (signal / VCC / GND).
-3. **No battery**: once the hub finishes the handshake it sends battery voltage to the expander; the green LED changes from fast blinking to steady.
-4. **Program it**: see [Official SPIKE App](/en/sensors/servo6/spike-official.md) or [Pybricks](/en/sensors/servo6/spike-pybricks.md).
-
-> [!TIP]
-> At power-on the expander outputs no pulses, so servos do not twitch; the first angle command moves directly to the target (no speed ramp), later commands use the speed you set.
-
-## 📐 Commands (same names in both environments)
+The function names are the same in the official app and Pybricks.
 
 | Function | What it does |
 | :--- | :--- |
@@ -62,15 +54,27 @@ The **MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)** plugs into any hu
 | `is_moving(port)` / `is_stalled(port)` / `is_active(port)` | Moving / stall flag / pulses active |
 | `is_power_fault()` | Whether the eFuse has tripped |
 
-## 🧩 Supported platforms
+## Protection
 
-| Platform | How |
-| :--- | :--- |
-| LEGO SPIKE Prime (official app) | Python text mode + [library](/en/sensors/servo6/spike-official.md) |
-| LEGO SPIKE Prime (Pybricks v4.0+) | [Library](/en/sensors/servo6/spike-pybricks.md), sync and async (multitask) styles |
-| Robot Inventor, EV3 | Not supported |
+- **Stall protection**: each port measures its own current. If it stays above the threshold for a set time, the port counts as stalled and can release by itself to protect the servo and gears
+- **Isolation**: the signal and the controller supply are isolated from the hub, so a short or spike on the servo side cannot reach it
+- **Overcurrent**: when the total current is over the limit, an electronic fuse cuts power to the servos
 
-## 📥 Downloads
+## Specifications
 
-- [📥 Official SPIKE App library + example (.zip)](/downloads/MBC_Servo6_Official_App_Lib.zip)
-- [📥 Pybricks library + example (.zip)](/downloads/MBC_Servo6_Pybricks_Lib.zip)
+<!-- specs -->
+
+## Libraries and examples
+
+- [Official app library and examples (.zip)](/downloads/MBC_Servo6_Official_App_Lib.zip)
+- [Pybricks library and examples (.zip)](/downloads/MBC_Servo6_Pybricks_Lib.zip)
+
+## Questions
+
+### The servos stay stiff after the program ends
+
+They hold their last position instead of running away. To release them, add `stop_all()` as the last line of your program.
+
+### SPIKE has no servo motors of its own
+
+Grippers, turntables and arms that turn to an angle and hold take less space with a servo than with a motor, and they leave the other hub ports free.

@@ -2419,8 +2419,3 @@ I2C 位址 0x4C（Arduino、ESP32、UNO R4、micro:bit）。暫存器連續讀�
 </div>
 
 </details>
-
-## 本頁依據
-
-- 逐格對照：`cam_universal_layout.json`（在 `_build/protocol/unicam/`，複製自相機韌體資料夾的 `tests\spec_layout.json`，規格定案 2026-10-28，韌體每次建置都跟它逐 byte 比對）
-- 產生器：`_build/gen-unicam.mjs`

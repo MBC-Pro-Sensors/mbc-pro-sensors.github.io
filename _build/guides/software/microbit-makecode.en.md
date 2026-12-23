@@ -48,5 +48,5 @@ The micro:bit I2C pins are fixed: **P19 = SCL, P20 = SDA** (on the edge connecto
 
 - **Values are always 0?** With no device connected the reporter blocks return **0** (the internal −32768 is filtered), every yes / no block returns false, and nothing throws. Check in order: wiring (SDA = P20, SCL = P19) → external power on → "device at … is ready" is true.
 - **On a V1, the compass and accelerometer stop working too?** On V1 the external I2C bus is shared with the onboard accelerometer, so a sensor holding SDA low also kills them. V2 has a separate external bus.
-- **Works on and off?** STM32 products (Pathfinder, Ranger, PS2, IMU) clock-stretch, and the nRF52 on the V2 has a known clock-stretching issue (errata 219), so V1 and V2 both need a bench test. ESP32 products (PS4, SharpShot) do not stretch; the extension already waits 2 ms after writing the value id.
+- **Works on and off?** Pathfinder, Ranger, PS2 and IMU clock-stretch, and the nRF52 on the V2 has a known clock-stretching issue (errata 219), so V1 and V2 both need a bench test. PS4 and SharpShot do not stretch; the extension already waits 2 ms after writing the value id.
 - **Two products of the same kind?** They share an address: first change one with "Device → change device at … to address …" (applied after reboot), then tell the extension with that product's "use address" block.

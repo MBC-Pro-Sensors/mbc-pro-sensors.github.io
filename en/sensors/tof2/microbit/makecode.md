@@ -201,9 +201,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [MakeCode extension pxt-mbc-sensors (paste this URL in MakeCode Extensions)](https://github.com/contactmbcrobot/pxt-mbc-sensors)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof2.json` (single source of truth)
-- Setup：`_build/guides/software/microbit-makecode.en.md`、`_build/guides/product/tof2/microbit-makecode.en.md`
-- Examples：`sensors/tof2/microbit-examples.md`

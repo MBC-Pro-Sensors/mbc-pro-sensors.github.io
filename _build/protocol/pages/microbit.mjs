@@ -1,5 +1,5 @@
 // sensors/<p>/microbit.md：MakeCode 擴充積木表＋接線
-import { AI_NOTE, genNote, backLink, chips, figureFile, assumptions, pageFile, rootLink, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, notes, pageFile, rootLink, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
 import * as mb from '../snippets/microbit.mjs';
 
 export function render(product, common, ctx, lang) {
@@ -34,6 +34,6 @@ export function render(product, common, ctx, lang) {
 
   out.push('', `## ${T(lang, 'JavaScript 寫法', 'JavaScript')}`, '');
   out.push(fence(mb.firstExample(product, lang), 'typescript'));
-  out.push('', assumptions(product, lang, [T(lang, '擴充內部用 `Int16LE` 讀、寫完編號 `basic.pause(2)`（D5）；感應器沒接好時讀值積木回 0、是／否積木回「否」。', 'The extension reads `Int16LE` and pauses 2 ms after writing the id (D5); with no sensor answering, reporters return 0 and yes / no blocks return false.')]));
+  out.push('', notes(lang, [T(lang, '感應器沒接好時，讀值積木回 0，是／否積木回「否」。', 'When no sensor answers, value blocks return 0 and yes / no blocks return false.')]));
   return out.join('\n') + '\n';
 }

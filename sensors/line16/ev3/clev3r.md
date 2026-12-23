@@ -33,7 +33,7 @@ Sensor.SetMode(1, 0)
 linePos = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 0 · int8 · IR-PROX（F16:739-741）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 0 · int8 · IR-PROX（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -55,7 +55,7 @@ Sensor.SetMode(1, 4)
 linePosFine = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F16:745-751）；模式 4 · int8 · #67 新：IR-S-ALT 內容同模式 2（原本不送）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8；模式 4 · int8 · IR-S-ALT 內容同模式 2（原本不送）（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -77,7 +77,7 @@ Sensor.SetMode(1, 4)
 lineWidth = Sensor.ReadRawValue(1, 1)
 ```
 
-<p class="ref-note">模式 2 · int8；模式 4 · int8 · #67 新：同模式 2（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 2 · int8；模式 4 · int8 · 同模式 2（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -97,7 +97,7 @@ Sensor.SetMode(1, 3)
 bitmap = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 3 · int16 · #67 新：IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）</p>
+<p class="ref-note">模式 3 · int16 · IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）</p>
 
 </section>
 
@@ -121,7 +121,7 @@ Sensor.SetMode(1, 4)
 light1 = Sensor.ReadRawValue(1, 2)   ' 第 1 筆；第 N 筆改成 2 + N - 1
 ```
 
-<p class="ref-note">模式 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9，F16:716-723）；模式 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）；模式 4 · int8 · #67 新：同模式 2（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9）；模式 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）；模式 4 · int8 · 同模式 2（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -146,9 +146,3 @@ EV3 接頭是唯讀的，這個軟體不能送命令：校準用感應器上的�
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line16.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-clev3r.zh.md`、`_build/guides/product/line16/ev3-clev3r.zh.md`
-- 範例：`sensors/line16/ev3-examples.md`

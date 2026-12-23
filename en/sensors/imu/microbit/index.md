@@ -6,7 +6,7 @@
 
 Using the IMU 9-Axis Gyro with BBC micro:bit V1 / V2: check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-microbit.webp" alt="BBC micro:bit V1 / V2"></figure>
+<figure class="guide-hero"><img src="/images/home/h-microbit.webp" alt="BBC micro:bit V1 / V2"></figure>
 
 ## Which edition
 
@@ -16,7 +16,7 @@ Get the **Universal I2C edition** and connect it to the I2C header of a micro:bi
 
 <figure class="ref-fig"><img src="/images/figures/imu/wiring-microbit.svg" alt="IMU 9-Axis Gyro × BBC micro:bit V1 / V2" loading="lazy"></figure>
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

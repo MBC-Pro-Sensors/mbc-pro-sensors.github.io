@@ -105,7 +105,7 @@
         {
           "mode": 5,
           "v": 0,
-          "note": "Pybricks reflection() 編碼：X = (線位置+8)×10 + 線寬（0~168），共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好 = X（3.x、4.x 都是整數）；舊韌體（R=G=B=a×256+b）在 4.x 帶 0.3~0.9 的小數，先 int()。主機 ÷10 取整−8 = 線位置、取餘數 = 線寬（INO:947-950）"
+          "note": "Pybricks reflection() 編碼：X = (線位置+8)×10 + 線寬（0~168），共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好 = X（3.x、4.x 都是整數）；舊韌體（R=G=B=a×256+b）在 4.x 帶 0.3~0.9 的小數，先 int()。主機 ÷10 取整−8 = 線位置、取餘數 = 線寬"
         },
         {
           "mode": 9,
@@ -168,7 +168,7 @@
           "index": 0,
           "format": "int8",
           "offset": 0,
-          "note": "IR-REMOTE byte0 = highRes−100 存成 int8（F030 ev3Uart case 2），主機直接讀"
+          "note": "IR-REMOTE byte0 = highRes−100 存成 int8，主機直接讀"
         }
       ],
       "spike": [
@@ -393,7 +393,7 @@
           "mode": 3,
           "index": 0,
           "format": "int16",
-          "note": "#67 新：IR-REM-A 1×int16"
+          "note": "IR-REM-A 1×int16"
         }
       ],
       "spike": [
@@ -721,7 +721,7 @@
         "en": "5-second auto calibration"
       },
       "desc": {
-        "zh": "5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1",
+        "zh": "5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1",
         "en": "sweep the sensor across black line and white surface for 5 s; min/max become the references; F3 b2 = 1 meanwhile"
       },
       "params": [],
@@ -833,12 +833,5 @@
         "en": "E9 = 1 (sensor mounted backwards, left/right mirrored)"
       }
     }
-  ],
-  "assumptions": [
-    "B-11：細位置 02 與線位置 01 同號（負 = 左）；v1 韌體註解寫反，程式碼同號。",
-    "B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。",
-    "SPIKE 教育版模式 0 的 byte 8~15 補 0（#65 已改，使用者保留）。",
-    "EV3 模式 4 與模式 2 相同內容；模式 3 改壓線位元圖（#67）。",
-    "mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體，0x0B 回 1。"
   ]
 }

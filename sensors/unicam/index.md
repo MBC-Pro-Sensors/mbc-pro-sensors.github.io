@@ -1,33 +1,31 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # 神攝手 攝影機感應器
 
-> [!WARNING]
-> **SPIKE 版已上機驗證**（2026-11-01，出貨版韌體 v1.0-261101，見 [SPIKE 讀值教學](/sensors/unicam/spike/index.md)）；**EV3 版已上機驗證**（2026-11-03，原廠韌體／EV3-G、Pybricks v4；ev3dev 支援，見 [EV3 讀值教學](/sensors/unicam/ev3/index.md)）；**MATRIX、Arduino、micro:bit、mBlock 版尚未上機驗證**：數值排法已定案並通過電腦端測試，實機數值（fps、循線門檻、I2C 腳位）上機後可能調整。
+## 購買前先看：哪些主機測過了
 
-> [!TIP]
-> **第一次用？先玩互動教學**：不用接主機，在網頁上拖色塊、取樣點、線，程式跟著長出來。有 Pybricks（SPIKE）、EV3、Arduino、mBlock、MATRIX、micro:bit 六種寫法 → [開始互動教學](/learn/index.md#unicam)
+| 主機 | 狀態 |
+|---|---|
+| SPIKE Prime、Robot Inventor（51515） | 2026-11-01 實機測試通過 |
+| EV3 | 2026-11-03 實機測試通過。只能讀數值，不能從程式切換相機模式 |
+| MATRIX Mini R4、Arduino、micro:bit、mBlock | 還沒接實機測試。數值排法已經定案，電腦端測試通過，實機測過之後可能調整 |
 
-<!-- product-hero -->
+## 版本和支援的軟體
 
-<!-- platform-grid -->
-<!-- 神攝手（unicam）還沒進 _build/guides.json 三層導覽（gen-guides 會改寫 reference.md 與範例頁），上面的 platform-grid 目前是空的；主機格子由 _build/gen-unicam.mjs 產生在下面。以後整合進三層導覽時，刪掉 gen:unicam-hosts 這一段。 -->
-<!-- gen:unicam-hosts -->
-<div class="pick" id="pick-host"><h2 class="pick-title">① 選你的主機</h2><p class="pick-sub">每個主機一頁：怎麼接、怎麼讀、最小的程式寫法。逐格對照在「讀值參考」。</p>
-<div class="pick-grid pick-hosts">
-<a class="pick-tile pg-spike" href="/sensors/unicam/spike/index.md"><span class="pt-img"><img src="/images/illust/host-spike.webp" alt="" loading="lazy"></span><span class="pt-name">SPIKE</span><span class="pt-tag">SPIKE Prime（黃色主機）與 Robot Inventor（藍綠色主機）</span><span class="pt-sw">Pybricks 函式庫・Pybricks 積木・官方 App</span></a>
-<a class="pick-tile pg-ev3" href="/sensors/unicam/ev3/index.md"><span class="pt-img"><img src="/images/illust/host-ev3.webp" alt="" loading="lazy"></span><span class="pt-name">EV3</span><span class="pt-tag">MINDSTORMS EV3，顯示成紅外線感應器</span><span class="pt-sw">EV3-G・EV3 Classroom・EV3 MicroPython</span></a>
-<a class="pick-tile pg-matrix" href="/sensors/unicam/matrix/mvision.md"><span class="pt-img"><img src="/images/illust/host-matrix.webp" alt="" loading="lazy"></span><span class="pt-name">MATRIX</span><span class="pt-tag">MATRIX Mini R4，mVision 攝影機積木</span><span class="pt-sw">mVision 積木</span></a>
-<a class="pick-tile pg-arduino" href="/sensors/unicam/arduino/index.md"><span class="pt-img"><img src="/images/illust/host-arduino.webp" alt="" loading="lazy"></span><span class="pt-name">Arduino</span><span class="pt-tag">UNO、Nano、UNO R4、ESP32，用 I2C（0x4C）</span><span class="pt-sw">Arduino IDE</span></a>
-<a class="pick-tile pg-microbit" href="/sensors/unicam/microbit/index.md"><span class="pt-img"><img src="/images/illust/host-microbit.webp" alt="" loading="lazy"></span><span class="pt-name">micro:bit</span><span class="pt-tag">micro:bit V1／V2，用 I2C（0x4C）</span><span class="pt-sw">MakeCode</span></a>
-<a class="pick-tile pg-mblock" href="/sensors/unicam/mblock/index.md"><span class="pt-img"><img src="/images/illust/host-mblock.webp" alt="" loading="lazy"></span><span class="pt-name">mBlock</span><span class="pt-tag">mBot、Ranger、Orion、MegaPi，RJ25 串口 38400</span><span class="pt-sw">mBlock 5（MBC 感應器擴展 v2.2.0）</span></a>
-</div></div>
-<!-- /gen -->
+每個版本的接頭和韌體都不同，請照你的主機買。
 
-> **一台相機、五種用法：顏色追蹤、座標取色、照順序給色號、循線、物體偵測，在相機選單切換；SPIKE、EV3、MATRIX、Arduino、micro:bit 都讀得到，各平台給到它放得下的最多資料。**
+| 主機 | 支援的軟體 |
+|---|---|
+| SPIKE Prime、Robot Inventor（51515） | 官方 App、Pybricks 積木、Pybricks 函式庫，[怎麼讀](/sensors/unicam/spike/index.md)、[範例](/sensors/unicam/spike-examples.md) |
+| SPIKE Essential | 不支援 |
+| EV3 | EV3-G、EV3 Classroom、Pybricks、clev3r、ev3dev，用紅外線感應器的積木讀，[怎麼讀](/sensors/unicam/ev3/index.md)、[範例](/sensors/unicam/ev3-examples.md) |
+| MATRIX Mini R4 | mVision 攝影機積木，[怎麼讀](/sensors/unicam/matrix/mvision.md)、[範例](/sensors/unicam/matrix-examples.md) |
+| Arduino、ESP32 | 通用 I2C 版，位址 `0x4C`，要接 5 V，[怎麼讀](/sensors/unicam/arduino/index.md)、[範例](/sensors/unicam/arduino-examples.md) |
+| micro:bit | 通用 I2C 版，要接 5 V，[怎麼讀](/sensors/unicam/microbit/index.md)、[範例](/sensors/unicam/microbit-examples.md) |
+| mBot 等 Makeblock 主板 | mBlock 5，擴展還在開發，[怎麼讀](/sensors/unicam/mblock/index.md)、[範例](/sensors/unicam/mblock-examples.md) |
 
-## 📸 5 個相機模式
+## 五種相機模式
 
-在相機的 **MODE** 選單選相機模式，再選子選項。**子選項＝層級**：層級越精細，每個目標給的值越多、目標數越少；實際給幾色看下一節的總表。模式編號＝相機模式 × 10 ＋ 子選項（例：13＝顏色追蹤 ③ 標準；照順序給色號＝30；物體偵測＝51／52）。
+在相機的 **MODE** 選單選相機模式，再選子選項。**子選項＝層級**：層級越精細，每個目標給的值越多、目標數越少；實際給幾色看「各主機給幾色」。模式編號＝相機模式 × 10 ＋ 子選項（例：13＝顏色追蹤 ③ 標準；照順序給色號＝30；物體偵測＝51／52）。
 
 ### 1 顏色追蹤
 
@@ -44,7 +42,7 @@
 
 ### 2 座標取色
 
-在畫面上固定幾個取樣點（S1、S2…），每個點給色相；層級越高再加飽和度（鮮豔度）、明度（亮度）。取樣點在相機上設，或用 I2C 命令 E1 改位置。WRO 任務賽「這一格放的是什麼顏色」用這個。
+在畫面上固定幾個取樣點（S1、S2…），每個點給色相；層級越高再加飽和度（鮮豔度）、明度（亮度）。取樣點在相機上設，或用 I2C 命令 E1 改位置。比賽題目問「這一格放的是什麼顏色」，就用這個。
 
 <figure class="ref-fig"><img src="/images/sensors/unicam/sample-points.svg" alt="座標取色：畫面上的取樣點 1～20" loading="lazy"></figure>
 
@@ -58,16 +56,15 @@
 
 ### 3 照順序給色號
 
-畫面裡的色塊**由左到右**排，依序給每一塊的色相碼（用教色時那個顏色的色相碼），另外給總塊數。WRO 任務賽的排列題直接用。沒有子選項。
+畫面裡的色塊**由左到右**排，依序給每一塊的色相碼（用教色時那個顏色的色相碼），另外給總塊數。適合排列題。沒有子選項。
 
 <figure class="ref-fig"><img src="/images/sensors/unicam/color-order.svg" alt="照順序給色號：色塊由左到右編號 1～5，色塊上是色相碼" loading="lazy"></figure>
 
-> [!TIP]
-> 紅色的色相碼是 **0**，跟「沒有」一樣是 0。先讀**總塊數**，才知道前幾格有效。
+紅色的色相碼是 **0**，跟「沒有」一樣是 0。先讀**總塊數**，才知道前幾格有效。
 
 ### 4 循線
 
-鏡頭斜看前方，在畫面的**近、中、遠三條掃描列**找線：近處偏移拿來做 PID，遠處偏移和角度可以提前知道彎道，路口類型直接告訴你是十字、T 字還是左右轉，也會回報穿過的彩色標記線（JBC 高手組）。
+鏡頭斜看前方，在畫面的**近、中、遠三條掃描列**找線：近處偏移拿來做 PID，遠處偏移和角度可以提前知道彎道，路口類型直接告訴你是十字、T 字還是左右轉，也會回報穿過的彩色標記線。
 
 <figure class="ref-fig"><img src="/images/sensors/unicam/line-follow.svg" alt="循線：近、中、遠三條掃描列，箭頭是偏移，虛線是角度" loading="lazy"></figure>
 
@@ -92,16 +89,16 @@
 | 子選項 | 給什麼 |
 | :--- | :--- |
 | ① 物體清單 | 每個物體的代碼與位置，再給物體數；給的物體最多（I2C 8 個、SPIKE App 教育版 7 個、EV3 5 個） |
-| ② 物體詳細 | 再加寬高、面積、角度（各上位機放得下的欄位不同，看下一節的總表；I2C／mBlock 全部都有，另有頂點數、追蹤編號）；給的物體較少 |
+| ② 物體詳細 | 再加寬高、面積、角度（各上位機放得下的欄位不同，看「各主機給幾色」；I2C／mBlock 全部都有，另有頂點數、追蹤編號）；給的物體較少 |
 
 - **X、Y 是質心**（顏色追蹤是外框中心，兩者不同）；寬高＝外框（比顏色追蹤多 1）。
 - **角度** 0～179 度（最小外接矩形的長邊，往右＝0，往畫面下方轉為正）；EV3 送「(角度＋1)÷2」。**頂點數**：三角 3、四邊形 4、五邊 5、六邊 6、星 10、圓／橢圓 0。**追蹤編號** 1～255：同一個物體跨畫面不變。
 - 只看**目標色 1～8**（代碼才維持兩位數）；目標色 9～16 照樣做顏色追蹤，只是不當成物體。
 - 教完目標 1～8 的顏色會跳出 `Target N shape`，可以指定這個顏色要找的形狀（Any＝不指定）；SET 選單第 14 項 **ShapeTol 1～5** 調形狀判斷的寬鬆度（預設 3，越大越寬鬆）。
 
-## 📊 各上位機給幾色
+## 各主機給幾色
 
-同一個子選項，各上位機能放的資料量不同，相機會**自動給到它放得下的最多**：學生教了幾色就給幾色，放不下的就少給。點數字看那張逐格表。
+同一個子選項，每種主機放得下的資料量不同，相機會自動給到放得下的最多。點數字看那一張逐格表。
 
 <!-- gen:unicam-counts -->
 | 相機模式・子選項 | Pybricks 函式庫 | App 教育版 | App 家用版 | Pybricks 積木 | EV3 | MATRIX | I2C |
@@ -119,16 +116,13 @@
 | 5 物體偵測 ② 物體詳細 | [2 個物體＋大小、面積](/sensors/unicam/reference.md#pyb-52) | [2 個物體＋大小、面積、角度](/sensors/unicam/reference.md#edu-52) | [1 個物體＋面積](/sensors/unicam/reference.md#toy-52) | [1 個物體＋面積](/sensors/unicam/reference.md#pyblk-52) | [2 個物體＋面積、角度](/sensors/unicam/reference.md#ev3-52) | [3 個物體＋大小、面積](/sensors/unicam/reference.md#mx-52) | [8 個物體＋大小、面積、角度](/sensors/unicam/reference.md#i2c-52) |
 <!-- /gen -->
 
-- 完整逐格對照（每一格放什麼、範圍、怎麼拆）：[讀值參考](/sensors/unicam/reference.md)。
-- 一個上位機一個韌體版本：**SPIKE 版**（官方 App 與 Pybricks 自動分）、**EV3 版**、**MATRIX 版**、**通用 I2C 版**（Arduino、micro:bit）、**mBlock 版**（mBot 等）。
+每一格放什麼、範圍多少、怎麼拆，看[讀值參考](/sensors/unicam/reference.md)。
 
-## 🎛️ 相機上的操作
+## 在相機上設定
 
 相機背面有 1.8 吋彩色螢幕和 4 顆按鍵，設定都在相機上做，不用電腦。
 
-<div style="text-align: center;">
-<img src="/images/sensors/unicam/unicam-product2.webp" alt="神攝手背面的 1.8 吋彩色螢幕" style="max-width: 320px; margin: 1rem auto; display: block;" />
-</div>
+<img src="/images/sensors/unicam/unicam-product2.webp" alt="神攝手背面的 1.8 吋彩色螢幕" loading="lazy" decoding="async" class="mid">
 
 1. **即時畫面**用左右鍵循環：目標 1 … 目標 N → **MENU**。N＝已教到的最後一色＋1 個空位（最多 16）。相機模式 2（座標取色）時改成取樣點 S1 … Sn → MENU（n＝已設定的最後一點＋1 個空位）。
 2. **停在目標按 OK：教色**（AxisX → AxisY → OK 取色；按住 OK 0.8 秒直接完成；之後可調 Hue／Sta／Size／Locked・MaxArea）。停在目標按**側鍵**：清除這個目標（指定的形狀一起清）。物體偵測模式教完目標 1～8 會跳出 `Target N shape` 選形狀。
@@ -162,16 +156,13 @@
 <figure><a href="/images/sensors/unicam/ui/19-live-object.webp" target="_blank" rel="noopener"><img src="/images/sensors/unicam/ui/19-live-object.webp" alt="即時畫面（模式 5 物體偵測）" width="640" height="512" loading="lazy"></a><figcaption>即時畫面（模式 5 物體偵測）：外輪廓＋「色號 形狀」；底下物體數、最大那個的代碼與位置</figcaption></figure>
 </div>
 
-> [!NOTE]
-> SPIKE 主機讀不到相機目前在哪個模式，程式要跟相機設定一致：Pybricks 函式庫建構時傳模式編號（例 `mode=13`），函式庫會自動把相機切到這個模式；官方 App 送不了命令，要先在相機的 MENU 切好。EV3 讀模式 0 就知道；I2C 讀 `0x01`，也可以用命令 `E0` 從程式切換。
-
-## 📐 數值的共同規則
+## 數值的共同規則
 
 - **座標**：像素 X 0～159（左→右）、Y 0～119（上→下）。**0＝沒有目標**，有目標時 X、Y 至少送 1。
 - **寬高**：像素（右−左、下−上）。
 - **面積占比**：色塊像素數 ÷ 19200 × 100，四捨五入；有找到但不到 1% 送 1。
 - **數量**：面積大於最小面積（Size）的區塊數。
-- **物體（相機模式 5）**：物體代碼＝色號×10＋形狀；X、Y 是質心，寬高＝外框＋1，角度 0～179。詳見上面「5 物體偵測」。
+- **物體（相機模式 5）**：物體代碼＝色號×10＋形狀；X、Y 是質心，寬高＝外框＋1，角度 0～179。詳見「五種相機模式」的物體偵測。
 - **會有負數的值**（循線偏移、角度、左右緣）：EV3、Pybricks 函式庫（有號 byte）、I2C（int16）照原值送；SPIKE App、MATRIX、Pybricks 積木 **＋100** 送，讀到後減 100。
 
 ### 色相碼 0～255
@@ -201,40 +192,27 @@
 | 8×6 | SPIKE App 家用版；EV3、教育版、MATRIX 的多色層「X×10＋Y」 | X÷20＋1、Y÷20＋1 |
 | 40×30 | Pybricks 內建積木 | X÷4＋1、Y÷4＋1 |
 
-EV3 的 Y 是**下＝小**：(119−Y)÷20＋1；SPIKE 系列照 Kito「上＝小」。寬高：8×6 是 W÷20＋1、H÷20＋1；16×12 是 W÷10＋1、H÷10＋1；40×30 是 W÷4、H÷4。
+EV3 的 Y 是**下＝小**：(119−Y)÷20＋1；SPIKE 系列是**上＝小**。寬高：8×6 是 W÷20＋1、H÷20＋1；16×12 是 W÷10＋1、H÷10＋1；40×30 是 W÷4、H÷4。
 
-## 🔀 跟舊版（學校版／WRO 版）的差別
+## 跟舊版（學校版、WRO 版）的差別
 
 2026-10 以前出貨的神攝手（學校版／WRO 版）已停止支援，說明與範例保留供參考，集中在 [神攝手舊版（停止支援）](/sensors/esp32cam/index.md)。需要升級成目前的神攝手：請聯繫原購買的經銷商寄回，**韌體更新免費**，來回運費由買家負擔。
 
-| | 舊版：學校版 | 舊版：WRO 版（HUE12） | 目前的神攝手 |
+| | 舊版：學校版 | 舊版：WRO 版 | 目前的神攝手 |
 | :--- | :--- | :--- | :--- |
 | 主要功能 | 取色點＋色塊追蹤＋動態偵測 | 12 個色點的顏色碼與鮮豔度 | 顏色追蹤（最多 16 色）、座標取色、照順序給色號、循線、物體偵測 |
 | 在相機上切換用法 | — | — | 5 個相機模式＋子選項 |
 | 平台 | SPIKE、EV3、MATRIX、Arduino 等 | SPIKE、EV3、MATRIX | SPIKE、EV3、MATRIX、Arduino、micro:bit、mBlock |
-| 狀態 | 停止支援 | 停止支援 | **韌體 v1：SPIKE、EV3 版已上機驗證；MATRIX、Arduino、micro:bit、mBlock 版尚未上機驗證** |
+| 狀態 | 停止支援 | 停止支援 | 銷售中 |
 | 說明 | [舊版總覽](/sensors/esp32cam/index.md) | [舊版總覽](/sensors/esp32cam/index.md) | 本頁 |
 
 - 舊版的程式不能直接用在目前的神攝手：數值排法不同，要照本頁各平台的讀值教學改寫。
-- 購買或詢價目前的神攝手，請 [聯絡我們](/contact.md)。
 
-## 🧩 支援平台
+## 規格
 
-| 平台 | 讀法 | 說明 |
-| :--- | :--- | :--- |
-| SPIKE Prime／Robot Inventor | Pybricks 函式庫（模式 9／6）、Pybricks 內建積木（模式 5／7）、官方 App 教育版／家用版（模式 0） | [SPIKE 讀值教學](/sensors/unicam/spike/index.md) |
-| SPIKE Essential | 不支援 | — |
-| EV3 | EV3-G、EV3 Classroom、EV3 MicroPython：紅外線感應器模式 0／1／2。EV3-G／EV3 Classroom／clev3r：原廠韌體實測通過（2026-11-03）；Pybricks v4：實測通過（2026-11-03）；ev3dev／EV3 MicroPython v2：支援（模式表與原廠相同）；不能下命令 | [EV3 讀值教學](/sensors/unicam/ev3/index.md) |
-| MATRIX Mini R4 | MATRIXblock mVision 積木（10 格） | [MATRIX 讀值教學](/sensors/unicam/matrix/mvision.md) |
-| Arduino／ESP32／UNO R4 | I2C 0x4C | [Arduino 讀值教學](/sensors/unicam/arduino/index.md) |
-| micro:bit | I2C 0x4C（MakeCode） | [micro:bit 讀值教學](/sensors/unicam/microbit/index.md) |
-| mBlock（mBot、Ranger、Orion、MegaPi） | RJ25 串口 38400，MBC 感應器擴展 v2.2.0（開發中，正式上架前可先下載匯入檔試用） | [mBlock 讀值教學](/sensors/unicam/mblock/index.md) |
+<!-- specs -->
 
-範例程式：[SPIKE](/sensors/unicam/spike-examples.md)・[EV3](/sensors/unicam/ev3-examples.md)・[Arduino](/sensors/unicam/arduino-examples.md)・[micro:bit](/sensors/unicam/microbit-examples.md)・[MATRIX](/sensors/unicam/matrix-examples.md)・[mBlock](/sensors/unicam/mblock-examples.md)。
-
----
-
-## 📥 3D 列印外殼下載
+## 3D 列印外殼下載
 
 想把神攝手保護起來？神攝手的樂高外殼檔案免費下載，用自己的 3D 印表機就能印。外殼分前殼（鏡頭面）和後殼（螢幕面），合起來厚 2 個樂高單位（15.6 mm）。
 
@@ -250,26 +228,43 @@ EV3 的 Y 是**下＝小**：(119−Y)÷20＋1；SPIKE 系列照 Kito「上＝�
 | **後殼（螢幕面，各版本共用）** | 所有版本 | [STL](/downloads/enclosure/unicam/unicam_common_back.stl) · [STEP](/downloads/enclosure/unicam/unicam_common_back.step) | [PDF](/downloads/enclosure/unicam/unicam_common_back_drawing.pdf) |
 | **全部打包** | STL＋STEP＋工程圖＋說明 | [ZIP](/downloads/enclosure/unicam/unicam_enclosure_all.zip) | |
 
-> 💡 **列印說明**：PLA、噴嘴 0.4 mm、層高 0.2 mm、牆 3 圈、填充 20%，**不用支撐**。前殼鏡頭面朝下貼床；後殼螢幕窗框那面朝下貼床（STL 檔已經擺好，直接放就對）。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
+> **列印說明**：PLA、噴嘴 0.4 mm、層高 0.2 mm、牆 3 圈、填充 20%，**不用支撐**。前殼鏡頭面朝下貼床；後殼螢幕窗框那面朝下貼床（STL 檔已經擺好，直接放就對）。十字孔尺寸已用 FDM 列印實測校正（公差 0.00 mm）；每台印表機誤差不同，太緊或太鬆可以用 STEP 檔微調。
 >
-> 🧱 **需要的樂高零件**：3L 十字軸（24 mm）×4。外殼厚 2 個樂高單位，3L 軸穿過後還多出 1 個單位可以接樑；兩面都要接樂高就用 4L 十字軸。前後殼靠軌道合住，不靠十字軸。
+> **需要的樂高零件**：3L 十字軸（24 mm）×4。外殼厚 2 個樂高單位，3L 軸穿過後還多出 1 個單位可以接樑；兩面都要接樂高就用 4L 十字軸。前後殼靠軌道合住，不靠十字軸。
 >
-> 🔍 **線上看 3D**：在 Onshape 開啟 [神攝手前殼](https://cad.onshape.com/documents/2510a9f9ecb038ee45b51cdc)、[神攝手後殼](https://cad.onshape.com/documents/3bec69b76fcfe76b9be40729)，瀏覽器就能旋轉、量尺寸，不用安裝軟體（Onshape 要先登入免費帳號）。
+> **線上看 3D**：在 Onshape 開啟 [神攝手前殼](https://cad.onshape.com/documents/2510a9f9ecb038ee45b51cdc)、[神攝手後殼](https://cad.onshape.com/documents/3bec69b76fcfe76b9be40729)，瀏覽器就能旋轉、量尺寸，不用安裝軟體（Onshape 要先登入免費帳號）。
 
 外殼版本：2026-12-04（實物試印確認）。
 
 授權：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：標示「MBC Robot（少伯創意機器人）」即可自由使用、修改、分享，包括商業用途。
 
----
+## 已知限制和還沒測的項目
 
-## ⚠️ 已知限制與上機待測
+下面這些在實機測過之後可能調整。
 
-SPIKE 版（2026-11-01，出貨版韌體 v1.0-261101）與 EV3 版（2026-11-03）已上機驗證；MATRIX、Arduino、micro:bit、mBlock 版還沒接實體硬體測過，下面這些上機後可能調整：
-
-1. **fps**：16 色查表與連通標記比 4 色多做事，要量實際 fps（Kito 4 色約 50 fps）。
+1. **每秒張數**：同時找 16 色比找 4 色慢，實際的每秒張數還沒量。
 2. **I2C 腳位**：SDA＝IO3、SCL＝IO1 是暫定，ESP32 從機能不能用 IO1／IO3 要接 Arduino 實測。**mBlock 版**要接 mBot 實測（電腦端只測過傳輸層）。
 3. **循線**：電腦端用合成畫面測過（直線、偏移、斜線、十字／T／左右轉／盡頭、白線、色線、彩色標記線、離線方向）；SPIKE 上機在白紙黑線跑過循線範例（左右修正、拿開線原地找線、十字／T 停車）。其他場地的燈光、陰影還要多測。
 4. **SPIKE App Python**：`device.data(port.C)` 上機讀得到模式 0 的 byte 0～13（byte 14～15 讀不到）；積木只讀得到前 8 byte。
 5. **取樣點位置**：在相機上設（模式 2 停在取樣點按 OK），或用主機命令 E1 改；兩邊改的是同一份。
 6. **照順序給色號**最多收 32 塊（各平台實際給 2～18 塊）；引擎上限 16 色，LEGO 平台最多用到 14 色。
-7. **物體偵測**是 16 色判色再加輪廓分析，fps 要重新量；畫面處理不完時只在模式 5 自動降幀率（最低 25 fps）。形狀門檻沿用物體偵測專用版上機調過的值，電腦端測試形狀判對 99%（面積約 310 像素以上）。
+7. **物體偵測**是 16 色判色再加輪廓分析，每秒張數要另外量；畫面處理不完時只在模式 5 自動降幀率（最低 25 fps）。形狀門檻沿用物體偵測專用版上機調過的值，電腦端測試形狀判對 99%（面積約 310 像素以上）。
+
+## 常見問題
+
+### 讀到的數值跟相機選的模式對不起來
+
+SPIKE 主機讀不到相機目前在哪個模式，程式要跟相機設定一致。
+
+- Pybricks 函式庫：建立物件時傳模式編號，例如 `mode=13`，相機會自動切過去
+- 官方 App：送不了命令，先在相機的 MENU 切好
+- EV3：讀模式 0 就知道目前是哪個模式
+- I2C：讀 `0x01`，也可以用命令 `E0` 從程式切換
+
+### 紅色讀到 0，是沒找到嗎
+
+紅色的色相碼就是 0，跟「沒有」一樣。先讀總塊數，才知道前幾格有效。
+
+### 舊版神攝手的程式可以直接用嗎
+
+不行，數值排法不同，要照各主機的讀值教學改寫。

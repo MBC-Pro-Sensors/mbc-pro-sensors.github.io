@@ -218,7 +218,7 @@ int16_t fault = mbcRead(0x29, 0x07);   // 故障位元圖：0~3 bit
 
 | 範圍 | 意思 |
 | :--- | :--- |
-| `0~1200` mm | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致（共識 #8 補上） |
+| `0~1200` mm | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致 |
 
 ```cpp
 int16_t avgMm = mbcRead(0x29, 0x08);   // 左右平均 mm：0~1200 mm
@@ -244,9 +244,3 @@ int16_t avgMm = mbcRead(0x29, 0x08);   // 左右平均 mm：0~1200 mm
 - [全部範例 tof2_arduino_examples.zip](/examples/tof2/arduino/tof2_arduino_examples.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/arduino-ide.zh.md`、`_build/guides/product/tof2/arduino-ide.zh.md`
-- 範例：`sensors/tof2/arduino-examples.md`

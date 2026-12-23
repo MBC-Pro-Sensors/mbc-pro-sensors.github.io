@@ -38,8 +38,3 @@
 - [Pybricks 積木範例 exp6_line8_pd_block.py](/examples/exp6/spike_beginner/pybricks/exp6_line8_pd_block.py)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 安裝與設定：`_build/guides/software/spike-pybricks.zh.md`、`_build/guides/product/exp6/spike-pybricks.zh.md`
-- 範例：`sensors/exp6/spike-examples.md`

@@ -34,7 +34,7 @@ The micro:bit is a 3.3 V board. Each check must pass before an MBC product is co
 | Voltage | MBC products use 3.3 V I2C levels: connect straight to P19 / P20, no level shifter | ✔ |
 | Power | about 40 mA for the two lasers, so the micro:bit 3V pin (limit about 90 mA on V1, 190 mA on V2) may do; use external 5 V if readings are unstable | to be tested |
 | I2C pull-ups | the micro:bit already has 4.7 kΩ; if the product also has pull-ups, check the low level stays ≤ 0.3×VDD | to be tested |
-| Clock stretching | the STM32 slave stretches the clock by default; the V2 (nRF52833) has a known issue with stretching, test on V1 and V2 | to be tested |
+| Clock stretching | the sensor stretches the clock by default; the V2 (nRF52833) has a known issue with stretching, test on V1 and V2 | to be tested |
 | Address clash | factory address 0x29, the same as the 8-ch ranger; to use two rangers change one with the "change device address" block (Device group) | — |
 | Ready time | ready (F3 b0) once both lasers are initialised, about 1 s; a failed sensor reads 120 cm | to be tested |
 

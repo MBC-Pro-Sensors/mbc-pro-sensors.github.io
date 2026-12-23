@@ -85,7 +85,7 @@ int connected = MiniR4.I2C1.MXColor.getColor(K);   // 已連線
 | :--- | :--- |
 | `-100~+100` | 10 LX、11 LY、12 RX、13 RY：−100 ~ +100，0 = 中間，右／上為正（原始 0~255 死區 ±7 吸成中心）；未連線 = 0。EV3／SPIKE／MATRIX 送的是 0~99（50 = 中間）或 1~9（5 = 中間），見各平台欄 |
 
-積木「顏色感應器 → B~Y」：#67 新增：B、C、M、Y = LX、LY、RX、RY
+積木「顏色感應器 → B~Y」：B、C、M、Y = LX、LY、RX、RY
 
 ```cpp
 int raw = MiniR4.I2C1.MXColor.getColor(B);   // 第 1 組
@@ -113,8 +113,3 @@ int raw = MiniR4.I2C1.MXColor.getColor(B);   // 第 1 組
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/ps2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/matrix-matrixblock.zh.md`、`_build/guides/product/ps2/matrix-matrixblock.zh.md`

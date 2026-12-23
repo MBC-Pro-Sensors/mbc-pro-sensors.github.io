@@ -185,9 +185,3 @@ for w in words:
 - [MBC SPIKE 積木網站（線上，不用安裝）](https://mbc-spike-blocks.mbcrobot.workers.dev)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line16.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-mbcblocks.zh.md`、`_build/guides/product/line16/spike-mbcblocks.zh.md`
-- 範例：`sensors/line16/spike-examples.md`

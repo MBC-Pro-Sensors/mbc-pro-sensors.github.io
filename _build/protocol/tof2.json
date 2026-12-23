@@ -76,14 +76,14 @@
           "index": 0,
           "format": "int8",
           "scale": "cm×100/120（0~100）",
-          "note": "#67 新：IR-SEEK 8×int8 = [左, 右, 左, 右, 左, 右, 左, 右]（index 0/2/4/6 = 左；原本 index 2~7 = 0）"
+          "note": "IR-SEEK 8×int8 = [左, 右, 左, 右, 左, 右, 左, 右]（index 0/2/4/6 = 左；原本 index 2~7 = 0）"
         },
         {
           "mode": 2,
           "index": 0,
           "format": "int8",
           "scale": "cm×100/120（0~100）",
-          "note": "IR-REMOTE [左, 右, 0, 0]（INO:137-139）"
+          "note": "IR-REMOTE [左, 右, 0, 0]"
         },
         {
           "mode": 4,
@@ -117,7 +117,7 @@
           "mode": 2,
           "byte": 0,
           "format": "u8",
-          "note": "韌體註解寫「最近」，實際送左（INO:261-263）"
+          "note": "送左邊的值"
         },
         {
           "mode": 3,
@@ -193,7 +193,7 @@
           "index": 1,
           "format": "int8",
           "scale": "cm×100/120（0~100）",
-          "note": "#67 新：index 1/3/5/7 = 右"
+          "note": "index 1/3/5/7 = 右"
         },
         {
           "mode": 2,
@@ -237,7 +237,7 @@
           "mode": 7,
           "v": 2,
           "scale": "×100",
-          "note": "Pybricks ambient() = int16[2]/100 = 右 cm（INO:300-312）"
+          "note": "Pybricks ambient() = int16[2]/100 = 右 cm"
         },
         {
           "mode": 8,
@@ -344,14 +344,14 @@
           "mode": 5,
           "index": 0,
           "format": "int16",
-          "note": "#67 新：IR-CAL 2×int16 = [左 mm, 右 mm]（原本 word0 = 左'+256×右'）"
+          "note": "IR-CAL 2×int16 = [左 mm, 右 mm]（原本 word0 = 左'+256×右'）"
         }
       ],
       "spike": [
         {
           "mode": 6,
           "v": 0,
-          "note": "#67 新：HSV 3×int16 = [左 mm, 右 mm, 平均 mm]（原本是基底緩衝合併值）"
+          "note": "HSV 3×int16 = [左 mm, 右 mm, 平均 mm]（原本是基底緩衝合併值）"
         }
       ],
       "matrix": {
@@ -396,14 +396,14 @@
           "mode": 5,
           "index": 1,
           "format": "int16",
-          "note": "#67 新"
+          "note": ""
         }
       ],
       "spike": [
         {
           "mode": 6,
           "v": 1,
-          "note": "#67 新"
+          "note": ""
         }
       ],
       "matrix": {
@@ -517,7 +517,7 @@
         "en": "average distance (mm)"
       },
       "desc": {
-        "zh": "(左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致（共識 #8 補上）",
+        "zh": "(左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致",
         "en": "(left mm + right mm) / 2, 0~1200; same number as EV3 mode 3 and the 3rd value of SPIKE mode 6"
       },
       "unit": "mm",
@@ -541,13 +541,13 @@
           "index": 0,
           "format": "int8",
           "scale": "cm 平均 ×100/120（0~100）",
-          "note": "IR-PROX = (左'+右')>>1，cm 縮放後平均（鎖住，INO:131-133）"
+          "note": "IR-PROX = (左'+右')>>1，cm 縮放後平均"
         },
         {
           "mode": 3,
           "index": 0,
           "format": "int16",
-          "note": "#67 新：IR-REM-A 1×int16 = 左右平均 mm（原本 = 左 0~100）"
+          "note": "IR-REM-A 1×int16 = 左右平均 mm（原本 = 左 0~100）"
         }
       ],
       "spike": [
@@ -562,7 +562,7 @@
         {
           "mode": 6,
           "v": 2,
-          "note": "#67 新：平均 mm"
+          "note": "平均 mm"
         }
       ],
       "matrix": null,
@@ -599,13 +599,5 @@
         "en": "1 if any sensor failed to initialise, has an I2C error or no update for 200 ms (07 ≠ 0 or 06 ≠ 3)"
       }
     }
-  ],
-  "assumptions": [
-    "共識 #8：08 左右平均 mm 補進 I2C／mBlock 值表（定案 §5 已列）。",
-    "0x22 命令 4~12 不動（4 左、5 右、6 最近、7~11 = 0、12 = 最近）；schema 不收 11/12，所以 12 只寫在 03 的 note。",
-    "EV3：模式 0、2、4 鎖住（照盤點）；模式 1 改 [左,右]×4（index 0/1 各代表左右）、模式 3 改平均 mm、模式 5 改 [左 mm, 右 mm]；模式 1 描述表宣告 int8 −100~100，cm×100/120 在範圍內。",
-    "SPIKE：0/5/7/9 鎖住，另加模式 3 鎖住（網站 sensors/tof2/index.md read(3) = 左／右 cm，共識 #11）；模式 6 改 [左 mm, 右 mm, 平均 mm]；模式 1、2、4、8 維持不動；模式 8 v[0] 改 ID|hw[0]<<8（統一後共用函式）。",
-    "「左」= 站在車後往前看的左（第 0 顆，XSHUT PA6）；韌體只有 L/R 巨集名，盤點檔標為推測。",
-    "沒有寫入命令；F8 換位址／EF 重開機用共用的。"
   ]
 }

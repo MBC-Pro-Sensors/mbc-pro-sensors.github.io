@@ -29,7 +29,7 @@
 > [!TIP]
 > **不知道用哪個軟體？** SPIKE 主機：上課用官方 App 積木最簡單；比賽要穩定、快速，建議用 Pybricks。EV3 主機：EV3 官方軟體或 EV3 Classroom 都可以，想寫 Python 用 Pybricks。
 
-## 1️⃣ 你用的是哪一種主機？
+## 你用的是哪一種主機？
 
 <div class="guide-hosts">
 <a class="guide-host" href="#spike">🧱 SPIKE Prime<small>含 Robot Inventor</small></a>
@@ -104,7 +104,7 @@ mBot、mBot Ranger、Orion、Ultimate 2.0（MegaPi）都能用。感應器選 Ma
 | [掌控者 PS4/PS5](/sensors/ps4/index.md) | 藍牙手把遙控 |
 | [掌控者 PS2](/sensors/ps2/index.md) | 2.4G 手把遙控 |
 
-## 2️⃣ 依需求挑選
+## 依需求挑選
 
 | 你想要… | 推薦 | 為什麼 |
 | :--- | :--- | :--- |
@@ -119,11 +119,6 @@ mBot、mBot Ranger、Orion、Ultimate 2.0（MegaPi）都能用。感應器選 Ma
 | 追顏色、找物體位置、取色點、排順序、循線 | [神攝手](/sensors/unicam/index.md) | 相機選單切換 5 種模式（含物體偵測：顏色＋形狀），SPIKE、EV3 已上機驗證（Arduino、mBlock、MATRIX、micro:bit 版尚未上機驗證） |
 | 走直線、轉精準角度 | [陀螺儀 IMU](/sensors/imu/index.md) | 任意角度安裝，磁力計融合不飄移 |
 
-<div class="lp-final">
-<h2>還是不確定？</h2>
-<p>告訴我們你的主機型號和比賽項目，工程師幫你挑最適合的組合。</p>
-<div class="lp-btns">
-<a class="lp-btn line" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">💬 LINE 立即詢價</a>
-<a class="lp-btn ghost" href="/contact.md">📬 其他聯絡方式</a>
-</div>
-</div>
+## 還是不確定？
+
+告訴我們主機型號和想做的事，工程師幫你挑：[LINE @692vcvuk](https://line.me/R/ti/p/@692vcvuk) 或[寄信](mailto:contactmbcrobot@gmail.com)。

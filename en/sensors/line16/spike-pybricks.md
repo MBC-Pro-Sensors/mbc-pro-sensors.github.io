@@ -202,16 +202,16 @@ We have provided four core example programs and exclusive library functions. Ple
         </div>
       </div>
     </div>
-    <!-- 🔦 16-Channel Infrared Light Values -->
+    <!-- 🔦 16-Channel Grayscale Values -->
     <div style="margin-bottom: 12px;">
-      <div style="font-size: 0.82rem; color: #0abab5; font-weight: bold; margin-bottom: 8px; padding-left: 2px;">🔦 16-Channel Infrared Light Values</div>
+      <div style="font-size: 0.82rem; color: #0abab5; font-weight: bold; margin-bottom: 8px; padding-left: 2px;">🔦 16-Channel Grayscale Values</div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
         <div class="func-card" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(10,186,181,0.15); border-radius: 10px; padding: 16px; transition: all 0.3s ease;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
             <code style="color: #0abab5; font-size: 0.95rem; font-weight: bold;">line_ir_calibration()</code>
             <span style="background: rgba(217,163,0,0.15); color: #d9a300; padding: 3px 10px; border-radius: 20px; font-family: monospace; font-size: 0.75rem; white-space: nowrap;">list[16]</span>
           </div>
-          <p style="margin: 0; font-size: 0.82rem; color: #aaa; line-height: 1.5;">Return the array of 16 calibrated infrared reflected light values (each value 0~15). Viewed from behind the robot: index 0 = leftmost (ch1), index 15 = rightmost (ch16).</p>
+          <p style="margin: 0; font-size: 0.82rem; color: #aaa; line-height: 1.5;">Return the array of 16 calibrated reflected light values (each value 0~15). Viewed from behind the robot: index 0 = leftmost (ch1), index 15 = rightmost (ch16).</p>
         </div>
         <div class="func-card" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(10,186,181,0.15); border-radius: 10px; padding: 16px; transition: all 0.3s ease;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">

@@ -5,7 +5,7 @@
 
 掌控者 PS2 (PS2)用在 MINDSTORMS EV3：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-ev3.webp" alt="MINDSTORMS EV3"></figure>
+<figure class="guide-hero"><img src="/images/home/h-ev3.webp" alt="MINDSTORMS EV3"></figure>
 
 ## 要買哪個版本
 
@@ -18,7 +18,7 @@
 
 <figure class="ref-fig"><img src="/images/figures/ps2/wiring-ev3.svg" alt="掌控者 PS2 (PS2) × MINDSTORMS EV3" loading="lazy"></figure>
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

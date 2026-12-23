@@ -2,7 +2,6 @@
 //   sensors/unicam/reference.md、en/sensors/unicam/reference.md   逐格對照（每個上位機一節、每個「相機模式・子選項」一張摺疊表）
 //   sensors/unicam/index.md（＋en）的標記片段：
 //     <!-- gen:unicam-counts -->…<!-- /gen -->  各上位機給幾色總表
-//     <!-- gen:unicam-hosts -->…<!-- /gen -->   ① 選你的主機（格子）
 //   images/sensors/unicam/*.svg                                    示意圖（中英共用，圖上只有數字與 X／Y 這類符號）
 //
 // 用法：node _build/gen-unicam.mjs           產生（有差異才覆寫）
@@ -296,39 +295,7 @@ function referencePage(lang) {
       out.push('<div>', '', layoutTable(e, lang), '', '</div>', '', '</details>', '');
     }
   }
-  out.push(`## ${T(lang, '本頁依據', 'Sources')}`, '');
-  out.push(T(lang,
-    `- 逐格對照：\`cam_universal_layout.json\`（在 \`_build/protocol/unicam/\`，複製自相機韌體資料夾的 \`tests\\spec_layout.json\`，規格定案 2026-10-28，韌體每次建置都跟它逐 byte 比對）`,
-    `- Slot layout: \`cam_universal_layout.json\` (in \`_build/protocol/unicam/\`, copied from \`tests\\spec_layout.json\` in the camera firmware folder, spec frozen 2026-10-28; the firmware is checked against it byte by byte on every build)`));
-  out.push(T(lang, `- 產生器：\`_build/gen-unicam.mjs\``, `- Generator: \`_build/gen-unicam.mjs\``), '');
   return out.join('\n');
-}
-
-// ---------------------------------------------------------------- 產品頁：① 選你的主機（格子）
-const TILES = [
-  { pg: 'spike', page: 'spike/index.md', img: '/images/illust/host-spike.webp', name: 'SPIKE',
-    tag: { zh: 'SPIKE Prime（黃色主機）與 Robot Inventor（藍綠色主機）', en: 'SPIKE Prime (yellow hub) and Robot Inventor (teal hub)' },
-    sw: { zh: 'Pybricks 函式庫・Pybricks 積木・官方 App', en: 'Pybricks library · Pybricks blocks · LEGO app' } },
-  { pg: 'ev3', page: 'ev3/index.md', img: '/images/illust/host-ev3.webp', name: 'EV3',
-    tag: { zh: 'MINDSTORMS EV3，顯示成紅外線感應器', en: 'MINDSTORMS EV3, shows up as an Infrared Sensor' },
-    sw: { zh: 'EV3-G・EV3 Classroom・EV3 MicroPython', en: 'EV3-G · EV3 Classroom · EV3 MicroPython' } },
-  { pg: 'matrix', page: 'matrix/mvision.md', img: '/images/illust/host-matrix.webp', name: 'MATRIX',
-    tag: { zh: 'MATRIX Mini R4，mVision 攝影機積木', en: 'MATRIX Mini R4, mVision camera blocks' },
-    sw: { zh: 'mVision 積木', en: 'mVision blocks' } },
-  { pg: 'arduino', page: 'arduino/index.md', img: '/images/illust/host-arduino.webp', name: 'Arduino',
-    tag: { zh: 'UNO、Nano、UNO R4、ESP32，用 I2C（0x4C）', en: 'UNO, Nano, UNO R4, ESP32 over I2C (0x4C)' },
-    sw: { zh: 'Arduino IDE', en: 'Arduino IDE' } },
-  { pg: 'microbit', page: 'microbit/index.md', img: '/images/illust/host-microbit.webp', name: 'micro:bit',
-    tag: { zh: 'micro:bit V1／V2，用 I2C（0x4C）', en: 'micro:bit V1 / V2 over I2C (0x4C)' },
-    sw: { zh: 'MakeCode', en: 'MakeCode' } },
-  { pg: 'mblock', page: 'mblock/index.md', img: '/images/illust/host-mblock.webp', name: 'mBlock',
-    tag: { zh: 'mBot、Ranger、Orion、MegaPi，RJ25 串口 38400', en: 'mBot, Ranger, Orion, MegaPi over RJ25 serial 38400' },
-    sw: { zh: 'mBlock 5（MBC 感應器擴展 v2.2.0）', en: 'mBlock 5 (MBC Pro Sensors extension v2.2.0)' } },
-];
-function hostTiles(lang) {
-  const P = pre(lang);
-  const tiles = TILES.map((t) => `<a class="pick-tile pg-${t.pg}" href="${P}/sensors/unicam/${t.page}"><span class="pt-img"><img src="${t.img}" alt="" loading="lazy"></span><span class="pt-name">${t.name}</span><span class="pt-tag">${L(t.tag, lang)}</span><span class="pt-sw">${L(t.sw, lang)}</span></a>`);
-  return `<div class="pick" id="pick-host"><h2 class="pick-title">${T(lang, '① 選你的主機', '① Pick your host')}</h2><p class="pick-sub">${T(lang, '每個主機一頁：怎麼接、怎麼讀、最小的程式寫法。逐格對照在「讀值參考」。', 'One page per host: wiring, reading and the smallest working code. The slot-by-slot layout is on the value reference page.')}</p>\n<div class="pick-grid pick-hosts">\n${tiles.join('\n')}\n</div></div>`;
 }
 
 // ---------------------------------------------------------------- 示意圖（SVG）
@@ -514,7 +481,7 @@ function figObjects() {
 for (const lang of ['zh', 'en']) {
   const base = lang === 'en' ? 'en/' : '';
   w.write(`${base}sensors/unicam/reference.md`, referencePage(lang));
-  for (const [name, content] of [['unicam-counts', countsTable(lang)], ['unicam-hosts', hostTiles(lang)]]) {
+  for (const [name, content] of [['unicam-counts', countsTable(lang)]]) {
     const r = w.patch(`${base}sensors/unicam/index.md`, name, content);
     if (r === null) { console.log(`${base}sensors/unicam/index.md 缺 <!-- gen:${name} -->…<!-- /gen -->`); process.exitCode = 1; }
   }

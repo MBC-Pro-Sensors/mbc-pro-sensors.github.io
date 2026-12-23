@@ -48,7 +48,7 @@ pad.update()   # 每圈先更新一次
 buttons16 = pad.buttons_psx()
 ```
 
-<p class="ref-note">模式 5 v[0] 🔒；模式 0 (edu) byte 6 🔒；模式 6 v[2]；模式 9 v[6] 🔒。備註：Pybricks reflection() 編碼：跟 PS2 同一套 11 鍵 complexXY = SELECT（SHARE）<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上；L2、R2、L3、R3、START（OPTIONS） 讀不到（PS4 .ino:768）。2026-10-30 起（方案 A，使用者定案）：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x <code>int(reflection())</code> = complexXY（不變）、<code>round(reflection()×10) % 10</code> = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; PSX 排列（#65 已改，原本是 Bluepad32 排列）; PSX 排列; PSX 排列（D3，PS2／PS4 相同；函式庫 buttons_psx()）</p>
+<p class="ref-note">模式 5 v[0] 🔒；模式 0 (edu) byte 6 🔒；模式 6 v[2]；模式 9 v[6] 🔒。備註：Pybricks reflection() 編碼：跟 PS2 同一套 11 鍵 complexXY = SELECT（SHARE）<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上；L2、R2、L3、R3、START（OPTIONS） 讀不到。2026-10-30 起：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x <code>int(reflection())</code> = complexXY（不變）、<code>round(reflection()×10) % 10</code> = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; PSX 排列; PSX 排列; PSX 排列（D3，PS2／PS4 相同；函式庫 buttons_psx()）</p>
 
 </section>
 
@@ -220,7 +220,7 @@ pad.update()   # 每圈先更新一次
 connected = pad.connected()
 ```
 
-<p class="ref-note">模式 3 byte 0。備註：#67 改：模式 3 = [已連線, 電量, 0]（3×int8）</p>
+<p class="ref-note">模式 3 byte 0。備註：模式 3 = [已連線, 電量, 0]（3×int8）</p>
 
 </section>
 
@@ -316,9 +316,3 @@ SPIKE 接頭是唯讀的，這個軟體不能送命令：校準用感應器上�
 - [ps4_pybricks_spike_v4.x.zip](/examples/ps4/ps4_pybricks_spike_v4.x.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/ps4.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-pybricks.zh.md`、`_build/guides/product/ps4/spike-pybricks.zh.md`
-- 範例：`sensors/ps4/spike-examples.md`

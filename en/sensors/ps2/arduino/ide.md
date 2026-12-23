@@ -333,9 +333,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [All examples ps2_arduino_examples_en.zip](/examples/ps2/arduino-en/ps2_arduino_examples_en.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps2.json` (single source of truth)
-- Setup：`_build/guides/software/arduino-ide.en.md`、`_build/guides/product/ps2/arduino-ide.en.md`
-- Examples：`sensors/ps2/arduino-examples.md`

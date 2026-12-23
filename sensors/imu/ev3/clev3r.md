@@ -31,7 +31,7 @@ Sensor.SetMode(1, 0)
 headingGyro3D = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 0 · int16 · GYRO-ANG 1×int16（盤點：mode0 = 陀螺 3D，INO:232-234）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 0 · int16 · GYRO-ANG 1×int16（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -49,7 +49,7 @@ Sensor.SetMode(1, 1)
 headingFused = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 1 · int16 · GYRO-RATE 1×int16 = 融合航向（EV3 定案：不改）（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 1 · int16 · GYRO-RATE 1×int16 = 融合航向（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -105,7 +105,7 @@ Sensor.SetMode(1, 2)
 yawRate = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 2 · int16 · GYRO-FAS 1×int16（#67 新增，原本 0）</p>
+<p class="ref-note">模式 2 · int16 · GYRO-FAS 1×int16</p>
 
 </section>
 
@@ -125,7 +125,7 @@ Sensor.SetMode(1, 6)
 pitch = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 6 · int16 · TILT-ANG 1×int16（#67 新增，原本 0）</p>
+<p class="ref-note">模式 6 · int16 · TILT-ANG 1×int16</p>
 
 </section>
 
@@ -145,7 +145,7 @@ Sensor.SetMode(1, 5)
 pitchRate = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 5 · int16 · TILT-RATE 1×int16（#67：取代 #65 統一時放的 ID，ID 移到模式 4）</p>
+<p class="ref-note">模式 5 · int16 · TILT-RATE 1×int16</p>
 
 </section>
 
@@ -170,9 +170,3 @@ EV3 接頭是唯讀的，這個軟體不能送命令：校準用感應器上的�
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/imu.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-clev3r.zh.md`、`_build/guides/product/imu/ev3-clev3r.zh.md`
-- 範例：`sensors/imu/ev3-examples.md`

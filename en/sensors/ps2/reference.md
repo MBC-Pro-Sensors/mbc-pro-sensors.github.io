@@ -58,7 +58,7 @@ Every value and command the PS2 Gamepad Receiver reports to each host: what it m
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-mode 0 (edu) byte 6 🔒; mode 5 v[0] 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note: App 原始藍 = button16（.ino:201-211）; Pybricks reflection() 編碼：11 鍵 complexXY = SELECT<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上，a = /25、b = (餘+1)×10−1，3 個 int16 = a×256+b → reflection() = complexXY；L2、R2、L3、R3、START 讀不到（.ino:334-358）。2026-10-30 起（方案 A，使用者定案）：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x `int(reflection())` = complexXY（不變）、`round(reflection()×10) % 10` = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; v2 = button16（PSX）; v6 = button16（PSX）
+mode 0 (edu) byte 6 🔒; mode 5 v[0] 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note: App 原始藍 = button16（.ino:201-211）; Pybricks reflection() 編碼：11 鍵 complexXY = SELECT<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上，a = /25、b = (餘+1)×10−1，3 個 int16 = a×256+b → reflection() = complexXY；L2、R2、L3、R3、START 讀不到（.ino:334-358）。2026-10-30 起：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x `int(reflection())` = complexXY（不變）、`round(reflection()×10) % 10` = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; v2 = button16（PSX）; v6 = button16（PSX）
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -191,7 +191,7 @@ dpad = pad.pressed('UP')
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-mode 0 · int8 · IR-PROX = 方向鍵（.ino:130-132）; mode 1 · int8 · IR-SEEK [方向, LX, 形狀, LY, 肩, RX, 功能, RY]（按鍵與搖桿交錯）; mode 3 · int16 · #67 改：IR-REM-A 1×int16 = 方向 | 形狀<<4 | 已連線<<8（bit0-3 = 方向）; mode 4 · int8 · IR-S-ALT [方向, LX, 形狀, LY] (locked mode: firmware and hosts will not change it)
+mode 0 · int8 · IR-PROX = 方向鍵（.ino:130-132）; mode 1 · int8 · IR-SEEK [方向, LX, 形狀, LY, 肩, RX, 功能, RY]（按鍵與搖桿交錯）; mode 3 · int16 · IR-REM-A 1×int16 = 方向 | 形狀<<4 | 已連線<<8（bit0-3 = 方向）; mode 4 · int8 · IR-S-ALT [方向, LX, 形狀, LY] (locked mode: firmware and hosts will not change it)
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -247,7 +247,7 @@ Block returns d-pad（0~15 bit）。Host sends `[02]` → reply `[lo][hi][02 ^ l
 0x22 R.
 
 ```cpp
-// A. stock 0x22 blocks：R = d-pad（#67 新增：R = 方向鍵 | 形狀鍵<<4（上 1、右 2、下 4、左 8、▲16、●32、✕64、■128））
+// A. stock 0x22 blocks：R = d-pad（R = 方向鍵 | 形狀鍵<<4（上 1、右 2、下 4、左 8、▲16、●32、✕64、■128））
 int dpad = MiniR4.I2C1.MXColor.getColor(R);
 ```
 
@@ -314,7 +314,7 @@ shape = pad.pressed('TRIANGLE')
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-mode 1 · int8; mode 3 · int16 · #67 改：bit4-7 = 形狀（同一個 int16）; mode 4 · int8 (locked mode: firmware and hosts will not change it)
+mode 1 · int8; mode 3 · int16 · bit4-7 = 形狀（同一個 int16）; mode 4 · int8 (locked mode: firmware and hosts will not change it)
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -474,7 +474,7 @@ Block returns shoulder buttons（0~15 bit）。Host sends `[04]` → reply `[lo]
 0x22 G.
 
 ```cpp
-// A. stock 0x22 blocks：G = shoulder buttons（#67 新增：G = 肩鍵 | 功能鍵<<4（L2 1、R2 2、L1 4、R1 8、SELECT 16、L3 32、R3 64、START 128））
+// A. stock 0x22 blocks：G = shoulder buttons（G = 肩鍵 | 功能鍵<<4（L2 1、R2 2、L1 4、R1 8、SELECT 16、L3 32、R3 64、START 128））
 int shoulder = MiniR4.I2C1.MXColor.getColor(G);
 ```
 
@@ -617,7 +617,7 @@ let func = mbc.padGroup(MbcPadGroup.Functions)   // function buttons：0~15 bit
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-mode 3 byte 0. Note: #67 改：LIGHT 3×int8 = [已連線, 電量, 0]（原本 = 4 組按鍵）
+mode 3 byte 0. Note: LIGHT 3×int8 = [已連線, 電量, 0]（原本 = 4 組按鍵）
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -644,7 +644,7 @@ connected = pad.connected()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-mode 3 · int16 · #67 改：bit8 = 已連線（+256）
+mode 3 · int16 · bit8 = 已連線（+256）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -691,7 +691,7 @@ Block returns connected（0~1）。Host sends `[06]` → reply `[lo][hi][06 ^ lo
 0x22 K.
 
 ```cpp
-// A. stock 0x22 blocks：K = connected（#67 新增：K = 已連線 1／0）
+// A. stock 0x22 blocks：K = connected（K = 已連線 1／0）
 int connected = MiniR4.I2C1.MXColor.getColor(K);
 ```
 
@@ -727,7 +727,7 @@ let connected = mbc.padConnected()   // connected：0~1
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-mode 3 byte 1. Note: #67 改：PS2 送 0
+mode 3 byte 1. Note: PS2 送 0
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -1169,7 +1169,7 @@ Block returns stick LX / LY / RX / RY（-100~+100）。Host sends `[10]` → rep
 0x22 B~Y.
 
 ```cpp
-// A. stock 0x22 blocks：B~Y = stick LX / LY / RX / RY（#67 新增：B、C、M、Y = LX、LY、RX、RY）
+// A. stock 0x22 blocks：B~Y = stick LX / LY / RX / RY（B、C、M、Y = LX、LY、RX、RY）
 int raw = MiniR4.I2C1.MXColor.getColor(B);   // group 1
 ```
 
@@ -1424,15 +1424,3 @@ Identical on every product, documented once in the [universal I2C protocol](/en/
 | [`F5`](/en/i2c-protocol.md#rf5) | uptime seconds | seconds since boot, saturates at 32767 (~9 h); a drop means the module rebooted |
 | [`F8`](/en/i2c-protocol.md#rf8) | change I2C address | [F8][new 0x08~0x77][~new], saved to EEPROM, takes effect after reboot; [F8][0x00][0xFF] = back to factory address |
 | [`EF`](/en/i2c-protocol.md#ref) | reboot | [EF][0xA5]; mBlock sends ACK first, then reboots |
-
-## Sources and assumptions
-
-Generated by `_build/gen-reference.mjs` from `_build/protocol/ps2.json` (single source of truth, transcribed from the 2026-10-21 protocol decisions).
-
-- hw[0] = 1（PS2）、電量 07 恆 0、系統鍵 0A 恆 0、手把類型 0B 只會出現 0／1／2（I2C 定案 §2、§4）。
-- 08／09 L2／R2 類比照定案寫 0~255：DS2 類比模式有壓力值；沒有壓力值時按下 = 255、放開 = 0（沿用 v1 0x14 的做法，盤點 .ino:598-603）。
-- E5 震動、E6 燈條照 I2C 定案 §3 列在 PS2／PS4 共用命令表；PS2 收到回 ACK 後忽略（跟 v1 0x10／0x23 一樣）。
-- 搖桿 10~13 在 I2C／mBlock 是 ±100（由 raw (v−128)×100/128、Y 上為正）；EV3／0x22 維持 0~99（50 中間）、SPIKE 維持 1~9（5 中間）照盤點，不改鎖住模式。
-- EV3：模式 0、1、2、4 鎖住（照盤點）；模式 3 改 方向|形狀<<4|已連線<<8（原本沒有 bit8）；模式 5 改成 ID 格式 B（原本 = 按鍵／搖桿合併版）。
-- SPIKE：0/5/7/9 鎖住，1、2、4、6 維持不動；模式 3 改 [已連線, 電量(0), 0]（原本 = 4 組按鍵）；模式 8 改 v[0] = ID|hw[0]<<8（原本 = 搖桿）。模式 9 v[6] button16 = PSX 排列（D3）。
-- SPIKE 模式 5 只容得下 11 鍵（L2、R2、L3、R3、START 讀不到），鎖住不改。

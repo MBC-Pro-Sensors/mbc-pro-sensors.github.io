@@ -1,45 +1,41 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
-# Long-Range Colour Sensor OV3660 (In Development)
+# Long-Range Color Sensor OV3660 (In Development)
 
-<!-- product-hero -->
-
----
-
-> [!NOTE]
-> This product is **still in development**: the circuit and firmware design are final, but the custom board has not been fabricated yet, and there is no launch date or price. This page is a preview; features and specifications may change. [Contact us](/en/contact.md) if you want to join the testing.
-
-## 🚀 Why this sensor
-
-The LEGO colour sensor must be within 1-2 cm of an object to read reliably, and colours wash out at a distance; photo-diode colour sensors are easily fooled by ambient light. On competition fields the coloured blocks and markers are often 10-30 cm ahead of the robot, so the robot has to drive up before it knows the colour.
-
-The **Long-Range Colour Sensor OV3660** uses a 3-megapixel image sensor and **reads only a small window in the centre of the frame** (20×20 or 40×40 pixels): a distant colour block fills that window with one uniform colour, so the decision is fast and stable without analysing a whole image like a camera.
-
-## 🧠 Planned features
-
-- 🎯 **Colour at a distance**: centre-window colour detection stays accurate far away; window size is adjustable.
-- ⚡ **120 fps update**: hardware crop and scale inside the image sensor; the controller only moves the small window, so updates are faster than ordinary colour sensors.
-- 🔇 **Clean analog power**: the sensor's three supply rails are regulated and filtered separately, so noise does not make colour thresholds jump.
-- 📊 **Colour plus uniformity**: besides the colour, it reports how uniform the brightness in the window is, which tells you whether you are actually on the block.
-- 🔌 **Hub powered**: no battery needed.
-
-## 🧩 Planned platforms
-
-| Platform | How |
-| :--- | :--- |
-| LEGO MINDSTORMS EV3 | Emulates an official sensor; read it with the standard blocks |
-| LEGO SPIKE Prime / Robot Inventor | Emulates the official colour sensor; Pybricks and official-app libraries |
-| LEGO SPIKE Essential | Not supported |
-| Arduino / ESP32 / Raspberry Pi | [MBC universal I2C protocol](/en/i2c-protocol.md) |
-
-## 📌 Status
+## Progress
 
 | Item | Status |
-| :--- | :--- |
-| Circuit architecture, power, pin-out | ✅ Final (2026-07) |
-| Capture and colour firmware | ✅ Being validated on a dev board |
-| Custom board | ⏳ Not fabricated yet |
-| EV3 / SPIKE / I2C communication | ⏳ After the board is made |
-| Launch date, price | TBD |
+|---|---|
+| Circuit, power and pinout | Final (2026-07) |
+| Capture and color firmware | Being verified on a development board |
+| Circuit board | Not made yet |
+| EV3, SPIKE and I2C communication | After the board is made |
+| Release date and price | Not decided |
 
-> [!TIP]
-> Need colour vision now? The [SharpShot Vision](/en/sensors/unicam/index.md) camera sensor lets you set the colour to track on its own screen and gives blob position and area, plus colour at points and line following.
+To take part in testing, [contact us](/en/support.md).
+
+## Why we are making it
+
+The LEGO color sensor has to be within 1 to 2 cm of an object to read reliably, and colors wash out at a distance. On competition fields the colored blocks are often 10 to 30 cm ahead, so the robot has to drive up before it knows the color.
+
+This sensor uses a 3-megapixel image sensor and reads only a small area in the center of the picture (20×20 or 40×40 pixels). A distant block fills that area with one even color, so there is no need to analyze the whole picture.
+
+## Planned features
+
+- **Color at a distance**: you can set the size of the area it reads
+- **120 updates per second**: the image sensor crops and scales first, so the controller handles only the small center area
+- **Color and evenness together**: the evenness tells you whether you are really pointing at the block
+- **Separately filtered power**: the three supplies of the image sensor are regulated on their own, which reduces misreadings from noise
+- **Powered by the hub**: no extra battery
+
+## Planned hosts
+
+| Host | How to read it |
+|---|---|
+| EV3 | Appears as a LEGO sensor, read with the built-in blocks |
+| SPIKE Prime, Robot Inventor (51515) | Appears as a LEGO color sensor, with libraries for the official app and Pybricks |
+| SPIKE Essential | Not supported |
+| Arduino, ESP32, Raspberry Pi | [MBC universal I2C protocol](/en/i2c-protocol.md) |
+
+## If you need color now
+
+Try the [SharpShot Vision](/en/sensors/unicam/index.md) camera. You set the color to track on its own screen, and it reports the position and area of each block. It can also read the color at a point and follow lines.

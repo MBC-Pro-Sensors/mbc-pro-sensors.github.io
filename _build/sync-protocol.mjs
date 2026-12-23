@@ -114,6 +114,24 @@ function hideUnreleasedMblock(src, id) {
   return JSON.stringify(d, null, 2) + '\n';
 }
 
+// assumptions 是開發筆記（內部編號、零件、決定過程），網站 repo 是公開的 → 不複製
+// 說明欄裡的內部出處（會議編號、任務編號、韌體檔行號）也拿掉，只留使用者看得懂的部分。順序有關係：先換整句，再拿掉括號
+const DEV_REFS = [
+  [/#\d+ 已修成正確符號延伸，/g, ''],
+  [/韌體註解寫「最近」，實際送左/g, '送左邊的值'],
+  [/#\d+ (?:新增|新|改)(?:（使用者最終定案）)?：/g, ''],
+  [/，(?:INO|F16|IR):[\d-]+(?=）)/g, ''], [/，MATRIX 定案 §\d+/g, ''], [/，#\d+ (?:新增|新|改)(?=）)/g, ''],
+  [/（(?:共識 |盤點：|INO:|F16:|F030 |#\d+|PS4 \.ino:|EV3 定案|方案 A，使用者定案|鎖住)[^（）"]*）/g, ''],
+  [/"note": "#\d+ (?:新增|新|改)"/g, '"note": ""'],
+];
+function dropDevNotes(src) {
+  for (const [re, to] of DEV_REFS) src = src.replace(re, to);
+  const d = JSON.parse(src);
+  if (!('assumptions' in d)) return src;
+  delete d.assumptions;
+  return JSON.stringify(d, null, 2) + '\n';
+}
+
 // 有頂層 layout 的產品（神攝手 unicam：0x10 起的值表依相機模式而變）不進 gen-reference 的通用頁，網站頁由 gen-unicam.mjs 產生 → 不複製
 // 頂層 site: false（discontinued／site:false 的產品不上網站）→ 不複製
 const files = fs.readdirSync(SRC).filter((f) => {
@@ -136,13 +154,14 @@ for (const f of files) {
   // site-flags.json holdCommands：命令還沒上機的產品，讀值照常同步，命令／旗標／SPIKE 命令通道沿用網站目前的副本
   if (HOLD.includes(f.replace(/\.json$/, '')) && cur) {
     const d = JSON.parse(src), old = JSON.parse(cur);
-    for (const k of ['commands', 'flags', 'assumptions']) { if (k in old) d[k] = old[k]; else delete d[k]; }
+    for (const k of ['commands', 'flags']) { if (k in old) d[k] = old[k]; else delete d[k]; }
     // 網站還沒有的新讀值（多半跟新命令一起來，例如 PS4 配對狀態 0C）也先不加；已有的讀值照新說明更新
     const had = new Set((old.values || []).map((v) => v.key));
     if (d.values) d.values = d.values.filter((v) => had.has(v.key));
     if (d.lego) { if (old.lego && 'spikeCmd' in old.lego) d.lego.spikeCmd = old.lego.spikeCmd; else delete d.lego.spikeCmd; }
     src = JSON.stringify(d, null, 2) + '\n';
   }
+  src = dropDevNotes(src);
   if (cur === src) continue;
   diff++;
   if (CHECK) console.log(`未同步：protocol/${f}`);

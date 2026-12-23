@@ -34,7 +34,7 @@ The micro:bit is a 3.3 V board. Each check must pass before an MBC product is co
 | Voltage | MBC products use 3.3 V I2C levels: connect straight to P19 / P20, no level shifter | ✔ |
 | Power | about 20 mA, so the micro:bit 3V pin (limit about 90 mA on V1, 190 mA on V2) may do | to be tested |
 | I2C pull-ups | the micro:bit already has 4.7 kΩ; if the product also has pull-ups, check the low level stays ≤ 0.3×VDD | to be tested |
-| Clock stretching | the STM32 slave stretches the clock by default; the V2 (nRF52833) has a known issue with stretching, test on V1 and V2 | to be tested |
+| Clock stretching | the sensor stretches the clock by default; the V2 (nRF52833) has a known issue with stretching, test on V1 and V2 | to be tested |
 | Address clash | factory address 0x6A, different from every other MBC product, so it can share the bus with the line follower, ranger and gamepad as it is | — |
 | Ready time | ready (F3 b0) about 2 s after power-on; keep the board **still and flat** at power-on and when zeroing, or the heading drifts | to be tested |
 

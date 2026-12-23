@@ -31,7 +31,7 @@ The official app shows the sensor as a Color Sensor. Read it with the color, ref
 | :--- | :--- | :--- | :--- |
 | SPIKE Prime | 16 buttons | 「raw blue」 | the number it returns (negative while ■ is held: add 65536 first) |
 
-<p class="ref-note">Firmware note: PSX 排列（#65 已改，原本是 Bluepad32 排列）</p>
+<p class="ref-note">Firmware note: PSX 排列</p>
 
 </section>
 
@@ -157,9 +157,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [ps4_demo_spike_prime_v3.4.3.llsp3](/examples/ps4/spike/ps4_demo_spike_prime_v3.4.3.llsp3)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps4.json` (single source of truth)
-- Setup：`_build/guides/software/spike-official.en.md`、`_build/guides/product/ps4/spike-official.en.md`
-- Examples：`sensors/ps4/spike-examples.md`

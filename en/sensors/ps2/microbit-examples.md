@@ -35,9 +35,9 @@ The micro:bit is a 3.3 V board. Each check must pass before an MBC product is co
 | Check | This product | Status |
 |---|---|---|
 | Voltage | MBC products use 3.3 V I2C levels: connect straight to P19 / P20, no level shifter | ✔ |
-| Power | the receiver is an STM32 with a 2.4 GHz module, about 40 mA, so the micro:bit 3V pin (limit about 90 mA on V1, 190 mA on V2) may do; use external 5 V if unstable | to be tested |
+| Power | the receiver draws about 40 mA, so the micro:bit 3V pin (limit about 90 mA on V1, 190 mA on V2) may do; use external 5 V if unstable | to be tested |
 | I2C pull-ups | the micro:bit already has 4.7 kΩ; if the product also has pull-ups, check the low level stays ≤ 0.3×VDD | to be tested |
-| Clock stretching | the STM32 slave stretches the clock by default; the V2 (nRF52833) has a known issue with stretching, test on V1 and V2 | to be tested |
+| Clock stretching | the sensor stretches the clock by default; the V2 (nRF52833) has a known issue with stretching, test on V1 and V2 | to be tested |
 | Address clash | factory address 0x42, the same as the PS4/PS5 receiver; to use two receivers change one with the "change device address" block (Device group) | — |
 | Ready time | the receiver is ready (F3 b0) right after power-on; F3 b1 = 1 once a gamepad is connected, the examples use "gamepad is connected" | to be tested |
 

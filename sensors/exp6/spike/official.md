@@ -32,8 +32,3 @@
 - [MBC_EXP6_Official_App_Lib.zip](/downloads/MBC_EXP6_Official_App_Lib.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 安裝與設定：`_build/guides/software/spike-official.zh.md`、`_build/guides/product/exp6/spike-official.zh.md`
-- 範例：`sensors/exp6/spike-examples.md`

@@ -298,7 +298,7 @@ mbc.lineSetThreshold(50)   // 設定門檻
 
 ### 5 秒動態校準 <small>calibAuto</small>
 
-5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1
+5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1
 
 <pre class="blocks">循行者 校準 [自動（來回掃 5 秒） v] :: #00A4E4</pre>
 
@@ -333,9 +333,3 @@ mbc.lineCalibrate(MbcLineCalib.Auto)   // 5 秒動態校準
 - [MakeCode 擴充 pxt-mbc-sensors（在 MakeCode「擴充功能」貼上這個網址）](https://github.com/contactmbcrobot/pxt-mbc-sensors)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/microbit-makecode.zh.md`、`_build/guides/product/line8/microbit-makecode.zh.md`
-- 範例：`sensors/line8/microbit-examples.md`

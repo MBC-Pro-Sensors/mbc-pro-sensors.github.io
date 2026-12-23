@@ -5,7 +5,7 @@
 
 循行者 8 路 (Line8)用在 SPIKE Prime／Robot Inventor：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-spike.webp" alt="SPIKE Prime／Robot Inventor"></figure>
+<figure class="guide-hero"><img src="/images/home/h-spike.webp" alt="SPIKE Prime／Robot Inventor"></figure>
 
 ## 要買哪個版本
 
@@ -15,7 +15,7 @@
 
 <figure class="ref-fig"><img src="/images/figures/line8/wiring-spike.svg" alt="循行者 8 路 (Line8) × SPIKE Prime／Robot Inventor" loading="lazy"></figure>
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

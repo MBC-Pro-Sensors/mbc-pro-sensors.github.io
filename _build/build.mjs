@@ -15,6 +15,8 @@ import { execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { stripHidden } from './site-flags.mjs';
+import { createUi } from './site-ui.mjs';
+import { createProductPage } from './product-page.mjs';
 
 const require = createRequire(import.meta.url);
 const marked = require('marked'); // v1.2.9 — same version Docsify 4.13 bundles
@@ -36,11 +38,11 @@ const GA_ID = (SITE_CONFIG.gaMeasurementId || '').trim();
 const GA_SNIPPET = GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>` : '';
 
-const git = (args) => execSync(`git ${args}`, { cwd: ROOT, encoding: 'utf8' });
+const git = (args) => execSync(`git ${args}`, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const tracked = git('-c core.quotepath=off ls-files --cached --others --exclude-standard').split('\n').filter(Boolean);
 
 // ---------------------------------------------------------------- URL mapping
-const isPage = (f) => f.endsWith('.md') && (f === 'README.md' || f === 'contact.md' || /^(en\/)?(README|contact|i2c-protocol|makeblock|guide|privacy|terms|wro-rules|competitions|faq|support|where-to-buy|distributors|reference|matrix|microbit|downloads|pybricks-blocks)\.md$/.test(f) || /^(en\/)?(sensors|articles)\//.test(f) || /^(en\/)?learn\/index\.md$/.test(f));
+const isPage = (f) => f.endsWith('.md') && (f === 'README.md' || f === 'contact.md' || /^(en\/)?(README|contact|i2c-protocol|makeblock|guide|privacy|terms|competitions|faq|support|where-to-buy|distributors|reference|matrix|microbit|downloads|pybricks-blocks)\.md$/.test(f) || /^(en\/)?(sensors|articles)\//.test(f) || /^(en\/)?learn\/index\.md$/.test(f));
 const pages = tracked.filter(isPage);
 
 function urlFor(mdPath) {
@@ -91,6 +93,28 @@ const CALLOUT_LABEL = {
   en: { NOTE: 'Note', TIP: 'Tip', IMPORTANT: 'Important', WARNING: 'Warning', CAUTION: 'Caution' },
 };
 
+// 「0~255」這種範圍寫法會被當成刪除線；全站沒有用刪除線，所以整個關掉
+marked.use({ tokenizer: { del: () => undefined } });
+
+// 這版 marked 遇到「**（…）**：」「為 **-1**（」這種粗體（星號裡外夾著標點、括號、程式碼）不會轉，頁面會露出 **。
+// 同一行的 ** 剛好成對時直接寫成 <strong>；程式碼、HTML 註解、<pre>／<script> 裡的不動。
+// 「`01`~`0A`」的 ~ 會把後面的反引號一起吃掉，程式碼就反過來，所以緊貼反引號的 ~ 先換成 &#126;
+function fixInline(src) {
+  let fence = '', skip = '';
+  return src.split('\n').map((line) => {
+    if (skip) { if (line.includes(skip)) skip = ''; return line; }
+    const f = line.match(/^[ >]*(```+|~~~+)/);
+    if (fence) { if (f && f[1].startsWith(fence)) fence = ''; return line; }
+    if (f) { fence = f[1]; return line; }
+    for (const [a, b] of [['<!--', '-->'], ['<pre', '</pre>'], ['<script', '</script>'], ['<style', '</style>']]) { const i = line.lastIndexOf(a); if (i > -1 && !line.includes(b, i)) { skip = b; return line; } }
+    if (!/\*\*|~`/.test(line) || /<!--|<pre|<script|<style/.test(line)) return line;
+    const codes = [], masked = line.replace(/(`+)(?!`)[\s\S]*?[^`]\1(?!`)|<code[\s\S]*?<\/code>/g, (m) => '\u0001' + (codes.push(m) - 1) + '\u0002');
+    const back = (s) => s.replace(/~(?=\u0001)/g, '&#126;').replace(/\u0001(\d+)\u0002/g, (m, n) => codes[n]);
+    const parts = masked.split('**');
+    if (parts.length % 2 === 0 || /\*\*\*|\\\*/.test(masked) || parts.some((p, i) => i % 2 && (!p || /^\s|\s$/.test(p)))) return back(masked);
+    return back(parts.map((p, i) => (i % 2 ? `<strong>${p}</strong>` : p)).join(''));
+  }).join('\n');
+}
 function renderMarkdown(src, file, lang) {
   const slug = makeSlugger();
   const renderer = new marked.Renderer();
@@ -115,7 +139,7 @@ function renderMarkdown(src, file, lang) {
 
   // MkDocs-style admonition (!!! success "Title" + one line) -> GitHub-style tip callout
   src = src.replace(/^!!! \w+ "([^"]+)"\r?\n([^\r\n]+)/gm, (all, title, body) => `> [!TIP]\n> **${title}**\n> ${body}`);
-  let html = marked(src, { renderer, gfm: true });
+  let html = marked(fixInline(src), { renderer, gfm: true });
 
   // Raw-HTML links inside the Markdown (e.g. product cards on the home page)
   html = html.replace(/href="([^"]+)"/g, (all, href) => {
@@ -142,7 +166,7 @@ const icon = (name, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill=
 const EMOJI_ICON = Object.fromEntries(Object.entries({
   '🏆': 'trophy', '🥈': 'medal', '🧩': 'puzzle', '🚀': 'rocket', '🎯': 'target', '🧱': 'blocks', '📋': 'clipboard-list',
   '🔌': 'plug', '📊': 'chart-column', '📤': 'upload', '🐍': 'code', '📥': 'download', '📡': 'radar', '🧠': 'brain',
-  '📐': 'ruler', '📏': 'ruler', '⚠️': 'triangle-alert', '🔄': 'refresh-cw', '⚙️': 'settings', '⚡': 'zap', '❓': 'circle-help',
+  '📐': 'ruler', '📏': 'ruler', '🔰': 'book-open', '⬇️': 'download', '🔧': 'wrench', '🧰': 'wrench', '📂': 'folder', '⚠️': 'triangle-alert', '🔄': 'refresh-cw', '⚙️': 'settings', '⚡': 'zap', '❓': 'circle-help',
   '💻': 'laptop', '🎨': 'palette', '📦': 'package', '💓': 'activity', '🤖': 'bot', '🛡️': 'shield', '🎮': 'gamepad-2',
   '🛠️': 'wrench', '🛑': 'octagon-x', '🚗': 'car', '🔬': 'microscope', '📺': 'monitor', '🚦': 'traffic-cone', '🌐': 'languages',
   '🌏': 'earth', '📚': 'book-open', '🔋': 'battery', '🏁': 'flag', '🤝': 'handshake', '🧭': 'compass', '🗂️': 'folder',
@@ -155,7 +179,10 @@ function iconize(html) {
   const swap = (all, pre, e) => (EMOJI_ICON[e] ? pre + icon(EMOJI_ICON[e]) : all);
   return html
     .replace(/(<(?:div|span) class="(?:lp-ico|lp-noimg|section-title|reason-icon|step-icon|channel-icon-wrap)">)(\p{Extended_Pictographic})️?/gu, swap)
-    .replace(/(<h[1-4][^>]*>(?:<a [^>]*>)?(?:<span>)?|<a\b[^>]*>|<(?:p|li)\b[^>]*>(?:<strong>)?|<summary>)(\p{Extended_Pictographic})️?[  ]*/gu, swap);
+    .replace(/(<h[1-4][^>]*>(?:<a [^>]*>)?(?:<span>)?|<a\b[^>]*>|<(?:p|li)\b[^>]*>(?:<strong>)?|<summary>)(\p{Extended_Pictographic})️?[  ]*/gu, swap)
+    // 標題開頭沒有對應線條圖示的 emoji 直接拿掉（錨點名稱照舊，別人貼過的連結不會斷）
+    .replace(/(<h[1-4][^>]*>(?:<a [^>]*>)?(?:<span>)?)(?:\p{Extended_Pictographic}|∿)\uFE0F?[  ]*/gu, '$1')
+    .replace(/(<a\b[^>]*>)∿[  ]*/gu, '$1');
 }
 
 // Intrinsic image size (PNG / JPEG / GIF / WebP) so every <img> reserves its space (no layout shift)
@@ -209,20 +236,22 @@ const ytLite = (html, en) => html.replace(/<iframe\b([^>]*?)\bsrc="https:\/\/www
   return `<a class="yt-lite" href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" data-title="${escAttr(title || label)}" target="_blank" rel="noopener" aria-label="${escAttr(label)}"${style ? ` style="${style}"` : ''}>` +
     `<img src="/images/yt/${id}.webp" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></a>`;
 });
+// 原稿裡寫給編輯者看的註解不輸出；沒展開的指令（setup:、examples: 之類）留著，site_static.mjs 才抓得到
+const dropNotes = (html) => html.replace(/<(script|style|pre|textarea)\b[\s\S]*?<\/\1>|<!--(?!\s*\/?(?:setup|examples|include|include-fallback|sw-grid|platform-grid|product-hero|finder|pick|ui|ico|specs)\b)[\s\S]*?-->/g, (m, tag) => (tag ? m : ''));
 // Page-level post-processing of everything inside <body>
 const finishPage = (doc) => {
   const i = doc.indexOf('<body');
-  return doc.slice(0, i) + sizeImages(iconize(ytLite(doc.slice(i), /<html lang="en/.test(doc))));
+  return doc.slice(0, i) + sizeImages(iconize(ytLite(dropNotes(doc.slice(i)), /<html lang="en/.test(doc))));
 };
 
 // ------------------------------------------------------------------- helpers
 const stripTags = (html) => html
-  .replace(/<(style|script)[\s\S]*?<\/\1>/g, ' ')
+  .replace(/<(style|script)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ' ')
   .replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
   .replace(/\s+/g, ' ').trim();
 const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const stripEmoji = (s) => s.replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s+/g, ' ').trim();
+const stripEmoji = (s) => s.replace(/[∿\p{Extended_Pictographic}️‍]/gu, '').replace(/\s+/g, ' ').trim();
 
 function describe(html) {
   // first meaningful paragraph / blockquote text after the H1
@@ -239,14 +268,30 @@ function describe(html) {
   return '';
 }
 
-function firstCommit(file) {
-  try { return git(`log --diff-filter=A --format=%cs -- "${file}"`).trim().split('\n').pop() || lastmod(file); }
-  catch { return lastmod(file); }
+// Dates of every file, read from the history in one pass. One git call per page took minutes on a busy PC.
+let history = null;
+function fileDates(file) {
+  if (!history) {
+    history = new Map();
+    let date = '';
+    let log = '';
+    try { log = git('-c core.quotepath=off log --format=@%cs --name-status --no-renames'); } catch { /* no git: today */ }
+    for (const line of log.split('\n')) {
+      if (line.startsWith('@')) { date = line.slice(1).trim(); continue; }
+      const m = line.match(/^([A-Z])\t(.+)$/);
+      if (!m) continue;
+      const rec = history.get(m[2]) || { last: date, first: '' };
+      if (m[1] === 'A') rec.first = date; // the log runs back in time, so the oldest "added" stays
+      history.set(m[2], rec);
+    }
+  }
+  return history.get(file.replace(/\\/g, '/')) || {};
 }
 
+const firstCommit = (file) => fileDates(file).first || lastmod(file);
+
 function lastmod(file) {
-  try { return git(`log -1 --format=%cs -- "${file}"`).trim() || new Date().toISOString().slice(0, 10); }
-  catch { return new Date().toISOString().slice(0, 10); }
+  return fileDates(file).last || new Date().toISOString().slice(0, 10);
 }
 
 // Product names from the sidebars: "- [循行者 8 路 (Line8)](/sensors/line8/index.md)" (one line per product)
@@ -261,42 +306,13 @@ function productNames(sidebarFile) {
 }
 const PRODUCTS = { zh: productNames('_sidebar.md'), en: productNames('en/_sidebar.md') };
 
-function ogImageFor(product) {
-  const p = product && `/images/brand/og/${product}.jpg`;
-  return p && fs.existsSync(path.join(ROOT, p)) ? p : DEFAULT_OG;
+// 分享縮圖由 gen-og.mjs 產生；英文頁用英文圖
+function ogImageFor(product, lang) {
+  const en = lang === 'en';
+  const p = product && `/images/brand/og/${en ? 'en/' : ''}${product}.jpg`;
+  return p && fs.existsSync(path.join(ROOT, p)) ? p : en ? DEFAULT_OG.replace('.jpg', '-en.jpg') : DEFAULT_OG;
 }
 
-// ------------------------------------------------------------------ sidebar
-// 產品頁與第 2、3 層頁面：在目前產品那一行底下展開這款的主機（目前主機再展開各軟體）
-function sidebarTree(src, lang, g) {
-  const gp = g && GI.products[g.key];
-  if (!gp) return src;
-  const pre = lang === 'en' ? '/en' : '';
-  const re = new RegExp(`^(\\s+- \\[[^\\]]+\\]\\(${pre}/sensors/${g.key}/index\\.md\\))[ \\t]*$`, 'm');
-  // 子樹縮排跟著產品那一行（舊版神攝手放在新版底下一層，縮排 4 格）
-  const ind = ' '.repeat(((src.match(re) || ['', ''])[1].match(/^\s*/) || [''])[0].length + 2);
-  const kids = [];
-  for (const ah of gp.hosts) {
-    const h = GHOST[ah.id];
-    const one = ah.sws.length === 1;
-    kids.push(`${ind}- [${h.name[lang]}](${one ? `${pre}/sensors/${g.key}/${ah.id}/${ah.sws[0]}.md` : `${pre}/sensors/${g.key}/${ah.id}/index.md`})`);
-    if (!one && ah.id === g.host) for (const sw of ah.sws) kids.push(`${ind}  - [${L_(gSw(ah.id, sw).name, lang)}](${pre}/sensors/${g.key}/${ah.id}/${sw}.md)`);
-  }
-  return src.replace(re, (a) => `${a}\n${kids.join('\n')}`);
-}
-function renderSidebar(lang, currentUrl, g = null) {
-  const file = lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md';
-  const renderer = new marked.Renderer();
-  renderer.link = (href, title, text) => {
-    const mapped = mapHref(href, file) || href;
-    const active = mapped === currentUrl ? ' class="active"' : '';
-    return `<a href="${mapped}"${active} title="${escAttr(stripTags(text))}">${text}</a>`;
-  };
-  let html = marked(sidebarTree(stripHidden(fs.readFileSync(path.join(ROOT, file), 'utf8')), lang, g), { renderer, gfm: true });
-  html = html.replace(/<li>((?:(?!<li>)[\s\S])*?class="active")/, '<li class="active">$1');
-  html = html.replace(/<img(?![^>]*\balt=)/g, '<img alt=""'); // decorative hub icons
-  return html;
-}
 
 // ----------------------------------------------------------------- template
 const HASH_REDIRECT = `(function(){function go(){var h=location.hash;if(h.indexOf('#/')!==0)return;var p=h.slice(2),f='',q=p.search(/[?#]/);if(q>-1){var m=p.slice(q).match(/id=([^&]+)/);f=m?'#'+m[1]:'';p=p.slice(0,q);}p=p.replace(/\\.md$/,'');var u;if(p===''||p==='README')u='/';else if(p==='en'||p==='en/'||p==='en/README')u='/en/';else if(p.slice(-1)==='/')u='/'+p;else if(p==='index'||/\\/index$/.test(p))u='/'+p.slice(0,-5);else u='/'+p+'.html';location.replace(u+f);}go();addEventListener('hashchange',go);})();`;
@@ -308,15 +324,7 @@ const langScript = (enUrl) => `(function(){var k='mbc.lang';document.addEventLis
 const LINE_URL = 'https://line.me/R/ti/p/@692vcvuk';
 // Overseas buyers rarely use LINE: English pages ask for a quote by email instead
 const QUOTE_MAIL = 'mailto:contactmbcrobot@gmail.com?subject=MBC-Pro%20Sensors%20quote%20request';
-const quoteLink = (lang, cls, label) => lang === 'en'
-  ? `<a class="${cls}" href="${QUOTE_MAIL}">✉️ ${label}</a>`
-  : `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener">💬 ${label}</a>`;
-const UI = {
-  zh: { search: '搜尋文件', toc: '目錄', lang: 'EN', home: '首頁', line: 'LINE 詢價', guide: '選購指南', guideHref: '/guide.html', choose: '選擇版本：', guides: '各版本教學：',
-    nav: [['產品', '/#products'], ['Pybricks MBC 擴充套件', '/pybricks-blocks.html', 'feature', 'MBC 感應器的 Pybricks 積木擴充套件（Chrome）'], ['互動教學', '/learn/'], ['比賽對照', '/competitions.html'], ['教學文章', '/articles/'], ['選購指南', '/guide.html'], ['購買管道', '/where-to-buy.html'], ['技術支援', '/support.html'], ['聯絡我們', '/contact.html']], cta: { h: '想購買或詢價？', p: '個人購買、學校 / 社團大量採購、代理洽談都歡迎，工程師 3 個工作天內回覆。', line: 'LINE 立即詢價', mail: 'Email 詢價', more: '更多聯絡方式', contact: '/contact.html' } },
-  en: { search: 'Search docs', toc: 'Contents', lang: '中文', home: 'Home', line: 'Email for a quote', guide: 'Buying Guide', guideHref: '/en/guide.html', choose: 'Choose edition:', guides: 'Setup guides:',
-    nav: [['Products', '/en/#products'], ['Pybricks MBC Extension', '/en/pybricks-blocks.html', 'feature', 'Pybricks blocks extension for MBC sensors (Chrome)'], ['Tutorials', '/en/learn/'], ['Competitions', '/en/competitions.html'], ['Videos', '/en/#videos'], ['Buying Guide', '/en/guide.html'], ['Where to Buy', '/en/where-to-buy.html'], ['Contact', '/en/contact.html']], cta: { h: 'Interested in this sensor?', p: 'Ask us for pricing, bulk / school orders or distributor info. Our engineers reply within 3 business days.', line: 'Chat on LINE', mail: 'Email us', more: 'All contact options', contact: '/en/contact.html' } },
-};
+const UI = { zh: { toc: '目錄', home: '首頁' }, en: { toc: 'Contents', home: 'Home' } };
 
 // Site-wide footer: company name + trademark disclaimer (LEGO Fair Play guidelines)
 const FOOTER = {
@@ -330,49 +338,18 @@ const SOCIAL = [
   ['Facebook', 'https://www.facebook.com/mbcprosensors/'],
   ['LINE', LINE_URL],
 ];
-const socialHtml = `<p class="sf-social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener me">${n}</a>`).join(' · ')}</p>`;
-// 頁尾：技術支援／常見問題／聯絡我們／隱私權政策／服務條款入口（2026-11-04 加技術支援頁；同日加隱私權與服務條款，YouTube API 稽核要求）
-const FOOTER_LINKS = { zh: [['技術支援', '/support.html'], ['常見問題', '/faq.html'], ['聯絡我們', '/contact.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']], en: [['Support', '/en/support.html'], ['FAQ', '/en/faq.html'], ['Contact', '/en/contact.html'], ['Privacy Policy', '/en/privacy.html'], ['Terms of Use', '/en/terms.html']] };
-const footerLinks = (lang) => `<p class="sf-social">${FOOTER_LINKS[lang].map(([n, u]) => `<a href="${u}">${n}</a>`).join(' · ')}</p>`;
-const footerHtml = (lang) => `<footer class="site-footer">${footerLinks(lang)}${socialHtml}<p>${FOOTER[lang]}</p><p>© ${new Date().getFullYear()} ${lang === 'en' ? 'Shaobo Creative Robotics Company Limited (MBC Robot)' : '少伯創意機器人有限公司（MBC Robot）'}</p></footer>`;
 
-function ctaHtml(lang) {
-  const t = UI[lang].cta;
-  return `<div class="buy-cta"><h3>${t.h}</h3><p>${t.p}</p><div class="buy-cta-btns">` +
-    `<a class="buy-btn line" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">💬 ${t.line}</a>` +
-    `<a class="buy-btn mail" href="mailto:contactmbcrobot@gmail.com">✉️ ${t.mail}</a>` +
-    `<a class="buy-btn more" href="${t.contact}">${t.more} →</a></div></div>`;
-}
-
-// Spec summary under the price: editions, power, optional size/weight/box (shown only when filled in products.json), warranty
-const SPEC_LABEL = {
-  zh: { editions: '支援版本', power: '供電', size: '尺寸', weight: '重量', box: '包裝內容', warranty: '保固', warrantyValue: '6 個月' },
-  en: { editions: 'Editions', power: 'Power', size: 'Size', weight: 'Weight', box: 'In the box', warranty: 'Warranty', warrantyValue: '6 months' },
-};
-function productSpecs(p, lang) {
-  const L = SPEC_LABEL[lang];
-  const s = (p.specs || {})[lang] || {};
-  const rows = [[L.editions, p[lang].editions.map(([label]) => label).join(lang === 'en' ? ', ' : '、')]];
-  if (s.power) rows.push([L.power, s.power]);
-  for (const r of s.extra || []) rows.push(r);
-  for (const k of ['size', 'weight', 'box']) if (s[k]) rows.push([L[k], s[k]]);
-  rows.push([L.warranty, L.warrantyValue]);
-  return `<table class="ph-specs"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
-}
-
-// Quote link with the product (and edition) already filled in: LINE opens a chat with the message typed, email gets subject + body
+// 詢價連結：LINE 開對話、訊息先打好；英文是 Email，主旨和內文先寫好。edition 是整句，例如「通用 I2C 版，接 micro:bit」
 const LINE_ID = '%40692vcvuk';
 function prefilledQuote(lang, name, edition) {
   if (lang === 'en') {
-    const what = edition ? `${name} (${edition} edition)` : name;
+    const what = edition ? `${name} (${edition})` : name;
     return `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('Quote request: ' + what)}&body=${encodeURIComponent(`Hello,\n\nI'd like a quote for ${what}.\nQuantity:\nCountry:\n`)}`;
   }
   return `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(`您好，我想詢價：${name}${edition ? `（${edition}）` : ''}，數量：`)}`;
 }
-// EXP6 "editions" are software environments, not hardware versions: no edition picker
-const NO_EDITION_PICK = new Set(['exp6']);
 
-// Sales block at the top of each product page, generated from _build/products.json
+// 價格、規格、版本、下載：_build/products.json
 const PRODUCT_DATA = JSON.parse(fs.readFileSync(path.join(BUILD, 'products.json'), 'utf8'));
 // 停止支援的舊版（products.json 的 legacy: true，神攝手學校版／WRO 版 = esp32cam）：頁面保留，但不進首頁選擇器、切換列、互動教學總覽
 const isLegacy = (k) => !!(PRODUCT_DATA[k] && PRODUCT_DATA[k].legacy);
@@ -390,31 +367,6 @@ const LEARN_PAGE = /^(en\/)?learn\/[^/]+\/[^/]+\.html$/;
 const learnFooter = (lang) => `<footer class="learn-legal" style="max-width:1240px;margin:32px auto 0;padding:14px 16px 24px;border-top:1px solid var(--rule, #ddd);color:var(--muted, #666);font-size:0.8rem;line-height:1.6"><p style="margin:0 0 4px">${FOOTER[lang]}</p><p style="margin:0">© ${new Date().getFullYear()} ${lang === 'en' ? 'Shaobo Creative Robotics Company Limited (MBC Robot)' : '少伯創意機器人有限公司（MBC Robot）'}</p></footer>`;
 // 還沒進三層導覽（guides-index）但要放進首頁選擇器與切換列的產品：每個主機連到 products.json routes 的 start（手寫的平台頁）
 const NAV_EXTRA = ['unicam'];
-function productHero(key, lang, file, name) {
-  const p = PRODUCT_DATA[key];
-  if (!p) return '';
-  const t = p[lang];
-  const u = UI[lang];
-  const media = [];
-  if (p.image) media.push(`<div class="ph-img"><img src="${p.image}" alt="${escAttr(name)}" style="filter: drop-shadow(0 0 28px ${p.color}aa);"></div>`);
-  if (p.video) media.push(`<div class="ph-video"><iframe src="https://www.youtube-nocookie.com/embed/${p.video}" title="${escAttr(name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`);
-  const editions = t.editions.map(([label, href]) => `<a href="${mapHref(href, file) || href}">${label}</a>`).join('');
-  return `<div class="product-hero" style="--pc: ${p.color};">` +
-    `<span class="ph-badge">${t.badge}</span>` +
-    (media.length ? `<div class="ph-media${media.length === 1 ? ' single' : ''}">${media.join('')}</div>` : '') +
-    `<p class="ph-pitch">${t.pitch}</p>` +
-    // price + quote button right under the pitch (on phones CSS also moves the video below them)
-    (p.msrp ? `<p class="ph-price">${lang === 'en' ? (p.msrp.usd ? `MSRP <b>US$${p.msrp.usd}</b> <small>(shipping not included)</small>` : `<b>Available in Taiwan only</b> <small>(not sold outside Taiwan)</small>`) : `建議售價 <b>NT$${p.msrp.twd.toLocaleString('en-US')}</b>`}</p>` : '') +
-    // edition picker: choosing one rewrites the quote link (site.js) so the message names the edition
-    (NO_EDITION_PICK.has(key) ? '' : `<div class="ph-pick" role="radiogroup" aria-label="${u.choose}"><span>${u.choose}</span>${t.editions.map(([label]) =>
-      `<button type="button" role="radio" aria-checked="false" data-href="${escAttr(prefilledQuote(lang, name, label))}">${label}</button>`).join('')}</div>`) +
-    `<div class="ph-cta"><a class="buy-btn line" href="${escAttr(prefilledQuote(lang, name))}"${lang === 'en' ? '' : ' target="_blank" rel="noopener"'}>${lang === 'en' ? '✉️' : '💬'} ${u.line}</a><a class="buy-btn more" href="${u.guideHref}">🧭 ${u.guide}</a></div>` +
-    `<div class="ph-stats">${t.stats.map(([v, l]) => `<div class="ph-stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>` +
-    `<div class="ph-editions"><span>${u.guides}</span>${editions}</div>` +
-    productSpecs(p, lang) +
-    (p.wro ? `<p class="ph-wro">🏆 ${p.wro[lang]}<br><a href="${lang === 'en' ? '/en/wro-rules.html' : '/wro-rules.html'}">${lang === 'en' ? 'WRO rules check' : 'WRO 規則對照'}</a> · <a href="${lang === 'en' ? '/en/competitions.html' : '/competitions.html'}">${lang === 'en' ? 'Other competitions' : '其他比賽'}</a> · <a href="${lang === 'en' ? '/en/where-to-buy.html' : '/where-to-buy.html'}">${lang === 'en' ? 'Where to buy' : '購買管道'}</a></p>` : '') +
-    `</div>`;
-}
 
 // ------------------------------------------------- 三層導覽：產品 → 主機 → 軟體（2026-10-22；設計見 _build/guides/DESIGN.md）
 // 資料：_build/generated/guides-index.json（node _build/gen-guides.mjs 產生）
@@ -436,12 +388,12 @@ function gEnter(lang, k, h, keepSw) {
 }
 const GL = {
   zh: { product: '產品', host: '主機', sw: '軟體', pickSw: '選軟體', overview: '平台總覽：版本與接線', switcher: '切換產品、主機、軟體', none: (h) => `沒有 ${h} 版`,
-    learn: '不用接線、不用主機，先在網頁上玩互動教學。', pickHost: '① 選你的主機', pickHostSub: '只列出這款產品能用的主機；選好主機再選軟體，之後整頁都只講你的軟體。', pickSwTitle: '選你用的軟體', cont: '繼續用', step1: '選產品', step2: '選主機', step3: '選軟體', go: '前往', result: '選好產品、主機和軟體，這裡就會出現入口', table: '所有產品 × 主機對照表', noHost: '這款沒有這個主機', moved: '這頁內容已整合到新的說明頁：', title: '找到你的程式' },
+    pickHost: '① 選你的主機', pickHostSub: '只列出這款產品能用的主機；選好主機再選軟體，之後整頁都只講你的軟體。', pickSwTitle: '選你用的軟體', cont: '繼續用', moved: '這頁內容已整合到新的說明頁：' },
   en: { product: 'Product', host: 'Host', sw: 'Software', pickSw: 'Pick software', overview: 'Host overview: edition and wiring', switcher: 'Switch product, host or software', none: (h) => `no ${h} edition`,
-    learn: 'No wiring, no hub: try the interactive tutorial in your browser first.', pickHost: '① Pick your host', pickHostSub: 'Only hosts this product supports are listed; pick one, then your software, and the page covers just that software.', pickSwTitle: 'Pick your software', cont: 'Continue with', step1: 'Pick a product', step2: 'Pick a host', step3: 'Pick software', go: 'Go to', result: 'Pick a product, a host and software to get the link', table: 'All products × hosts', noHost: 'Not available for this product', moved: 'This page has moved into the new guide: ', title: 'Find your program' },
+    pickHost: '① Pick your host', pickHostSub: 'Only hosts this product supports are listed; pick one, then your software, and the page covers just that software.', pickSwTitle: 'Pick your software', cont: 'Continue with', moved: 'This page has moved into the new guide: ' },
 };
 const fileOk = (p) => p && p.startsWith('/') && fs.existsSync(path.join(ROOT, decodeURI(p)));
-// 主機圖：images/illust/host-*.svg（插畫）優先，沒有就用 hubs 照片或 Lucide 圖示
+// 主機圖：guides.json 的 illust（主機實體照片 images/home/h-*.webp）優先，沒有就用 hubs 照片或 Lucide 圖示
 function gHostImg(h) {
   const webp = h.illust && h.illust.replace(/.svg$/, ".webp");
   if (fileOk(webp)) return `<img src="${webp}" alt="" loading="lazy">`;
@@ -472,13 +424,13 @@ const LEARN_HIDE = { exp6: { arduino: 1 } };
 const LEARN_HOST_NAME = { spike: 'SPIKE', ev3: 'EV3', arduino: 'Arduino', mblock: 'mBlock', matrix: 'MATRIX', microbit: 'micro:bit' };
 const LK = {
   zh: { title: '互動教學', sub: '不用接主機，先在網頁上點點看：左邊選功能，右邊的程式或積木跟著長出來，還能拖拉模擬感應器看數值。',
-    swSub: '第一次用？先跟著互動教學在網頁上做一遍，再照下面的步驟接主機。', all: '全部產品的互動教學', guide: '產品說明', product: '① 選產品', host: '② 選主機', go: '③ 點一下，開始互動教學', allList: '全部產品一覽', short: { 'robot-inventor': 'Robot Inventor', 'spike-app': '官方 SPIKE App', 'spike-app-python': 'App Python', 'pybricks-builtin': '內建積木', 'ev3-pybricks': 'Pybricks', 'ev3-classroom': 'Classroom', ev3g: 'EV3-G', micropython: 'MicroPython' },
+    swSub: '第一次用？先跟著互動教學在網頁上做一遍，再照下面的步驟接主機。', all: '全部產品的互動教學', guide: '產品說明',
     kinds: { micropython: 'MicroPython（Pybricks）', 'pybricks-blocks': 'Pybricks 積木', 'pybricks-builtin': 'Pybricks 內建積木（不匯入函式庫）', 'mbc-blocks': 'MBC 積木網站', 'spike-app': '樂高官方 SPIKE App', 'spike-app-python': '官方 SPIKE App Python', 'robot-inventor': 'Robot Inventor App Python（玩具版）',
       'ev3-pybricks': 'Pybricks／EV3 MicroPython', clev3r: 'clev3r', 'ev3-classroom': 'EV3 Classroom', ev3g: 'EV3-G 官方軟體',
       arduino: 'Arduino IDE', mblock: 'mBlock 5', matrix: 'MATRIXblock', makecode: 'MakeCode' },
     eds: { cam_school: '學校版', hue12: 'WRO 版' }, gamepad: '掌控者 PS2／PS4' },
   en: { title: 'Interactive tutorial', sub: 'No hub needed: click through it in your browser. Pick a function on the left, watch the code or blocks build up on the right, and drag the simulated sensor to see the values.',
-    swSub: 'First time? Try the interactive tutorial in your browser first, then follow the steps below with your hub.', all: 'Interactive tutorials for all products', guide: 'Product guide', product: '① Product', host: '② Hub', go: '③ Tap to start the tutorial', allList: 'All products at a glance', short: { 'robot-inventor': 'Robot Inventor', 'spike-app': 'SPIKE App', 'spike-app-python': 'App Python', 'pybricks-builtin': 'Built-in blocks', 'ev3-pybricks': 'Pybricks', 'ev3-classroom': 'Classroom', ev3g: 'EV3-G', micropython: 'MicroPython' },
+    swSub: 'First time? Try the interactive tutorial in your browser first, then follow the steps below with your hub.', all: 'Interactive tutorials for all products', guide: 'Product guide',
     kinds: { micropython: 'MicroPython (Pybricks)', 'pybricks-blocks': 'Pybricks blocks', 'pybricks-builtin': 'Pybricks built-in blocks (no library)', 'mbc-blocks': 'MBC Blocks website', 'spike-app': 'LEGO SPIKE App', 'spike-app-python': 'LEGO SPIKE App Python', 'robot-inventor': 'LEGO MINDSTORMS Robot Inventor App Python',
       'ev3-pybricks': 'Pybricks / EV3 MicroPython', clev3r: 'clev3r', 'ev3-classroom': 'EV3 Classroom', ev3g: 'EV3-G (LEGO software)',
       arduino: 'Arduino IDE', mblock: 'mBlock 5', matrix: 'MATRIXblock', makecode: 'MakeCode' },
@@ -513,39 +465,25 @@ function learnBox(lang, key, host, sws, mode) {
     `<p class="lb-sub">${mode === 'sw' ? K.swSub : K.sub}</p>${learnLinks(lang, groups, !host)}` +
     (mode === 'sw' ? '' : `<p class="lb-all"><a href="${learnHub(lang)}">${K.all} →</a></p>`) + `</div>`;
 }
-// learn/index.md 的 <!-- learn-hub -->：一橫列「產品 ▾ ＋ 主機 ▾ → 寫法按鈕」（site.js 切換，記住上次選的）；
-// 下面摺疊的「全部產品一覽」放全部連結（沒有 JS、搜尋引擎也找得到）。PS2／PS4 合一個選項。
-function learnHubHtml(lang) {
-  const K = LK[lang], seen = new Set(), items = [];
-  // 還沒進三層導覽（guides-index）的產品（神攝手）：名稱用側欄的產品名、拿掉「（開發中）」；順序照 products.json，舊版（legacy）不列
-  const extra = (k) => ({ short: { zh: (PRODUCTS.zh[k] || k).replace(/（[^）]*）$/, ''), en: (PRODUCTS.en[k] || k).replace(/\s*\([^)]*\)$/, '') }, image: PRODUCT_DATA[k].image || null });
-  for (const [k, p] of Object.keys(PRODUCT_DATA).filter((k) => LEARN[k] && !isLegacy(k)).map((k) => [k, GI.products[k] || extra(k)])) {
-    for (const t of LEARN[k] || []) {
-      if (seen.has(t)) continue;
-      seen.add(t);
+// 全部互動教學的清單（教學頁的 <!-- ui: learn-list -->）：[{ name, hosts: [{ name, items: [[網址, 寫法]] }] }]。舊版不列；PS2／PS4 共用一套，合成一項
+function learnItems(lang) {
+  const K = LK[lang], seen = new Set(), out = [];
+  for (const k of Object.keys(PRODUCT_DATA).filter((x) => LEARN[x] && !isLegacy(x))) {
+    for (const t of LEARN[k]) {
       const groups = learnOf(lang, k, null, null).filter((g) => g.t === t);
-      if (!groups.length) continue;
-      // 選單要短：神攝手兩版拿掉「ESP32CAM」，只留版本
-      items.push({ t, name: t === 'gamepad' ? K.gamepad : L_(p.short, lang).replace(/\s*ESP32CAM/i, '') + (K.eds[t] ? ` ${K.eds[t]}` : ''),
-        sites: Object.keys(LEARN).filter((s) => LEARN[s].includes(t)), img: p.image || '', guide: gProductUrl(lang, k),
-        hosts: groups.map((g) => ({ h: g.host, name: LEARN_HOST_NAME[g.host], ks: g.items.map((x) => ({ n: K.kinds[x.kind], s: K.short[x.kind] || K.kinds[x.kind], u: x.url })) })) });
+      if (seen.has(t) || !groups.length) continue;
+      seen.add(t);
+      const name = t === 'gamepad' ? K.gamepad : GI.products[k] ? L_(GI.products[k].short, lang) : (PRODUCTS[lang][k] || k).replace(/\s*[（(][^）)]*[）)]$/, '');
+      out.push({ name, hosts: groups.map((g) => ({ name: LEARN_HOST_NAME[g.host], items: g.items.map((x) => [x.url, K.kinds[x.kind]]) })) });
     }
   }
-  const first = items[0], btns = (h) => h.ks.map((x) => `<a href="${x.u}" title="${x.n}">${x.s}</a>`).join('');
-  const bar = `<div class="lh-bar">${first.img ? `<img class="lh-img" src="${first.img}" alt="">` : '<img class="lh-img" alt="" hidden>'}` +
-    `<label class="lh-f"><span>${K.product}</span><select id="lh-p">${items.map((x) => `<option value="${x.t}">${escAttr(x.name.replace(/^SPIKE\s+/, ''))}</option>`).join('')}</select></label>` +
-    `<label class="lh-f"><span>${K.host}</span><select id="lh-h">${first.hosts.map((h) => `<option value="${h.h}">${h.name}</option>`).join('')}</select></label>` +
-    `<div class="lh-go"><span class="lh-go-l">${K.go}</span><div class="lh-ks" aria-live="polite">${btns(first.hosts[0])}</div></div></div>` +
-    `<p class="lh-guide"><a href="${first.guide}">${K.guide} →</a></p>`;
-  const list = items.map((x) => `<div class="lh-row" id="${x.t}"><b>${escAttr(x.name)}</b>${x.hosts.map((h) => `<p><span class="lc-host">${h.name}</span><span class="lh-ls">${h.ks.map((k) => `<a href="${k.u}">${k.n}</a>`).join('')}</span></p>`).join('')}</div>`).join('');
-  return `<div class="lh" id="learn-hub-box">${bar}<details class="lh-all"><summary>${K.allList}</summary><div class="lh-list">${list}</div></details>` +
-    `<script type="application/json" id="learn-hub-data">${JSON.stringify(items).replace(/</g, '\\u003c')}</script></div>`;
+  return out;
 }
+// 舊連結 /learn/#laser8 用教學代號：對到產品代號
+const learnAlias = Object.fromEntries(Object.entries(LEARN).filter(([k]) => !isLegacy(k)).flatMap(([k, ts]) => ts.map((t) => [t, k])));
 
 // 首頁選擇器與切換列的產品：三層導覽的產品＋NAV_EXTRA，照 products.json 順序；舊版不列（keep＝目前頁面的產品，舊版頁自己的切換列照樣列）
 // NAV_EXTRA 的產品沒有軟體頁：每個主機只有一個「讀值教學」選項，連到 routes 的 start
-const GUIDE_SW = 'guide';
-const GUIDE_LABEL = { zh: { name: '讀值教學', tag: '這款在這個主機的說明頁' }, en: { name: 'Guide', tag: 'The page for this product on this host' } };
 function navProducts(lang, keep) {
   return Object.keys(PRODUCT_DATA).filter((k) => (!isLegacy(k) || k === keep) && (GI.products[k] || NAV_EXTRA.includes(k))).map((k) => {
     if (GI.products[k]) return [k, GI.products[k]];
@@ -581,7 +519,7 @@ function switcherHtml(lang, g) {
     `</div></nav>`;
 }
 
-// 平台頁 <!-- sw-grid -->：② 選你用的軟體（大格子）
+// 平台頁 <!-- sw-grid -->：選你用的軟體（大格子）
 function swGridHtml(lang, key, host) {
   const ah = gHostOf(key, host);
   if (!ah) return '';
@@ -603,41 +541,10 @@ function platformGrid(key, lang) {
     data[ah.id] = { name: h.name[lang], url: gEnter(lang, key, ah.id), sws: Object.fromEntries(ah.sws.map((s) => [s, { name: L_(gSw(ah.id, s).name, lang), url: gSwUrl(lang, key, ah.id, s) }])) };
     return `<a class="pick-tile pg-${ah.id}" href="${gEnter(lang, key, ah.id)}" data-host="${ah.id}"><span class="pt-img">${gHostImg(h)}</span><span class="pt-name">${h.name[lang]}</span><span class="pt-tag">${L_(h.tagline, lang)}</span><span class="pt-sw">${swNames(lang, ah.id, ah.sws)}</span></a>`;
   });
-  // 產品頁頂圖：images/illust/ref-<產品>.webp（G3 產的 16:9 插畫；沒有就用 svg，都沒有就不放）
-  const ref = [`/images/illust/ref-${key}.webp`, `/images/illust/ref-${key}.svg`].find(fileOk);
-  return `<div class="pick" id="pick-host">${ref ? `<img class="pick-banner" src="${ref}" alt="" loading="lazy">` : ""}<h2 class="pick-title">${T_.pickHost}</h2><p class="pick-sub">${T_.pickHostSub}</p>` +
+  return `<div class="pick" id="pick-host"><h2 class="pick-title">${T_.pickHost}</h2><p class="pick-sub">${T_.pickHostSub}</p>` +
     `<p class="pick-continue" hidden></p>` +
     `<div class="pick-grid pick-hosts">${tiles.join('')}</div>` + learnBox(lang, key, null, null, 'product') +
     `<script type="application/json" class="pick-data">${JSON.stringify({ cont: T_.cont, hosts: data }).replace(/</g, '\\u003c')}</script></div>`;
-}
-
-// 首頁 <!-- finder -->：三步（產品 → 主機 → 軟體）直接到軟體頁；沒有 JS 時是對照表
-function finderHtml(lang) {
-  const T_ = GL[lang];
-  const prods = navProducts(lang);
-  const data = { labels: { go: T_.go, result: T_.result, noHost: T_.noHost }, hosts: {}, products: {} };
-  for (const h of GI.hosts) data.hosts[h.id] = { name: h.name[lang], sws: Object.fromEntries(h.software.map((s) => [s.id, { name: L_(s.name, lang), tag: L_(s.tagline, lang) }])) };
-  if (prods.some(([, p]) => p.extra)) for (const h of GI.hosts) data.hosts[h.id].sws[GUIDE_SW] = GUIDE_LABEL[lang];
-  for (const [k, p] of prods) data.products[k] = p.extra ? { name: L_(p.short, lang), hosts: Object.fromEntries(p.extra.map((x) => [x.id, { url: x.url, sws: { [GUIDE_SW]: x.url } }])) }
-    : { name: L_(p.short, lang), hosts: Object.fromEntries(p.hosts.map((ah) => [ah.id, { url: gEnter(lang, k, ah.id), sws: Object.fromEntries(ah.sws.map((s) => [s, gSwUrl(lang, k, ah.id, s)])) }])) };
-  const prodTiles = prods.map(([k, p]) => `<button type="button" role="radio" aria-checked="false" data-key="${k}" style="--pc:${p.color}">${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : '<span class="ft-noimg"></span>'}<span>${escAttr(L_(p.short, lang))}</span></button>`).join('');
-  const hostTiles = GI.hosts.map((h) => `<button type="button" role="radio" aria-checked="false" data-host="${h.id}" class="ft-${h.id}" disabled><span>${h.name[lang]}</span></button>`).join('');
-  const rows = prods.map(([k, p]) => `<tr><td><a href="${gProductUrl(lang, k)}">${escAttr(L_(p.short, lang))}</a></td>${GI.hosts.map((h) => {
-    if (p.extra) { const x = p.extra.find((e) => e.id === h.id); return `<td>${x ? `<a href="${x.url}">${GUIDE_LABEL[lang].name}</a>` : '—'}</td>`; }
-    const ah = gHostOf(k, h.id);
-    return `<td>${ah ? ah.sws.map((s) => `<a href="${gSwUrl(lang, k, h.id, s)}">${L_(gSw(h.id, s).name, lang)}</a>`).join('<br>') : '—'}</td>`;
-  }).join('')}</tr>`).join('');
-  return `<div class="finder" id="finder-box">` +
-    `<div class="finder-pick">` +
-    `<p class="finder-step"><b>1</b>${T_.step1}</p><div class="finder-tiles finder-prods" role="radiogroup" aria-label="${T_.step1}">${prodTiles}</div>` +
-    `<p class="finder-step"><b>2</b>${T_.step2}</p><div class="finder-tiles finder-hosts" role="radiogroup" aria-label="${T_.step2}">${hostTiles}</div>` +
-    `<p class="finder-step"><b>3</b>${T_.step3}</p><div class="finder-tiles finder-sws" role="radiogroup" aria-label="${T_.step3}"></div>` +
-    `<div class="finder-result" aria-live="polite"><p>${T_.result}</p></div>` +
-    `</div>` +
-    `<details class="finder-table" open><summary>${T_.table}</summary><table><thead><tr><th>${T_.product}</th>${GI.hosts.map((h) => `<th>${h.name[lang]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></details>` +
-    `<p class="finder-learn">${icon('puzzle')}<span>${T_.learn}</span><a href="${learnHub(lang)}">${LK[lang].all} →</a></p>` +
-    `<script type="application/json" id="finder-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` +
-    `</div>`;
 }
 
 // 舊頁（<!-- moved: --> 或 guides-index 的 moved 對照）頁首提示條的文字
@@ -827,7 +734,7 @@ function tocHtml(html, lang, h4 = false) {
   return `<nav class="toc" aria-label="${UI[lang].toc}"><details><summary>${UI[lang].toc}</summary>${early}<ol>${li}</ol></details></nav>`;
 }
 
-// Product pages: every <h2> section below the sales block becomes a collapsible <details> (first one open),
+// 舊版神攝手總覽頁：every <h2> section becomes a collapsible <details> (first one open),
 // so the page stays short; the text is still in the HTML for search engines and find-in-page.
 function collapseSections(html, file) {
   const start = html.search(/<h2 id=/);
@@ -845,12 +752,10 @@ function collapseSections(html, file) {
   }).join('');
 }
 
-// schema.org Product + Offer for product index pages (TWD on zh pages, USD on en pages)
+// schema.org Product + Offer：只有中文產品頁有（台幣）。英文站的美金價只放在 en/where-to-buy.md 的一張表，結構化資料也不放
 function productLd(key, lang, url, name, description) {
   const p = PRODUCT_DATA[key];
-  if (!p || !p.msrp || p.legacy) return null; // 舊版不再販售：不標價格與庫存
-  const en = lang === 'en';
-  if (en && !p.msrp.usd) return null; // Taiwan-only product: no USD offer
+  if (!p || !p.msrp || p.legacy || lang === 'en') return null; // 舊版不再販售：不標價格與庫存
   return {
     '@type': 'Product',
     '@id': SITE + url + '#product',
@@ -863,37 +768,35 @@ function productLd(key, lang, url, name, description) {
     offers: {
       '@type': 'Offer',
       url: SITE + url,
-      price: String(en ? p.msrp.usd : p.msrp.twd),
-      priceCurrency: en ? 'USD' : 'TWD',
+      price: String(p.msrp.twd),
+      priceCurrency: 'TWD',
       availability: 'https://schema.org/' + (p.zh.badge.includes('即將推出') ? 'PreOrder' : 'InStock'),
       seller: { '@id': SITE + '/#organization' },
       // 台灣零售（使用者 2026-11-02 定）：運費固定 150 元；到貨 30 天內故障換新，不良品運費我們付、其他退貨運費買家付。
-      // 海外運費每單報價、退貨照各國經銷商 → 英文頁不寫
-      ...(en ? {} : {
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: { '@type': 'MonetaryAmount', value: '150', currency: 'TWD' },
-          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TW' },
-          // 使用者 2026-11-04 定：3～5 個工作天出貨、寄出後台灣本島 1～3 天送達、離島另計（GSC 11-03 通知缺 deliveryTime）。
-          // 只放這組 TW；海外不加 shippingDetails／deliveryTime
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' },
-            transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-          },
+      // 海外運費每單報價、退貨照各國經銷商 → 英文頁不寫（上面已經整個不輸出）
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: '150', currency: 'TWD' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TW' },
+        // 使用者 2026-11-04 定：3～5 個工作天出貨、寄出後台灣本島 1～3 天送達、離島另計（GSC 11-03 通知缺 deliveryTime）。
+        // 只放這組 TW；海外不加 shippingDetails／deliveryTime
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
         },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: 'TW',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-          merchantReturnDays: 30,
-          returnMethod: 'https://schema.org/ReturnByMail',
-          refundType: 'https://schema.org/ExchangeRefund',
-          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-          itemDefectReturnFees: 'https://schema.org/FreeReturn',
-          merchantReturnLink: SITE + '/where-to-buy.html#台灣',
-        },
-      }),
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'TW',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 30,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        refundType: 'https://schema.org/ExchangeRefund',
+        returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+        itemDefectReturnFees: 'https://schema.org/FreeReturn',
+        merchantReturnLink: SITE + '/where-to-buy.html#shipping',
+      },
     },
   };
 }
@@ -909,30 +812,14 @@ function faqLd(html) {
   };
 }
 
-function ctaDock(lang) {
-  const u = UI[lang];
-  return `<div class="cta-dock">${quoteLink(lang, 'dock-line', u.line)}<a class="dock-guide" href="${u.guideHref}">🧭 ${u.guide}</a></div>`;
-}
 
-// docs pages add a "contents" button that opens the sidebar on phones (replaces docsify's floating toggle)
-function topNav(lang, langHref, docs = false) {
-  const u = UI[lang];
-  const home = lang === 'en' ? '/en/' : '/';
-  // highlighted feature item (Pybricks blocks extension; label Pybricks MBC 擴充套件 / Pybricks MBC Extension, 4th field = title with the full name): inside the menu, plus a copy shown in the bar while the menu is collapsed on tablets
-  const feat = u.nav.filter((n) => n[2] === 'feature');
-  const featLabel = (l) => `${icon('puzzle')}<span>${l}</span><b class="tn-new">NEW</b>`;
-  return `<header class="topnav"><a class="tn-logo" href="${home}"><img src="/images/brand/mbc-logo.png" alt="MBC Robot" width="56" height="39"><span>MBC-Pro Sensors</span></a>` +
-    feat.map(([l, h, , t]) => `<a class="tn-feature tn-feature-bar" href="${h}" title="${t}">${featLabel(l)}</a>`).join('') +
-    (docs ? `<button class="tn-toc" aria-label="${u.toc}">${icon('list-tree')}<span>${u.toc}</span></button>` : '') +
-    `<button class="tn-burger" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>` +
-    `<nav class="tn-links">${u.nav.map(([l, h, c, t]) => c === 'feature' ? `<a class="tn-feature" href="${h}" title="${t}">${featLabel(l)}</a>` : `<a href="${h}">${l}</a>`).join('')}` +
-    `<a class="tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}">🌐 ${u.lang}</a>` +
-    `${quoteLink(lang, 'tn-line', u.line)}</nav></header>`;
-}
+// 字型不擋畫面：Barlow 放在自己網站（shell.css）；思源黑體只給電腦載入（手機系統字型就是同一類），等寬字只有說明文件用
+const fontScript = (layout) => `if(matchMedia('(min-width:861px)').matches){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600${layout === 'site' ? '' : '&family=JetBrains+Mono:wght@400'}&display=swap';document.head.appendChild(l);}`;
 
-function page({ lang, url, title, description, ogImage, alternates, jsonLd, extraHead = '', sidebar, body, langHref, layout = 'docs', noindex = false, toc = '', canonical = null, wide = false }) {
+function page({ lang, url, title, description, ogImage, alternates, jsonLd, extraHead = '', sidebar, body, langHref, layout = 'docs', bodyClass = '', noindex = false, toc = '', canonical = null, wide = false }) {
   const htmlLang = lang === 'en' ? 'en' : 'zh-TW';
   const abs = SITE + url;
+  const credit = body.includes('/images/home/h-'); // 有主機照片的頁，頁尾帶照片出處（Arduino 那張是 CC BY，一定要標）
   const alt = alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${SITE + a.url}">`).join('\n  ');
   return `<!DOCTYPE html>
 <html lang="${htmlLang}">
@@ -964,36 +851,37 @@ function page({ lang, url, title, description, ogImage, alternates, jsonLd, extr
   ${extraHead}
   ${GA_SNIPPET}
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/${layout === 'landing' ? 'dark' : 'vue'}.css">
+  <link rel="stylesheet" href="/assets/shell.css?v=${BUILD_ID}">
+  <link rel="stylesheet" href="/assets/${layout === 'site' ? 'pages' : 'docs-base'}.css?v=${BUILD_ID}">${layout === 'site' ? '' : `
   <link rel="stylesheet" href="/assets/site.css?v=${BUILD_ID}">
+  <link rel="stylesheet" href="/assets/docs.css?v=${BUILD_ID}">`}
+  <script>${fontScript(layout)}</script>
 </head>
-${layout === 'landing' ? `<body class="ready landing theme-light">
-${topNav(lang, langHref)}
-<main class="landing-main"><article class="markdown-section" id="main">
+${layout === 'site' ? `<body class="ready site${bodyClass ? ' ' + bodyClass : ''}">
+${ui.header(lang, url, langHref)}
+<main id="main">
 ${body}
-</article>${footerHtml(lang)}</main>` : `<body class="ready sticky docs theme-light">
-${topNav(lang, langHref, true)}
-<main>
-<aside class="sidebar">
-<div class="search"><div class="input-wrap"><input type="search" value="" aria-label="Search text" placeholder="${UI[lang].search}"></div><div class="results-panel"></div></div>
-<h1 class="app-name"><a class="app-name-link" href="${lang === 'en' ? '/en/' : '/'}">MBC-Pro-Sensors</a></h1>
-<div class="sidebar-nav">${sidebar}</div>
-</aside>
-<section class="content"><div class="doc-wrap${toc ? ' has-toc' : ''}${wide ? ' wide' : ''}"><article class="markdown-section" id="main">
+</main>
+${ui.footer(lang, { credit })}` : `<body class="ready docs theme-light">
+${ui.header(lang, url, langHref)}
+<main class="dm"><div class="dm-in">
+${sidebar}
+<div class="doc-wrap${toc ? ' has-toc' : ''}${wide ? ' wide' : ''}"><article class="markdown-section" id="main">
 ${withToc(body, toc)}
-</article></div>${footerHtml(lang)}</section>
-</main>`}
-${ctaDock(lang)}
+</article></div>
+</div></main>
+${ui.footer(lang, { credit })}`}${/class="[^"]*\bblocks\b/.test(body) ? `
 <script src="https://cdn.jsdelivr.net/npm/scratchblocks@3.6.4/build/scratchblocks.min.js" defer></script>
-<script src="/scratchblocks-init.js" defer></script>
+<script src="/scratchblocks-init.js" defer></script>` : ''}
 <script src="/assets/site.js?v=${BUILD_ID}" defer></script>
 </body>
 </html>
 `;
 }
+
+// 新版外觀（site-ui.mjs）
+const ui = createUi({ BUILD, ROOT, GI, PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
+const productPage = createProductPage({ BUILD, GI, PRODUCTS: PRODUCT_DATA, ui, enter: gEnter, quote: prefilledQuote, escAttr });
 
 // -------------------------------------------------------------------- build
 const BUILD_ID = Date.now().toString(36);
@@ -1079,10 +967,12 @@ for (const file of pages) {
 
   // title / description
   const home = homeHead[url];
+  // 原稿可以自己寫：<!-- title: … -->、<!-- description: … -->（各一行）
+  const meta = (n) => ((src.match(new RegExp(`^<!-- ${n}: (.+?) -->`, 'm')) || [])[1] || '');
   // 第 2、3 層頁面的 H1 已經含產品名，不再重複
-  let title = home ? home.title : `${h1Text}${productName && !isProductIndex && !h1Text.includes(productName) ? ' – ' + productName : ''} | MBC-Pro Sensors`;
+  let title = home ? home.title : meta('title') || `${h1Text}${productName && !isProductIndex && !h1Text.includes(productName) ? ' – ' + productName : ''} | MBC-Pro Sensors`;
   const pitch = isProductIndex && PRODUCT_DATA[product] && !isLegacy(product) && PRODUCT_DATA[product][lang].pitch;
-  let description = home ? home.description : pitch || describe(html) || homeHead[lang === 'en' ? '/en/' : '/'].description;
+  let description = home ? home.description : meta('description') || pitch || describe(html) || homeHead[lang === 'en' ? '/en/' : '/'].description;
   // product sub-pages (setup guides) share opening text across products: lead with the product name so each is unique
   if (product && !isProductIndex && productName && !description.includes(productName)) {
     description = `${productName}${lang === 'en' ? ': ' : '：'}${description}`;
@@ -1099,14 +989,11 @@ for (const file of pages) {
     const trail = crumbs.slice(0, -1).map((c) => `<a href="${c.url}">${escAttr(c.name)}</a>`).join('<span>›</span>');
     html = html.replace(/<\/h1>/, `</h1><nav class="breadcrumbs" aria-label="breadcrumb">${trail}</nav>`);
   }
-  if (isProductIndex) {
-    html = html.replace('<!-- product-hero -->', productHero(product, lang, file, h1Text));
-    html = html.replace('<!-- platform-grid -->', platformGrid(product, lang));
-    html = collapseSections(html, file);
-    if (!isLegacy(product)) html += ctaHtml(lang);
-  }
-  if (html.includes('<!-- learn-hub -->')) html = html.replace('<!-- learn-hub -->', learnHubHtml(lang));
-  if (html.includes('<!-- finder -->')) html = html.replace('<!-- finder -->', finderHtml(lang));
+  const isProductPage = isProductIndex && !isLegacy(product);
+  if (isProductPage) html = productPage.render(product, lang, file, html.replace(/<h1[\s\S]*?<\/h1>/, ''));
+  else if (isProductIndex) html = collapseSections(html.replace('<!-- platform-grid -->', platformGrid(product, lang)), file);
+
+
   if (guide) {
     html = html.replace('<!-- sw-grid -->', swGridHtml(lang, guide.key, guide.host) + learnBox(lang, guide.key, guide.host, null, 'host'));
     // 軟體頁：互動教學入口放最上面（標題、麵包屑之後）
@@ -1116,13 +1003,15 @@ for (const file of pages) {
     }
     html = switcherHtml(lang, guide) + html;
   }
-  const layout = src.includes('<!-- layout: landing -->') ? 'landing' : 'docs';
+  const layout = isProductPage || src.includes('<!-- layout: site -->') ? 'site' : 'docs';
+  // 網站版型的標題不當連結（id 還在，別頁照樣連得到）：手機上才不會有一排按不準的小連結
+  if (layout === 'site') html = ui.expand(html, lang, file).replace(/<a href="#[^"]*" data-id="[^"]*" class="anchor"><span>([\s\S]*?)<\/span><\/a>/g, '$1');
   // edition chooser pages (SPIKE / EV3 hub) are navigation only: keep them out of the index and the sitemap;
   // micro:bit 範例頁在擴充上機驗證前也先不收錄
   // 只有一種軟體的平台頁（產品頁直接連軟體頁）標 <!-- noindex -->
   const noindex = /(spike|ev3)-hub\.md$/.test(file) || /microbit-examples\.md$/.test(file) || src.includes('<!-- noindex -->');
   // 右側目錄：文件頁（非產品 index，產品 index 的 h2 已摺成 details）
-  const toc = layout === 'docs' && !isProductIndex ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
+  const toc = layout === 'docs' && !isProductIndex && !src.includes('<!-- toc: none -->') ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
 
   const jsonLd = home ? home.jsonLd : {
     '@context': 'https://schema.org',
@@ -1135,7 +1024,7 @@ for (const file of pages) {
         name: title,
         description,
         inLanguage: lang === 'en' ? 'en' : 'zh-TW',
-        image: SITE + ogImageFor(product),
+        image: SITE + ogImageFor(product, lang),
         dateModified: lastmod(file),
         isPartOf: { '@id': SITE + '/#website' },
         publisher: { '@id': SITE + '/#organization' },
@@ -1150,9 +1039,9 @@ for (const file of pages) {
   };
 
   const out = page({
-    lang, url, title, description, ogImage: ogImageFor(product), alternates, jsonLd,
+    lang, url, title, description, ogImage: ogImageFor(product, lang), alternates, jsonLd,
     extraHead: home && home.keywords ? `<meta name="keywords" content="${escAttr(home.keywords)}">` : '',
-    sidebar: renderSidebar(lang, url, guide || (isProductIndex ? { key: product, host: null } : null)), body: html, langHref, layout, noindex, toc, wide: src.includes('<!-- layout: wide -->'),
+    sidebar: layout === 'site' ? '' : ui.side(lang, url, { product, guide }), body: html, langHref, layout, bodyClass: url === '/' || url === '/en/' ? 'home' : '', noindex, toc, wide: src.includes('<!-- layout: wide -->'),
     canonical: movedUrl ? movedUrl.replace(/#.*$/, '') : null,
   });
   const outFile = path.join(OUT, url.endsWith('/') ? url + 'index.html' : url);
@@ -1178,13 +1067,21 @@ for (const s of sitemap) {
 sm.push('</urlset>', '');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sm.join('\n'));
 
+// 3.5 拿掉的頁面：舊網址自動轉到新頁（別人貼過的連結不會斷），不進 sitemap 和站內搜尋
+const GONE = { '/wro-rules.html': ['/competitions.html', '比賽成績'], '/en/wro-rules.html': ['/en/competitions.html', 'Competition results'] };
+for (const [from, [to, name]] of Object.entries(GONE)) {
+  fs.writeFileSync(path.join(OUT, from), `<!DOCTYPE html>
+<html lang="${from.startsWith('/en/') ? 'en' : 'zh-TW'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} | MBC-Pro Sensors</title><link rel="canonical" href="${SITE + to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">${name}</a></p></body></html>
+`);
+}
+
 // 4. 404 page — also rescues old .md and Docsify hash URLs
 const notFound = page({
-  lang: 'zh', url: '/404.html', title: '找不到頁面 | MBC-Pro Sensors', description: '找不到此頁面，請回到首頁或使用左側選單。',
+  lang: 'zh', url: '/404.html', title: '找不到頁面 | MBC-Pro Sensors', description: '找不到此頁面，請回到首頁或使用上方選單。',
   ogImage: DEFAULT_OG, alternates: [], jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Not found' },
   extraHead: `<meta name="robots" content="noindex"><script>(function(){var p=location.pathname;if(/\\.md$/.test(p)){var u=p.replace(/\\.md$/,'');if(/\\/README$/.test(u))u=u.slice(0,-6);else if(/\\/index$/.test(u))u=u.slice(0,-5);else u+='.html';location.replace(u);}})();</script>`,
-  sidebar: renderSidebar('zh', ''),
-  body: '<h1>404 — 找不到頁面 / Page not found</h1><p>這個網址可能已經更新。請使用左側選單，或 <a href="/">回到首頁</a> / <a href="/en/">English home</a>。</p>',
+  layout: 'site',
+  body: '<div class="wrap"><div class="ph"><h1>找不到這個頁面</h1><p>網址可能已經更新，請從上方選單重新找，或回到首頁<br><span lang="en">Page not found. Use the menu above or go back to the home page</span></p></div><p class="bt"><a class="ubtn" href="/">回到首頁</a> <a class="ubtn ghost" href="/en/">English home</a></p></div>',
   langHref: '/en/',
 });
 fs.writeFileSync(path.join(OUT, '404.html'), finishPage(notFound));

@@ -198,9 +198,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-ev3g.en.md`、`_build/guides/product/esp32cam/ev3-ev3g.en.md`
-- Examples：`sensors/esp32cam/ev3-examples(-wro).md`

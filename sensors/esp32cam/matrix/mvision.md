@@ -31,7 +31,7 @@
 | :--- | :--- |
 | `-1~100` | S1 取樣點色相 0~100（色相環 0~240 等比縮放）；−1 = 黑白灰（飽和度 < 10）；S1 沒設定 = 0 |
 
-MATRIXblock 的 mVision 積木讀第 0 格資料：0~100；255 = 黑白灰（−1 不能放 uint16，MATRIX 定案 §7）。
+MATRIXblock 的 mVision 積木讀第 0 格資料：0~100；255 = 黑白灰（−1 不能放 uint16）。
 
 </section>
 
@@ -205,8 +205,3 @@ MATRIXblock 的 mVision 積木讀第 6~8 格資料：不動：byte 12~17 = 12 �
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/matrix-mvision.zh.md`、`_build/guides/product/esp32cam/matrix-mvision.zh.md`

@@ -1,0 +1,221 @@
+// 新版外觀（2026-12 改版）：上方選單、頁尾、產品卡、主機、比賽成績、價格表、說明文件左側選單。
+// build.mjs 把資料和工具傳進來（createUi(ctx)），這個檔只管組 HTML。
+// 短文案在 site-ui.json，價格與規格在 products.json；頁面文字在各自的 .md。
+// Markdown 裡用 <!-- ui: 名稱 --> 插入清單，名稱見最下面的 blocks。
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ICO = {
+  right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>',
+  play: '<path d="M6 3v18l14-9z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  file: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+};
+export const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICO[n]}</svg>`;
+
+const NAV = {
+  zh: [['products', '產品', '/#products'], ['learn', '教學', '/learn/'], ['results', '比賽成績', '/competitions.html'], ['buy', '購買', '/where-to-buy.html'], ['support', '支援', '/support.html']],
+  en: [['products', 'Products', '/en/#products'], ['learn', 'Tutorials', '/en/learn/'], ['results', 'Results', '/en/competitions.html'], ['buy', 'Where to buy', '/en/where-to-buy.html'], ['support', 'Support', '/en/support.html']],
+};
+// 這個網址算在上方選單的哪一項
+function navKey(url) {
+  const u = url.replace(/^\/en\//, '/');
+  if (/^\/sensors\//.test(u)) return 'products';
+  if (/^\/(learn|articles)\//.test(u)) return 'learn';
+  if (/^\/competitions\./.test(u)) return 'results';
+  if (/^\/(where-to-buy|guide|distributors)\./.test(u)) return 'buy';
+  if (/^\/(support|faq|downloads|pybricks-blocks|contact|i2c-protocol|makeblock|matrix|microbit|reference)\./.test(u)) return 'support';
+  return '';
+}
+
+const T = {
+  zh: {
+    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 詢價',
+    ask: '有問題，直接問工程師', askSub: '告訴我們你的主機型號，3 個工作天內回覆', company: '公司', social: '看我們的影片和貼文',
+    companyLinks: [['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
+    owner: '少伯創意機器人有限公司（MBC Robot）',
+    credit: '照片出處', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a>（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>），已去背；SPIKE 和 EV3 是 LEGO 原廠照片，mBot 是 Makeblock 原廠照片，MATRIX 是 MATRIX Robotics 原廠照片，micro:bit 是賣場商品照',
+    d1: ['我要挑產品', '9 款感應器和擴充器，', '看照片和價格'], d2: ['我已經有產品', '選產品、主機、軟體，', '三步到教學'],
+    search: '搜尋說明文件', intro: '產品介紹', ref: '讀值參考', other: '換產品', sideBtn: '全部說明',
+    f1: '選產品', f2: '選主機', f3: '選軟體', can: '{h} 能用 {n} 款', all: '看全部 9 款', noHost: '這款沒有這個主機的版本',
+    goDoc: '看說明和範例', goPlay: '先在網頁上玩', fHint: '說明頁教接線和程式，互動教學不用接線就能玩', fWarn: '這個組合還沒上機驗證', fSoon: '這個版本即將推出，要買請先用 LINE 問', table: '全部產品和主機一覽', product: '產品', guide: '讀值教學',
+    allPlay: '全部互動教學',
+    soon: '開發中', n: (c) => `${c} 款可用`, play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
+  },
+  en: {
+    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Get a quote',
+    ask: 'Ask our engineers', askSub: 'Tell us which hub or board you use. We reply within 3 business days', company: 'Company', social: 'Videos and posts',
+    companyLinks: [['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
+    owner: 'Shaobo Creative Robotics Company Limited (MBC Robot)',
+    credit: 'Photo credits', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), background removed. SPIKE and EV3: LEGO product photos. mBot: Makeblock product photo. MATRIX: MATRIX Robotics product photo. micro:bit: retailer product photo',
+    d1: ['Find a product', '9 sensors and expanders', 'with photos'], d2: ['I already have one', 'Pick product, host and software,', 'then open the tutorial'],
+    search: 'Search the docs', intro: 'Product page', ref: 'Reading reference', other: 'Change product', sideBtn: 'All pages',
+    f1: 'Pick your product', f2: 'Pick your hub or board', f3: 'Pick your software', can: '{n} products work with {h}', all: 'Show all 9', noHost: 'No edition for this host',
+    goDoc: 'Open the guide', goPlay: 'Try it in the browser', fHint: 'The guide covers wiring and code. The interactive tutorial needs no wiring', fWarn: 'This combination has not been tested on hardware yet', fSoon: 'This edition is coming soon. Ask us before you order', table: 'All products and hosts', product: 'Product', guide: 'Guide',
+    allPlay: 'All interactive tutorials',
+    soon: 'In development', n: (c) => `${c} products`, play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
+  },
+};
+
+export function createUi(ctx) {
+  const { BUILD, GI, PRODUCTS, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL } = ctx;
+  const D = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8'));
+  const pre = (lang) => (lang === 'en' ? '/en' : '');
+  const HOSTS = Object.keys(D.hosts);
+  const card = (k, lang) => D.cards[k][lang];
+  // 一段一段斷行；英文品名的「8-Way」「6-Port」不從連字號斷開
+  const nb = (lang, ...a) => a.map((x) => `<span class="nb">${lang === 'en' ? x.replace(/\b\d+-[A-Z][a-z]+/g, '<span class="nb">$&</span>') : x}</span>`).join(lang === 'en' ? ' ' : '');
+  const hn = (id, lang) => `<span class="hn" style="--c:var(--h-${id})">${D.hosts[id][lang === 'en' ? 1 : 0]}</span>`;
+  const ask = (lang, cls, label) => (lang === 'en'
+    ? `<a class="${cls}" href="${QUOTE_MAIL}">${label}</a>`
+    : `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener">${label}</a>`);
+  // 產品的主機和軟體：[{ id, url, sws: [{ id, url, name }] }]。神攝手不在共用索引裡，每個主機只有一頁讀值教學，資料由 build.mjs 的 navProducts 給
+  const hostsOf = (k, lang) => {
+    const p = GI.products[k], base = `${pre(lang)}/sensors/${k}/`;
+    if (p) return p.hosts.map((h) => ({ id: h.id, url: `${base}${h.id}/`, sws: h.sws.map((s) => ({ id: s, url: `${base}${h.id}/${s}.html`, name: L(GI.hosts.find((x) => x.id === h.id).software.find((x) => x.id === s).name, lang) })) }));
+    const e = ctx.navProducts(lang).find(([x]) => x === k);
+    return ((e && e[1].extra) || []).map((h) => ({ id: h.id, url: h.url, sws: [{ id: 'guide', url: h.url, name: T[lang].guide }] }));
+  };
+  // 哪些產品在這個主機能用（有說明頁、版本已經推出、沒有標「還沒上機驗證」）
+  const verified = (k, h) => hostsOf(k, 'zh').some((x) => x.id === h) && ![D.unverified, D.coming].some((m) => (m[k] || []).includes(h));
+  const countFor = (h) => D.order.filter((k) => verified(k, h)).length;
+  const money = (n) => n.toLocaleString('en-US');
+  const L = (o, lang) => (o && (o[lang] || o.zh)) || '';
+
+  function header(lang, url, langHref) {
+    const t = T[lang], cur = navKey(url);
+    return `<header class="hd"><div class="hd-in"><a class="hd-logo" href="${t.home}"><img src="/images/brand/logo-nav.webp" alt="" width="58" height="40">MBC-Pro Sensors</a>` +
+      `<nav class="hd-nav" id="hd-nav" aria-label="${t.nav}">${NAV[lang].map(([k, l, u]) => `<a href="${u}"${k === cur ? ` aria-current="${u === url ? 'page' : 'true'}"` : ''}>${l}</a>`).join('')}` +
+      `<a class="hd-lang tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}" lang="${lang === 'en' ? 'zh-TW' : 'en'}">${t.lang}</a></nav>` +
+      `${ask(lang, 'ubtn hd-cta', t.cta)}` +
+      `<button class="hd-menu" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="hd-nav">${ico('menu')}</button></div></header>`;
+  }
+
+  function footer(lang, { credit = false } = {}) {
+    const t = T[lang];
+    const links = (a, ext) => a.map(([n, u]) => `<dd><a href="${u}"${ext ? ' target="_blank" rel="noopener me"' : ''}>${n}</a></dd>`).join('');
+    return `<footer class="ft"><div class="ft-in"><div class="ft-g">` +
+      `<div><p class="q">${t.ask}</p><p class="mute">${t.askSub}</p><div class="ct"><a class="ubtn" href="${LINE_URL}" target="_blank" rel="noopener">LINE @692vcvuk</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com">contactmbcrobot@gmail.com</a></div></div>` +
+      `<dl><dt>${t.company}</dt>${links(t.companyLinks)}</dl><dl><dt>${t.social}</dt>${links(SOCIAL.filter(([n]) => n !== 'LINE'), true)}</dl></div>` +
+      `<p class="legal">${LEGAL[lang]}<br>© ${new Date().getFullYear()} ${t.owner}</p>` +
+      (credit ? `<details class="cred"><summary>${t.credit}</summary><p>${t.creditText}</p></details>` : '') + '</div></footer>';
+  }
+
+  // ---------------------------------------------------------------- 首頁
+  const doors = (lang) => {
+    const t = T[lang], pic = (c, k) => `<img class="${c}" src="/images/home/p-${k}.webp" alt="" width="800" height="600" fetchpriority="${c === 'a' ? 'high' : 'auto'}">`;
+    return `<div class="fork" aria-hidden="true"><svg viewBox="0 0 1200 92" preserveAspectRatio="none"><path d="M-900 34H880Q906 34 906 60V92"/><path d="M294 34V92"/></svg></div>` +
+      `<div class="doors"><a class="door" href="#products"><span class="t"><b>${t.d1[0]}</b><span>${nb(lang, t.d1[1], t.d1[2])}</span></span><span class="go">${ico('down')}</span><span class="pic">${pic('a', 'line16')}${pic('b', 'tof8')}${pic('c', 'exp6')}${pic('d', 'unicam')}</span></a>` +
+      `<a class="door" href="${pre(lang)}/learn/"><span class="t"><b>${t.d2[0]}</b><span>${nb(lang, t.d2[1], t.d2[2])}</span></span><span class="go">${ico('right')}</span><span class="pic"><img class="shot" src="/images/home/learn-shot${lang === 'en' ? '-en' : ''}.webp" alt="" width="1486" height="555"></span></a></div>`;
+  };
+  const elbow = () => '<svg class="elbow" viewBox="0 0 363 84" aria-hidden="true"><path d="M358 0V14Q358 40 332 40H31Q5 40 5 66V84"/></svg><div class="rail" aria-hidden="true"></div>';
+  // 英文卡片不放價格（價目表在 en/where-to-buy.md）
+  const price = (k, lang) => (lang === 'zh' && PRODUCTS[k].msrp ? `<span class="price">NT$${money(PRODUCTS[k].msrp.twd)}</span>` : '');
+  const cards = (lang) => `<div class="pgrid">${D.order.map((k) => {
+    const [n, s, h] = card(k, lang);
+    return `<a class="pcard" href="${pre(lang)}/sensors/${k}/"><div class="tile"><img src="/images/home/p-${k}.webp" alt="${n}" width="800" height="600" loading="lazy"></div><div class="r1"><h3>${n}</h3>${price(k, lang)}</div><p class="s">${s}</p><p class="h">${h}</p></a>`;
+  }).join('')}</div>`;
+  const soon = (lang) => `<p class="soon">${T[lang].soon}${D.soon.map((k) => `<a href="${pre(lang)}/sensors/${k}/">${D.soonNames[k][lang]}</a>`).join('')}</p>`;
+  const hosts = (lang) => `<div class="hosts">${HOSTS.map((h) => `<a class="host" href="${pre(lang)}/learn/#${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480" loading="lazy">${hn(h, lang)}<span class="small">${T[lang].n(countFor(h))}</span></a>`).join('')}</div>`;
+
+  // 購買頁價格表：中文台幣、英文美金（沒有美金價的 PS2 只在台灣賣，英文不列）。有限制的產品寫限制，其他寫賣點
+  const prices = (lang) => `<table class="pt"><tbody>${D.order.filter((k) => PRODUCTS[k].msrp[lang === 'zh' ? 'twd' : 'usd']).map((k) => {
+    const [n, s, h] = card(k, lang), m = PRODUCTS[k].msrp;
+    return `<tr><td class="im"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"></td><td><a href="${pre(lang)}/sensors/${k}/"><b>${n}</b><span class="small mute">${/只|需|沒有|即將| only|not included|No SPIKE|coming soon/i.test(h) ? h : s}</span></a></td><td><span class="price">${T[lang].nt}${money(lang === 'zh' ? m.twd : m.usd)}</span></td></tr>`;
+  }).join('')}</tbody></table>`;
+
+  // ---------------------------------------------------------------- 比賽成績
+  const vid = (id, alt, attrs = '') => `<span class="vid"${attrs}><img src="/images/yt/${id}.webp" alt="${alt}" width="640" height="360" loading="lazy"><span class="pl">${ico('play')}</span></span>`;
+  const resultsHome = (lang) => {
+    const t = T[lang], url = `${pre(lang)}/competitions.html`;
+    return `<div class="res">${D.resultsHome.map((r) => {
+      const [title, text] = r[lang], src = r.ref === undefined ? null : D.results[r.ref];
+      const top = src ? `<span class="rk"><big>${src[lang].rank}</big><span class="w">${ico('play')}${t.play}</span></span>` : vid(r.video, t.video(title));
+      return `<a class="rc" href="${url}${src ? '#' + src.video : ''}">${top}<span class="tx"><b class="rt">${title}</b><span class="rp">${text}</span></span></a>`;
+    }).join('')}</div>`;
+  };
+  const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
+  const resultsBig = (lang) => `<div class="two">${D.results.filter((r) => r.thumb).map((r) => `<a class="rc" id="${r.video}" href="${yt(r.video)}" target="_blank" rel="noopener">${vid(r.video, T[lang].video(r[lang].title))}<b class="rt">${r[lang].cap}</b></a>`).join('')}</div>`;
+  // 內文裡的產品名稱連到產品頁
+  const linkProduct = (text, k, lang) => text.replace(card(k, lang)[0], (n) => `<a class="link" href="${pre(lang)}/sensors/${k}/">${n}</a>`);
+  const resultsList = (lang) => `<ul class="lst">${D.results.filter((r) => !r.thumb).map((r) => `<li id="${r.video}"><big>${r[lang].rank}</big><div><h3>${r[lang].title}</h3><p>${linkProduct(r[lang].text, r.product, lang)}</p></div><a class="ubtn ghost" href="${yt(r.video)}" target="_blank" rel="noopener">${ico('play')}${T[lang].play}</a></li>`).join('')}</ul>`;
+
+  // ---------------------------------------------------------------- 教學頁：三步選擇器（互動在 site.js）、互動教學清單
+  const HN = (id, lang) => D.hosts[id][lang === 'en' ? 1 : 0];
+  const pickName = (k, lang) => (D.pickNames[k] || {})[lang] || card(k, lang)[0];
+  // 這個組合的互動教學；軟體頁不只一種寫法時給第一種，其他的在說明頁最上面
+  const play = (lang, k, h, s) => { const g = ctx.learnOf(lang, k, h, s === 'guide' ? null : [s])[0]; return g ? g.items[0].url : ''; };
+  const finder = (lang) => {
+    const t = T[lang], P0 = 'line8', H0 = 'spike', S0 = 'pybricks'; // 一打開先選好的組合
+    const data = { can: t.can, hint: t.fHint, warn: t.fWarn, soon: t.fSoon, no: t.noHost, un: D.unverified, cm: D.coming, alias: ctx.learnAlias, hosts: Object.fromEntries(HOSTS.map((h) => [h, HN(h, lang)])), products: {} };
+    for (const k of D.order) data.products[k] = { n: pickName(k, lang), h: Object.fromEntries(hostsOf(k, lang).map((h) => [h.id, h.sws.map((s) => [s.id, s.name, s.url, play(lang, k, h.id, s.id)])])) };
+    const sws = data.products[P0].h[H0], cur = sws.find(([id]) => id === S0);
+    const step = (n, title, extra, cls, body) => `<div class="step"><span class="no">${n}</span><div class="step-h"><h2>${title}</h2>${extra}</div><div class="${cls}" role="group" aria-label="${title}">${body}</div></div>`;
+    // 沒有 JS、搜尋引擎用的對照表；有 JS 就收起來
+    const rows = ctx.navProducts(lang).map(([k, p]) => {
+      const own = hostsOf(k, lang);
+      return `<tr><th scope="row"><a href="${pre(lang)}/sensors/${k}/">${D.cards[k] ? card(k, lang)[0] : L(p.short, lang)}</a></th>${HOSTS.map((h) => { const x = own.find((o) => o.id === h); return `<td>${x ? x.sws.map((s) => `<a href="${s.url}">${s.name}</a>`).join('') : '—'}</td>`; }).join('')}</tr>`;
+    }).join('');
+    return `<div class="ats">${[...new Set([...HOSTS, ...D.order, ...Object.keys(ctx.learnAlias || {})])].map((id) => `<span id="${id}"></span>`).join('')}</div><div class="finder" id="finder-box"><div class="finder-pick">` +
+      step(1, t.f1, `<p class="cnt" hidden><span></span><button type="button">${t.all}</button></p>`, 'o9 finder-prods', D.order.map((k) => `<button type="button" class="opt" data-key="${k}" aria-pressed="${k === P0}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600"><span>${pickName(k, lang).replace(/\d+-Way/, '<span class="nb">$&</span>')}</span></button>`).join('')) +
+      step(2, t.f2, '', 'o6 finder-hosts', HOSTS.map((h) => `<button type="button" class="opt" data-host="${h}" aria-pressed="${h === H0}">${hn(h, lang)}</button>`).join('')) +
+      step(3, t.f3, '', 'oN finder-sws', sws.map(([id, n]) => `<button type="button" class="opt" data-sw="${id}" aria-pressed="${id === S0}">${n}</button>`).join('')) +
+      `<div class="step end"><span class="no" aria-hidden="true"></span><div class="go-box finder-result" aria-live="polite"><div><b>${[pickName(P0, lang), HN(H0, lang), cur[1]].join(' × ')}</b><span class="mute">${t.fHint}</span></div><div class="bt"><a class="ubtn lg go-doc" href="${cur[2]}">${t.goDoc}</a><a class="ubtn ghost lg go-play" href="${cur[3]}">${t.goPlay}</a></div></div></div></div>` +
+      `<noscript><style>.finder-pick{display:none}</style></noscript>` +
+      `<details class="finder-table" open><summary>${t.table}${ico('chev')}</summary><div class="tw"><table><thead><tr><th scope="col">${t.product}</th>${HOSTS.map((h) => `<th scope="col">${HN(h, lang)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></details><script>document.currentScript.previousElementSibling.removeAttribute('open')</script>` +
+      `<script type="application/json" id="finder-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></div>`;
+  };
+  const learnList = (lang) => `<details class="plays" id="all"><summary>${T[lang].allPlay}${ico('chev')}</summary><div class="play-l">${ctx.learnItems(lang).map((x) => `<section><h3>${x.name}</h3>${x.hosts.map((h) => `<p><span>${h.name}</span>${h.items.map(([u, n]) => `<a href="${u}">${n}</a>`).join('')}</p>`).join('')}</section>`).join('')}</div></details>`;
+
+  // ---------------------------------------------------------------- 說明文件左側選單
+  // _sidebar.md 的一組 = 一個小選單；產品那幾組另外給 build.mjs 讀產品名稱
+  const plain = (s) => ctx.stripEmoji(s.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '')).trim();
+  const groups = Object.fromEntries(['zh', 'en'].map((lang) => {
+    const file = lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md', out = [];
+    for (const line of ctx.readSidebar(lang).split(/\r?\n/)) {
+      const g = line.match(/^- \*\*(.+?)\*\*/), a = line.match(/^\s+- \[(.+)\]\(([^)]+)\)\s*$/);
+      if (g) out.push({ title: plain(g[1]), items: [] });
+      else if (a && out.length) out[out.length - 1].items.push([plain(a[1]), ctx.mapHref(a[2], file) || a[2]]);
+    }
+    return [lang, out];
+  }));
+  const search = (lang) => `<div class="search"><div class="input-wrap"><input type="search" value="" aria-label="${T[lang].search}" placeholder="${T[lang].search}"></div><div class="results-panel"></div></div>`;
+  function side(lang, url, { product }) {
+    const t = T[lang], on = (u) => (u === url ? ' class="on" aria-current="page"' : '');
+    const li = (u, label) => `<li><a href="${u}"${on(u)}>${label}</a></li>`;
+    const wrap = (top, btn, body) => `<aside class="side">${top}<button class="side-btn" type="button" aria-expanded="false" aria-controls="side-in">${btn}${ico('chev')}</button><div class="side-in" id="side-in">${search(lang)}<nav aria-label="${btn}">${body}</nav></div></aside>`;
+    const own = product ? hostsOf(product, lang) : [];
+    if (!own.length) {
+      const key = navKey(url), i = groups[lang].findIndex((g) => g.items.some(([, u]) => u === url));
+      const g = groups[lang][i >= 0 ? i : ({ learn: 2, buy: 1 }[key] || 0)];
+      return wrap('', g.title, `<p class="side-t">${g.title}</p><ul>${g.items.map(([n, u]) => li(u, n)).join('')}</ul>`);
+    }
+    const base = `${pre(lang)}/sensors/${product}/`, data = PRODUCTS[product] || {};
+    const img = D.cards[product] ? `/images/home/p-${product}.webp` : data.image;
+    const name = D.cards[product] ? D.cards[product][lang][0] : L((GI.products[product] || {}).short || data.name, lang);
+    const multi = own.filter((h) => h.sws.length > 1), one = own.filter((h) => h.sws.length === 1);
+    const hostA = (h, u) => `<a class="hn" style="--c:var(--h-${h.id})" href="${u}"${u === url ? ' aria-current="page"' : ''}>${L(GI.hosts.find((x) => x.id === h.id).name, lang)}</a>`;
+    const more = [[t.intro, base], ...(ctx.hasPage(`${lang === 'en' ? 'en/' : ''}sensors/${product}/reference.md`) ? [[t.ref, base + 'reference.html']] : [])];
+    return wrap(`<div class="me">${img ? `<img src="${img}" alt="" width="800" height="600">` : ''}<div><b>${name}</b><a class="link small" href="${pre(lang)}/#products">${t.other}</a></div></div>`, t.sideBtn,
+      multi.map((h) => `${hostA(h, h.url)}<ul>${h.sws.map((s) => li(s.url, s.name)).join('')}</ul>`).join('') +
+      (one.length ? `<div class="one">${one.map((h) => hostA(h, h.sws[0].url)).join('')}</div>` : '') +
+      `<ul class="more">${more.map(([n, u]) => li(u, n)).join('')}</ul>`);
+  }
+
+  // 支援頁的擴充套件下載鈕：版本看 downloads 資料夾裡最新的 zip，換版不用改頁面
+  const extDownload = (lang) => {
+    const v = fs.readdirSync(path.join(BUILD, '..', 'downloads')).map((f) => (f.match(/^MBC_Pybricks_Blocks_v(\d+(?:\.\d+)*)\.zip$/) || [])[1]).filter(Boolean)
+      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).pop();
+    return `<a class="ubtn" href="/downloads/MBC_Pybricks_Blocks_v${v}.zip">${ico('file')}${lang === 'en' ? 'Download' : '下載'} v${v}</a>`;
+  };
+
+  const blocks = { 'ext-download': extDownload, doors, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList };
+  // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
+  const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+) -->/g, (_, n) => {
+    if (!blocks[n]) throw new Error(`${file}: 沒有這個區塊 <!-- ui: ${n} -->`);
+    return blocks[n](lang);
+  });
+  return { D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, verified, countFor, money, price, vid, header, footer, side, expand, blocks, navKey };
+}

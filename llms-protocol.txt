@@ -8,7 +8,7 @@ mBlock: UART 38400; send [id] -> [lo][hi][id^lo^hi]; commands E0~EE ack [00][00]
   F3 status: b0 就緒，其餘各產品定義（見各產品 flags） / b0 = ready; other bits per product (see flags)
   F4 seq: 每 10 ms 快照 +1，0~255 循環（2.56 秒一圈，不能拿來偵測重開機；不動 = 模組忙） / +1 every 10 ms snapshot, wraps 0~255 (2.56 s per cycle, not usable for reboot detection; frozen = module busy)
   F5 uptime: 開機後秒數，到 32767 停住（約 9 小時）；數字變小 = 重開機過 / seconds since boot, saturates at 32767 (~9 h); a drop means the module rebooted
-  F8 setAddress: [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址（共識 B-5） / [F8][new 0x08~0x77][~new], saved to EEPROM, takes effect after reboot; [F8][0x00][0xFF] = back to factory address
+  F8 setAddress: [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址 / [F8][new 0x08~0x77][~new], saved to EEPROM, takes effect after reboot; [F8][0x00][0xFF] = back to factory address
   EF reboot: [EF][0xA5]；mBlock 先回 ACK 再重開 / [EF][0xA5]; mBlock sends ACK first, then reboots
 
 ## 神攝手 學校版（舊版，停止支援） / Vision Sensor (School Edition) (legacy, no longer supported) (id cam_school, I2C 0x4C, hw0 1, model CAMSCH)
@@ -27,16 +27,6 @@ values:
 status F3:
   bit0 ready: 恆 1（相機進選單時值不更新，但仍 1） / always 1 (values freeze while the camera menu is open)
   bit1 found: = 值 0A / same as value 0A
-assumptions:
-  - hw0 = 1（共識 #6：神攝手 1 = 學校版）；model 字串 CAMSCH 照任務指定（韌體原本沒有型號欄位）。
-  - D4：I2C 0x4C 用 SDA = IO3、SCL = IO1（沿 PS4 Wire.setPins 慣例），與 EV3／SPIKE 串口模式二選一編譯；ESP32 從機不能時脈延展，onReceive 預載 32 B；頁面標「硬體已確認，上機待測」。mBlock 用同一組腳 Serial.begin(38400, SERIAL_8N1, 3, 1)。
-  - EV3 六個模式全部鎖住照盤點（模式 3／5 的 −1 已在 #65 修成符號延伸）；EV3 定案最後的 golden 備註把 cam_school 列進「模式 5 改 ID」是筆誤（定案表本身寫「—」；模式 5 仍是 [色相, 飽和]），所以 ev3IdMode = null。
-  - SPIKE 模式 9 鎖住，只有 byte 8~9（v[4]）從 0 改成面積 W×H；模式 6 改 [X, Y, 面積]；模式 8 = [0x4C | 1<<8, 2, 韌體版, 更新序號]；模式 1~4 維持 0。
-  - SPIKE 模式 0 的「面積」是 map(像素面積 0~5000 → 0~100)，跟值表 09 的 W×H 不同，鎖住不改（照盤點）。
-  - mVision：N = 10（idx 0~9），色相 −1 送 255；每 20 ms 一包（B-6）；不做 0x22（hosts.matrix = false）。
-  - 0A 有找到色塊 = W > 0（盤點：W 0 = 沒找到）；F3 b1 同這個值。
-  - 值 05~08 的「沒找到 = 0」照盤點 §0；色塊 Y 下 = 0、上 = 75 照盤點（map(bestY,120,0,0,75)）。
-  - 沒有寫入命令（韌體無法從程式改目標顏色／補光燈）。
 
 ## 神攝手 WRO 版（HUE12）（舊版，停止支援） / Vision Sensor (WRO Edition, HUE12) (legacy, no longer supported) (id cam_wro, I2C 0x4C, hw0 2, model HUE12)
 hosts: ev3, spike, i2c, mblock, mvision, microbit
@@ -45,15 +35,6 @@ values:
   20~2B spotVivid: 色點 1~12 鮮豔度 / spot 1~12 vividness; range 0~255; 20~2B = S1~S12 鮮豔度（飽和度）0~255：黑 = 1、白／彩色 = 實際飽和度；色點沒開 = 0 / 20~2B = vividness (saturation) of spots S1~S12, 0~255: black = 1, white/colour = actual saturation; 0 when the spot is not enabled; EV3 mode0[0]; SPIKE mode0 b1; mVision slot6
 status F3:
   bit0 ready: 恆 1；b1 = 0（WRO 版沒有「有找到色塊」） / always 1; b1 = 0 (the WRO edition has no 'blob found')
-assumptions:
-  - hw0 = 2（共識 #6：神攝手 2 = WRO 版）；model = HUE12（樂高模式名）。
-  - I2C 0x4C 與學校版同一位址（主機用 F0 高 byte 1／2 分辨）；D4：SDA = IO3、SCL = IO1，與 EV3／SPIKE 串口模式二選一編譯；ESP32 從機 onReceive 預載 32 B；上機待測。mBlock 用 Serial.begin(38400, SERIAL_8N1, 3, 1)。
-  - 值表只有 10~1B、20~2B（mBlock 定案）；兩群各 12 個，I2C 一次連續讀 12 個值（24 B）剛好一群。
-  - EV3／SPIKE 只有一個模式 HUE12（type 95，動態描述表 DATA32×8），鎖住照盤點 §0-2 排法；沒有 ID 模式（type 95 只宣告 1 個模式，不加）。
-  - mVision 鎖住照盤點 §4：[0xAA][9][18 B][xor]，byte 0~11 顏色碼、12~17 鮮豔度 4 bit；WRO 隊伍的 HUE12_AS_mVisionSensor_v1.0.8.mbr4 在用，不動；B-6：不節流（每圈 loop 送）。
-  - mVision 的鮮豔度是 S>>4（0~15），值表 20~2B 是完整 0~255；兩者不同是既有設計，不改。
-  - 顏色碼 255 只代表「色點沒開」，不代表「沒找到」（沒抓到時仍回種子點顏色，盤點 §0-1）。
-  - 不做 0x22（hosts.matrix = false）；沒有寫入命令；F3 只有 b0。
 
 ## IMU 陀螺儀 / IMU Gyro Sensor (id imu, I2C 0x6A, hw0 1, model IMU)
 hosts: ev3, i2c, mblock, matrix, microbit
@@ -94,15 +75,6 @@ status F3:
   bit5 magCalibrating: E3 之後、E4 之前 = 1 / 1 between E3 and E4
   bit6 fusionInit: 1 = 融合航向可用 / 1 = fused heading is valid
   bit7 magAutoCalDone: 1 = 磁力計自動校準偏移已收斂 / 1 = magnetometer auto-calibration offsets have converged
-assumptions:
-  - hw0 = 1（共識 #6）；EV3 模式 4 = [0x6A | 1<<8, 韌體主×100+次, 0, 0]（格式 B 再補 2 個 0），模式 5 改送俯仰角速度（取代 #65 放的 ID）。
-  - EV3 鎖住模式 0／1／3 照盤點程式碼：0 = 陀螺 3D、1 = 融合航向、3 = [陀螺 1D, 磁力航向]（INO:213 註解寫反，以程式為準）。
-  - 0x22 照 R4 版（出貨版）鎖住：命令 4~9 = 三個航向 +32768 的「低 byte 在前、高 byte 在後」；盤點檔分析的是主韌體（高在前），主韌體 #67 改成跟 R4 版逐 byte 相同。命令 10~12 = 0；0x01、0x0A、0x0F、F1~F4 都觸發航向歸零（刻意，不動）。
-  - B-13：E1~E4 加速度計／磁力計校準開始／結束補回（v1 的 0x20 = 01/02/03/04），I2C 定案 §3 只列 E0。busyFlag：E1 → b4、E3 → b5。
-  - 俯仰角範圍定案沒寫（韌體尚無現成值，#67 用 atan2 新算），range 先填「°」不給 min/max，韌體做好後再補。
-  - 磁力信任度 08 = round(trust×255)，磁場干擾度 09 = round(disturbance×100) 上限 255，朝上的面 0A = 軸號 + 3×負向：公式照盤點 I2C v1 0x34~0x36。
-  - 角速度 10~12 = round(dps×SIGN×10)、加速度 13~15 = mm/s²×1000/9806.65、磁力 16~18 = raw×SIGN×4/15：公式照盤點 I2C v1 0x22~0x24；mBlock 一併有（I2C 定案 §4 共用值表）。
-  - 主對話 2026-10-22：06 俯仰角範圍 −90~+90、07 = gyro X（照字面），取自 F5 韌體實作。
 
 ## 循行者 16 路 / Line Follower 16-ch (id line16, I2C 0x16, hw0 16, model LINE16)
 hosts: ev3, spike, i2c, mblock, matrix, microbit
@@ -122,7 +94,7 @@ commands:
   E2 calibBlack: 把目前讀值記為黑（感應器壓在黑線上），約 50 ms；寫入 EEPROM / store the current reading as black (sensor over the black line), ~50 ms; saved to EEPROM; busy F3 bit2
   E3 calibWhite: 把目前讀值記為白（感應器壓在白底上），約 50 ms；寫入 EEPROM / store the current reading as white (sensor over the white surface), ~50 ms; saved to EEPROM; busy F3 bit2
   E4 setThreshold: 二值化門檻 1~99（RAM，重開機回預設 40）；SPIKE 參數超出範圍回失敗（狀態 2） / threshold 1~99 (RAM only, back to 40 after reboot); on SPIKE an out-of-range value returns failed (state 2); params threshold 1~99
-  E7 calibAuto: 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1 / sweep the sensor across black line and white surface for 5 s; min/max become the references; F3 b2 = 1 meanwhile; busy F3 bit2
+  E7 calibAuto: 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1 / sweep the sensor across black line and white surface for 5 s; min/max become the references; F3 b2 = 1 meanwhile; busy F3 bit2
   E9 reverse: [0 正常／1 左右反向]：感應器反裝時用，通道順序與線位置左右對調；校準值照實體通道存，切換不用重校；存 RAM，重開機回 0（舊 mBlock 沒有）；SPIKE 參數超出範圍回失敗（狀態 2） / [0 normal / 1 mirrored]: for a sensor mounted backwards — channel order and line position are mirrored; calibration stays per physical channel; RAM only, 0 after reset (not in legacy mBlock); on SPIKE an out-of-range value returns failed (state 2); params mirrored 0~1
 status F3:
   bit0 ready: 恆 1 / always 1
@@ -131,14 +103,6 @@ status F3:
   bit3 lost: 線段數 = 0 / segment count = 0
   bit4 fork: 線段數 ≥ 2 / segment count ≥ 2
   bit5 reversed: E9 = 1（感應器反裝，左右對調） / E9 = 1 (sensor mounted backwards, left/right mirrored)
-assumptions:
-  - B-11：細位置 02 與線位置 01 同號（負 = 左）；韌體 F16:1290 註解寫反，程式碼同號（IR:11 為準）。
-  - B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。
-  - EV3：模式 0~2 鎖住；模式 3 原本不送 → 16 bit 位元圖；模式 4 原本不送 → 同模式 2；模式 5 ID 格式 B（共用函式）。
-  - SPIKE：0/5/7/9 鎖住，1~4、6 維持不動；教育版模式 0 的 16 路光值是 2-bit（玩具版 1-bit），跟 8 路的 4-bit 不同；byte 8~15 補 0（#65 已改，使用者保留）；模式 9 排法照盤點（四路 4-bit 一個 int16，v6 = 位元圖）；模式 8 v[0] 改 ID|hw[0]<<8。
-  - 線段數 04 範圍：定案沒寫，16 路最多 8 段（交錯壓線），採 0~8。
-  - mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體（0x01 位置、0x02 線寬、n<<4|03 反向兩路壓一 byte、0x07 細位置 0~200），0x0B 回 1（B-1）。
-  - Flash：C031 硬體鎖 28 KB，I2C 版餘 848 B；不夠時照 B-17 順序瘦身，JSON 不受影響。
 
 ## 循行者 8 路 / Line Follower 8-ch (id line8, I2C 0x16, hw0 8, model LINE8)
 hosts: ev3, spike, i2c, mblock, matrix, microbit
@@ -158,7 +122,7 @@ commands:
   E2 calibBlack: 把目前讀值記為黑（感應器壓在黑線上），約 50 ms；寫入 EEPROM / store the current reading as black (sensor over the black line), ~50 ms; saved to EEPROM; busy F3 bit2
   E3 calibWhite: 把目前讀值記為白（感應器壓在白底上），約 50 ms；寫入 EEPROM / store the current reading as white (sensor over the white surface), ~50 ms; saved to EEPROM; busy F3 bit2
   E4 setThreshold: 二值化門檻 1~99（RAM，重開機回預設 50）；SPIKE 參數超出範圍回失敗（狀態 2） / threshold 1~99 (RAM only, back to 50 after reboot); on SPIKE an out-of-range value returns failed (state 2); params threshold 1~99
-  E7 calibAuto: 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1 / sweep the sensor across black line and white surface for 5 s; min/max become the references; F3 b2 = 1 meanwhile; busy F3 bit2
+  E7 calibAuto: 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1 / sweep the sensor across black line and white surface for 5 s; min/max become the references; F3 b2 = 1 meanwhile; busy F3 bit2
   E9 reverse: [0 正常／1 左右反向]：感應器反裝時用，通道順序與線位置左右對調；校準值照實體通道存，切換不用重校；存 RAM，重開機回 0（舊 mBlock 沒有）；SPIKE 參數超出範圍回失敗（狀態 2） / [0 normal / 1 mirrored]: for a sensor mounted backwards — channel order and line position are mirrored; calibration stays per physical channel; RAM only, 0 after reset (not in legacy mBlock); on SPIKE an out-of-range value returns failed (state 2); params mirrored 0~1
 status F3:
   bit0 ready: 恆 1 / always 1
@@ -167,12 +131,6 @@ status F3:
   bit3 lost: 線段數 = 0 / segment count = 0
   bit4 fork: 線段數 ≥ 2 / segment count ≥ 2
   bit5 reversed: E9 = 1（感應器反裝，左右對調） / E9 = 1 (sensor mounted backwards, left/right mirrored)
-assumptions:
-  - B-11：細位置 02 與線位置 01 同號（負 = 左）；v1 韌體註解寫反，程式碼同號。
-  - B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。
-  - SPIKE 教育版模式 0 的 byte 8~15 補 0（#65 已改，使用者保留）。
-  - EV3 模式 4 與模式 2 相同內容；模式 3 改壓線位元圖（#67）。
-  - mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體，0x0B 回 1。
 
 ## 掌控者 PS2 / PS2 Gamepad Receiver (id ps2, I2C 0x42, hw0 1, model PS2)
 hosts: ev3, spike, i2c, mblock, matrix, microbit
@@ -195,14 +153,6 @@ commands:
 status F3:
   bit0 ready: 恆 1 / always 1
   bit1 connected: = 06 已連線 / same as value 06
-assumptions:
-  - hw[0] = 1（PS2）、電量 07 恆 0、系統鍵 0A 恆 0、手把類型 0B 只會出現 0／1／2（I2C 定案 §2、§4）。
-  - 08／09 L2／R2 類比照定案寫 0~255：DS2 類比模式有壓力值；沒有壓力值時按下 = 255、放開 = 0（沿用 v1 0x14 的做法，盤點 .ino:598-603）。
-  - E5 震動、E6 燈條照 I2C 定案 §3 列在 PS2／PS4 共用命令表；PS2 收到回 ACK 後忽略（跟 v1 0x10／0x23 一樣）。
-  - 搖桿 10~13 在 I2C／mBlock 是 ±100（由 raw (v−128)×100/128、Y 上為正）；EV3／0x22 維持 0~99（50 中間）、SPIKE 維持 1~9（5 中間）照盤點，不改鎖住模式。
-  - EV3：模式 0、1、2、4 鎖住（照盤點）；模式 3 改 方向|形狀<<4|已連線<<8（原本沒有 bit8）；模式 5 改成 ID 格式 B（原本 = 按鍵／搖桿合併版）。
-  - SPIKE：0/5/7/9 鎖住，1、2、4、6 維持不動；模式 3 改 [已連線, 電量(0), 0]（原本 = 4 組按鍵）；模式 8 改 v[0] = ID|hw[0]<<8（原本 = 搖桿）。模式 9 v[6] button16 = PSX 排列（D3）。
-  - SPIKE 模式 5 只容得下 11 鍵（L2、R2、L3、R3、START 讀不到），鎖住不改。
 
 ## 掌控者 PS4／PS5 接收器 / Gamepad Receiver PS4/PS5 (id ps4, I2C 0x42, hw0 2, model PS4)
 hosts: ev3, spike, i2c, mblock, matrix, microbit
@@ -225,15 +175,6 @@ commands:
 status F3:
   bit0 ready: 恆 1 / always 1
   bit1 connected: = 值 06（linkActive） / same as value 06 (linkActive)
-assumptions:
-  - 值表、命令、旗標與 PS2 完全相同（mBlock 定案「兩款相同」＋I2C 定案 §3／§4）；只有 hw0 = 2、model = PS4、E5／E6 有作用。
-  - D3：SPIKE 模式 0 教育版 byte 6~7、模式 6 v[2]、模式 9 v[6] 的 button16 都是 PSX 排列（#65 已把 PS4 改成 PSX，盤點檔寫的 Bluepad32 排列已過時）。
-  - 0x22 命令 4 同時裝方向鍵（低 nibble）與形狀鍵（高 nibble）、命令 5 裝肩鍵（低）與功能鍵（高）；JSON 只能把一個命令掛在一個值上，所以掛在 02／04，03／05 的 ch22 = null（內容寫在 02／04 的 note）。SPIKE 模式 0／1／2／9 的 nibble 也用同樣方式在 note 說明。
-  - 搖桿：I2C／mBlock 送 ±100；EV3／0x22送 0~99（50 = 中間）、SPIKE 送 1~9（5 = 中間），不是線性 offset，主機端各自換算（網站範例已是這樣）。
-  - EV3 模式 3 = 方向鍵 | 形狀鍵<<4 | 已連線<<8（#67 新增 bit8）；模式 4 內容不變（[方向鍵, LX, 形狀鍵, LY]）；模式 5 改送裝置 ID 格式 B [0x42 | 2<<8, 韌體版]。
-  - SPIKE 模式 3 改 [已連線, 電量, 0]（3×int8）、模式 8 改 [0x42 | 2<<8, 協議版 2, 韌體版, 更新序號]；其餘空模式 1、2、4、6 維持現狀。
-  - ESP32 從機不能時脈延展：I2C v2 在 onReceive 就預載從該編號起 32 B；0x22照 MATRIX 定案 §5 #2 預載最新一包，待上機。
-  - I2C 0A 系統鍵 b1 = 擷取鍵（v1 0x15 放在 b3，v2 改 b1，照 I2C 定案 §4）。
 
 ## 測距者 2 路 / Laser Ranger 2-ch (id tof2, I2C 0x29, hw0 2, model LASER2)
 hosts: ev3, spike, i2c, mblock, matrix, microbit
@@ -245,17 +186,10 @@ values:
   05 rightMm: 右距離 mm / right distance (mm); range 0~1200 mm; 右邊那顆的距離 0~1200 mm，1200 = 前面沒東西／那顆失效 / right sensor distance 0~1200 mm; 1200 = nothing in range / sensor failed; EV3 mode5[1]; SPIKE mode6 v1
   06 initOk: 初始化位元圖 / init bitmap; range 0~3 bit; bit0 = 左、bit1 = 右，1 = 那顆開機初始化成功（失敗不重試）；3 = 兩顆都好 / bit0 = left, bit1 = right; 1 = that sensor initialised at power-on (no retry); 3 = both OK; SPIKE mode9 v1lo
   07 fault: 故障位元圖 / fault bitmap; range 0~3 bit; bit0 = 左、bit1 = 右，1 = 那顆目前失效（I2C 讀失敗或 200 ms 沒更新）；失效那顆距離回 120／1200 / bit0 = left, bit1 = right; 1 = that sensor is currently failing (I2C error or no update for 200 ms); its distance reads 120 / 1200; SPIKE mode9 v1hi
-  08 avgMm: 左右平均 mm / average distance (mm); range 0~1200 mm; (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致（共識 #8 補上） / (left mm + right mm) / 2, 0~1200; same number as EV3 mode 3 and the 3rd value of SPIKE mode 6; EV3 mode0[0],mode3[0]; SPIKE mode0 b7,mode6 v2
+  08 avgMm: 左右平均 mm / average distance (mm); range 0~1200 mm; (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致 / (left mm + right mm) / 2, 0~1200; same number as EV3 mode 3 and the 3rd value of SPIKE mode 6; EV3 mode0[0],mode3[0]; SPIKE mode0 b7,mode6 v2
 status F3:
   bit0 ready: 2 顆都初始化完、快照開始更新後恆 1 / 1 once both sensors are initialised and snapshots are running
   bit1 fault: 初始化失敗、I2C 讀失敗或 200 ms 沒更新，任一顆就是 1（= 07 ≠ 0 或 06 ≠ 3） / 1 if any sensor failed to initialise, has an I2C error or no update for 200 ms (07 ≠ 0 or 06 ≠ 3)
-assumptions:
-  - 共識 #8：08 左右平均 mm 補進 I2C／mBlock 值表（定案 §5 已列）。
-  - 0x22 命令 4~12 不動（4 左、5 右、6 最近、7~11 = 0、12 = 最近）；schema 不收 11/12，所以 12 只寫在 03 的 note。
-  - EV3：模式 0、2、4 鎖住（照盤點）；模式 1 改 [左,右]×4（index 0/1 各代表左右）、模式 3 改平均 mm、模式 5 改 [左 mm, 右 mm]；模式 1 描述表宣告 int8 −100~100，cm×100/120 在範圍內。
-  - SPIKE：0/5/7/9 鎖住，另加模式 3 鎖住（網站 sensors/tof2/index.md read(3) = 左／右 cm，共識 #11）；模式 6 改 [左 mm, 右 mm, 平均 mm]；模式 1、2、4、8 維持不動；模式 8 v[0] 改 ID|hw[0]<<8（統一後共用函式）。
-  - 「左」= 站在車後往前看的左（第 0 顆，XSHUT PA6）；韌體只有 L/R 巨集名，盤點檔標為推測。
-  - 沒有寫入命令；F8 換位址／EF 重開機用共用的。
 
 ## 測距者 8 路 / Laser Ranger 8-ch (id tof8, I2C 0x29, hw0 8, model LASER8)
 hosts: ev3, spike, i2c, mblock, matrix, microbit
@@ -274,10 +208,3 @@ values:
 status F3:
   bit0 ready: 8 顆都初始化完（開機約 2~4 秒）、快照開始更新後恆 1 / 1 once all 8 sensors are initialised (~2~4 s after power-on) and snapshots are running
   bit1 fault: 初始化失敗、I2C 讀失敗或 200 ms 沒更新，任一顆就是 1（= 08 ≠ 0 或 07 ≠ 255） / 1 if any sensor failed to initialise, has an I2C error or no update for 200 ms (08 ≠ 0 or 07 ≠ 255)
-assumptions:
-  - 正前方 mm（EV3 模式 3、SPIKE 模式 6 v[1]）在定案 §5 沒有獨立 I2C 編號 → 掛在 05 正前方 cm 底下，用 scale:mm 標示，不自己加編號。
-  - 0x22（使用者 2026-10-21 最終定案）：只用一個位址，R~K 由左到右 7 個 cm：第 1、2、3 顆、min(第 4, 第 5)、第 6、7、8 顆；11、12 不放資料；最近距離／方向由主機自己比較。此排法只用在 0x22，EV3／SPIKE不動。
-  - SPIKE：0/5/7/9 鎖住，1、2、3、4、8 維持不動；模式 6 改 [最近 mm, 正前方 mm, 最近方向 −8~+8]（原本 = 第 2~7 顆兩兩合併）；模式 8 v[0] 改 ID|hw[0]<<8。
-  - 最空曠方向 04 範圍 −7~+7（maxDirection 永遠不會是 0／16，盤點 INO:1086-1088）；最近方向 02 ±8 = 沒目標、沿用上次偏向側，開機預設 −8。
-  - 沒有寫入命令；F8 換位址／EF 重開機用共用的。
-  - 主對話 2026-10-21：補 09 正前方 mm（定案 §5 只有 05 正前方 cm，但 EV3 模式 3、SPIKE 模式 6 都送 mm，I2C／mBlock 應有同一個值）。

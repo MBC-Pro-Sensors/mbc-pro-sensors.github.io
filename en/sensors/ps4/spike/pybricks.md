@@ -48,7 +48,7 @@ pad.update()   # refresh once per loop
 buttons16 = pad.buttons_psx()
 ```
 
-<p class="ref-note">mode 5 v[0] 🔒; mode 0 (edu) byte 6 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note: Pybricks reflection() 編碼：跟 PS2 同一套 11 鍵 complexXY = SELECT（SHARE）<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上；L2、R2、L3、R3、START（OPTIONS） 讀不到（PS4 .ino:768）。2026-10-30 起（方案 A，使用者定案）：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x <code>int(reflection())</code> = complexXY（不變）、<code>round(reflection()×10) % 10</code> = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; PSX 排列（#65 已改，原本是 Bluepad32 排列）; PSX 排列; PSX 排列（D3，PS2／PS4 相同；函式庫 buttons_psx()）</p>
+<p class="ref-note">mode 5 v[0] 🔒; mode 0 (edu) byte 6 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note: Pybricks reflection() 編碼：跟 PS2 同一套 11 鍵 complexXY = SELECT（SHARE）<<10 | R1<<9 | L1<<8 | ■<<7 | ✕<<6 | ●<<5 | ▲<<4 | 左<<3 | 下<<2 | 右<<1 | 上；L2、R2、L3、R3、START（OPTIONS） 讀不到。2026-10-30 起：模式 5 總和 S = ceil((10×complexXY + RY)×3.072)，R = G = S/3、B = S−2R → Pybricks 4.1.x <code>int(reflection())</code> = complexXY（不變）、<code>round(reflection()×10) % 10</code> = RY（1~9）；3.6.1／4.0.0 的 reflection() 照舊 = complexXY; PSX 排列; PSX 排列; PSX 排列（D3，PS2／PS4 相同；函式庫 buttons_psx()）</p>
 
 </section>
 
@@ -220,7 +220,7 @@ pad.update()   # refresh once per loop
 connected = pad.connected()
 ```
 
-<p class="ref-note">mode 3 byte 0. Note: #67 改：模式 3 = [已連線, 電量, 0]（3×int8）</p>
+<p class="ref-note">mode 3 byte 0. Note: 模式 3 = [已連線, 電量, 0]（3×int8）</p>
 
 </section>
 
@@ -316,9 +316,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [ps4_pybricks_spike_v4.x.zip](/examples/ps4/ps4_pybricks_spike_v4.x.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps4.json` (single source of truth)
-- Setup：`_build/guides/software/spike-pybricks.en.md`、`_build/guides/product/ps4/spike-pybricks.en.md`
-- Examples：`sensors/ps4/spike-examples.md`

@@ -16,7 +16,7 @@
     "en": "LEGO SPIKE Prime (yellow hub) and Robot Inventor (teal hub)"
    },
    "icon": "/images/hubs/spike-hub.webp",
-   "illust": "/images/illust/host-spike.svg",
+   "illust": "/images/home/h-spike.webp",
    "colorToken": "--spike",
    "software": [
     {
@@ -108,7 +108,7 @@
     "en": "LEGO MINDSTORMS EV3 brick (RJ12 plug)"
    },
    "icon": "/images/hubs/ev3-hub.webp",
-   "illust": "/images/illust/host-ev3.svg",
+   "illust": "/images/home/h-ev3.webp",
    "colorToken": "--ev3",
    "software": [
     {
@@ -224,7 +224,7 @@
     "en": "Arduino UNO, Nano, UNO R4, ESP32 over I2C"
    },
    "icon": "plug",
-   "illust": "/images/illust/host-arduino.svg",
+   "illust": "/images/home/h-arduino.webp",
    "colorToken": "--arduino",
    "software": [
     {
@@ -262,7 +262,7 @@
     "en": "mBot, Ranger, Orion, MegaPi with mBlock 5 blocks"
    },
    "icon": "bot",
-   "illust": "/images/illust/host-mblock.svg",
+   "illust": "/images/home/h-mblock.webp",
    "colorToken": "--mblock",
    "software": [
     {
@@ -300,7 +300,7 @@
     "en": "MATRIX Mini R4 controller with MATRIXblock"
    },
    "icon": "blocks",
-   "illust": "/images/illust/host-matrix.svg",
+   "illust": "/images/home/h-matrix.webp",
    "colorToken": "--matrix",
    "software": [
     {
@@ -356,7 +356,7 @@
     "en": "micro:bit V1 / V2 with MakeCode blocks"
    },
    "icon": "blocks",
-   "illust": "/images/illust/host-microbit.svg",
+   "illust": "/images/home/h-microbit.webp",
    "colorToken": "--microbit",
    "software": [
     {

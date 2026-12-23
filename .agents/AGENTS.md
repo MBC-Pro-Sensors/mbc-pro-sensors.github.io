@@ -36,7 +36,7 @@ When working on this repository (`mbc-pro-sensors.github.io`), always strictly f
 - **Raw HTML in Markdown must be balanced** (every `<div>`/`<section>` closed). Docsify used to hide broken tags; static pages will show broken layout. The build prints `WARN ... <div> vs </div>` — fix any warning before pushing.
 - New page: create the `.md` file and add it to `_sidebar.md` (and `en/_sidebar.md`). Add the English twin at `en/<same path>` so the language toggle and hreflang link them.
 - Page `<title>` comes from the page's first H1; the meta description from the first paragraph after the H1. Home page metadata and JSON-LD live in `_build/home.json`. Shared CSS/JS: `_build/assets/site.css`, `_build/assets/site.js`.
-- Product share images (1200x630): `images/brand/og/<product>.jpg`, used automatically for that product's pages.
+- Share images (1200x630, shown when a link is pasted in LINE or Facebook): `images/brand/og/<product>.jpg` and `og/en/<product>.jpg`, used automatically for that product's pages; other pages use `images/brand/og-image.jpg` / `og-image-en.jpg`. Do not edit them by hand: run `_build/gen-og.mjs` after changing a product name, tagline or photo.
 - Local preview: `cd _build && npm ci && node build.mjs`, then `python -m http.server 8000 -d _site` and open http://localhost:8000/
 
 ## Sales Layer (since 2026-10-07)

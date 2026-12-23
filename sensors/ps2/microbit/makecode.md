@@ -307,9 +307,3 @@ mbc.padLight(0xff0000)   // 燈條顏色
 - [MakeCode 擴充 pxt-mbc-sensors（在 MakeCode「擴充功能」貼上這個網址）](https://github.com/contactmbcrobot/pxt-mbc-sensors)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/ps2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/microbit-makecode.zh.md`、`_build/guides/product/ps2/microbit-makecode.zh.md`
-- 範例：`sensors/ps2/microbit-examples.md`

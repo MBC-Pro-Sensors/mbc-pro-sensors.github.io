@@ -5,13 +5,13 @@
 
 Using the MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™) with SPIKE Prime / Robot Inventor: check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-spike.webp" alt="SPIKE Prime / Robot Inventor"></figure>
+<figure class="guide-hero"><img src="/images/home/h-spike.webp" alt="SPIKE Prime / Robot Inventor"></figure>
 
 ## Which edition
 
 Plug the Servo4 into any SPIKE Prime port and connect servos to its ports 1~4. The servos are powered by the hub through the Servo4; no separate battery is needed.
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

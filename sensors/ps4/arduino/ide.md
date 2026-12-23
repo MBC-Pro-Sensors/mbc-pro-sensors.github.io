@@ -341,9 +341,3 @@ mbcWrite(0x42, 0xE6, 128, 128, 128);   // 燈條顏色（紅 0~255、綠 0~255�
 - [全部範例 ps4_arduino_examples.zip](/examples/ps4/arduino/ps4_arduino_examples.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/ps4.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/arduino-ide.zh.md`、`_build/guides/product/ps4/arduino-ide.zh.md`
-- 範例：`sensors/ps4/arduino-examples.md`

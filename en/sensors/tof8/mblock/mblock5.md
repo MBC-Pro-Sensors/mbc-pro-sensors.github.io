@@ -230,9 +230,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [MBC_Pro_Sensors_mBlock5_v1.0.0.mext (legacy, units shipped before 2026-10)](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof8.json` (single source of truth)
-- Setup：`_build/guides/software/mblock-mblock5.en.md`、`_build/guides/product/tof8/mblock-mblock5.en.md`
-- Examples：`sensors/tof8/mblock-examples.md`

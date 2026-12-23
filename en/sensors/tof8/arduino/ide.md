@@ -304,9 +304,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [All examples tof8_arduino_examples_en.zip](/examples/tof8/arduino-en/tof8_arduino_examples_en.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof8.json` (single source of truth)
-- Setup：`_build/guides/software/arduino-ide.en.md`、`_build/guides/product/tof8/arduino-ide.en.md`
-- Examples：`sensors/tof8/arduino-examples.md`

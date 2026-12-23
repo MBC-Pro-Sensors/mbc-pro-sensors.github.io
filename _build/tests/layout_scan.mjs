@@ -1,5 +1,5 @@
 // 手機版量測＋文字對比掃描（chrome-mbc，CDP 9223）
-//   node _build/tests/layout_scan.mjs [--base http://localhost:8772] [--shots 截圖資料夾] [--mobile-only | --contrast-only] [--all（對比掃 _site 全部頁）]
+//   node _build/tests/layout_scan.mjs [--base http://localhost:8772] [--shots 截圖資料夾] [--mobile-only | --contrast-only] [--all（對比掃 _site 全部頁）[--no-learn（不掃互動教學）]]
 // 手機（390×844，mobile 模擬）：橫向捲動、觸控目標 <44px（段落內的行內連結不算，同 hq-site-uiux-audit/mobile_metrics.js）、
 //   切換列 sticky 捲動後仍在頂部、目錄放在切換列下方
 // 對比（桌機 1280，所有 <details> 先展開）：同 hq-site-uiux-audit/contrast_scan.js，列出 <4.5（大字 <3）的元素
@@ -15,8 +15,9 @@ const SHOTS = opt('--shots', '');
 
 const MOBILE_PAGES = ['/', '/en/', '/sensors/line8/', '/sensors/tof8/', '/sensors/exp6/', '/sensors/line8/spike/', '/sensors/ps4/ev3/', '/sensors/imu/matrix/',
   '/sensors/line8/spike/pybricks.html', '/sensors/tof2/mblock/mblock5.html', '/sensors/line16/microbit/makecode.html', '/sensors/ps2/matrix/matrixblock.html',
-  '/sensors/tof8/arduino/ide.html', '/en/sensors/esp32cam/ev3/classroom.html', '/downloads.html', '/i2c-protocol.html', '/reference.html', '/en/sensors/line8/'];
-const CONTRAST_PAGES = [...MOBILE_PAGES, '/en/downloads.html', '/en/i2c-protocol.html', '/guide.html', '/faq.html', '/contact.html', '/competitions.html', '/where-to-buy.html',
+  '/sensors/tof8/arduino/ide.html', '/en/sensors/esp32cam/ev3/classroom.html', '/downloads.html', '/i2c-protocol.html', '/reference.html', '/en/sensors/line8/',
+  '/learn/', '/en/learn/', '/competitions.html', '/where-to-buy.html', '/en/where-to-buy.html', '/support.html', '/en/support.html', '/faq.html', '/contact.html'];
+const CONTRAST_PAGES = [...MOBILE_PAGES, '/en/downloads.html', '/en/i2c-protocol.html', '/guide.html', '/distributors.html', '/en/distributors.html',
   '/sensors/esp32cam/', '/sensors/servo6/', '/sensors/ps2/spike/mbcblocks.html', '/sensors/line8/ev3/ev3g.html', '/sensors/imu/arduino/ide.html',
   '/en/sensors/tof8/spike/official.html', '/en/sensors/ps4/mblock/mblock5.html', '/en/sensors/line16/matrix/', '/articles/', '/makeblock.html', '/microbit.html', '/matrix.html', '/404.html'];
 
@@ -50,9 +51,9 @@ const CONTRAST_FN = `(() => {
   const parse = (c) => { const k = c.match(/color\\(srgb ([^)]+)\\)/); if (k) { const p = k[1].split(/[ \\/]+/).filter(Boolean).map(Number); return { r: p[0] * 255, g: p[1] * 255, b: p[2] * 255, a: p.length > 3 ? p[3] : 1 }; } const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
   const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const blend = (t, b) => ({ r: t.r * t.a + b.r * (1 - t.a), g: t.g * t.a + b.g * (1 - t.a), b: t.b * t.a + b.b * (1 - t.a), a: 1 });
-  // 比 hq-site-uiux-audit 原版多一步：祖先的 ::before 若是整塊鋪底（首頁主視覺：深色漸層＋照片），用它的底色
+  // 比 hq-site-uiux-audit 原版多一步：祖先的 ::before 若是整塊鋪底（首頁主視覺：深色漸層＋照片），用它的底色（細線不算）
   const bgOf = (el) => { const st = []; for (let e = el; e; e = e.parentElement) { const cs = win.getComputedStyle(e);
-    const pb = win.getComputedStyle(e, '::before'); if (pb.content !== 'none' && pb.position === 'absolute' && parse(cs.backgroundColor)?.a !== 1) { const pc = parse(pb.backgroundColor); if (pc && pc.a === 1) { st.push(pc); break; } } if (cs.backgroundImage.includes('gradient')) { const cols = [...cs.backgroundImage.matchAll(/rgba?\\([^)]+\\)/g)].map((m) => parse(m[0])); const solid = cols.find((c) => c.a === 1); if (solid) { st.push(solid); break; } } const c = parse(cs.backgroundColor); if (c && c.a > 0) { st.push(c); if (c.a === 1) break; } } let bg = { r: 255, g: 255, b: 255, a: 1 }; for (let i = st.length - 1; i >= 0; i--) bg = blend(st[i], bg); return bg; };
+    const pb = win.getComputedStyle(e, '::before'); if (pb.content !== 'none' && pb.position === 'absolute' && parseFloat(pb.width) >= e.clientWidth / 2 && parseFloat(pb.height) >= e.clientHeight / 2 && parse(cs.backgroundColor)?.a !== 1) { const pc = parse(pb.backgroundColor); if (pc && pc.a === 1) { st.push(pc); break; } } if (cs.backgroundImage.includes('gradient')) { const cols = [...cs.backgroundImage.matchAll(/rgba?\\([^)]+\\)/g)].map((m) => parse(m[0])); const solid = cols.find((c) => c.a === 1); if (solid) { st.push(solid); break; } } const c = parse(cs.backgroundColor); if (c && c.a > 0) { st.push(c); if (c.a === 1) break; } } let bg = { r: 255, g: 255, b: 255, a: 1 }; for (let i = st.length - 1; i >= 0; i--) bg = blend(st[i], bg); return bg; };
   const bad = []; const seen = new Set();
   doc.querySelectorAll('body *').forEach((el) => {
     if (el.closest('pre, svg, iframe, script, style, .scratchblocks')) return;
@@ -73,7 +74,7 @@ if (argv.includes('--all')) {
   const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '_site');
   const all = [];
   (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (f !== 'archive_homepage') walk(p); } else if (f.endsWith('.html') && !/^google/.test(f)) all.push('/' + path.relative(SITE, p).replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '$1')); } })(SITE);
-  CONTRAST_PAGES.splice(0, CONTRAST_PAGES.length, ...all.sort());
+  CONTRAST_PAGES.splice(0, CONTRAST_PAGES.length, ...all.filter((u) => !argv.includes('--no-learn') || !/\/learn\/./.test(u)).sort());
 }
 const tab = await openTab('about:blank');
 await tab.send('Page.enable'); await tab.send('Runtime.enable');

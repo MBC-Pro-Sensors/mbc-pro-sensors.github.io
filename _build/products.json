@@ -13,15 +13,11 @@
       "twd": 2500,
       "usd": 100
     },
-    "wro": {
-      "zh": "WRO RoboMission：國小、國中、高中組皆可使用",
-      "en": "WRO RoboMission: allowed in all age groups"
-    },
     "image": "/images/sensors/line8/line8-product-spike.webp",
     "video": "MuG9kp2-8FY",
     "zh": {
       "badge": "LNS-08-PRO · 競賽級",
-      "pitch": "專為花俏的 WRO 地圖打造：8 通道一次看清線條位置，直接輸出 PID 用的高解析位置，按一下就完成校準。",
+      "pitch": "專為花俏的比賽地圖打造：8 通道一次看清線條位置，直接輸出 PID 用的高解析位置，按一下就完成校準。",
       "stats": [
         [
           "8",
@@ -53,7 +49,7 @@
     },
     "en": {
       "badge": "LNS-08-PRO · COMPETITION",
-      "pitch": "Built for busy WRO maps: 8 channels see exactly where the line is, output a high-resolution position ready for PID, and calibrate with one button.",
+      "pitch": "Built for busy competition maps: 8 channels see exactly where the line is, output a high-resolution position ready for PID, and calibrate with one button.",
       "stats": [
         [
           "8",
@@ -133,10 +129,6 @@
     "msrp": {
       "twd": 3000,
       "usd": 120
-    },
-    "wro": {
-      "zh": "WRO RoboMission：國小、國中、高中組皆可使用",
-      "en": "WRO RoboMission: allowed in all age groups"
     },
     "image": "/images/sensors/line16/line16-product-spike.webp",
     "video": "MuG9kp2-8FY",
@@ -267,10 +259,6 @@
       "twd": 1500,
       "usd": 60
     },
-    "wro": {
-      "zh": "WRO RoboMission：國小、國中、高中組皆可使用（Class 1 護眼雷射）",
-      "en": "WRO RoboMission: allowed in all age groups (Class 1 eye-safe laser)"
-    },
     "image": "/images/sensors/tof2/tof2-product.webp",
     "zh": {
       "badge": "TOF-02-LSR · 雷射測距",
@@ -398,10 +386,6 @@
     "msrp": {
       "twd": 3000,
       "usd": 120
-    },
-    "wro": {
-      "zh": "WRO RoboMission：高中組可用；國小、國中組請先向主辦單位確認（Class 1 護眼雷射）",
-      "en": "WRO RoboMission: allowed for Senior; Elementary and Junior teams should confirm with their organizer (Class 1 eye-safe laser)"
     },
     "image": "/images/sensors/tof8/tof8-product.webp",
     "zh": {
@@ -538,10 +522,6 @@
     "msrp": {
       "twd": 2000
     },
-    "wro": {
-      "zh": "WRO RoboMission 比賽中禁止遙控，不能使用；適合允許遙控的賽事、教學與展示",
-      "en": "Not for WRO RoboMission runs (no remote control); for remote-control events, classes and demos"
-    },
     "image": "/images/sensors/ps2/ps2-product.webp",
     "zh": {
       "badge": "CMD-2.4G-RX · 遙控",
@@ -669,10 +649,6 @@
     "msrp": {
       "twd": 2500,
       "usd": 100
-    },
-    "wro": {
-      "zh": "WRO RoboMission 比賽中禁止遙控，不能使用；適合允許遙控的賽事、教學與展示",
-      "en": "Not for WRO RoboMission runs (no remote control); for remote-control events, classes and demos"
     },
     "image": "/images/sensors/ps4/ps4-product.webp",
     "zh": {
@@ -802,10 +778,6 @@
     "msrp": {
       "twd": 3000,
       "usd": 120
-    },
-    "wro": {
-      "zh": "WRO RoboMission：國中、高中組可用（相機不開放國小組）",
-      "en": "WRO RoboMission: allowed for Junior and Senior (cameras are not allowed in Elementary)"
     },
     "image": "/images/sensors/esp32cam/esp32cam-product.webp",
     "zh": {
@@ -952,10 +924,6 @@
       "twd": 3000,
       "usd": 120
     },
-    "wro": {
-      "zh": "WRO RoboMission：國中、高中組可用（相機不開放國小組）",
-      "en": "WRO RoboMission: allowed for Junior and Senior (cameras are not allowed in Elementary)"
-    },
     "image": "/images/sensors/unicam/unicam-product.webp",
     "zh": {
       "badge": "CAM-VIS · 視覺",
@@ -1100,10 +1068,6 @@
       "twd": 3600,
       "usd": 145
     },
-    "wro": {
-      "zh": "WRO RoboMission：各組皆可使用，擴充的馬達計入各組馬達數量上限",
-      "en": "WRO RoboMission: allowed in all age groups; motors on the expander count toward the motor limit"
-    },
     "image": "/images/sensors/exp6/exp6-product.webp",
     "zh": {
       "badge": "EXP-06-PRO · 智慧擴充",
@@ -1199,10 +1163,6 @@
     "msrp": {
       "twd": 2500,
       "usd": 100
-    },
-    "wro": {
-      "zh": "WRO RoboMission：國小、國中、高中組皆可使用",
-      "en": "WRO RoboMission: allowed in all age groups"
     },
     "zh": {
       "badge": "IMU-9AX",
@@ -1323,10 +1283,6 @@
       }
     },
     "color": "#ff9f43",
-    "wro": {
-      "zh": "WRO RoboMission：各組皆可使用，舵機計入各組馬達數量上限",
-      "en": "WRO RoboMission: allowed in all age groups; servos count toward the motor limit"
-    },
     "zh": {
       "badge": "SRV-04 · 開發中",
       "pitch": "一個 SPIKE 孔接 4 顆舵機：角度、速度、電流回報與堵轉保護都由擴充器處理，舵機電源直接取自主機，不用外接電池。",
@@ -1444,7 +1400,7 @@
     },
     "en": {
       "badge": "CLR-3660 · IN DEVELOPMENT",
-      "pitch": "A 3-megapixel image sensor that looks only at a small window in the middle of the frame, so colours stay reliable at a distance; colour and brightness uniformity in one reading.",
+      "pitch": "A 3-megapixel image sensor that looks only at a small window in the middle of the frame, so colors stay reliable at a distance; color and brightness uniformity in one reading.",
       "stats": [
         [
           "3 MP",
@@ -1476,7 +1432,7 @@
     },
     "name": {
       "zh": "遠距離顏色感應器 OV3660",
-      "en": "Long-Range Colour Sensor OV3660"
+      "en": "Long-Range Color Sensor OV3660"
     },
     "routes": {
       "spike": false,

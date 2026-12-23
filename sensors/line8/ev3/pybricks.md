@@ -59,7 +59,7 @@ sensor = LUMPDevice(Port.S1)   # 感應器插 1 號孔
 linePosFine = sensor.read(2)[0]   # 細位置：-100~+100
 ```
 
-<p class="ref-note">模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F030 ev3Uart case 2），主機直接讀（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8，主機直接讀（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -105,7 +105,7 @@ sensor = LUMPDevice(Port.S1)   # 感應器插 1 號孔
 bitmap = sensor.read(3)[0]   # 壓線位元圖：0~255 bit
 ```
 
-<p class="ref-note">模式 3 · int16 · #67 新：IR-REM-A 1×int16</p>
+<p class="ref-note">模式 3 · int16 · IR-REM-A 1×int16</p>
 
 </section>
 
@@ -158,9 +158,3 @@ EV3 接頭是唯讀的，這個軟體不能送命令：校準用感應器上的�
 - [line8_ev3_python_with_lib.py](/examples/line8/ev3/line8_ev3_python_with_lib.py)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-pybricks.zh.md`、`_build/guides/product/line8/ev3-pybricks.zh.md`
-- 範例：`sensors/line8/ev3-examples.md`

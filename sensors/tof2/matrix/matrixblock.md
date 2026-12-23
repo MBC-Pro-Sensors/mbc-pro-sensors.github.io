@@ -93,8 +93,3 @@ int nearCm = MiniR4.I2C1.MXColor.getColor(B);   // 較近距離 cm
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/matrix-matrixblock.zh.md`、`_build/guides/product/tof2/matrix-matrixblock.zh.md`

@@ -14,7 +14,6 @@ We are looking for distributors who serve robotics teams, schools and training c
 
 - **Solves real competition problems:** 8/16-channel line followers, 180° laser ranging, a 6-port expander for SPIKE™ Prime, PS4/PS5 gamepad receivers and a vision camera. See [all products](/en/README.md#products).
 - **Plug and play:** connects directly to SPIKE™ Prime and EV3 ports and works with the official apps and Pybricks. No adapter boards.
-- **Ready for WRO:** a clear [WRO Rules Check](/en/wro-rules.md) for every product, so your customers know what they can use in each age group.
 - **Full English documentation:** product pages, setup guides, a [Buying Guide](/en/guide.md), an [FAQ](/en/faq.md) and a shared [Universal I2C Protocol](/en/i2c-protocol.md).
 
 ## What You Get
@@ -24,7 +23,7 @@ We are looking for distributors who serve robotics teams, schools and training c
 | **Distributor pricing** | Tiered discounts off MSRP that grow with your volume |
 | **First-order offer** | Extra discount on your first order, plus a free demo kit |
 | **Flexible orders** | 30 units per order, mixed products allowed |
-| **Protected market** | Once you are appointed, our official store stops shipping to your country and all enquiries from your country are referred to you |
+| **Protected market** | When customers in your country contact us, we recommend you first. Once exclusivity takes effect, we stop shipping to your territory and refer every inquiry to you |
 | **Exclusivity** | Regional or national exclusivity is available in exchange for an annual volume commitment |
 | **Marketing support** | Listing on our [Where to Buy](/en/where-to-buy.md) page, product photos, demo videos and English technical documentation |
 | **Training** | Two online product training sessions per year |
@@ -39,7 +38,7 @@ We are looking for distributors who serve robotics teams, schools and training c
 
 ## Product Catalog
 
-📄 [Download the 2026 product catalog (PDF, 2 MB)](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf): every product with its editions and MSRP.
+📄 [Download the 2026 product catalog (PDF, 2.5 MB)](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf): every product and its editions, without prices, so you can pass it on to your customers.
 
 ## How to Apply
 

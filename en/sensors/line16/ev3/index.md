@@ -5,7 +5,7 @@
 
 Using the Pathfinder 16-Way (Line16) with MINDSTORMS EV3: check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-ev3.webp" alt="MINDSTORMS EV3"></figure>
+<figure class="guide-hero"><img src="/images/home/h-ev3.webp" alt="MINDSTORMS EV3"></figure>
 
 ## Which edition
 
@@ -23,7 +23,7 @@ Get the **EV3 edition** (RJ12 plug) and plug it into sensor port 1~4. **Power th
 
 <figure class="ref-fig"><img src="/images/figures/line16/wiring-ev3.svg" alt="Pathfinder 16-Way (Line16) × MINDSTORMS EV3" loading="lazy"></figure>
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

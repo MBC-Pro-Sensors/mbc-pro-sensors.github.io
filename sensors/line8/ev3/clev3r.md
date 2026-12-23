@@ -53,7 +53,7 @@ Sensor.SetMode(1, 2)
 linePosFine = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F030 ev3Uart case 2），主機直接讀（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8，主機直接讀（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -93,7 +93,7 @@ Sensor.SetMode(1, 3)
 bitmap = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">模式 3 · int16 · #67 新：IR-REM-A 1×int16</p>
+<p class="ref-note">模式 3 · int16 · IR-REM-A 1×int16</p>
 
 </section>
 
@@ -138,9 +138,3 @@ EV3 接頭是唯讀的，這個軟體不能送命令：校準用感應器上的�
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-clev3r.zh.md`、`_build/guides/product/line8/ev3-clev3r.zh.md`
-- 範例：`sensors/line8/ev3-examples.md`

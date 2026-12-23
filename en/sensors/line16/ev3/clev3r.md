@@ -33,7 +33,7 @@ Sensor.SetMode(1, 0)
 linePos = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 0 · int8 · IR-PROX（F16:739-741） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int8 · IR-PROX (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -55,7 +55,7 @@ Sensor.SetMode(1, 4)
 linePosFine = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F16:745-751）; mode 4 · int8 · #67 新：IR-S-ALT 內容同模式 2（原本不送） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8; mode 4 · int8 · IR-S-ALT 內容同模式 2（原本不送） (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -77,7 +77,7 @@ Sensor.SetMode(1, 4)
 lineWidth = Sensor.ReadRawValue(1, 1)
 ```
 
-<p class="ref-note">mode 2 · int8; mode 4 · int8 · #67 新：同模式 2 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8; mode 4 · int8 · 同模式 2 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -97,7 +97,7 @@ Sensor.SetMode(1, 3)
 bitmap = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 3 · int16 · #67 新：IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）</p>
+<p class="ref-note">mode 3 · int16 · IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）</p>
 
 </section>
 
@@ -121,7 +121,7 @@ Sensor.SetMode(1, 4)
 light1 = Sensor.ReadRawValue(1, 2)   ' first; for the N-th use 2 + N - 1
 ```
 
-<p class="ref-note">mode 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9，F16:716-723）; mode 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）; mode 4 · int8 · #67 新：同模式 2 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9）; mode 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）; mode 4 · int8 · 同模式 2 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -146,9 +146,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line16.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-clev3r.en.md`、`_build/guides/product/line16/ev3-clev3r.en.md`
-- Examples：`sensors/line16/ev3-examples.md`

@@ -32,7 +32,7 @@ The micro:bit I2C pins are fixed: **P19 = SCL, P20 = SDA** (on the edge connecto
 
 | Product | Power | Why |
 | :--- | :--- | :--- |
-| Pathfinder 8 / 16-way, Ranger 2-way, Controller PS2, IMU gyro | micro:bit 3V works (external 5 V recommended on batteries) | STM32 products, low current |
+| Pathfinder 8 / 16-way, Ranger 2-way, Controller PS2, IMU gyro | micro:bit 3V works (external 5 V recommended on batteries) | low current |
 | **Ranger 8-way** | **external 5 V required** | 8 lasers ranging at once draw more than the 3V pin can supply |
 | **Controller PS4 / PS5** | **external 5 V required** | ESP32 Bluetooth receiver, high peak current |
 | **SharpShot Vision** (legacy editions too) | **external 5 V required** | ESP32 camera + screen |
@@ -46,7 +46,7 @@ Several products can share the same P19 / P20 bus as long as their I2C addresses
 | **Logic level** | MBC products accept 3.3 V or 5 V on VCC; their I2C lines are 3.3 V, so they are compatible with the micro:bit without a level shifter. |
 | **3V pin current** | V1 about **90 mA**, V2 about **190 mA**; on batteries the rail can drop to just over 2 V. Products above the limit (see the table) must use external power. |
 | **V1 vs V2** | On V1 the external I2C bus is shared with the onboard accelerometer: a sensor holding SDA low also kills the compass and accelerometer. V2 has a separate external bus. Both run at 100 kHz. |
-| **Clock stretching** | STM32 products (Pathfinder, Ranger, PS2, IMU) hold SCL while preparing data; the nRF52 on the V2 has a known clock-stretching issue (errata 219), so **V1 and V2 both need a bench test** — if unstable, the firmware will be switched to no-stretch. ESP32 products (PS4, SharpShot) do not stretch; the extension already waits 2 ms after writing the value id. |
+| **Clock stretching** | Pathfinder, Ranger, PS2 and IMU hold SCL while preparing data; the nRF52 on the V2 has a known clock-stretching issue (errata 219), so **V1 and V2 both need a bench test** — if unstable, the firmware will be switched to no-stretch. PS4 and SharpShot do not stretch; the extension already waits 2 ms after writing the value id. |
 | **Pull-ups** | The micro:bit has 4.7 kΩ pull-ups on board; sensor boards with their own pull-ups add in parallel, which is normally still fine. |
 | **Same address, same bus** | Pathfinder 8 and 16 are both `0x16`, Ranger 2 and 8 both `0x29`, PS2 and PS4 both `0x42`. To use two of a kind together, first change one with the "Device → change device at … to address …" block (saved in the sensor, applied after reboot), then tell the extension with the "… use address" block of that product. |
 | **Sensor not connected** | Reporter blocks return **0** (the internal −32768 is filtered) and every yes / no block returns **false**; nothing throws or stops. 0 can also be a real reading (line in the centre, object touching the sensor, hue red), so confirm the wiring first with "Device → wait for device at … ready" or "device at … is ready". |

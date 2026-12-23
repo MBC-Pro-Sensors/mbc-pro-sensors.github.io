@@ -32,8 +32,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [MBC_EXP6_Official_App_Lib.zip](/downloads/MBC_EXP6_Official_App_Lib.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Setup：`_build/guides/software/spike-official.en.md`、`_build/guides/product/exp6/spike-official.en.md`
-- Examples：`sensors/exp6/spike-examples.md`

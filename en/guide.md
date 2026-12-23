@@ -23,13 +23,13 @@ Pick your product and controller to go straight to setup steps, blocks and examp
 | [MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)](/en/sensors/exp6/index.md) | [Official LEGO App](/en/sensors/exp6/spike/official.md)・[MBC Blocks website](/en/sensors/exp6/spike/mbcblocks.md)・[Pybricks](/en/sensors/exp6/spike/pybricks.md) | — | — | — | — | — |
 | [IMU 9-Axis Gyro](/en/sensors/imu/index.md) | — | [EV3-G](/en/sensors/imu/ev3/ev3g.md)・[EV3 Classroom](/en/sensors/imu/ev3/classroom.md)・[Pybricks](/en/sensors/imu/ev3/pybricks.md)・[clev3r](/en/sensors/imu/ev3/clev3r.md) | [Arduino IDE](/en/sensors/imu/arduino/ide.md) | [mBlock 5](/en/sensors/imu/mblock/mblock5.md) | [MATRIXblock stock blocks](/en/sensors/imu/matrix/matrixblock.md) | [MakeCode](/en/sensors/imu/microbit/makecode.md) |
 | [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)](/en/sensors/servo6/index.md) | [Official LEGO App](/en/sensors/servo6/spike/official.md)・[Pybricks](/en/sensors/servo6/spike/pybricks.md) | — | — | — | — | — |
-| [Long-Range Colour Sensor OV3660](/en/sensors/ov3660/index.md) | — | — | — | — | — | — |
+| [Long-Range Color Sensor OV3660](/en/sensors/ov3660/index.md) | — | — | — | — | — | — |
 <!-- /gen -->
 
 > [!TIP]
 > **Not sure which software?** SPIKE hub: the official app's blocks are the easiest for class; for competitions, Pybricks is faster and more consistent. EV3 hub: the EV3 software or EV3 Classroom both work; use Pybricks for Python.
 
-## 1️⃣ Which controller do you use?
+## Which controller do you use?
 
 <div class="guide-hosts">
 <a class="guide-host" href="#spike">🧱 SPIKE Prime<small>incl. Robot Inventor</small></a>
@@ -104,7 +104,7 @@ Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBl
 | [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control |
 | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control |
 
-## 2️⃣ Choose by Need
+## Choose by Need
 
 | You want to… | Recommended | Why |
 | :--- | :--- | :--- |
@@ -119,11 +119,6 @@ Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBl
 | Track colors, find objects, sample points, sequences and lines | [SharpShot Vision](/en/sensors/unicam/index.md) | 5 camera modes switched in its menu (including object detection: color + shape), hardware-verified on SPIKE and EV3 (Arduino, mBlock, MATRIX and micro:bit editions not yet hardware-verified) |
 | Drive straight, turn precisely | [IMU Gyro](/en/sensors/imu/index.md) | Any mounting angle, compass fusion without drift |
 
-<div class="lp-final">
-<h2>Still not sure?</h2>
-<p>Tell us your controller and competition, and our engineers will suggest the best combination.</p>
-<div class="lp-btns">
-<a class="lp-btn line" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">💬 Ask on LINE</a>
-<a class="lp-btn ghost" href="/en/contact.md">📬 Other contact options</a>
-</div>
-</div>
+## Still not sure?
+
+Tell us your hub or board and what you want to build, and our engineers will suggest a set: [email](mailto:contactmbcrobot@gmail.com) or [LINE @692vcvuk](https://line.me/R/ti/p/@692vcvuk).

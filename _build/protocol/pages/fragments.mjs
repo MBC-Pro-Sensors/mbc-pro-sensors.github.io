@@ -129,7 +129,6 @@ export function llmsProtocol(products, common) {
       out.push('status F3:');
       for (const f of p.flags) out.push(`  bit${f.bit} ${f.key}: ${f.desc.zh} / ${f.desc.en}`);
     }
-    if (p.assumptions && p.assumptions.length) { out.push('assumptions:'); for (const a of p.assumptions) out.push(`  - ${a}`); }
   }
   return out.join('\n') + '\n';
 }

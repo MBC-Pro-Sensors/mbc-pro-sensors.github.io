@@ -114,9 +114,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [line16-demo.lms](/examples/line16/spike/line16-demo.lms)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line16.json` (single source of truth)
-- Setup：`_build/guides/software/spike-official.en.md`、`_build/guides/product/line16/spike-official.en.md`
-- Examples：`sensors/line16/spike-examples.md`

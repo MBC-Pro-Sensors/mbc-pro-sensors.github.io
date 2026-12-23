@@ -1,27 +1,56 @@
-<!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。HTML 區塊中間也不要空行。 -->
+<!-- layout: site -->
+<!-- title: 支援：下載、常見問題和報修 | MBC-Pro Sensors -->
+<!-- description: MBC 感應器的 Pybricks 積木擴充套件、函式庫、範例程式和 3D 外殼下載，常見問題，還有報修表單。工程師 3 個工作天內回覆。 -->
+<!-- AI 注意：HTML 不縮排、區塊中間不空行。擴充套件版本由 downloads 資料夾裡最新的 zip 決定（ui: ext-download）。 -->
 <!-- 表單程式：_build/assets/support.js；信件欄位標籤（data-label）改了要同步內部規格檔 96_銷售經營\客服信件\信件格式規格_20261104.md -->
-# 🆘 技術支援
-
-遇到問題？先花 1 分鐘看下面幾個地方，很多問題當場就能解決。還是不行，就填下面的表單，按一下就會開好一封**收件人、主旨、內容格式都填好**的信，工程師 3 個工作天內回覆。比賽前的急件，加 [LINE @692vcvuk](https://line.me/R/ti/p/@692vcvuk) 最快。
-
-## 先看這裡
-
-<div class="sp-links">
-<a class="sp-link" href="/faq.md"><b>❓ 常見問題</b><span>相容性、比賽規則、校正、價格與購買</span></a>
-<a class="sp-link" href="/guide.md#start"><b>🚀 已經買好？找程式</b><span>選主機和軟體，直接找到對的教學與範例</span></a>
-<a class="sp-link" href="/learn/index.md"><b>🧩 互動教學</b><span>不用接主機，在瀏覽器一步一步看怎麼寫</span></a>
-<a class="sp-link" href="/reference.md"><b>📋 指令參考</b><span>全產品 × 全平台的讀值與指令對照</span></a>
-<a class="sp-link" href="/downloads.md"><b>⬇️ 下載中心</b><span>函式庫、範例程式、官方 App 小幫手</span></a>
-<a class="sp-link" href="/articles/spike-line-following-wobble.md"><b>🛤️ 循線抖動、脫線</b><span>最常見的 5 個原因和改法</span></a>
+<section class="wrap ph">
+<h1>支援</h1>
+<p>擴充套件、下載、常見問題和報修</p>
+</section>
+<section class="wrap">
+<div class="ext">
+<div class="x">
+<h2>Pybricks MBC 擴充套件</h2>
+<p>在 Pybricks Code 的積木模式裡，直接拖 MBC 感應器的積木寫程式。安裝約 3 分鐘，每台電腦做一次</p>
+<!-- ui: ext-download --><a class="ubtn ghost" href="/pybricks-blocks.md">安裝步驟</a>
+<p class="small">Chrome 用，免費，不是 Pybricks 官方出的</p>
 </div>
-
-> [!TIP]
-> 每個產品的「範例」頁最後都有一段**常見問題**（讀不到值、數值怪、程式報錯），先看那裡通常最快。
-
-## 填表寄信
-
-表單**不會把資料傳到任何伺服器**：按下按鈕後，是你自己的郵件程式（或 Gmail）開出一封信，你看過、按「傳送」才會寄出。打 <b>*</b> 的是必填，其他欄位寫越多，我們越能一次回答清楚。
-
+<img src="/images/home/x-categories.webp" alt="Pybricks 積木模式左側多出 MBC Expander 和 MBC Sensor 兩個分類" width="1400" height="863">
+</div>
+</section>
+<section class="wrap block" id="download">
+<h2>下載</h2>
+<div class="dl">
+<a href="/downloads.md#🧱-spike／ev3-pybricks-範例（zip）"><!-- ico: file --><b>Pybricks 函式庫與範例</b><small>SPIKE、EV3，每款產品一包</small></a>
+<a href="/downloads.md#📚-函式庫與擴充（打包下載）"><!-- ico: file --><b>官方 SPIKE App 函式庫</b><small>EXP6 用，SPIKE Prime 和 51515 各一份</small></a>
+<a href="/downloads.md#∿-arduino-範例（zip，每款-56-支-ino）"><!-- ico: file --><b>Arduino 範例</b><small>每款產品 5～6 支，附中文註解</small></a>
+<a href="/downloads.md#🤖-mblock-5（makeblock-mbot-等）"><!-- ico: file --><b>mBlock 5 積木擴展</b><small>mBot、mBot Ranger 等主板</small></a>
+<a href="/downloads.md#🟠-microbit（makecode-擴充）"><!-- ico: file --><b>micro:bit 積木擴充</b><small>在 MakeCode 貼上網址加入，不用下載</small></a>
+<a href="/downloads.md#🧩-3d-列印外殼（stl／step／工程圖）"><!-- ico: file --><b>3D 列印外殼</b><small>STL、STEP 和工程圖</small></a>
+<a href="/downloads.md#📄-型錄與說明書"><!-- ico: file --><b>產品型錄</b><small>2026 英文版 PDF</small></a>
+<a href="/downloads.md"><!-- ico: file --><b>全部下載</b><small>MATRIX、舊版和每個檔案的版本</small></a>
+</div>
+<p class="after mute">接線和指令看<a class="link" href="/reference.md">讀值與指令總表</a>和<a class="link" href="/i2c-protocol.md">通用 I2C 協議</a></p>
+</section>
+<section class="wrap block" id="faq">
+<div class="bh"><h2>常見問題</h2><a class="link" href="/faq.md">全部常見問題</a></div>
+<details><summary>需要轉接板或安裝驅動程式嗎<!-- ico: chev --></summary><div class="dt"><p>不需要。接頭和通訊方式跟主機孔位相同，插上就會自動辨識</p></div></details>
+<details><summary>SPIKE 版和 EV3 版可以互換嗎<!-- ico: chev --></summary><div class="dt"><p>不行。兩種版本的接頭和通訊方式都不同，下單前請先確認主機型號</p></div></details>
+<details><summary>官方 SPIKE App 的積木可以直接讀嗎<!-- ico: chev --></summary><div class="dt"><p>可以。循行者 8 路、16 路插上任一孔，就能用官方積木讀。EXP6 要用官方 App 的 Python 模式</p></div></details>
+<details><summary>循線感應器怎麼校準<!-- ico: chev --></summary><div class="dt"><p>按住校準鍵 0.5 秒，綠燈亮起後在 5 秒內把感應器在白色區域和黑線上方來回掃過，綠燈熄滅就存好了，關機也不會消失</p></div></details>
+<details><summary>循線一直抖動或脫線<!-- ico: chev --></summary><div class="dt"><p>先看這篇：<a href="/articles/spike-line-following-wobble.md">最常見的 5 個原因和改法</a></p></div></details>
+<details><summary>測距者的雷射對眼睛安全嗎<!-- ico: chev --></summary><div class="dt"><p>安全。用的是 Class 1 雷射元件，符合 IEC 60825-1:2014，正常使用對眼睛安全</p></div></details>
+<details><summary>可以用在比賽嗎<!-- ico: chev --></summary><div class="dt"><p>由各比賽主辦單位決定，報名前請先問主辦單位</p></div></details>
+</section>
+<section class="wrap block two">
+<div class="panel"><h2>讀不到值、壞掉了</h2><p>先看那款產品說明頁最後的常見問題，通常最快。還是不行就填表，幫你開好一封寫好格式的信</p><a class="ubtn lg first" href="#repair">填表報修</a></div>
+<div class="panel"><h2>想直接問人</h2><p>LINE 或 Email，3 個工作天內回覆。比賽前的急件加 LINE 最快</p><a class="ubtn ghost lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE @692vcvuk</a><a class="ubtn ghost lg" href="mailto:contactmbcrobot@gmail.com?subject=%E6%8A%80%E8%A1%93%E6%94%AF%E6%8F%B4">Email</a><p class="note">公司資料和社群在<a class="link" href="/contact.md">聯絡我們</a></p></div>
+</section>
+<section class="wrap rep">
+<details class="acc" id="repair">
+<summary><h2 id="填表寄信">報修表單</h2><!-- ico: chev --></summary>
+<div class="rep-in">
+<p>表單不會把資料傳到任何伺服器。按下按鈕後，是你自己的郵件程式或 Gmail 開出一封信，你看過、按傳送才會寄出。打 <b class="req">*</b> 的是必填</p>
 <div class="sp-form" id="support-form">
 <noscript><p class="sp-status sp-warn">這個表單需要開啟 JavaScript。也可以直接寄信到 contactmbcrobot（at）gmail.com，或加 LINE @692vcvuk。</p></noscript>
 <div class="sp-grid">
@@ -34,7 +63,7 @@
 <option value="上位機軟體" data-mail="上位機軟體">上位機軟體（SPIKE 官方 App、Pybricks、EV3、Arduino、MATRIX、mBlock、micro:bit…）</option>
 <option value="範例程式" data-mail="範例程式">範例程式（範例跑不動、看不懂、想要某種範例）</option>
 <option value="購買與出貨" data-mail="購買與出貨">購買與出貨（報價、訂單、運送、保固、換新）</option>
-<option value="教學與比賽" data-mail="教學與比賽">教學與比賽（課程、WRO 等比賽規則、策略）</option>
+<option value="教學與比賽" data-mail="教學與比賽">教學與比賽（課程、練習方法、策略）</option>
 <option value="其他" data-mail="其他">其他（什麼都可以問）</option>
 </select></label>
 <label class="sp-f"><span class="sp-l">產品 <b>*</b></span>
@@ -127,7 +156,7 @@
 <div class="sp-f sp-wide sp-media">
 <label class="sp-check"><input id="sp-media" data-k="media" data-label="【照片／影片】" type="checkbox"> 我會附上照片、截圖或影片（強烈建議，常常一張照片就能看出問題）</label>
 <div class="sp-media-on">
-<p class="sp-note">📸 寄信時請<b>附上</b>：接線全景＋接頭特寫照片、感應器燈號、程式畫面與錯誤訊息的<b>整個視窗</b>截圖；程式檔（.llsp3、.py、.ino、.ev3、.mblock…）也可以直接附。<br>🎬 影片超過 25 MB 寄不出去：請上傳 YouTube（設「不公開」）或 Google 雲端硬碟，把連結貼在下面。</p>
+<p class="sp-note">寄信時請<b>附上</b>：接線全景＋接頭特寫照片、感應器燈號、程式畫面與錯誤訊息的<b>整個視窗</b>截圖；程式檔（.llsp3、.py、.ino、.ev3、.mblock…）也可以直接附。<br>影片超過 25 MB 寄不出去：請上傳 YouTube（設「不公開」）或 Google 雲端硬碟，把連結貼在下面。</p>
 <label class="sp-l" for="sp-link">影片／雲端連結</label>
 <input id="sp-link" data-k="medialink" data-label="【影片連結】" type="text" maxlength="300" placeholder="https://youtu.be/…">
 </div></div>
@@ -139,10 +168,10 @@
 <input id="sp-country" data-k="country" data-label="【國家／地區】" type="text" maxlength="40" placeholder="例：台灣"></label>
 </div>
 <div class="sp-btns">
-<a class="sp-btn sp-primary" href="#" rel="nofollow" data-act="mailto">✉️ 用郵件程式寄信</a>
-<a class="sp-btn" href="#" rel="nofollow noopener noreferrer" target="_blank" data-act="gmail">✉️ 用 Gmail 網頁寫信</a>
-<button class="sp-btn" type="button" data-act="copy">📋 複製信件內容</button>
-<button class="sp-btn sp-ghost" type="button" data-act="reset">清除</button>
+<a class="ubtn" href="#" rel="nofollow" data-act="mailto">用郵件程式寄信</a>
+<a class="ubtn ghost" href="#" rel="nofollow noopener noreferrer" target="_blank" data-act="gmail">用 Gmail 網頁寫信</a>
+<button class="ubtn ghost" type="button" data-act="copy">複製信件內容</button>
+<button class="sp-reset" type="button" data-act="reset">清除</button>
 </div>
 <p class="sp-status" role="status" aria-live="polite"></p>
 <details class="sp-preview-box"><summary>預覽信件內容</summary>
@@ -151,11 +180,13 @@
 <script type="application/json" id="support-data">{"lang":"zh-TW","tag":"[MBC 支援]","yes":"會附上","no":"沒有","empty":"（未填）","greet":"MBC 技術支援您好：","envLabel":"【瀏覽器／系統】","langLabel":"【網頁語言】","verLabel":"【表單版本】","sep":"--------","attachNote":"（照片、截圖、程式檔請直接附在這封信；可以在這行下面繼續補充）","to":"收件人：","subj":"主旨：","missing":"還有必填欄位沒填：問題類別、產品、一句話摘要、問題描述。","opened":"正在開啟你的郵件程式。沒反應的話，請改用「用 Gmail 網頁寫信」或「複製信件內容」。","long":"內容比較長，有些郵件程式會截斷。沒有完整帶入的話，請改用「用 Gmail 網頁寫信」或「複製信件內容」。","gmail":"已在新分頁開啟 Gmail（要先登入 Google 帳號）。記得附上照片再按傳送。","copied":"已複製收件人、主旨和內容，貼到任何郵件程式就能寄。","copyFail":"瀏覽器不讓複製：請打開下面的「預覽信件內容」自己選取複製。","noTech":["購買與出貨"],"hints":{"_":{"desc":"發生了什麼事？在做什麼的時候發生？例：把感應器插在 SPIKE 的 A 孔，執行範例 1，畫面一直顯示 0。","extra":"其他想讓我們知道的事"},"產品使用":{"desc":"在做什麼的時候發生？讀值是多少、應該是多少？燈號是什麼顏色、有沒有閃？","extra":"場地（WRO 地圖、自製場地）、光線、感應器離地高度、感應器怎麼裝在車上"},"接線":{"desc":"接在主機的哪個孔、用哪條線？Arduino 請寫 SDA／SCL／電源各接到哪一腳。","extra":"線材長度、有沒有用轉接板或延長線、主機用電池還是 USB 供電"},"韌體與燒錄":{"desc":"要更新哪個韌體？做到哪一步出問題？錯誤訊息全文貼上。","extra":"電腦作業系統、用的燒錄工具、USB 線、COM 埠"},"上位機軟體":{"desc":"用哪個軟體、哪個版本？做了什麼操作、出現什麼畫面或錯誤訊息？程式碼可以直接貼上。","extra":"主機韌體版本（例如 Pybricks 版本、SPIKE 主機韌體）"},"範例程式":{"desc":"哪一個範例（網址或檔名）？跑起來跟說明哪裡不一樣？或想要什麼樣的範例？","extra":"範例網址、你改過哪幾行"},"購買與出貨":{"desc":"想買什麼、數量多少？或訂單／保固／換新的狀況。","extra":"購買管道（官網、LINE、經銷商名稱）、購買日期、訂單編號、收件國家與城市"},"教學與比賽":{"desc":"是哪個比賽、組別？想解決什麼任務或課程問題？","extra":"比賽名稱與年度、組別（國小／國中／高中）、比賽日期"},"其他":{"desc":"什麼都可以問，寫得越具體越好。","extra":"其他想讓我們知道的事"}}}</script>
 </div>
 <script src="/assets/support.js" defer></script>
-
-## 寄信前的小提醒
-
-- **照片最有用**：接線全景＋接頭特寫、感應器燈號、程式畫面加錯誤訊息（整個視窗）。
-- **影片**：10～30 秒就夠，拍到車子實際跑和感應器燈號。超過 25 MB 請貼 YouTube（不公開）或雲端連結。
-- **程式檔**：直接附 `.llsp3`、`.py`、`.ino`、`.ev3`、`.mblock` 檔，或把程式碼貼進信裡。
-- **一封信一個問題**：問題不一樣就分開寄，回覆比較快、也不會漏。
-- 不想用表單也可以：到 [聯絡我們](/contact.md) 直接寄信，或加 [LINE @692vcvuk](https://line.me/R/ti/p/@692vcvuk)。
+<h3>寄信前的小提醒</h3>
+<ul class="tips">
+<li>照片最有用：接線全景、接頭特寫、感應器燈號，還有程式畫面加錯誤訊息的整個視窗</li>
+<li>影片 10～30 秒就夠，拍到車子實際跑和感應器燈號</li>
+<li>程式檔直接附上，或把程式碼貼進信裡</li>
+<li>一封信問一個問題，回覆比較快，也不會漏</li>
+</ul>
+</div>
+</details>
+</section>

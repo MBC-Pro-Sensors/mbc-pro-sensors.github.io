@@ -28,23 +28,15 @@
 
 不行。官方 App 裡必須使用 **Python 文字模式**。EXP6 支援 **SPIKE™ Prime**，Robot Inventor（51515）可以用 Robot Inventor App 的 Python；不支援 EV3。Pybricks 完整支援。詳見 [EXP6 產品頁](/sensors/exp6/index.md)。
 
-## 比賽規則
+## 比賽與安全
 
-### MBC 感應器可以用在 WRO 嗎？
+### 可以用在比賽嗎？
 
-可以。WRO 從 2025 年起開放 RoboMission 使用任何品牌的器材，但有組別限制：相機只限國中、高中組；遙控接收器在比賽中不能使用。各產品的詳細對照請看 [WRO 規則對照](/wro-rules.md)。
-
-### 可以用在 FIRST® LEGO® League（FLL）嗎？
-
-FIRST® LEGO® League Challenge 正式比賽只允許 LEGO 原廠零件，所以不能使用。平時教學、練習與其他開放規則的賽事都可以用。
-
-### 還有哪些比賽可以用 MBC 感應器？
-
-台灣的 AERC 亞洲智慧型機器人大賽（A 組辦法直接點名可用循行者，D 組不限廠牌）、GRG 全球機器人運動會（AI Maker 系列、Open 組）、MRC 米諾安機器人運動競賽、JBC 臺灣區機器人挑戰賽，以及國際的 WRO 未來工程師組、Robofest 都可以用。RoboCupJunior 救援賽禁止現成循線模組。各比賽與各產品的逐項對照，請看[比賽對照](/competitions.md)。
+由各比賽主辦單位決定，報名前請先問主辦單位。有哪些隊伍帶去比賽，請看[比賽成績](/competitions.md)。
 
 ### 測距者的雷射對眼睛安全嗎？
 
-安全。測距者 2 路與 8 路使用 Class 1 雷射元件（符合 IEC 60825-1:2014），正常使用下對眼睛安全。WRO 檢錄需要護眼安全證明，請看 [WRO 規則對照](/wro-rules.md)。
+安全。測距者 2 路與 8 路使用 Class 1 雷射元件（符合 IEC 60825-1:2014），正常使用下對眼睛安全。需要書面證明的話，[寫信](mailto:contactmbcrobot@gmail.com)跟我們要。
 
 ### 神攝手會用到 Wi-Fi 嗎？
 
@@ -76,7 +68,7 @@ FIRST® LEGO® League Challenge 正式比賽只允許 LEGO 原廠零件，所以
 
 ### 售價多少？
 
-台灣建議售價（新台幣）：
+台灣建議售價（新台幣），只含產品，不含到校安裝、教學和保養：
 
 | 產品 | 建議售價 |
 | :--- | :---: |
@@ -90,7 +82,7 @@ FIRST® LEGO® League Challenge 正式比賽只允許 LEGO 原廠零件，所以
 | 掌控者 PS4/PS5 | NT$2,500 |
 | 陀螺儀 IMU 九軸 | NT$2,500 |
 
-海外售價以美金計、不含運費，請看[英文 FAQ](/en/faq.md)。
+海外售價以美金計，不含運費、關稅和當地稅，請看[英文購買頁的價目表](/en/where-to-buy.md#prices)。
 
 ### 怎麼購買？有經銷合作嗎？
 

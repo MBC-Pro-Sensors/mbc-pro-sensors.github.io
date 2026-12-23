@@ -63,7 +63,7 @@ Since v0.11.0 there is a **Report to MBC** button at the top right of Pybricks C
    - **MBC Sensor**: the same light blue as Input.
 
    ![The MBC Expander and MBC Sensor categories in Pybricks Code block mode (Pybricks 3.2, Chinese UI, MBC Expander selected)](/images/pybricks-blocks/categories.webp)
-8. **Back up first.** The first time you open Pybricks Code after installing or updating the extension, a box asks you to back up your Pybricks programs.
+8. **Back up first.** The first time you open Pybricks Code after installing or updating the extension, a box asks you to back up your Pybricks programs. If your file list is empty, the box does not appear and you can skip this step.
    - **Back up now**: all your files are saved as `pybricks-backup-<date>_<time>.zip` in Chrome's Downloads folder. When it says "Backup saved", click **Done**.
    - **Later**: nothing is changed, but the MBC library is not added either. You will be asked again next time.
 

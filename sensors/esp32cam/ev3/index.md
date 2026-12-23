@@ -5,7 +5,7 @@
 
 神攝手 ESP32CAM用在 MINDSTORMS EV3：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-ev3.webp" alt="MINDSTORMS EV3"></figure>
+<figure class="guide-hero"><img src="/images/home/h-ev3.webp" alt="MINDSTORMS EV3"></figure>
 
 ## 要買哪個版本
 
@@ -15,7 +15,7 @@
 
 <figure class="ref-fig"><img src="/images/figures/esp32cam/wiring-ev3.svg" alt="神攝手 ESP32CAM × MINDSTORMS EV3" loading="lazy"></figure>
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

@@ -499,9 +499,3 @@ mbcWrite(0x6A, 0xEB, 0xA5);   // 校準回出廠（確認碼 0xA5）
 - [全部範例 imu_arduino_examples.zip](/examples/imu/arduino/imu_arduino_examples.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/imu.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/arduino-ide.zh.md`、`_build/guides/product/imu/arduino-ide.zh.md`
-- 範例：`sensors/imu/arduino-examples.md`

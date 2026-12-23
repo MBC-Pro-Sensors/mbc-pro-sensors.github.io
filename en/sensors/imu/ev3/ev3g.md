@@ -94,9 +94,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/imu.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-ev3g.en.md`、`_build/guides/product/imu/ev3-ev3g.en.md`
-- Examples：`sensors/imu/ev3-examples.md`

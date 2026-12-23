@@ -85,7 +85,7 @@ int connected = MiniR4.I2C1.MXColor.getColor(K);   // connected
 | :--- | :--- |
 | `-100~+100` | 10 LX, 11 LY, 12 RX, 13 RY: −100 to +100, 0 = centre, right / up positive (raw 0~255 with ±7 dead zone); 0 when not connected. EV3 / SPIKE / MATRIX carry 0~99 (50 = centre) or 1~9 (5 = centre), see each platform |
 
-Blocks "colour sensor → B~Y": #67 新增：B、C、M、Y = LX、LY、RX、RY
+Blocks "colour sensor → B~Y": B、C、M、Y = LX、LY、RX、RY
 
 ```cpp
 int raw = MiniR4.I2C1.MXColor.getColor(B);   // group 1
@@ -113,8 +113,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps2.json` (single source of truth)
-- Setup：`_build/guides/software/matrix-matrixblock.en.md`、`_build/guides/product/ps2/matrix-matrixblock.en.md`

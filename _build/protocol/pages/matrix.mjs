@@ -1,5 +1,5 @@
 // sensors/<p>/matrix.md：A 原廠 0x22 對照、B 大通道 byte 表＋指標讀法；神攝手產 mVision 表
-import { AI_NOTE, genNote, backLink, chips, figureFile, assumptions, pageFile, rootLink, fence, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, pageFile, rootLink, fence, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
 import * as mx from '../snippets/matrix.mjs';
 import { HIDE_BIG } from '../../site-flags.mjs';
 
@@ -19,7 +19,6 @@ export function render(product, common, ctx, lang) {
     out.push(table([T(lang, '資料', 'Slot'), T(lang, '值', 'Value'), T(lang, '範圍', 'Range'), T(lang, '說明', 'Meaning')],
       product.values.filter((v) => v.mvision).map((v) => [`${v.mvision.idx}`, `[${valueName(v, lang)}](${ref}#v${v.id.toLowerCase()})`, `${v.range}${v.unit ? ' ' + v.unit : ''}`, (v.mvision.note ? v.mvision.note + '；' : '') + L(v.desc, lang)])));
     out.push('', T(lang, common.mvision.format, common.mvision.format));
-    out.push('', assumptions(product, lang));
     return out.join('\n') + '\n';
   }
 
@@ -82,7 +81,5 @@ export function render(product, common, ctx, lang) {
     if (first) out.push('', fence(`int ${first.key} = bigU8(${first.matrix.big.byte})${first.matrix.big.offset ? ` - ${first.matrix.big.offset}` : ''};   // ${valueName(first, lang)}`, 'cpp'));
   }
 
-  if (HIDE_BIG) out.push('', assumptions(product, lang, []));
-  else out.push('', assumptions(product, lang, [T(lang, '函式庫規則（命令 1 回 0x43、CRC-8、最快 5 ms 讀一次）以 `80_上位機研究\\MatrixMiniR4\\MiniR4ColorSensorExt大通道版` 為準。', 'Library rules (command 1 returns 0x43, CRC-8, 5 ms minimum interval) follow the LauMo big-channel library source.')]));
   return out.join('\n') + '\n';
 }

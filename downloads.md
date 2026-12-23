@@ -1,7 +1,21 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- layout: wide -->
+<!-- toc: none -->
 # 📦 下載專區
 
 MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這一頁。先看清楚**版本與搭配的韌體**：2026-10 起出貨的產品是協定 v2 韌體，標「舊版」的檔案只搭配 2026-10 以前的韌體。
+
+<nav class="jump" aria-label="這一頁有什麼">
+<a href="#📚-函式庫與擴充（打包下載）">函式庫</a>
+<a href="#🤖-mblock-5（makeblock-mbot-等）">mBlock 5</a>
+<a href="#🟠-microbit（makecode-擴充）">micro:bit</a>
+<a href="#🟢-matrix-mini-r4">MATRIX</a>
+<a href="#∿-arduino-範例（zip，每款-56-支-ino）">Arduino 範例</a>
+<a href="#🧩-pybricks-積木擴充（chrome-擴充）">Pybricks 積木擴充</a>
+<a href="#🧱-spike／ev3-pybricks-範例（zip）">Pybricks 範例</a>
+<a href="#🧩-3d-列印外殼（stl／step／工程圖）">3D 外殼</a>
+<a href="#📄-型錄與說明書">型錄</a>
+</nav>
 
 > [!TIP]
 > 不確定手上感應器是哪一版？接上 Arduino 跑各產品的 `01_hello` 範例，或用 mBlock／micro:bit 的「協議版本」積木：回 **2** 就是新韌體。
@@ -17,14 +31,14 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 | [MBC_EXP6_Pybricks_Lib.zip](/downloads/MBC_EXP6_Pybricks_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：Pybricks 函式庫＋範例（`MBC_exp6_obj_Lib.py`；插 MBC 感應器時加 `MBC_exp6_mbc_common.py` 和用到的 `MBC_exp6_line／laser／pad／unicam.py`；`Exp6_objMode_Demo.py`、說明書 `EXP6_Library_Manual.pdf`、`examples/` 11 支、`beginner_examples/` 新手範例 5 支（Python 與 Pybricks 積木各一份）＋循行者 8 路插 EXP6 的 PD 循線範例（Python 與積木）） | 2026-12-19 | EXP6 韌體 2026-11-03 以後 | 2.2 MB | 2026-12-19 |
 | [MBC_EXP6_Official_App_Lib.zip](/downloads/MBC_EXP6_Official_App_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：官方 SPIKE App 函式庫＋範例（`SPIKE_Education/` 裡的 `MBC_exp6_SPIKE_App_Lib.py` 與安裝／解除安裝腳本、說明書 `EXP6_Library_Manual.pdf`、`examples/` 10 支（10 是對 MBC 感應器下命令）） | 2026-11-05 | EXP6 韌體 2026-11-03 以後 | 2.1 MB | 2026-11-05 |
 | [MBC_EXP6_Robot_Inventor_Lib.zip](/downloads/MBC_EXP6_Robot_Inventor_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：LEGO MINDSTORMS Robot Inventor（51515）App 的 Python 函式庫＋範例（安裝程式 `Install_MBC_exp6_Lib.py`（USB 線或藍牙都能裝）、移除程式、函式庫原始碼、說明書 `EXP6_Library_Manual.pdf`、`examples/` 10 支；[互動教學](/learn/exp6/robot-inventor.html)） | 2026-11-05 | EXP6 韌體 2026-11-03 以後 | 2.1 MB | 2026-11-05 |
-| [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：Pybricks 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
-| [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：官方 SPIKE App 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
+| [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span class="old-tag">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：Pybricks 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
+| [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span class="old-tag">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：官方 SPIKE App 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
 | [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | 循行者 8 路：SPIKE Pybricks 函式庫與範例（`MBC_sensors.py`、`MBC_line8_obj_Lib.py`＋積木／Python 各 2 支） | 4.x | Pybricks 4.1 | 31 KB | 2026-10-25 |
 | [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | 測距者 8 路 TOF8：SPIKE Pybricks 函式庫（`MBC_sensors.py`、`MBC_laser8_obj_Lib.py`） | 1.0 | Pybricks 4.1 | 21 KB | 2026-10-25 |
-| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">舊版</span> | mBlock 5 擴展 v1.0.0（舊版，15 顆積木）— 搭配 2026-10 以前韌體 | 1.0.0 | mBlock v1（2026-10 前） | 1.9 MB | 2026-10-21 |
+| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">舊版</span> | mBlock 5 擴展 v1.0.0（舊版，15 顆積木）— 搭配 2026-10 以前韌體 | 1.0.0 | mBlock v1（2026-10 前） | 1.9 MB | 2026-10-21 |
 <!-- /gen -->
 
-> 這張表由 `_build/pack-downloads.mjs` 的清單產生（`_build/generated/downloads.json`），之後重新打包會自動覆寫。
+<!-- 上面這張表照 _build/pack-downloads.mjs 的清單（_build/generated/downloads.json）產生，重新打包後要一起更新 -->
 
 ---
 
@@ -35,7 +49,7 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 | [MBC_Pro_Sensors_mBlock5_v2.2.0_import.mext](/downloads/MBC_Pro_Sensors_mBlock5_v2.2.0_import.mext) | **開發中：自行匯入（進階）** | v2.2.0＝v2.1.0 全部積木＋神攝手物體偵測 15 顆（共 132 顆）；分類改名「神攝手」，學校版／WRO 版分類改名「神攝手舊版」（搭配 [神攝手](/sensors/unicam/mblock/index.md)；神攝手 mBlock 版尚未上機驗證）。匯入方式同 v2.0.0 那一列 |
 | [MBC_Pro_Sensors_mBlock5_v2.1.0_import.mext](/downloads/MBC_Pro_Sensors_mBlock5_v2.1.0_import.mext) | **開發中：自行匯入（進階）** | v2.1.0＝v2.0.0 全部積木＋「神攝手通用版」分類 22 顆（搭配 [神攝手](/sensors/unicam/mblock/index.md)；神攝手 mBlock 版尚未上機驗證）。匯入方式同下一列 |
 | [MBC_Pro_Sensors_mBlock5_v2.0.0_import.mext](/downloads/MBC_Pro_Sensors_mBlock5_v2.0.0_import.mext) | **開發中：自行匯入（進階）** | v2.0.0，95 顆積木（循行者、測距者、掌控者、IMU、神攝手、MBC 共用），搭配協定 v2 韌體。這是「匯入檔」：到 [ext.mblock.cc](https://ext.mblock.cc) 登入 → 我的擴展 → 匯入資料 → 上傳 → 下載正式 `.mext`。正式上架後在 mBlock 擴展中心搜「MBC」即可，不用自己匯入 |
-| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span style="display:inline-block;background:#666;color:#fff;font-size:0.75em;padding:1px 8px;border-radius:10px;vertical-align:middle;">舊版</span> | 舊版 | v1.0.0，15 顆積木，搭配 2026-10 以前韌體；可直接拖進 mBlock |
+| [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">舊版</span> | 舊版 | v1.0.0，15 顆積木，搭配 2026-10 以前韌體；可直接拖進 mBlock |
 
 安裝步驟與積木說明：[MakeBlock（mBot）積木擴展](/makeblock.md)。
 
@@ -156,7 +170,7 @@ SPIKE 官方 App（.llsp3）、MBC 積木網站（.abp）與 EV3 官方軟體（
 
 | 檔案 | 說明 |
 | :--- | :--- |
-| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 產品型錄（英文，2.1 MB） |
+| [MBC-Pro-Sensors-Catalog-2026-EN.pdf](/downloads/MBC-Pro-Sensors-Catalog-2026-EN.pdf) | 2026 產品型錄（英文，不含價格，2.5 MB） |
 | [PS2_Controller_Command_Guide_ZH.pdf](/examples/ps2/PS2_Controller_Command_Guide_ZH.pdf) | 掌控者 PS2 指令說明（中文） |
 | [PS2_Controller_Command_Guide_EN_Taiwan_only.pdf](/examples/ps2/PS2_Controller_Command_Guide_EN_Taiwan_only.pdf) | 掌控者 PS2 指令說明（英文；PS2 只在台灣販售） |
 

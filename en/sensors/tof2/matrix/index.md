@@ -6,7 +6,7 @@
 
 Using the Ranger 2-Way (TOF2) with MATRIX Mini R4: check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-matrix.webp" alt="MATRIX Mini R4"></figure>
+<figure class="guide-hero"><img src="/images/home/h-matrix.webp" alt="MATRIX Mini R4"></figure>
 
 ## Which edition
 
@@ -16,7 +16,7 @@ Get the **MATRIX edition** and connect it with the stock MATRIX 4-pin cable to I
 
 <figure class="ref-fig"><img src="/images/figures/tof2/wiring-matrix.svg" alt="Ranger 2-Way (TOF2) × MATRIX Mini R4" loading="lazy"></figure>
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

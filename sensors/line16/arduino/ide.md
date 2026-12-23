@@ -316,7 +316,7 @@ mbcWrite(0x16, 0xE4, 50);   // 設定門檻（門檻 1~99）
 
 ### 5 秒動態校準 <small>calibAuto</small>
 
-5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1
+5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1
 
 ```cpp
 mbcWrite(0x16, 0xE7);   // 5 秒動態校準
@@ -353,9 +353,3 @@ mbcWrite(0x16, 0xE9, 1);   // 左右反向（反向 0~1）
 - [全部範例 line16_arduino_examples.zip](/examples/line16/arduino/line16_arduino_examples.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line16.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/arduino-ide.zh.md`、`_build/guides/product/line16/arduino-ide.zh.md`
-- 範例：`sensors/line16/arduino-examples.md`

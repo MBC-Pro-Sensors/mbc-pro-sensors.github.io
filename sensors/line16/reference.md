@@ -55,7 +55,7 @@
 <details class="plat plat-spike" data-host="spike" open>
 <summary><span class="plat-dot"></span>SPIKE</summary>
 
-模式 0 (edu) byte 1 −16 🔒；模式 0 (toy) byte 0 −16 🔒；模式 1 byte 0 −16；模式 5 v[0] 🔒；模式 9 v[4] lo −16 🔒。備註：Pybricks reflection() 編碼：X = (線位置+16)×100 + 線寬，共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好是整數（3.x、4.x 都是）；舊韌體（R=G=B=a×256+b）在 4.x 帶小數，先 int()；X ≥ 3200 時讀到負數 X−6399（F16:905）
+模式 0 (edu) byte 1 −16 🔒；模式 0 (toy) byte 0 −16 🔒；模式 1 byte 0 −16；模式 5 v[0] 🔒；模式 9 v[4] lo −16 🔒。備註：Pybricks reflection() 編碼：X = (線位置+16)×100 + 線寬，共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好是整數（3.x、4.x 都是）；舊韌體（R=G=B=a×256+b）在 4.x 帶小數，先 int()；X ≥ 3200 時讀到負數 X−6399
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -82,7 +82,7 @@ linePos = line.pos16()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 0 · int8 · IR-PROX（F16:739-741）（已鎖住的模式，韌體與主機端都不再改）
+模式 0 · int8 · IR-PROX（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -193,7 +193,7 @@ linePosFine = line.pos100()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F16:745-751）；模式 4 · int8 · #67 新：IR-S-ALT 內容同模式 2（原本不送）（已鎖住的模式，韌體與主機端都不再改）
+模式 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8；模式 4 · int8 · IR-S-ALT 內容同模式 2（原本不送）（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -307,7 +307,7 @@ lineWidth = line.width()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 2 · int8；模式 4 · int8 · #67 新：同模式 2（已鎖住的模式，韌體與主機端都不再改）
+模式 2 · int8；模式 4 · int8 · 同模式 2（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -522,7 +522,7 @@ bitmap = line.bin_raw()
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 3 · int16 · #67 新：IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）
+模式 3 · int16 · IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -847,7 +847,7 @@ light = line.ir_calibration()   # list，第 1 路 = [0]
 <details class="plat plat-ev3" data-host="ev3">
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9，F16:716-723）；模式 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）；模式 4 · int8 · #67 新：同模式 2（已鎖住的模式，韌體與主機端都不再改）
+模式 1 · int8 · IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9）；模式 2 · int8 · index 2 = 第 1 路、index 3 = 第 16 路（0~100）；模式 4 · int8 · 同模式 2（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -1299,7 +1299,7 @@ mbc.lineSetThreshold(50)   // 設定門檻
 
 | 項目 | 內容 |
 | :--- | :--- |
-| 作用 | 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1 |
+| 作用 | 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1 |
 | 參數 | 無 |
 | 忙碌旗標 | F3 bit2（執行中 = 1） |
 
@@ -1536,17 +1536,5 @@ let st = mbc.status(0x16)   // F3
 | [`F3`](/i2c-protocol.md#rf3) | 狀態旗標 | b0 就緒，其餘各產品定義（見各產品 flags） |
 | [`F4`](/i2c-protocol.md#rf4) | 更新序號 | 每 10 ms 快照 +1，0~255 循環（2.56 秒一圈，不能拿來偵測重開機；不動 = 模組忙） |
 | [`F5`](/i2c-protocol.md#rf5) | 開機秒數 | 開機後秒數，到 32767 停住（約 9 小時）；數字變小 = 重開機過 |
-| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址（共識 B-5） |
+| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址 |
 | [`EF`](/i2c-protocol.md#ref) | 重新開機 | [EF][0xA5]；mBlock 先回 ACK 再重開 |
-
-## 本頁依據與假設
-
-本頁由 `_build/gen-reference.mjs` 從 `_build/protocol/line16.json`（單一真相來源，轉錄自 2026-10-21 協定定案）產生。
-
-- B-11：細位置 02 與線位置 01 同號（負 = 左）；韌體 F16:1290 註解寫反，程式碼同號（IR:11 為準）。
-- B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。
-- EV3：模式 0~2 鎖住；模式 3 原本不送 → 16 bit 位元圖；模式 4 原本不送 → 同模式 2；模式 5 ID 格式 B（共用函式）。
-- SPIKE：0/5/7/9 鎖住，1~4、6 維持不動；教育版模式 0 的 16 路光值是 2-bit（玩具版 1-bit），跟 8 路的 4-bit 不同；byte 8~15 補 0（#65 已改，使用者保留）；模式 9 排法照盤點（四路 4-bit 一個 int16，v6 = 位元圖）；模式 8 v[0] 改 ID|hw[0]<<8。
-- 線段數 04 範圍：定案沒寫，16 路最多 8 段（交錯壓線），採 0~8。
-- mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體（0x01 位置、0x02 線寬、n<<4|03 反向兩路壓一 byte、0x07 細位置 0~200），0x0B 回 1（B-1）。
-- Flash：C031 硬體鎖 28 KB，I2C 版餘 848 B；不夠時照 B-17 順序瘦身，JSON 不受影響。

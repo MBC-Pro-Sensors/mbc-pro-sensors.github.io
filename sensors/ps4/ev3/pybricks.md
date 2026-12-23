@@ -40,7 +40,7 @@ dpad = w & 0x0F   # 方向鍵（bit 0~3）
 dpad = sensor.read(4)[0]   # 方向鍵：0~15 bit
 ```
 
-<p class="ref-note">模式 0 · int8 · IR-PROX 1×int8；模式 1 · int8 · IR-SEEK [方向鍵, LX, 形狀鍵, LY, 肩鍵, RX, 功能鍵, RY]；模式 3 · int16 · 低 nibble；高 nibble = 形狀鍵；bit8 = 已連線（+256，#67 新增）；模式 4 · int8 · IR-S-ALT [方向鍵, LX, 形狀鍵, LY]（已鎖住的模式，韌體與主機端都不再改）</p>
+<p class="ref-note">模式 0 · int8 · IR-PROX 1×int8；模式 1 · int8 · IR-SEEK [方向鍵, LX, 形狀鍵, LY, 肩鍵, RX, 功能鍵, RY]；模式 3 · int16 · 低 nibble；高 nibble = 形狀鍵；bit8 = 已連線（+256）；模式 4 · int8 · IR-S-ALT [方向鍵, LX, 形狀鍵, LY]（已鎖住的模式，韌體與主機端都不再改）</p>
 
 </section>
 
@@ -134,7 +134,7 @@ w = sensor.read(3)[0]
 connected = (w >> 8) & 1   # 已連線（bit 8）
 ```
 
-<p class="ref-note">模式 3 · int16 · bit8（值 ≥ 256 = 已連線，#67 新增）</p>
+<p class="ref-note">模式 3 · int16 · bit8（值 ≥ 256 = 已連線）</p>
 
 </section>
 
@@ -184,9 +184,3 @@ EV3 接頭是唯讀的，這個軟體不能送命令：校準用感應器上的�
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/ps4.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-pybricks.zh.md`、`_build/guides/product/ps4/ev3-pybricks.zh.md`
-- 範例：`sensors/ps4/ev3-examples.md`

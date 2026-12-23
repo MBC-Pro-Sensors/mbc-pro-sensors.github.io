@@ -58,7 +58,7 @@
 <details class="plat plat-ev3" data-host="ev3" open>
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 0 · int16 · GYRO-ANG 1×int16（盤點：mode0 = 陀螺 3D，INO:232-234）（已鎖住的模式，韌體與主機端都不再改）
+模式 0 · int16 · GYRO-ANG 1×int16（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -140,7 +140,7 @@ let headingGyro3D = mbc.imuHeading(MbcImuHeading.Gyro3D)   // 陀螺 3D 航向�
 <details class="plat plat-ev3" data-host="ev3" open>
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 1 · int16 · GYRO-RATE 1×int16 = 融合航向（EV3 定案：不改）（已鎖住的模式，韌體與主機端都不再改）
+模式 1 · int16 · GYRO-RATE 1×int16 = 融合航向（已鎖住的模式，韌體與主機端都不再改）
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -389,7 +389,7 @@ let headingMag = mbc.imuHeading(MbcImuHeading.Magnetic)   // 磁力航向：-327
 <details class="plat plat-ev3" data-host="ev3" open>
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 2 · int16 · GYRO-FAS 1×int16（#67 新增，原本 0）
+模式 2 · int16 · GYRO-FAS 1×int16
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -473,7 +473,7 @@ let imuFlag = mbc.imuFlag(MbcImuFlag.Still)
 <details class="plat plat-ev3" data-host="ev3" open>
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 6 · int16 · TILT-ANG 1×int16（#67 新增，原本 0）
+模式 6 · int16 · TILT-ANG 1×int16
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -551,7 +551,7 @@ let pitch = mbc.imuPitch()   // 俯仰角：-90~+90 °
 <details class="plat plat-ev3" data-host="ev3" open>
 <summary><span class="plat-dot"></span>EV3</summary>
 
-模式 5 · int16 · TILT-RATE 1×int16（#67：取代 #65 統一時放的 ID，ID 移到模式 4）
+模式 5 · int16 · TILT-RATE 1×int16
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -1748,18 +1748,5 @@ let st = mbc.status(0x6A)   // F3
 | [`F3`](/i2c-protocol.md#rf3) | 狀態旗標 | b0 就緒，其餘各產品定義（見各產品 flags） |
 | [`F4`](/i2c-protocol.md#rf4) | 更新序號 | 每 10 ms 快照 +1，0~255 循環（2.56 秒一圈，不能拿來偵測重開機；不動 = 模組忙） |
 | [`F5`](/i2c-protocol.md#rf5) | 開機秒數 | 開機後秒數，到 32767 停住（約 9 小時）；數字變小 = 重開機過 |
-| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址（共識 B-5） |
+| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址 |
 | [`EF`](/i2c-protocol.md#ref) | 重新開機 | [EF][0xA5]；mBlock 先回 ACK 再重開 |
-
-## 本頁依據與假設
-
-本頁由 `_build/gen-reference.mjs` 從 `_build/protocol/imu.json`（單一真相來源，轉錄自 2026-10-21 協定定案）產生。
-
-- hw0 = 1（共識 #6）；EV3 模式 4 = [0x6A | 1<<8, 韌體主×100+次, 0, 0]（格式 B 再補 2 個 0），模式 5 改送俯仰角速度（取代 #65 放的 ID）。
-- EV3 鎖住模式 0／1／3 照盤點程式碼：0 = 陀螺 3D、1 = 融合航向、3 = [陀螺 1D, 磁力航向]（INO:213 註解寫反，以程式為準）。
-- 0x22 照 R4 版（出貨版）鎖住：命令 4~9 = 三個航向 +32768 的「低 byte 在前、高 byte 在後」；盤點檔分析的是主韌體（高在前），主韌體 #67 改成跟 R4 版逐 byte 相同。命令 10~12 = 0；0x01、0x0A、0x0F、F1~F4 都觸發航向歸零（刻意，不動）。
-- B-13：E1~E4 加速度計／磁力計校準開始／結束補回（v1 的 0x20 = 01/02/03/04），I2C 定案 §3 只列 E0。busyFlag：E1 → b4、E3 → b5。
-- 俯仰角範圍定案沒寫（韌體尚無現成值，#67 用 atan2 新算），range 先填「°」不給 min/max，韌體做好後再補。
-- 磁力信任度 08 = round(trust×255)，磁場干擾度 09 = round(disturbance×100) 上限 255，朝上的面 0A = 軸號 + 3×負向：公式照盤點 I2C v1 0x34~0x36。
-- 角速度 10~12 = round(dps×SIGN×10)、加速度 13~15 = mm/s²×1000/9806.65、磁力 16~18 = raw×SIGN×4/15：公式照盤點 I2C v1 0x22~0x24；mBlock 一併有（I2C 定案 §4 共用值表）。
-- 主對話 2026-10-22：06 俯仰角範圍 −90~+90、07 = gyro X（照字面），取自 F5 韌體實作。

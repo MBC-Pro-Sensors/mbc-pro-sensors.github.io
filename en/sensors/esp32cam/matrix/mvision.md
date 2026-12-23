@@ -31,7 +31,7 @@ On MATRIX the camera talks serial; read it with the built-in mVision camera bloc
 | :--- | :--- |
 | `-1~100` | hue of sample point S1, 0~100 (hue ring 0~240 scaled); −1 = black/white/grey (saturation < 10); 0 when S1 is not set |
 
-The MATRIXblock mVision block reads data slot 0: 0~100；255 = 黑白灰（−1 不能放 uint16，MATRIX 定案 §7）.
+The MATRIXblock mVision block reads data slot 0: 0~100；255 = 黑白灰（−1 不能放 uint16）.
 
 </section>
 
@@ -205,8 +205,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json` (single source of truth)
-- Setup：`_build/guides/software/matrix-mvision.en.md`、`_build/guides/product/esp32cam/matrix-mvision.en.md`

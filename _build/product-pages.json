@@ -1,0 +1,243 @@
+{
+  "_about": "產品頁上半部的文字（2026-12 改版）：照片、選主機的說明、三條重點、解決什麼困擾、數字、比較表。品名和賣點在 site-ui.json 的 cards，價格與規格在 products.json，下半部可展開的內容在 sensors/<產品>/index.md。版型在 product-page.mjs，示意圖在 product-art.mjs。文字用 | 分段＝可以換行的地方；用 ｜ 分成兩份＝電腦版｜手機版。",
+  "hints": {
+    "zh": {
+      "spike": "買 SPIKE 版，插 SPIKE Prime 和 Robot Inventor（51515），不支援 SPIKE Essential",
+      "ev3": "買 EV3 版，插 EV3 主機的 1～4 號孔",
+      "arduino": "買通用 I2C 版，用 4 條線（5V、GND、SDA、SCL）接 Arduino、ESP32",
+      "mblock": "買 MakeBlock 版，接 RJ25 孔，mBot、mBot Ranger 等主板都能用",
+      "matrix": "買 MATRIX 版，插 Mini R4 的 I2C 孔，用原廠顏色感應器積木就能讀",
+      "microbit": "買通用 I2C 版，接 micro:bit V1、V2，用 MakeCode 積木讀"
+    },
+    "en": {
+      "spike": "Get the SPIKE edition for SPIKE Prime and Robot Inventor (51515). SPIKE Essential is not supported",
+      "ev3": "Get the EV3 edition and plug it into sensor ports 1–4",
+      "arduino": "Get the Universal I2C edition, 4 wires (5V, GND, SDA, SCL) to an Arduino or ESP32",
+      "mblock": "Get the MakeBlock edition for the RJ25 ports of mBot, mBot Ranger and other Makeblock boards",
+      "matrix": "Get the MATRIX edition for the I2C ports of the Mini R4. The stock color sensor blocks read it",
+      "microbit": "Get the Universal I2C edition for micro:bit V1 and V2, read with MakeCode blocks"
+    }
+  },
+  "editions": {
+    "zh": { "spike": "SPIKE 版", "ev3": "EV3 版", "arduino": "通用 I2C 版，接 Arduino", "mblock": "MakeBlock 版", "matrix": "MATRIX 版", "microbit": "通用 I2C 版，接 micro:bit" },
+    "en": { "spike": "SPIKE edition", "ev3": "EV3 edition", "arduino": "Universal I2C edition for Arduino", "mblock": "MakeBlock edition", "matrix": "MATRIX edition", "microbit": "Universal I2C edition for micro:bit" }
+  },
+  "facts": {
+    "zh": { "power": "由主機供電，不需電池", "fit": "每種主機的接頭不同，版本不能互換", "ship": "確認訂單後 3～5 個工作天出貨，保固 6 個月" },
+    "en": { "power": "Powered by the hub, no battery needed", "fit": "Each host has its own connector, so editions are not interchangeable", "ship": "6-month warranty, shipping quoted per order" }
+  },
+  "pages": {
+    "line8": {
+      "photos": ["line8", "line8-ev3"],
+      "photoOf": { "ev3": "line8-ev3" },
+      "video": "MuG9kp2-8FY",
+      "zh": {
+        "hints": { "arduino": "買通用 I2C 版，用排針或 XH2.54 接頭接 Arduino、ESP32、樹莓派" },
+        "photoAlt": ["SPIKE 版照片", "EV3 版照片"],
+        "videoAlt": "循行者循線示範影片",
+        "why": "線一偏，|原廠感應器|就看不到了",
+        "a": ["原廠顏色感應器看 1 個點", "線一偏就看不到，要靠程式猜它跑去哪裡"],
+        "b": ["循行者 8 路看 8 個點", "哪幾個點踩到線一清二楚，直接告訴你線在左邊還是右邊"],
+        "stats": [["8 個", "偵測點，同時看線"], ["±100", "線的位置，0 是正中間"], ["5 秒", "一鍵校準，關機也記得"]]
+      },
+      "en": {
+        "hints": { "arduino": "Get the Universal I2C edition, pin header or XH2.54 plug, for Arduino, ESP32 and Raspberry Pi" },
+        "photoAlt": ["SPIKE edition", "EV3 edition"],
+        "videoAlt": "Pathfinder line following demo video",
+        "why": "One small drift and a single-point sensor loses the line",
+        "a": ["The stock color sensor sees 1 point", "When the line slips away, your code has to guess where it went"],
+        "b": ["The Pathfinder 8-Way sees 8 points", "It knows which points are on the line and tells you left or right directly"],
+        "stats": [["8", "points watching the line at once"], ["±100", "line position, 0 is dead center"], ["5 s", "one-button calibration, kept after power-off"]]
+      }
+    },
+    "line16": {
+      "video": "MuG9kp2-8FY",
+      "zh": {
+        "hints": { "arduino": "買通用 I2C 版，用排針或 XH2.54 接頭接 Arduino、ESP32、樹莓派" },
+        "videoAlt": "循行者循線示範影片",
+        "why": "線一偏，|原廠感應器|就看不到了",
+        "a": ["原廠顏色感應器看 1 個點", "線一偏就看不到，要靠程式猜它跑去哪裡"],
+        "b": ["循行者 16 路看 16 個點", "視野更寬，急彎、分岔和十字路口都在眼前，直接告訴你線在哪一邊"],
+        "stats": [["16 個", "偵測點，同時看線"], ["±100", "線的位置，0 是正中間"], ["5 秒", "一鍵校準，關機也記得"]]
+      },
+      "en": {
+        "hints": { "arduino": "Get the Universal I2C edition, pin header or XH2.54 plug, for Arduino, ESP32 and Raspberry Pi" },
+        "videoAlt": "Pathfinder line following demo video",
+        "why": "One small drift and a single-point sensor loses the line",
+        "a": ["The stock color sensor sees 1 point", "When the line slips away, your code has to guess where it went"],
+        "b": ["The Pathfinder 16-Way sees 16 points", "A wider view keeps sharp turns, forks and intersections in sight and tells you which side the line is on"],
+        "stats": [["16", "points watching the line at once"], ["±100", "line position, 0 is dead center"], ["5 s", "one-button calibration, kept after power-off"]]
+      }
+    },
+    "tof2": {
+      "zh": {
+        "hints": { "arduino": "通用 I2C 版即將推出，要買請先用 LINE 問", "microbit": "通用 I2C 版即將推出，要買請先用 LINE 問" },
+        "facts": ["power", "Class 1 護眼雷射（IEC 60825-1:2014），可以跟我們要安全聲明", "fit", "ship"],
+        "why": "超音波反應慢，|還會有鬼影",
+        "a": ["超音波一次送出一大片聲波", "旁邊的東西也會反射回來，讀到其實不存在的障礙物"],
+        "b": ["測距者 2 路用兩道雷射量", "左右各量一個距離，物體從哪一邊離開也知道"],
+        "stats": [["2 點", "左右雷射，各自量距離"], ["120 cm", "最遠量測距離"], ["左／右", "知道物體從哪一邊離開"]]
+      },
+      "en": {
+        "hints": { "arduino": "The Universal I2C edition is coming soon. Ask us before you order", "microbit": "The Universal I2C edition is coming soon. Ask us before you order" },
+        "facts": ["power", "Class 1 eye-safe laser (IEC 60825-1:2014), safety statement on request", "fit", "ship"],
+        "why": "Ultrasonic sensors are slow and pick up ghosts",
+        "a": ["Ultrasonic sends out one wide cone of sound", "Things off to the side echo back too, so you read obstacles that are not there"],
+        "b": ["The Ranger 2-Way measures with two laser beams", "One distance on each side, so you also know which side an object left from"],
+        "stats": [["2", "laser points, each with its own distance"], ["120 cm", "maximum range"], ["L / R", "which side the object left from"]]
+      }
+    },
+    "tof8": {
+      "zh": {
+        "hints": { "microbit": "買通用 I2C 版，接 micro:bit V1、V2，一定要外接 5 V 供電" },
+        "facts": ["power", "Class 1 護眼雷射（IEC 60825-1:2014），可以跟我們要安全聲明", "fit", "ship"],
+        "why": "超音波反應慢，|還會有鬼影",
+        "a": ["超音波一次送出一大片聲波", "旁邊的東西也會反射回來，讀到其實不存在的障礙物"],
+        "b": ["測距者 8 路看前方 180°", "8 道雷射同時量，直接告訴你最近的目標在哪個方向、多遠"],
+        "stats": [["180°", "前方一次看完"], ["8 點", "每個方向各量一個距離"], ["17 個", "方位，直接指出最近的目標"]]
+      },
+      "en": {
+        "hints": { "microbit": "Get the Universal I2C edition for micro:bit V1 and V2. It must have an external 5 V supply" },
+        "facts": ["power", "Class 1 eye-safe laser (IEC 60825-1:2014), safety statement on request", "fit", "ship"],
+        "why": "Ultrasonic sensors are slow and pick up ghosts",
+        "a": ["Ultrasonic sends out one wide cone of sound", "Things off to the side echo back too, so you read obstacles that are not there"],
+        "b": ["The Ranger 8-Way covers the 180° in front", "8 laser beams measure at once and tell you the direction and distance of the nearest target"],
+        "stats": [["180°", "in front, in one reading"], ["8", "laser points, one distance each"], ["17", "bearing steps to point at the nearest target"]]
+      }
+    },
+    "unicam": {
+      "zh": {
+        "hints": {
+          "arduino": "通用 I2C 版還沒上機驗證，要買請先用 LINE 問",
+          "mblock": "mBlock 版還沒上機驗證，要買請先用 LINE 問",
+          "matrix": "MATRIX 版還沒上機驗證，要買請先用 LINE 問",
+          "microbit": "通用 I2C 版還沒上機驗證，要買請先用 LINE 問"
+        },
+        "facts": ["SPIKE 和 EV3 已上機驗證，其他主機還沒", "接 SPIKE、EV3 由主機供電，不需電池", "fit", "ship"],
+        "why": "顏色感應器|一次只看一個點",
+        "a": ["顏色感應器只看正前方一個點", "東西不在那個點上就看不到，也不知道它在哪一邊"],
+        "b": ["神攝手看整個畫面", "每個顏色在哪裡、有多大都告訴你，也認得出形狀"],
+        "stats": [["16 色", "先教它認，最多同時找 16 種顏色"], ["5 種", "相機模式，按鍵就能切換"], ["1.8 吋", "彩色螢幕，設定都在相機上做"]]
+      },
+      "en": {
+        "hints": {
+          "arduino": "The Universal I2C edition has not been tested on hardware yet. Ask us before you order",
+          "mblock": "The mBlock edition has not been tested on hardware yet. Ask us before you order",
+          "matrix": "The MATRIX edition has not been tested on hardware yet. Ask us before you order",
+          "microbit": "The Universal I2C edition has not been tested on hardware yet. Ask us before you order"
+        },
+        "facts": ["Hardware-verified on SPIKE and EV3, other hosts not yet", "Powered by the SPIKE or EV3 hub, no battery needed", "fit", "ship"],
+        "why": "A color sensor sees only one point at a time",
+        "a": ["A color sensor reads the one point in front of it", "Anything outside that point is invisible, and you cannot tell which side it is on"],
+        "b": ["The SharpShot Vision sees the whole picture", "It tells you where each color is and how big it is, and it recognizes shapes too"],
+        "stats": [["16", "colors, taught on the camera, found at the same time"], ["5", "camera modes, switched with the buttons"], ["1.8\"", "color screen, all settings on the camera"]]
+      }
+    },
+    "ps4": {
+      "zh": {
+        "hints": { "microbit": "買通用 I2C 版，接 micro:bit V1、V2，一定要外接 5 V 供電" },
+        "facts": ["接收器由主機供電，不需電池", "不含手把，請自備", "fit", "ship"],
+        "why": "訊號一斷，|機器人就暴衝",
+        "a": ["一般遙控斷線，車子還在跑", "最後一個指令停在那裡，馬達不會自己停"],
+        "b": ["掌控者 PS4／PS5 斷線自動停車", "0.3 秒沒收到手把資料，搖桿和按鍵全部歸零"],
+        "stats": [["0.3 秒", "沒收到訊號就歸零"], ["2 款", "PS4、PS5 手把都能用"], ["1 支", "只認你配對的手把，不會連到別隊"]]
+      },
+      "en": {
+        "hints": { "microbit": "Get the Universal I2C edition for micro:bit V1 and V2. It must have an external 5 V supply" },
+        "facts": ["The receiver is powered by the hub, no battery needed", "Gamepad not included, use your own", "fit", "ship"],
+        "why": "Lose the signal and the robot runs away",
+        "a": ["With most remotes the robot keeps driving", "The last command stays in place and nothing stops the motors"],
+        "b": ["The Controller PS4/PS5 stops the robot", "After 0.3 s without gamepad data, every stick and button goes back to zero"],
+        "stats": [["0.3 s", "without a signal and it resets to zero"], ["2", "gamepad types, PS4 and PS5"], ["1", "gamepad bonded, never another team's"]]
+      }
+    },
+    "ps2": {
+      "zh": {
+        "facts": ["接收器由主機供電，不需電池", "附一支無線手把", "只在台灣販售", "同一場地 12 套以上一起用，改買 PS4／PS5 版比較不會互相干擾", "fit", "ship"],
+        "why": "原廠遙控器|按鍵太少",
+        "a": ["原廠遙控器只有幾個按鍵", "光是開車就用完了，手臂和夾爪沒有鍵可以控制"],
+        "b": ["掌控者 PS2 有雙搖桿加 16 鍵", "搖桿開車，按鍵控制手臂和夾爪，官方積木就能讀"],
+        "stats": [["16 鍵", "方向鍵、圖形鍵、肩鍵都讀得到"], ["2 支", "類比搖桿，推多少讀多少"], ["2.4G", "無線手把，插上接收器就能用"]]
+      },
+      "en": {
+        "facts": ["The receiver is powered by the hub, no battery needed", "One wireless gamepad included", "Sold in Taiwan only", "With 12 or more sets in one venue, choose the PS4/PS5 version to avoid interference", "fit", "6-month warranty"],
+        "why": "The stock remote runs out of buttons",
+        "a": ["The stock remote has only a few buttons", "Driving uses them all up, with none left for an arm or a gripper"],
+        "b": ["The Controller PS2 has two sticks and 16 buttons", "Drive with the sticks, work the arm and gripper with the buttons, all read by the official blocks"],
+        "stats": [["16", "buttons, including D-pad, shapes and shoulders"], ["2", "analog sticks"], ["2.4G", "wireless gamepad, just plug in the receiver"]]
+      }
+    },
+    "exp6": {
+      "zh": {
+        "hints": { "spike": "插 SPIKE Prime 的任一孔；Robot Inventor（51515）只能用 Robot Inventor App 的 Python。不支援 EV3" },
+        "facts": ["需要自己準備鋰電池，建議 2S 7.4 V、XT30 接頭", "附一條 XT60 轉 XT30 轉接線", "官方 SPIKE App 只能用 Python，不能用積木", "ship"],
+        "why": "6 個孔，|裝到一半就滿了",
+        "a": ["SPIKE Prime 只有 6 個孔", "馬達和感應器一起搶，機構多一點就不夠用"],
+        "b": ["EXP6 把一個孔變成六個孔", "馬達和感應器都能接，電從自己的電池來，不吃主機的電"],
+        "stats": [["1 → 6", "一個孔接六個馬達或感應器"], ["PID", "馬達角度和轉速在板子上自己控制"], ["隔離", "馬達電源跟主機分開，保護主機"]]
+      },
+      "en": {
+        "hints": { "spike": "Plugs into any port of SPIKE Prime. Robot Inventor (51515) works with Python in the Robot Inventor App only. EV3 is not supported" },
+        "facts": ["Bring your own LiPo battery, 2S 7.4 V with an XT30 plug recommended", "An XT60-to-XT30 adapter cable is in the box", "In the official SPIKE App it works with Python, not with blocks", "ship"],
+        "why": "6 ports fill up halfway through the build",
+        "a": ["SPIKE Prime has only 6 ports", "Motors and sensors compete for them, and one more mechanism is one too many"],
+        "b": ["EXP6 turns one port into six", "It takes motors and sensors, and runs them from its own battery instead of the hub"],
+        "stats": [["1 → 6", "one port runs six motors or sensors"], ["PID", "motor angle and speed handled on the board"], ["Isolated", "motor power is separate and protects the hub"]]
+      }
+    },
+    "imu": {
+      "zh": {
+        "none": ["spike"],
+        "hints": { "mblock": "買 MakeBlock 版，接 mBot 等主板的 RJ25 孔，要買請先用 LINE 問有沒有現貨" },
+        "facts": ["power", "沒有 SPIKE 版，SPIKE 主機本身就有陀螺儀", "fit", "ship"],
+        "why": "一般陀螺儀要裝平，|時間一久還會飄",
+        "a": ["單靠陀螺儀，角度會越走越偏", "每次一點點誤差加在一起，走完一圈就對不準"],
+        "b": ["陀螺儀 IMU 九軸用磁力計修正", "直放、側放、倒放都能裝，跑長距離航向也不會飄"],
+        "stats": [["9 軸", "陀螺儀、加速度計、磁力計"], ["任意", "角度都能安裝"], ["3 種", "航向算法，依場地挑著用"]]
+      },
+      "en": {
+        "none": ["spike"],
+        "hints": { "mblock": "Get the MakeBlock edition for the RJ25 ports of mBot and other boards. Ask us about stock before you order" },
+        "facts": ["power", "No SPIKE edition, because the SPIKE hub already has a gyro inside", "fit", "ship"],
+        "why": "A plain gyro must sit level, and it still drifts",
+        "a": ["With a gyro alone the angle slowly drifts off", "Small errors add up, and after one lap the robot no longer lines up"],
+        "b": ["The IMU 9-Axis Gyro corrects itself with a compass", "Mount it upright, sideways or upside down, and the heading holds over long runs"],
+        "stats": [["9", "axes: gyro, accelerometer and compass"], ["Any", "mounting angle"], ["3", "heading methods to match the field"]]
+      }
+    },
+    "servo6": {
+      "zh": {
+        "name": "Servo4 舵機擴充器", "lead": "SPIKE Prime 的一個孔，接 4 顆 3 線舵機",
+        "hints": { "spike": "插 SPIKE Prime 的任一孔，不支援 Robot Inventor 和 EV3" },
+        "facts": ["硬體還在製作，還沒開始賣", "舵機吃主機電池的電，不用另外接電池", "規格和範例以上市版本為準"]
+      },
+      "en": {
+        "name": "Servo4 Servo Expander", "lead": "Four 3-wire servos on one SPIKE Prime port",
+        "hints": { "spike": "Plugs into any port of SPIKE Prime. Robot Inventor and EV3 are not supported" },
+        "facts": ["The hardware is still being made and is not on sale yet", "Servos run from the hub battery, no extra battery", "Specs and examples may change before release"]
+      }
+    },
+    "ov3660": {
+      "zh": {
+        "name": "遠距離顏色感應器 OV3660", "lead": "色塊在機器人前方，不用貼近也讀得到顏色",
+    "more": "開發進度和預計規格",
+        "facts": ["電路和韌體已經定版，電路板還沒打樣", "還沒有上市時間和價格", "功能和規格都可能改變"]
+      },
+      "en": {
+        "name": "Long-Range Color Sensor OV3660", "lead": "Reads the color of a block ahead of the robot, no need to get close",
+    "more": "Progress and planned specs",
+        "facts": ["The circuit and firmware are settled, the board is not made yet", "No release date or price yet", "Features and specs may change"]
+      }
+    }
+  },
+  "cmp": {
+    "zh": {
+      "head": ["原廠<span class=\"dk\">顏色感應器</span>", "<span class=\"dk\">循行者 </span>8 路", "<span class=\"dk\">循行者 </span>16 路"],
+      "rows": [["看幾個點", "1", "8", "16"], ["線的位置", "自己寫程式算｜要自己算", "直接輸出 −100～+100｜±100", "直接輸出 −100～+100｜±100"], ["十字路口", "很難判斷", "自動回報", "自動回報"], ["校準", "程式自己處理｜要自己寫", "一鍵 5 秒", "一鍵 5 秒"], ["佔用主機孔", "1 個", "1 個", "1 個"]]
+    },
+    "en": {
+      "head": ["Stock<span class=\"dk\"> color sensor</span>", "<span class=\"dk\">Pathfinder </span>8-Way", "<span class=\"dk\">Pathfinder </span>16-Way"],
+      "rows": [["Points", "1", "8", "16"], ["Line position", "Work it out in code｜In code", "Direct output, −100 to +100｜±100", "Direct output, −100 to +100｜±100"], ["Intersections", "Hard to tell", "Reported", "Reported"], ["Calibration", "Write it yourself", "One button, 5 s", "One button, 5 s"], ["Hub ports used", "1", "1", "1"]]
+    }
+  }
+}

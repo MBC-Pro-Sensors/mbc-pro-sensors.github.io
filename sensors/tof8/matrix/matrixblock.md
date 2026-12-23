@@ -33,7 +33,7 @@
 | :--- | :--- |
 | `0~120` cm | 第 1~8 顆各自的距離 0~120 cm（第 1 顆正左、第 4、5 顆正前、第 8 顆正右，每顆隔 30°）；120 = 那個方向沒東西／那顆失效；編號 10~17 |
 
-積木「顏色感應器 → R~K」：#67 改（使用者最終定案）：R、G、B = 第 1、2、3 顆；C = min(第 4, 第 5 顆)（正前方取較近）；M、Y、K = 第 6、7、8 顆；全部 cm 0~120；11、12 = 0
+積木「顏色感應器 → R~K」：R、G、B = 第 1、2、3 顆；C = min(第 4, 第 5 顆)（正前方取較近）；M、Y、K = 第 6、7、8 顆；全部 cm 0~120；11、12 = 0
 
 ```cpp
 int raw = MiniR4.I2C1.MXColor.getColor(R);   // 第 1 組
@@ -57,8 +57,3 @@ int raw = MiniR4.I2C1.MXColor.getColor(R);   // 第 1 組
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/matrix-matrixblock.zh.md`、`_build/guides/product/tof8/matrix-matrixblock.zh.md`

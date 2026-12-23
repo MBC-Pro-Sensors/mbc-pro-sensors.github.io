@@ -40,7 +40,7 @@ The official app shows the sensor as a Color Sensor. Read it with the color, ref
 | Robot Inventor | group 1 | 「reflected light」 | the number it returns |
 | Robot Inventor | group 2 | 「color」 | the number it returns |
 
-<p class="ref-note">Firmware note: 16 B = [第 1~8 顆, 0×8]：App 顏色 = 第 1 顆、反射光 = 第 2 顆、原始紅 = 第 3+256×第 4 …; byte0/1 = 第 1、2 顆 ×10/120（0~10）；byte2~7 = 第 3~8 顆兩顆一組 4-bit 再查表編碼（spikeEncodeU8，INO:259-284）</p>
+<p class="ref-note">Firmware note: 16 B = [第 1~8 顆, 0×8]：App 顏色 = 第 1 顆、反射光 = 第 2 顆、原始紅 = 第 3+256×第 4 …; byte0/1 = 第 1、2 顆 ×10/120（0~10）；byte2~7 = 第 3~8 顆兩顆一組 4-bit 再查表編碼（spikeEncodeU8）</p>
 
 </section>
 
@@ -61,9 +61,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof8.json` (single source of truth)
-- Setup：`_build/guides/software/spike-official.en.md`、`_build/guides/product/tof8/spike-official.en.md`
-- Examples：`sensors/tof8/spike-examples.md`

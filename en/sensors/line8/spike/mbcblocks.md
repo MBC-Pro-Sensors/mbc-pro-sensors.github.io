@@ -186,9 +186,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [MBC SPIKE Blocks website (online, nothing to install)](https://mbc-spike-blocks.mbcrobot.workers.dev)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line8.json` (single source of truth)
-- Setup：`_build/guides/software/spike-mbcblocks.en.md`、`_build/guides/product/line8/spike-mbcblocks.en.md`
-- Examples：`sensors/line8/spike-examples.md`

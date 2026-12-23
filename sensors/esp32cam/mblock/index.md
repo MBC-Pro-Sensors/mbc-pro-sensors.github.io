@@ -6,7 +6,7 @@
 
 神攝手 ESP32CAM用在 MakeBlock（mBot）＋ mBlock 5：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-mblock.webp" alt="MakeBlock（mBot）＋ mBlock 5"></figure>
+<figure class="guide-hero"><img src="/images/home/h-mblock.webp" alt="MakeBlock（mBot）＋ mBlock 5"></figure>
 
 ## 要買哪個版本
 
@@ -16,7 +16,7 @@
 
 <figure class="ref-fig"><img src="/images/figures/esp32cam/wiring-mbot.svg" alt="神攝手 ESP32CAM × MakeBlock（mBot）＋ mBlock 5" loading="lazy"></figure>
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

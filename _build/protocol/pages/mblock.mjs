@@ -1,5 +1,5 @@
 // sensors/<p>/mblock.md：mBlock 5 積木表＋接線＋封包
-import { AI_NOTE, genNote, backLink, chips, figureFile, assumptions, pageFile, flagsTable, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, pageFile, flagsTable, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
 import * as mb from '../snippets/mblock.mjs';
 
 export function render(product, common, ctx, lang) {
@@ -49,6 +49,5 @@ export function render(product, common, ctx, lang) {
   ]));
   out.push('', figureFile(ctx, 'images/figures/common/packet-fd.svg', 'FD pack-all packet'));
 
-  out.push('', assumptions(product, lang, [T(lang, '積木文字以擴展 v2.0.0 產生器 `build_mext.js` 的表為準；本頁由同一份 JSON 產生。', 'Block wording follows the v2.0.0 extension generator `build_mext.js`; this page is generated from the same JSON.')]));
   return out.join('\n') + '\n';
 }

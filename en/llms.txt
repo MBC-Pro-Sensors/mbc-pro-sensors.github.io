@@ -1,12 +1,12 @@
 # MBC-Pro Sensors (English)
 
-> Competition-grade, plug-and-play sensors and expansion modules for LEGO SPIKE Prime, MINDSTORMS EV3, Pybricks, Arduino / ESP32 / Arduino R4, micro:bit, MATRIX Mini R4 and mBlock (mBot). Not for use in official FIRST® LEGO® League Challenge matches, which allow LEGO-made parts only.
+> Competition-grade, plug-and-play sensors and expansion modules for LEGO SPIKE Prime, MINDSTORMS EV3, Pybricks, Arduino / ESP32 / Arduino R4, micro:bit, MATRIX Mini R4 and mBlock (mBot).
 
 The Chinese master file is https://mbc-pro-sensors.github.io/llms.txt ; the full knowledge base is https://mbc-pro-sensors.github.io/llms-full.txt .
 
 ## Products
 
-- [Line Follower 8-ch (Line8)](https://mbc-pro-sensors.github.io/en/sensors/line8/): 8-channel IR line array with noise rejection and auto-calibration.
+- [Line Follower 8-ch (Line8)](https://mbc-pro-sensors.github.io/en/sensors/line8/): 8-channel white-light grayscale line array with noise rejection and auto-calibration.
 - [Line Follower 16-ch (Line16)](https://mbc-pro-sensors.github.io/en/sensors/line16/): 16-channel wide line array for crossings and high-speed turns.
 - [ToF Ranger 2-ch (TOF2)](https://mbc-pro-sensors.github.io/en/sensors/tof2/): dual time-of-flight laser rangefinder, cm and mm.
 - [ToF Ranger 8-ch (TOF8)](https://mbc-pro-sensors.github.io/en/sensors/tof8/): 8-point 180° laser array for obstacle avoidance.
@@ -34,5 +34,5 @@ The Chinese master file is https://mbc-pro-sensors.github.io/llms.txt ; the full
 
 ## Downloads
 
-- [Download centre](https://mbc-pro-sensors.github.io/en/downloads.html): libraries, example packs, mBlock extension, catalogue.
-- [Pybricks blocks extension (unofficial Chrome extension)](https://mbc-pro-sensors.github.io/en/pybricks-blocks.html): adds MBC EXP6 and MBC Sensor block categories to Pybricks Code block mode; v0.11.2 zip, install steps, one-click libraries, file-list folders, problem reports (sent to MBC Robot, not the Pybricks team). Not affiliated with Pybricks or LEGO.
+- [Download center](https://mbc-pro-sensors.github.io/en/downloads.html): libraries, example packs, mBlock extension, catalog.
+- [Pybricks blocks extension (unofficial Chrome extension)](https://mbc-pro-sensors.github.io/en/pybricks-blocks.html): adds MBC EXP6 and MBC Sensor block categories to Pybricks Code block mode; zip download, install steps, one-click libraries, file-list folders, problem reports (sent to MBC Robot, not the Pybricks team). Not affiliated with Pybricks or LEGO.

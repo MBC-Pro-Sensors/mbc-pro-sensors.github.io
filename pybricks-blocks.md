@@ -63,7 +63,7 @@ v0.11.0 起，Pybricks Code 右上角多了「**回報 MBC**」按鈕，遇到�
    - **MBC Sensor**：跟 Input 同色（淺藍色）。
 
    ![Pybricks Code 積木模式多出 MBC Expander 與 MBC Sensor 分類（圖為 3.2 中文介面，MBC Expander 選取中）](/images/pybricks-blocks/categories.webp)
-8. **先備份**：裝好或更新版本後，第一次打開 Pybricks Code，右下角會跳「先備份你的 Pybricks 程式」。
+8. **先備份**：裝好或更新版本後，第一次打開 Pybricks Code，右下角會跳「先備份你的 Pybricks 程式」。如果檔案清單是空的（還沒有任何程式），就不會跳，可以直接往下做。
    - 按「**立刻備份**」：你全部的程式會存成 `pybricks-backup-日期_時間.zip`，放在 Chrome 的「下載」資料夾。看到「備份好了」再按「**已備份，繼續**」。
    - 按「**稍後**」：不會動任何檔案，但 MBC 函式庫也不會自動加入，下次開頁面會再問。
 

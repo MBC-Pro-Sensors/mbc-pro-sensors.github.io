@@ -40,7 +40,7 @@ Sensor.SetMode(1, 4)
 dpad = Sensor.ReadRawValue(1, 0)
 ```
 
-<p class="ref-note">mode 0 · int8 · IR-PROX 1×int8; mode 1 · int8 · IR-SEEK [方向鍵, LX, 形狀鍵, LY, 肩鍵, RX, 功能鍵, RY]; mode 3 · int16 · 低 nibble；高 nibble = 形狀鍵；bit8 = 已連線（+256，#67 新增）; mode 4 · int8 · IR-S-ALT [方向鍵, LX, 形狀鍵, LY] (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int8 · IR-PROX 1×int8; mode 1 · int8 · IR-SEEK [方向鍵, LX, 形狀鍵, LY, 肩鍵, RX, 功能鍵, RY]; mode 3 · int16 · 低 nibble；高 nibble = 形狀鍵；bit8 = 已連線（+256）; mode 4 · int8 · IR-S-ALT [方向鍵, LX, 形狀鍵, LY] (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -124,7 +124,7 @@ w = Sensor.ReadRawValue(1, 0)
 connected = Math.Remainder(Math.Floor(w / 256), 2)   ' bit 8
 ```
 
-<p class="ref-note">mode 3 · int16 · bit8（值 ≥ 256 = 已連線，#67 新增）</p>
+<p class="ref-note">mode 3 · int16 · bit8（值 ≥ 256 = 已連線）</p>
 
 </section>
 
@@ -173,9 +173,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps4.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-clev3r.en.md`、`_build/guides/product/ps4/ev3-clev3r.en.md`
-- Examples：`sensors/ps4/ev3-examples.md`

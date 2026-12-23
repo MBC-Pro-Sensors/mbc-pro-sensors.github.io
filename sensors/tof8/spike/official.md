@@ -40,7 +40,7 @@
 | Robot Inventor（玩具版） | 第 1 組 | 「反射光」 | 讀到的數 |
 | Robot Inventor（玩具版） | 第 2 組 | 「顏色」 | 讀到的數 |
 
-<p class="ref-note">韌體備註：16 B = [第 1~8 顆, 0×8]：App 顏色 = 第 1 顆、反射光 = 第 2 顆、原始紅 = 第 3+256×第 4 …；byte0/1 = 第 1、2 顆 ×10/120（0~10）；byte2~7 = 第 3~8 顆兩顆一組 4-bit 再查表編碼（spikeEncodeU8，INO:259-284）</p>
+<p class="ref-note">韌體備註：16 B = [第 1~8 顆, 0×8]：App 顏色 = 第 1 顆、反射光 = 第 2 顆、原始紅 = 第 3+256×第 4 …；byte0/1 = 第 1、2 顆 ×10/120（0~10）；byte2~7 = 第 3~8 顆兩顆一組 4-bit 再查表編碼（spikeEncodeU8）</p>
 
 </section>
 
@@ -61,9 +61,3 @@
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-official.zh.md`、`_build/guides/product/tof8/spike-official.zh.md`
-- 範例：`sensors/tof8/spike-examples.md`

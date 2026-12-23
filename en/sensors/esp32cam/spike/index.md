@@ -5,7 +5,7 @@
 
 Using the SharpShot Vision (ESP32CAM) with SPIKE Prime / Robot Inventor: check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-spike.webp" alt="SPIKE Prime / Robot Inventor"></figure>
+<figure class="guide-hero"><img src="/images/home/h-spike.webp" alt="SPIKE Prime / Robot Inventor"></figure>
 
 ## Which edition
 
@@ -15,7 +15,7 @@ Get the **SPIKE edition** (LEGO LPF2 plug) and plug it into any hub port A~F; no
 
 <figure class="ref-fig"><img src="/images/figures/esp32cam/wiring-spike.svg" alt="SharpShot Vision (ESP32CAM) × SPIKE Prime / Robot Inventor" loading="lazy"></figure>
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

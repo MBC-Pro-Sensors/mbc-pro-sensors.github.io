@@ -5,13 +5,13 @@
 
 MBC Servo4 舵機擴充器（適用 SPIKE™）用在 SPIKE Prime／Robot Inventor：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。
 
-<figure class="guide-hero"><img src="/images/illust/host-spike.webp" alt="SPIKE Prime／Robot Inventor"></figure>
+<figure class="guide-hero"><img src="/images/home/h-spike.webp" alt="SPIKE Prime／Robot Inventor"></figure>
 
 ## 要買哪個版本
 
 Servo4 插 SPIKE Prime 主機任一孔，舵機接擴充器的 1~4 號孔。舵機的電由主機經擴充器供給，不用另外接電池。
 
-## ② 選你用的軟體
+## 選你用的軟體
 
 <!-- sw-grid -->
 

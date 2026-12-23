@@ -6,7 +6,7 @@
 
 Using the Controller 2.4G (PS2) with Makeblock (mBot) + mBlock 5: check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-mblock.webp" alt="Makeblock (mBot) + mBlock 5"></figure>
+<figure class="guide-hero"><img src="/images/home/h-mblock.webp" alt="Makeblock (mBot) + mBlock 5"></figure>
 
 ## Which edition
 
@@ -16,7 +16,7 @@ Get the **MakeBlock edition** (RJ25 plug) and plug it into an RJ25 port of mBot 
 
 <figure class="ref-fig"><img src="/images/figures/ps2/wiring-mbot.svg" alt="Controller 2.4G (PS2) × Makeblock (mBot) + mBlock 5" loading="lazy"></figure>
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

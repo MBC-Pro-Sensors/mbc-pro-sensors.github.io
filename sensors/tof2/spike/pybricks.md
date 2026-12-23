@@ -47,7 +47,7 @@ laser = MBC_LASER2(Port.A)
 leftCm = laser.left()
 ```
 
-<p class="ref-note">模式 0 (edu) byte 0 🔒；模式 0 (toy) byte 0 🔒；模式 1 byte 0；模式 2 byte 0；模式 3 byte 0 🔒；模式 4 v[0] lo；模式 5 v[0] 🔒；模式 8 v[0] lo；模式 9 v[0] lo 🔒。備註：16 B = [左, 右, 0, 左, 0, 右, 0, 平均, 0×8]：App 顏色 = 左、原始紅 = 256×左; 8 B 原樣（不壓縮）; 韌體註解寫「最近」，實際送左（INO:261-263）; 網站 read(3) 在用：[左, 右, 0]; Pybricks reflection() 編碼：L = 左 cm，a = L/25、b = 10×(L mod 25)+9，3 個 int16 = a×256+b → reflection() = L; 只送 4 B，v0 = 左 + 256×右</p>
+<p class="ref-note">模式 0 (edu) byte 0 🔒；模式 0 (toy) byte 0 🔒；模式 1 byte 0；模式 2 byte 0；模式 3 byte 0 🔒；模式 4 v[0] lo；模式 5 v[0] 🔒；模式 8 v[0] lo；模式 9 v[0] lo 🔒。備註：16 B = [左, 右, 0, 左, 0, 右, 0, 平均, 0×8]：App 顏色 = 左、原始紅 = 256×左; 8 B 原樣（不壓縮）; 送左邊的值; 網站 read(3) 在用：[左, 右, 0]; Pybricks reflection() 編碼：L = 左 cm，a = L/25、b = 10×(L mod 25)+9，3 個 int16 = a×256+b → reflection() = L; 只送 4 B，v0 = 左 + 256×右</p>
 
 </section>
 
@@ -81,7 +81,7 @@ laser = MBC_LASER2(Port.A)
 rightCm = laser.right()
 ```
 
-<p class="ref-note">模式 0 (edu) byte 1 🔒；模式 0 (toy) byte 1 🔒；模式 3 byte 1 🔒；模式 4 v[0] hi；模式 7 v[2] 🔒；模式 8 v[0] hi；模式 9 v[0] hi 🔒。備註：App 反射光 = 右、原始綠 = 256×右; 網站 read(3) 在用; Pybricks ambient() = int16[2]/100 = 右 cm（INO:300-312）</p>
+<p class="ref-note">模式 0 (edu) byte 1 🔒；模式 0 (toy) byte 1 🔒；模式 3 byte 1 🔒；模式 4 v[0] hi；模式 7 v[2] 🔒；模式 8 v[0] hi；模式 9 v[0] hi 🔒。備註：App 反射光 = 右、原始綠 = 256×右; 網站 read(3) 在用; Pybricks ambient() = int16[2]/100 = 右 cm</p>
 
 </section>
 
@@ -114,7 +114,7 @@ laser = MBC_LASER2(Port.A)
 leftMm = laser.left_mm()
 ```
 
-<p class="ref-note">模式 6 v[0]。備註：#67 新：HSV 3×int16 = [左 mm, 右 mm, 平均 mm]（原本是基底緩衝合併值）</p>
+<p class="ref-note">模式 6 v[0]。備註：HSV 3×int16 = [左 mm, 右 mm, 平均 mm]（原本是基底緩衝合併值）</p>
 
 </section>
 
@@ -147,7 +147,7 @@ laser = MBC_LASER2(Port.A)
 rightMm = laser.right_mm()
 ```
 
-<p class="ref-note">模式 6 v[1]。備註：#67 新</p>
+<p class="ref-note">模式 6 v[1]</p>
 
 </section>
 
@@ -227,7 +227,7 @@ fault = laser.is_ok(1)
 
 | 範圍 | 意思 |
 | :--- | :--- |
-| `0~1200` mm | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致（共識 #8 補上） |
+| `0~1200` mm | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致 |
 
 ```python
 from pybricks.iodevices import PUPDevice
@@ -248,7 +248,7 @@ laser = MBC_LASER2(Port.A)
 avgMm = laser.average_mm()
 ```
 
-<p class="ref-note">模式 0 (edu) byte 7 🔒；模式 6 v[2]。備註：byte7 = (左 cm + 右 cm)>>1；App 原始藍 = 256×平均; #67 新：平均 mm</p>
+<p class="ref-note">模式 0 (edu) byte 7 🔒；模式 6 v[2]。備註：byte7 = (左 cm + 右 cm)>>1；App 原始藍 = 256×平均; 平均 mm</p>
 
 </section>
 
@@ -272,9 +272,3 @@ avgMm = laser.average_mm()
 - [tof2_pybricks_spike_v4.x.zip](/examples/tof2/tof2_pybricks_spike_v4.x.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-pybricks.zh.md`、`_build/guides/product/tof2/spike-pybricks.zh.md`
-- 範例：`sensors/tof2/spike-examples.md`

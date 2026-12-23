@@ -81,7 +81,7 @@
           "index": 0,
           "format": "int8",
           "offset": 0,
-          "note": "IR-PROX（F16:739-741）"
+          "note": "IR-PROX"
         }
       ],
       "spike": [
@@ -108,7 +108,7 @@
         {
           "mode": 5,
           "v": 0,
-          "note": "Pybricks reflection() 編碼：X = (線位置+16)×100 + 線寬，共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好是整數（3.x、4.x 都是）；舊韌體（R=G=B=a×256+b）在 4.x 帶小數，先 int()；X ≥ 3200 時讀到負數 X−6399（F16:905）"
+          "note": "Pybricks reflection() 編碼：X = (線位置+16)×100 + 線寬，共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好是整數（3.x、4.x 都是）；舊韌體（R=G=B=a×256+b）在 4.x 帶小數，先 int()；X ≥ 3200 時讀到負數 X−6399"
         },
         {
           "mode": 9,
@@ -167,14 +167,14 @@
           "index": 0,
           "format": "int8",
           "offset": 0,
-          "note": "IR-REMOTE byte0 = highRes−100 存成 int8（F16:745-751）"
+          "note": "IR-REMOTE byte0 = highRes−100 存成 int8"
         },
         {
           "mode": 4,
           "index": 0,
           "format": "int8",
           "offset": 0,
-          "note": "#67 新：IR-S-ALT 內容同模式 2（原本不送）"
+          "note": "IR-S-ALT 內容同模式 2（原本不送）"
         }
       ],
       "spike": [
@@ -273,7 +273,7 @@
           "index": 1,
           "format": "int8",
           "offset": 0,
-          "note": "#67 新：同模式 2"
+          "note": "同模式 2"
         }
       ],
       "spike": [
@@ -402,7 +402,7 @@
           "mode": 3,
           "index": 0,
           "format": "int16",
-          "note": "#67 新：IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）"
+          "note": "IR-REM-A 1×int16 = 16 bit 位元圖（原本不送）"
         }
       ],
       "spike": [
@@ -563,7 +563,7 @@
           "index": 0,
           "count": 8,
           "format": "int8",
-          "note": "IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9，F16:716-723）"
+          "note": "IR-SEEK 8×int8 兩路壓一 byte：byte i = convert9(第 2i+1 路)×10 + convert9(第 2i+2 路)（11~99；convert9：0~11→1、12~22→2 … 89~100→9）"
         },
         {
           "mode": 2,
@@ -577,7 +577,7 @@
           "index": 2,
           "count": 2,
           "format": "int8",
-          "note": "#67 新：同模式 2"
+          "note": "同模式 2"
         }
       ],
       "spike": [
@@ -757,7 +757,7 @@
         "en": "5-second auto calibration"
       },
       "desc": {
-        "zh": "5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1",
+        "zh": "5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1",
         "en": "sweep the sensor across black line and white surface for 5 s; min/max become the references; F3 b2 = 1 meanwhile"
       },
       "params": [],
@@ -869,14 +869,5 @@
         "en": "E9 = 1 (sensor mounted backwards, left/right mirrored)"
       }
     }
-  ],
-  "assumptions": [
-    "B-11：細位置 02 與線位置 01 同號（負 = 左）；韌體 F16:1290 註解寫反，程式碼同號（IR:11 為準）。",
-    "B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。",
-    "EV3：模式 0~2 鎖住；模式 3 原本不送 → 16 bit 位元圖；模式 4 原本不送 → 同模式 2；模式 5 ID 格式 B（共用函式）。",
-    "SPIKE：0/5/7/9 鎖住，1~4、6 維持不動；教育版模式 0 的 16 路光值是 2-bit（玩具版 1-bit），跟 8 路的 4-bit 不同；byte 8~15 補 0（#65 已改，使用者保留）；模式 9 排法照盤點（四路 4-bit 一個 int16，v6 = 位元圖）；模式 8 v[0] 改 ID|hw[0]<<8。",
-    "線段數 04 範圍：定案沒寫，16 路最多 8 段（交錯壓線），採 0~8。",
-    "mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體（0x01 位置、0x02 線寬、n<<4|03 反向兩路壓一 byte、0x07 細位置 0~200），0x0B 回 1（B-1）。",
-    "Flash：C031 硬體鎖 28 KB，I2C 版餘 848 B；不夠時照 B-17 順序瘦身，JSON 不受影響。"
   ]
 }

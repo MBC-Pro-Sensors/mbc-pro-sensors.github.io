@@ -65,7 +65,7 @@
 
 | 範圍 | 意思 |
 | :--- | :--- |
-| `0~1200` mm | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致（共識 #8 補上） |
+| `0~1200` mm | (左 mm + 右 mm) / 2，0~1200；跟 EV3 模式 3、SPIKE 模式 6 第 3 個值一致 |
 
 | 主機 | 值 | 積木（更多感應器 → 顏色感應器） | 換算 |
 | :--- | :--- | :--- | :--- |
@@ -93,9 +93,3 @@
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/tof2.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-official.zh.md`、`_build/guides/product/tof2/spike-official.zh.md`
-- 範例：`sensors/tof2/spike-examples.md`

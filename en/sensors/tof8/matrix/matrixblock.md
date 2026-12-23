@@ -33,7 +33,7 @@ Use the stock MATRIXblock colour-sensor R / G / B / C / M / Y / K blocks (not H 
 | :--- | :--- |
 | `0~120` cm | distance of each sensor 1~8, 0~120 cm (1 = far left, 4 and 5 = front, 8 = far right, 30° apart); 120 = nothing that way / sensor failed; ids 10~17 |
 
-Blocks "colour sensor → R~K": #67 改（使用者最終定案）：R、G、B = 第 1、2、3 顆；C = min(第 4, 第 5 顆)（正前方取較近）；M、Y、K = 第 6、7、8 顆；全部 cm 0~120；11、12 = 0
+Blocks "colour sensor → R~K": R、G、B = 第 1、2、3 顆；C = min(第 4, 第 5 顆)（正前方取較近）；M、Y、K = 第 6、7、8 顆；全部 cm 0~120；11、12 = 0
 
 ```cpp
 int raw = MiniR4.I2C1.MXColor.getColor(R);   // group 1
@@ -57,8 +57,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof8.json` (single source of truth)
-- Setup：`_build/guides/software/matrix-matrixblock.en.md`、`_build/guides/product/tof8/matrix-matrixblock.en.md`

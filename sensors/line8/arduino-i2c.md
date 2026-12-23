@@ -64,7 +64,7 @@
 | [`E2`](/sensors/line8/reference.md#ce2) | 黑色校準 `calibBlack` | — | 把目前讀值記為黑（感應器壓在黑線上），約 50 ms；寫入 EEPROM（執行中 F3 bit2 = 1） |
 | [`E3`](/sensors/line8/reference.md#ce3) | 白色校準 `calibWhite` | — | 把目前讀值記為白（感應器壓在白底上），約 50 ms；寫入 EEPROM（執行中 F3 bit2 = 1） |
 | [`E4`](/sensors/line8/reference.md#ce4) | 設定門檻 `setThreshold` | 門檻 1~99 | 二值化門檻 1~99（RAM，重開機回預設 50）；SPIKE 參數超出範圍回失敗（狀態 2） |
-| [`E7`](/sensors/line8/reference.md#ce7) | 5 秒動態校準 `calibAuto` | — | 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1（執行中 F3 bit2 = 1） |
+| [`E7`](/sensors/line8/reference.md#ce7) | 5 秒動態校準 `calibAuto` | — | 5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1（執行中 F3 bit2 = 1） |
 | [`E9`](/sensors/line8/reference.md#ce9) | 左右反向 `reverse` | 反向 0~1 | [0 正常／1 左右反向]：感應器反裝時用，通道順序與線位置左右對調；校準值照實體通道存，切換不用重校；存 RAM，重開機回 0（舊 mBlock 沒有）；SPIKE 參數超出範圍回失敗（狀態 2） |
 
 ## 狀態旗標 F3
@@ -88,7 +88,7 @@
 | [`F3`](/i2c-protocol.md#rf3) | 狀態旗標 | b0 就緒，其餘各產品定義（見各產品 flags） |
 | [`F4`](/i2c-protocol.md#rf4) | 更新序號 | 每 10 ms 快照 +1，0~255 循環（2.56 秒一圈，不能拿來偵測重開機；不動 = 模組忙） |
 | [`F5`](/i2c-protocol.md#rf5) | 開機秒數 | 開機後秒數，到 32767 停住（約 9 小時）；數字變小 = 重開機過 |
-| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址（共識 B-5） |
+| [`F8`](/i2c-protocol.md#rf8) | 換 I2C 位址 | [F8][新位址 0x08~0x77][新位址取反]，存 EEPROM，重開機後生效；[F8][0x00][0xFF] = 回出廠位址 |
 | [`EF`](/i2c-protocol.md#ref) | 重新開機 | [EF][0xA5]；mBlock 先回 ACK 再重開 |
 
 ## 單檔小幫手函式
@@ -189,13 +189,6 @@ void loop() {
 // 下面貼上「單檔小幫手函式」第 ② 段
 ```
 
-## 本頁依據與假設
+## 補充說明
 
-本頁由 `_build/gen-reference.mjs` 從 `_build/protocol/line8.json`（單一真相來源，轉錄自 2026-10-21 協定定案）產生。
-
-- B-11：細位置 02 與線位置 01 同號（負 = 左）；v1 韌體註解寫反，程式碼同號。
-- B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。
-- SPIKE 教育版模式 0 的 byte 8~15 補 0（#65 已改，使用者保留）。
-- EV3 模式 4 與模式 2 相同內容；模式 3 改壓線位元圖（#67）。
-- mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體，0x0B 回 1。
 - 接線表的腳位以各主機板常見預設為準（ESP32 可用 `Wire.begin(sda, scl)` 改）。

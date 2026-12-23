@@ -26,25 +26,17 @@ No. Each product comes in controller-specific editions with different connectors
 
 ### Does the MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™) work with SPIKE word blocks?
 
-No. In the official app it requires **Python text mode**. The EXP6 works with **SPIKE™ Prime**, and with Robot Inventor (51515) through Python in the Robot Inventor App; not EV3. it is also fully supported in Pybricks. See the [EXP6 page](/en/sensors/exp6/index.md).
+No. In the official app it requires **Python text mode**. The EXP6 works with **SPIKE™ Prime**, and with Robot Inventor (51515) through Python in the Robot Inventor App; not EV3. It is also fully supported in Pybricks. See the [EXP6 page](/en/sensors/exp6/index.md).
 
-## Competitions
+## Competitions and Safety
 
-### Can I use MBC sensors in WRO?
+### Can I use MBC sensors in competitions?
 
-Yes. Since the 2025 season, WRO RoboMission allows hardware from any brand. Some age-group limits apply: cameras are for Junior and Senior only, and remote-control receivers cannot be used during runs. See our [WRO Rules Check](/en/wro-rules.md) for each product.
-
-### Can I use MBC sensors in FIRST® LEGO® League?
-
-Not in official FIRST® LEGO® League Challenge matches, which allow LEGO-made parts only. You can use them for classes, practice and competitions with open hardware rules.
-
-### Which other competitions allow MBC sensors?
-
-WRO Future Engineers and Robofest allow any platform, and in Taiwan so do AERC (whose Group A rules name the MBC Pathfinder), GRG (AI Maker Series and Open), MRC and JBC. RoboCupJunior Rescue bans ready-made line-following modules. See the [Competition Guide](/en/competitions.md) for a product-by-product check.
+That is up to each organizer. Please ask them before you register. Teams that already compete with our sensors are listed in the [Competition Results](/en/competitions.md).
 
 ### Is the laser in the Ranger sensors eye-safe?
 
-Yes. The laser ranging components in both Ranger sensors (TOF2 and TOF8) are Class 1 laser devices compliant with IEC 60825-1:2014. WRO asks for proof of eye safety at inspection; see the [WRO Rules Check](/en/wro-rules.md#_3-laser-safety-proof-of-eye-safety-is-required-5218) for what to show.
+Yes. The laser ranging components in both Ranger sensors (TOF2 and TOF8) are Class 1 laser devices compliant with IEC 60825-1:2014. [Email us](mailto:contactmbcrobot@gmail.com) if you need written proof.
 
 ### Does the SharpShot Vision use Wi-Fi?
 
@@ -76,25 +68,14 @@ SharpShot Vision units shipped before 2026-10 (School and WRO editions) are no l
 
 ### How much do MBC sensors cost?
 
-Manufacturer's suggested retail prices (MSRP) in US dollars, shipping not included:
-
-| Product | MSRP (USD) |
-| :--- | :---: |
-| Pathfinder 8-Way (Line8) | 100 |
-| Pathfinder 16-Way (Line16) | 120 |
-| Ranger 2-Way (TOF2) | 60 |
-| Ranger 8-Way (TOF8) | 120 |
-| SharpShot Vision | 120 |
-| MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™) | 145 |
-| Controller PS4/PS5 | 100 |
-| IMU 9-Axis Gyro | 100 |
+See the [price list in US dollars](/en/where-to-buy.md#prices). Shipping, import duty and local tax are not included.
 
 Controller 2.4G (PS2) is sold in Taiwan only.
 
 ### How do I order, and do you work with distributors?
 
-Email [contactmbcrobot@gmail.com](mailto:contactmbcrobot@gmail.com) or message us on [LINE](https://line.me/R/ti/p/@692vcvuk) with your controller, the products you need and your country. We reply within 3 business days. School orders and distributor enquiries are welcome.
+Email [contactmbcrobot@gmail.com](mailto:contactmbcrobot@gmail.com) or message us on [LINE](https://line.me/R/ti/p/@692vcvuk) with your controller, the products you need and your country. We reply within 3 business days. School orders and distributor inquiries are welcome.
 
 ### What is the warranty? What if my sensor is faulty?
 
-Products bought directly from us have a 6-month warranty. If we confirm a hardware fault within the warranty, we replace the unit with a new one after you send the faulty unit back. Contact us first with a description, photos or a video. Who pays shipping depends on whether the fault appears within 30 days of delivery; see [Warranty and Replacements](/en/where-to-buy.md#warranty-and-replacements). If you bought from a distributor or reseller, contact them first.
+Products bought directly from us have a 6-month warranty. If we confirm a hardware fault within the warranty, we replace the unit with a new one after you send the faulty unit back. Contact us first with a description, photos or a video. Who pays shipping depends on whether the fault appears within 30 days of delivery; see [Warranty and Replacement](/en/where-to-buy.md#warranty). If you bought from a distributor or reseller, contact them first.

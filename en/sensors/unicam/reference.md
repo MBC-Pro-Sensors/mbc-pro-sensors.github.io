@@ -2419,8 +2419,3 @@ Mode number 52.
 </div>
 
 </details>
-
-## Sources
-
-- Slot layout: `cam_universal_layout.json` (in `_build/protocol/unicam/`, copied from `tests\spec_layout.json` in the camera firmware folder, spec frozen 2026-10-28; the firmware is checked against it byte by byte on every build)
-- Generator: `_build/gen-unicam.mjs`

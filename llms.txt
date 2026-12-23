@@ -1,13 +1,13 @@
 # MBC-Pro Sensors
 
 > 專為樂高機器人（LEGO SPIKE Prime、MINDSTORMS EV3、Pybricks）與 WRO 等機器人競賽打造的競賽級即插即用感應器與擴充模組。
-> Competition-grade, plug-and-play sensors and modules designed for LEGO SPIKE Prime, EV3, and Pybricks robotics competitions such as WRO and Robofest. Not for use in official FIRST® LEGO® League Challenge matches, which allow LEGO-made parts only.
+> Competition-grade, plug-and-play sensors and modules designed for LEGO SPIKE Prime, EV3, and Pybricks robotics competitions such as WRO and Robofest.
 
 MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（如單點循線視野狹窄、易受環境光干擾、主機連接埠不足、超音波測距盲區等）。所有產品具備免轉接板即插即用、相容官方 Scratch 積木直讀、支援 Pybricks Python 與通用 I2C 等核心優勢。
 
 ## 核心產品系列 (Core Product Matrix)
 
-- [循行者 8 路 Line8 (Line Tracking Sensor 8ch)](https://mbc-pro-sensors.github.io/sensors/line8/): 8 通道紅外線感測陣列，內建抗地圖雜訊與自動校準算法，解決官方顏色感應器循線抖動問題。
+- [循行者 8 路 Line8 (Line Tracking Sensor 8ch)](https://mbc-pro-sensors.github.io/sensors/line8/): 8 通道白光灰度感測陣列，內建抗地圖雜訊與自動校準算法，解決官方顏色感應器循線抖動問題。
 - [循行者 16 路 Line16 (Line Tracking Sensor 16ch)](https://mbc-pro-sensors.github.io/sensors/line16/): 16 通道超寬視野循線神器，十字路口判斷與高速過彎必備，釋放主機孔位。
 - [MBC EXP6 六路馬達擴充器（適用 SPIKE™）（MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)）](https://mbc-pro-sensors.github.io/sensors/exp6/): 突破 SPIKE Prime 僅有 6 個連接埠的極限，具備獨立隔離電源保護，可同時擴充多個馬達與感測器。
 - [測距者 2 路 TOF2 (Dual TOF Laser Rangefinder)](https://mbc-pro-sensors.github.io/sensors/tof2/): 雙向微型飛行時間 (Time-of-Flight) 雷射測距，精準捕捉物體左右動向。
@@ -16,10 +16,10 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 - [掌控者 PS4/PS5 藍牙接收器 (PS4/PS5 Bluetooth Receiver)](https://mbc-pro-sensors.github.io/sensors/ps4/): 支援 PS4 / PS5 手把；只綁定自己的手把、斷訊 0.3 秒自動歸零，比賽場地內穩定連線（空曠實測 100 公尺）。
 - [陀螺儀 IMU 九軸 (IMU 9-Axis Gyro)](https://mbc-pro-sensors.github.io/sensors/imu/): 陀螺儀＋加速度計＋磁力計，任意角度安裝、磁力計融合航向長距離不飄移，EV3 可直接當原廠陀螺儀使用。
 - [MBC Servo4 舵機擴充器（適用 SPIKE™）（MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)，開發中）](https://mbc-pro-sensors.github.io/sensors/servo6/): 一個 SPIKE Prime 孔接 4 顆舵機，角度／速度控制、每孔電流回報與堵轉保護，舵機電源由主機供給；官方 SPIKE App 與 Pybricks 函式庫。
-- [遠距離顏色感應器 OV3660 (Long-Range Colour Sensor, 開發中)](https://mbc-pro-sensors.github.io/sensors/ov3660/): 300 萬畫素影像感測器只取畫面中央區塊判色，遠距離穩定；開發中。
+- [遠距離顏色感應器 OV3660 (Long-Range Color Sensor, 開發中)](https://mbc-pro-sensors.github.io/sensors/ov3660/): 300 萬畫素影像感測器只取畫面中央區塊判色，遠距離穩定；開發中。
 - [MBC 通用 I2C 協議 v2 (Universal I2C Protocol v2)](https://mbc-pro-sensors.github.io/i2c-protocol.html): Arduino / ESP32 / R4 / micro:bit 讀取全系列感應器：暫存器編號＝值編號、int16 小端、連續讀，共用 F0~F5／F8 換位址／EF 重開機。
 - [MakeBlock（mBot）積木擴展 v2 (mBlock 5 extension)](https://mbc-pro-sensors.github.io/makeblock.html): mBot、mBot Ranger、Orion、Ultimate 2.0（MegaPi）、MegaPi Pro 用 mBlock 5 積木讀取循行者、測距者、掌控者、陀螺儀、神攝手（95 顆積木，值直接是使用者要的數字），含 .mext 下載、各主板可用連接埠與範例。
-- [Pybricks 積木擴充（非官方 Chrome 擴充）](https://mbc-pro-sensors.github.io/pybricks-blocks.html): Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手、EXP6 拖積木寫程式；v0.11.2 zip 下載、安裝步驟、函式庫一鍵加入、檔案清單資料夾、問題回報（寄給 MBC Robot，不是 Pybricks 團隊）。跟 Pybricks／LEGO 無關。
+- [Pybricks 積木擴充（非官方 Chrome 擴充）](https://mbc-pro-sensors.github.io/pybricks-blocks.html): Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手、EXP6 拖積木寫程式；zip 下載、安裝步驟、函式庫一鍵加入、檔案清單資料夾、問題回報（寄給 MBC Robot，不是 Pybricks 團隊）。跟 Pybricks／LEGO 無關。
 - [選購指南・已經買好？找程式 (Find your program)](https://mbc-pro-sensors.github.io/guide.html#start): 產品 × 主機（SPIKE、EV3、Arduino、mBot）對照表，直接連到該主機的安裝步驟與範例下載。
 - [神攝手 (SharpShot Vision)](https://mbc-pro-sensors.github.io/sensors/unicam/): 攝影機感應器，同一台相機在選單切換 5 種相機模式：顏色追蹤（最多 16 色）、座標取色（色相／飽和／明度）、照順序給色號、循線（近中遠偏移、角度、路口類型）、物體偵測（物體代碼＝色號×10＋形狀，9 種形狀，最多 8 個物體）；SPIKE（Pybricks 函式庫模式 9／6、Pybricks 積木模式 5／7、官方 App 模式 0）、EV3（紅外線感應器模式 0／1／2）、MATRIX（mVision 10 格）、I2C 0x4C（Arduino、micro:bit）各給放得下的最多資料；mBlock 5（mBot／Ranger／Orion／MegaPi，RJ25 串口 38400，跟 I2C 同一張值表，MBC 感應器擴展 v2.2.0「神攝手」分類，[mBlock 教學](https://mbc-pro-sensors.github.io/sensors/unicam/mblock/)）；SPIKE（含 Robot Inventor）與 EV3 已上機驗證，MATRIX、Arduino、micro:bit、mBlock 版尚未上機驗證。逐格對照：[讀值參考](https://mbc-pro-sensors.github.io/sensors/unicam/reference.html)。
 - [神攝手舊版（停止支援）](https://mbc-pro-sensors.github.io/sensors/esp32cam/): 2026-10 以前出貨的神攝手 ESP32CAM（學校版、WRO 版 HUE12）已停止支援，說明與範例保留供參考；升級成目前的神攝手請聯繫原購買的經銷商寄回，韌體更新免費，來回運費由買家負擔。
@@ -41,33 +41,32 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 
 ## 建議售價 (MSRP)
 
-台灣售價為新台幣；國際售價為美金，不含運費。International prices are in USD, shipping not included.
+台灣建議售價（新台幣），只含產品，不含到校安裝、教學和保養。International price list (US$, shipping, import duty and local tax not included): https://mbc-pro-sensors.github.io/en/where-to-buy.html#prices
 
-| 產品 | NT$ | US$ |
-| :--- | ---: | ---: |
-| 循行者 8 路 Line8 | 2,500 | 100 |
-| 循行者 16 路 Line16 | 3,000 | 120 |
-| 測距者 2 路 TOF2 | 1,500 | 60 |
-| 測距者 8 路 TOF8 | 3,000 | 120 |
-| 神攝手 | 3,000 | 120 |
-| EXP6 6 路擴充器 | 3,600 | 145 |
-| 掌控者 PS2 | 2,000 | 僅限台灣販售（Taiwan only） |
-| 掌控者 PS4/PS5 | 2,500 | 100 |
-| 陀螺儀 IMU 九軸 | 2,500 | 100 |
-| MBC Servo4 舵機擴充器（適用 SPIKE™）（開發中） | 洽詢 | 洽詢 |
+| 產品 | NT$ |
+| :--- | ---: |
+| 循行者 8 路 Line8 | 2,500 |
+| 循行者 16 路 Line16 | 3,000 |
+| 測距者 2 路 TOF2 | 1,500 |
+| 測距者 8 路 TOF8 | 3,000 |
+| 神攝手 | 3,000 |
+| EXP6 6 路擴充器 | 3,600 |
+| 掌控者 PS2（僅限台灣販售，Taiwan only） | 2,000 |
+| 掌控者 PS4/PS5 | 2,500 |
+| 陀螺儀 IMU 九軸 | 2,500 |
+| MBC Servo4 舵機擴充器（適用 SPIKE™）（開發中） | 洽詢 |
 
-## 競賽規則 (Competition Rules)
+## 比賽成績 (Competition Results)
 
-- [WRO 規則對照](https://mbc-pro-sensors.github.io/wro-rules.html) / [WRO Rules Check (English)](https://mbc-pro-sensors.github.io/en/wro-rules.html): 依 WRO RoboMission 2025 通則，逐項說明各產品適用組別（相機限國中、高中組；遙控接收器不能用於 RoboMission；TOF 雷射為 Class 1 護眼安全）。
-- [比賽對照](https://mbc-pro-sensors.github.io/competitions.html) / [Competition Guide (English)](https://mbc-pro-sensors.github.io/en/competitions.html): 台灣、亞洲、全球開放第三方器材的機器人比賽，逐場對照 MBC 各產品能不能用。AERC 亞洲智慧型機器人大賽 A 組辦法點名可用 MBC 循行者-LEGO 版、D 組不限廠牌；GRG（AI Maker 系列、Open 組）、MRC、JBC、WRO 未來工程師組、Robofest 可用；RoboCupJunior 救援賽禁止現成循線模組。
-- FIRST® LEGO® League Challenge 正式比賽只允許 LEGO 原廠零件，MBC 產品不適用。
+- [比賽成績](https://mbc-pro-sensors.github.io/competitions.html) / [Competition Results (English)](https://mbc-pro-sensors.github.io/en/competitions.html): 帶 MBC 感應器參加 WRO 的隊伍、組別、名次與影片。
+- 能不能在比賽使用，由各比賽主辦單位決定，報名前請先問主辦單位。Eligibility is up to each organizer; please ask them before you register.
 
 ## 深入知識庫 (Full Documentation)
 
-- [購買管道](https://mbc-pro-sensors.github.io/where-to-buy.html) / [Where to Buy](https://mbc-pro-sensors.github.io/en/where-to-buy.html): 台灣直接向我們購買；海外依國家找授權經銷商，沒有經銷商的國家可直接訂購（美金報價不含運）。英文頁有海外直購的保固與換新規則（Warranty and Replacements：保固 6 個月，確認硬體故障先寄回再換新；到貨 30 天內來回運費由我們付，之後客戶付寄回、我們付新品寄出）。
-- [經銷合作](https://mbc-pro-sensors.github.io/distributors.html) / [Become a Distributor](https://mbc-pro-sensors.github.io/en/distributors.html): 招募海外經銷商，分級折扣、首單優惠、市場保護與獨家代理。
-- [常見問題 (中文 FAQ)](https://mbc-pro-sensors.github.io/faq.html): 相容性、WRO／FLL 規則、雷射安全、選購與台灣售價。
-- [English FAQ](https://mbc-pro-sensors.github.io/en/faq.html): compatibility, WRO/FLL eligibility, laser safety, pricing and ordering.
+- [購買管道](https://mbc-pro-sensors.github.io/where-to-buy.html) / [Where to Buy](https://mbc-pro-sensors.github.io/en/where-to-buy.html): 台灣直接向我們購買；海外優先推薦當地經銷商，也可以直接向我們訂購（美金售價不含運費、關稅和當地稅）。英文頁有海外直購的保固與換新規則（Warranty and replacement：保固 6 個月，確認硬體故障先寄回再換新；到貨 30 天內來回運費由我們付，之後客戶付寄回、我們付新品寄出）。
+- [經銷合作](https://mbc-pro-sensors.github.io/distributors.html) / [Become a Distributor](https://mbc-pro-sensors.github.io/en/distributors.html): 招募海外經銷商，分級折扣、首單優惠、示範組與獨家代理。
+- [常見問題 (中文 FAQ)](https://mbc-pro-sensors.github.io/faq.html): 相容性、雷射安全、選購與台灣售價。
+- [English FAQ](https://mbc-pro-sensors.github.io/en/faq.html): compatibility, laser safety, choosing a product, ordering and warranty.
 
 - [完整 AI 知識庫文本 (Full Knowledge Base)](https://mbc-pro-sensors.github.io/llms-full.txt): 包含常見問題排查、原廠感應器效能比對、完整技術規格與代碼範例。
 - [官方網站首頁 (Documentation Portal)](https://mbc-pro-sensors.github.io/): 完整中文與英文文檔中心。

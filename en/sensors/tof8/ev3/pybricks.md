@@ -36,7 +36,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 nearCm = sensor.read(2)[1]   # nearest distance (cm)：cm×100/120 (0~100)
 ```
 
-<p class="ref-note">mode 2 · int8 · IR-REMOTE [最近方向−8, 最近', 最空曠方向−8, 最空曠']（INO:154-159） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8 · IR-REMOTE [最近方向−8, 最近', 最空曠方向−8, 最空曠'] (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -60,7 +60,7 @@ nearDir = sensor.read(2)[0]   # nearest direction：-8~+8
 nearDir = sensor.read(5)[1]   # nearest direction：-8~+8
 ```
 
-<p class="ref-note">mode 2 · int8 · int8 二補數（方位−8）; mode 5 · int16 · #67 新：IR-CAL 2×int16 = [最近 mm, 最近方向 −8~+8]（原本 = 前 4 顆兩兩合併） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8 · int8 二補數（方位−8）; mode 5 · int16 · IR-CAL 2×int16 = [最近 mm, 最近方向 −8~+8]（原本 = 前 4 顆兩兩合併） (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -129,7 +129,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 frontCm = sensor.read(0)[0]   # front distance (cm)：cm×100/120 (0~100)
 ```
 
-<p class="ref-note">mode 0 · int8 · IR-PROX = (第 4'+第 5')>>1（鎖住，INO:148-150） (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 0 · int8 · IR-PROX = (第 4'+第 5')>>1 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -152,7 +152,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 nearMm = sensor.read(5)[0]   # nearest distance (mm)：0~1200 mm
 ```
 
-<p class="ref-note">mode 5 · int16 · #67 新：[最近 mm, 最近方向]</p>
+<p class="ref-note">mode 5 · int16 · [最近 mm, 最近方向]</p>
 
 </section>
 
@@ -175,7 +175,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 frontMm = sensor.read(3)[0]   # front distance (mm)：mm (0~1200)
 ```
 
-<p class="ref-note">mode 3 · int16 · #67 新：IR-REM-A 1×int16 = 正前方（第 4、5 顆平均）mm（原本 = 第 1 顆 0~100）</p>
+<p class="ref-note">mode 3 · int16 · IR-REM-A 1×int16 = 正前方（第 4、5 顆平均）mm（原本 = 第 1 顆 0~100）</p>
 
 </section>
 
@@ -220,9 +220,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/tof8.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-pybricks.en.md`、`_build/guides/product/tof8/ev3-pybricks.en.md`
-- Examples：`sensors/tof8/ev3-examples.md`

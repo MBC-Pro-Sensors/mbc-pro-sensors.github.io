@@ -38,8 +38,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [Pybricks block example exp6_line8_pd_block.py](/examples/exp6/spike_beginner/pybricks/exp6_line8_pd_block.py)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Setup：`_build/guides/software/spike-pybricks.en.md`、`_build/guides/product/exp6/spike-pybricks.en.md`
-- Examples：`sensors/exp6/spike-examples.md`

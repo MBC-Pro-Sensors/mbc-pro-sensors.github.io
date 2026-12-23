@@ -59,7 +59,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 linePosFine = sensor.read(2)[0]   # fine position：-100~+100
 ```
 
-<p class="ref-note">mode 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8（F030 ev3Uart case 2），主機直接讀 (locked mode: firmware and hosts will not change it)</p>
+<p class="ref-note">mode 2 · int8 · IR-REMOTE byte0 = highRes−100 存成 int8，主機直接讀 (locked mode: firmware and hosts will not change it)</p>
 
 </section>
 
@@ -105,7 +105,7 @@ sensor = LUMPDevice(Port.S1)   # sensor on port 1
 bitmap = sensor.read(3)[0]   # line bitmap：0~255 bit
 ```
 
-<p class="ref-note">mode 3 · int16 · #67 新：IR-REM-A 1×int16</p>
+<p class="ref-note">mode 3 · int16 · IR-REM-A 1×int16</p>
 
 </section>
 
@@ -158,9 +158,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [line8_ev3_python_with_lib.py](/examples/line8/ev3/line8_ev3_python_with_lib.py)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/line8.json` (single source of truth)
-- Setup：`_build/guides/software/ev3-pybricks.en.md`、`_build/guides/product/line8/ev3-pybricks.en.md`
-- Examples：`sensors/line8/ev3-examples.md`

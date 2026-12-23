@@ -198,9 +198,3 @@
 
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/cam_school.json`、`_build/protocol/cam_wro.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/ev3-classroom.zh.md`、`_build/guides/product/esp32cam/ev3-classroom.zh.md`
-- 範例：`sensors/esp32cam/ev3-examples(-wro).md`

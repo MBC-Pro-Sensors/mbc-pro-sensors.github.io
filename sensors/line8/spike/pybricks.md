@@ -47,7 +47,7 @@ line = MBC_LINE8(Port.A)
 linePos = line.pos8()
 ```
 
-<p class="ref-note">模式 0 (edu) byte 1 −8 🔒；模式 0 (toy) byte 0 −8 🔒；模式 1 byte 0 −8；模式 5 v[0] 🔒；模式 9 v[4] lo −8 🔒。備註：Pybricks reflection() 編碼：X = (線位置+8)×10 + 線寬（0~168），共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好 = X（3.x、4.x 都是整數）；舊韌體（R=G=B=a×256+b）在 4.x 帶 0.3~0.9 的小數，先 int()。主機 ÷10 取整−8 = 線位置、取餘數 = 線寬（INO:947-950）</p>
+<p class="ref-note">模式 0 (edu) byte 1 −8 🔒；模式 0 (toy) byte 0 −8 🔒；模式 1 byte 0 −8；模式 5 v[0] 🔒；模式 9 v[4] lo −8 🔒。備註：Pybricks reflection() 編碼：X = (線位置+8)×10 + 線寬（0~168），共用核心 mbcReflFill8 送出：2026-11-01 以後的韌體 reflection() 剛好 = X（3.x、4.x 都是整數）；舊韌體（R=G=B=a×256+b）在 4.x 帶 0.3~0.9 的小數，先 int()。主機 ÷10 取整−8 = 線位置、取餘數 = 線寬</p>
 
 </section>
 
@@ -334,7 +334,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 
 ### 5 秒動態校準 <small>calibAuto</small>
 
-5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考（共識 B-12，= v1 的 0x20=0x01）；期間 F3 b2 = 1
+5 秒內把感應器在黑線與白底上來回掃，取極值當黑白參考；期間 F3 b2 = 1
 
 ```python
 from pybricks.parameters import Port
@@ -386,9 +386,3 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 - [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 
-## 本頁依據
-
-- 主機與軟體清單：`_build/guides.json`
-- 值與命令：`_build/protocol/line8.json`（單一真相來源）
-- 安裝與設定：`_build/guides/software/spike-pybricks.zh.md`、`_build/guides/product/line8/spike-pybricks.zh.md`
-- 範例：`sensors/line8/spike-examples.md`

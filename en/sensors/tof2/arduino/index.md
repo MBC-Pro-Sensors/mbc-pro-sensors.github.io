@@ -6,7 +6,7 @@
 
 Using the Ranger 2-Way (TOF2) with Arduino / ESP32 / UNO R4 (I2C): check the edition and the wiring, then pick your software; its page covers that software only.
 
-<figure class="guide-hero"><img src="/images/illust/host-arduino.webp" alt="Arduino / ESP32 / UNO R4 (I2C)"></figure>
+<figure class="guide-hero"><img src="/images/home/h-arduino.webp" alt="Arduino / ESP32 / UNO R4 (I2C)"></figure>
 
 ## Which edition
 
@@ -16,7 +16,7 @@ Get the **Universal I2C edition** (4 pins: 5V, GND, SDA, SCL), factory I2C addre
 
 <figure class="ref-fig"><img src="/images/figures/tof2/wiring-uno.svg" alt="Ranger 2-Way (TOF2) × Arduino / ESP32 / UNO R4 (I2C)" loading="lazy"></figure>
 
-## ② Pick your software
+## Pick your software
 
 <!-- sw-grid -->
 

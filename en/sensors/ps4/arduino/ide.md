@@ -341,9 +341,3 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 - [All examples ps4_arduino_examples_en.zip](/examples/ps4/arduino-en/ps4_arduino_examples_en.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 
-## Sources
-
-- Host and software list：`_build/guides.json`
-- Values and commands：`_build/protocol/ps4.json` (single source of truth)
-- Setup：`_build/guides/software/arduino-ide.en.md`、`_build/guides/product/ps4/arduino-ide.en.md`
-- Examples：`sensors/ps4/arduino-examples.md`

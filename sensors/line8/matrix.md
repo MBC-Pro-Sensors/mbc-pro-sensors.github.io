@@ -35,13 +35,3 @@
 // MATRIXblock → Arduino：原廠函式庫
 int r = MiniR4.I2C1.MXColor.getColor(R);   // 線位置 + 8
 ```
-
-## 本頁依據與假設
-
-本頁由 `_build/gen-reference.mjs` 從 `_build/protocol/line8.json`（單一真相來源，轉錄自 2026-10-21 協定定案）產生。
-
-- B-11：細位置 02 與線位置 01 同號（負 = 左）；v1 韌體註解寫反，程式碼同號。
-- B-12：E7 五秒動態校準補回（v1 的 0x20=0x01），定案表沒列。
-- SPIKE 教育版模式 0 的 byte 8~15 補 0（#65 已改，使用者保留）。
-- EV3 模式 4 與模式 2 相同內容；模式 3 改壓線位元圖（#67）。
-- mBlock 舊版：MBC_MBLOCK_LEGACY=1 時逐 byte 同 2026-10-21 統一後韌體，0x0B 回 1。

@@ -2,51 +2,21 @@
 (function () {
   var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
 
-  // --- 側邊欄摺疊：預設收起，目前頁面所在的分類自動展開 ---
-  var sidebarNav = document.querySelector('.sidebar-nav');
-  if (sidebarNav) {
-    sidebarNav.querySelectorAll('li').forEach(function (li) {
-      var ul = li.querySelector('ul');
-      if (!ul) return;
-      li.classList.add('has-children');
-      var toggleDiv = document.createElement('div');
-      toggleDiv.className = 'menu-toggle';
-      while (li.firstChild && li.firstChild !== ul) toggleDiv.appendChild(li.firstChild);
-      li.insertBefore(toggleDiv, ul);
-      toggleDiv.onclick = function (e) {
-        if (e.target.tagName !== 'A') e.preventDefault();
-        li.classList.toggle('closed');
-      };
-      if (!li.querySelector('a.active')) li.classList.add('closed');
-    });
+  // --- 手機：上方選單、說明文件左側選單的開關 ---
+  function toggle(btn, box) {
+    if (!btn || !box) return;
+    function set(open) { box.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function () { set(!box.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) set(false); });
+    box.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   }
-
-  // --- 手機版選單按鈕 ---
-  var toggle = document.querySelector('.sidebar-toggle');
-  if (toggle) toggle.addEventListener('click', function () { document.body.classList.toggle('close'); });
-  // 文件頁頂部「目錄」按鈕：手機版開關側欄（body.close = 側欄展開，沿用 docsify 的寫法）
-  var toc = document.querySelector('.tn-toc');
-  if (toc) toc.addEventListener('click', function () { document.body.classList.toggle('close'); });
-  document.querySelectorAll('.sidebar-nav a').forEach(function (a) {
-    a.addEventListener('click', function () { document.body.classList.remove('close'); });
-  });
-
-  // --- 頂部導覽（手機版漢堡選單）---
-  var topnav = document.querySelector('.topnav');
-  var burger = document.querySelector('.tn-burger');
-  if (topnav && burger) {
-    burger.addEventListener('click', function () {
-      burger.setAttribute('aria-expanded', topnav.classList.toggle('open') ? 'true' : 'false');
-    });
-    topnav.querySelectorAll('.tn-links a').forEach(function (a) {
-      a.addEventListener('click', function () { topnav.classList.remove('open'); });
-    });
-  }
+  toggle(document.querySelector('.hd-menu'), document.querySelector('.hd'));
+  toggle(document.querySelector('.side-btn'), document.querySelector('.side'));
 
   // --- 站內搜尋（第一次聚焦時才載入索引）---
   var input = document.querySelector('.search input');
   var panel = document.querySelector('.search .results-panel');
-  var clearBtn = document.querySelector('.search .clear-button');
   var index = null;
   var loading = null;
 
@@ -80,27 +50,34 @@
       ? hits.map(function (p) {
           return '<div class="matching-post"><a href="' + p.u + '"><h2>' + escapeHtml(p.t) + '</h2><p>' + highlight(p.x, q) + '</p></a></div>';
         }).join('')
-      : '<div class="empty">' + (lang === 'en' ? 'No results' : '😞 找不到結果') + '</div>';
+      : '<p class="empty">' + (lang === 'en' ? 'No results' : '找不到結果') + '</p>';
     panel.classList.add('show');
   }
 
   if (input && panel) {
     input.addEventListener('focus', loadIndex);
     input.addEventListener('input', function () { loadIndex().then(search); });
-    if (clearBtn) clearBtn.addEventListener('click', function () { input.value = ''; search(); });
   }
 
-  // --- 產品頁：選版本 → 詢價連結自動帶入「產品＋版本」；底部詢價列也跟著產品頁的連結 ---
-  var heroQuote = document.querySelector('.ph-cta .buy-btn.line');
-  var dockQuote = document.querySelector('.cta-dock .dock-line');
-  if (heroQuote && dockQuote) dockQuote.href = heroQuote.href;
-  document.querySelectorAll('.ph-pick button').forEach(function (btn, i, all) {
-    btn.addEventListener('click', function () {
-      all.forEach(function (b) { b.setAttribute('aria-checked', b === btn ? 'true' : 'false'); });
-      if (heroQuote) heroQuote.href = btn.dataset.href;
-      if (dockQuote) dockQuote.href = btn.dataset.href;
+  // --- 產品頁：選主機 → 換版本說明、照片、詢價連結；點小圖 → 換大圖 ---
+  var pd = document.querySelector('.pd');
+  if (pd) {
+    var big = pd.querySelector('.tile img'), thumbs = pd.querySelectorAll('.thumbs button');
+    var hint = pd.querySelector('.hint'), quote = pd.querySelector('.cta .quote'), opts = pd.querySelectorAll('.seg .opt');
+    var show = function (src) {
+      if (big) big.src = src;
+      thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
+    };
+    thumbs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.src); }); });
+    opts.forEach(function (b) {
+      b.addEventListener('click', function () {
+        opts.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (hint) hint.textContent = b.dataset.hint;
+        if (quote) quote.href = b.dataset.href;
+        if (b.dataset.img) show(b.dataset.img);
+      });
     });
-  });
+  }
 
   // --- 產品頁可展開區塊：網址帶 #錨點 時自動展開該區塊 ---
   function openTarget() {
@@ -111,6 +88,11 @@
   }
   openTarget();
   window.addEventListener('hashchange', openTarget);
+  // 網址已經是這個錨點時不會有 hashchange，再點一次也要打開
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) openTarget();
+  });
 
   // --- 詢價／下載點擊追蹤（有安裝 Google Analytics 時才送出）---
   document.addEventListener('click', function (e) {
@@ -127,12 +109,11 @@
   // --- 程式碼區塊右上角「複製」按鈕（新手照抄範例用）---
   if (navigator.clipboard) {
     // cpp／python 之外，MakeCode（typescript）、clev3r（basic、vb）也要能複製；text 是序列埠輸出範例，不加
-    document.querySelectorAll(['cpp', 'python', 'typescript', 'basic', 'vb'].map(function (l) { return '.markdown-section pre[data-lang="' + l + '"]'; }).join(', ')).forEach(function (pre) {
+    document.querySelectorAll(['cpp', 'python', 'typescript', 'basic', 'vb'].map(function (l) { return '.markdown-section pre[data-lang="' + l + '"], .dt pre[data-lang="' + l + '"]'; }).join(', ')).forEach(function (pre) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'code-copy';
       btn.textContent = lang === 'en' ? 'Copy' : '複製';
-      btn.style.cssText = 'position:absolute;top:8px;right:8px;min-height:44px;padding:6px 14px;border:1px solid rgba(10,186,181,.6);border-radius:6px;background:#0abab5;color:#fff;font-size:.85rem;font-weight:700;cursor:pointer;z-index:1';
       pre.style.position = 'relative';
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
@@ -148,7 +129,7 @@
   if (typeof renderScratchBlocks === 'function' && document.querySelector('.blocks')) renderScratchBlocks();
 })();
 
-// ===== 2026-10-21 #67：指令參考 ?host=、首頁選擇器、右側目錄 =====
+// ===== 指令參考 ?host=、教學頁選擇器、切換列、右側目錄 =====
 (function () {
   document.documentElement.classList.add('js');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -165,105 +146,61 @@
     d.addEventListener('toggle', function () { if (d.open) { try { localStorage.setItem('mbc-host', d.dataset.host); } catch (e) {} } });
   });
 
-  // --- 互動教學總覽：產品 ▾ ＋ 主機 ▾ → 寫法按鈕（網址 #教學 先選那款；否則用上次選的 mbc.learn，或首頁選過的產品／主機） ---
-  var lhData = document.getElementById('learn-hub-data');
-  if (lhData) {
-    var LH = JSON.parse(lhData.textContent), lhBox = document.getElementById('learn-hub-box');
-    var lhP = document.getElementById('lh-p'), lhH = document.getElementById('lh-h');
-    var lhKs = lhBox.querySelector('.lh-ks'), lhImg = lhBox.querySelector('.lh-img'), lhGuide = lhBox.querySelector('.lh-guide a');
-    var lhProd = function () { return LH[lhP.selectedIndex]; };
-    var lhDraw = function () {
-      var p = lhProd(), h = p.hosts[lhH.selectedIndex];
-      lhKs.textContent = '';
-      h.ks.forEach(function (k) { var a = document.createElement('a'); a.href = k.u; a.title = k.n; a.textContent = k.s; lhKs.appendChild(a); });
-      if (p.img) { lhImg.src = p.img; lhImg.hidden = false; } else lhImg.hidden = true;
-      lhGuide.href = p.guide;
-      try { localStorage.setItem('mbc.learn', p.t + '|' + h.h); } catch (e) {}
-      lhFit();
-    };
-    // 一橫列放不下（超出視窗右緣）就改成換行
-    var lhBar = lhBox.querySelector('.lh-bar');
-    var lhFit = function () { lhBar.classList.remove('lh-wrap'); if (lhBar.getBoundingClientRect().right > document.documentElement.clientWidth - 16) lhBar.classList.add('lh-wrap'); };
-    window.addEventListener('resize', lhFit);
-    var lhHosts = function (keep) {
-      var p = lhProd(), at = 0;
-      lhH.textContent = '';
-      p.hosts.forEach(function (h, i) { var o = document.createElement('option'); o.value = h.h; o.textContent = h.name; lhH.appendChild(o); if (h.h === keep) at = i; });
-      lhH.selectedIndex = at;
-      lhDraw();
-    };
-    var lhPick = function (t, host) {
-      for (var i = 0; i < LH.length; i++) if (LH[i].t === t || LH[i].sites.indexOf(t) > -1) { lhP.selectedIndex = i; lhHosts(host); return true; }
-      return false;
-    };
-    var saved = '', site = '', siteHost = '';
-    try { saved = localStorage.getItem('mbc.learn') || ''; site = localStorage.getItem('mbc.product') || ''; siteHost = localStorage.getItem('mbc.host') || ''; } catch (e) {}
-    var hashT = location.hash.slice(1);
-    if (!(hashT && lhPick(hashT, saved.split('|')[1])) && !(saved && lhPick(saved.split('|')[0], saved.split('|')[1])) && !(site && lhPick(site, siteHost))) lhHosts(lhH.value);
-    lhP.addEventListener('change', function () { lhHosts(lhH.value); });
-    lhH.addEventListener('change', lhDraw);
-  }
-
-  // --- 首頁三步選擇器：產品 → 主機 → 軟體 → 直接到軟體頁（記住 mbc.product／mbc.host／mbc.sw） ---
-  var finder = document.getElementById('finder-box');
-  var dataEl = document.getElementById('finder-data');
-  if (finder && dataEl) {
-    var data = JSON.parse(dataEl.textContent);
-    var picked = { key: null, host: null, sw: null };
-    try { picked.key = localStorage.getItem('mbc.product'); picked.host = localStorage.getItem('mbc.host'); picked.sw = localStorage.getItem('mbc.sw'); } catch (e) {}
-    var result = finder.querySelector('.finder-result');
-    var swBox = finder.querySelector('.finder-sws');
-    var table = finder.querySelector('.finder-table');
-    if (table) table.removeAttribute('open');
-    var save = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-    var mark = function (group, attr, value) {
-      finder.querySelectorAll(group + ' button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset[attr] === value ? 'true' : 'false'); });
-    };
-    function render() {
-      var p = data.products[picked.key];
-      // 第 2 步：只開這款有的主機
-      finder.querySelectorAll('.finder-hosts button').forEach(function (b) {
-        var ok = !!(p && p.hosts[b.dataset.host]);
-        b.disabled = !ok;
-        b.title = ok || !p ? '' : data.labels.noHost;
-      });
-      if (!p || !p.hosts[picked.host]) picked.host = null;
-      mark('.finder-hosts', 'host', picked.host);
-      // 第 3 步：這個主機的軟體；只有一種就直接選
-      var h = p && picked.host ? p.hosts[picked.host] : null;
-      swBox.innerHTML = '';
-      if (h) {
-        var ids = Object.keys(h.sws);
-        if (ids.indexOf(picked.sw) < 0) picked.sw = ids.length === 1 ? ids[0] : null;
-        ids.forEach(function (id) {
-          var s = data.hosts[picked.host].sws[id];
+  // --- 教學頁三步選擇器：產品 → 主機 → 軟體，結果直接連到說明頁和互動教學（記住 mbc.product／mbc.host／mbc.sw）---
+  // 網址 #spike＝只列出這個主機能用的產品；#line8、#laser8（互動教學代號）＝先選好那一款
+  var finder = document.getElementById('finder-box'), finderData = document.getElementById('finder-data');
+  if (finder && finderData) {
+    var F = JSON.parse(finderData.textContent), S = { p: '', h: '', s: '' }, only = false, drawn = '';
+    var pBtns = finder.querySelectorAll('.finder-prods .opt'), hBtns = finder.querySelectorAll('.finder-hosts .opt');
+    var swBox = finder.querySelector('.finder-sws'), cnt = finder.querySelector('.cnt'), result = finder.querySelector('.finder-result');
+    var goDoc = result.querySelector('.go-doc'), goPlay = result.querySelector('.go-play');
+    var has = function (m, k, h) { return (m[k] || []).indexOf(h) > -1; };
+    var tested = function (k, h) { return !!F.products[k].h[h] && !has(F.un, k, h) && !has(F.cm, k, h); };
+    var press = function (btns, attr, v) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === v ? 'true' : 'false'); }); };
+    var save = function () { try { localStorage.setItem('mbc.product', S.p); localStorage.setItem('mbc.host', S.h); localStorage.setItem('mbc.sw', S.s); } catch (e) {} };
+    var draw = function () {
+      // 選到的產品沒有這個主機、這個主機沒有這個軟體 → 換成第一個有的
+      var keys = Object.keys(F.products);
+      if (!F.products[S.p] || (only && !tested(S.p, S.h))) S.p = keys.filter(function (k) { return !only || tested(k, S.h); })[0];
+      var p = F.products[S.p];
+      if (!p.h[S.h]) S.h = Object.keys(p.h)[0];
+      var sws = p.h[S.h], cur = sws.filter(function (x) { return x[0] === S.s; })[0] || sws[0], n = 0;
+      S.s = cur[0];
+      pBtns.forEach(function (b) { b.hidden = only && !tested(b.dataset.key, S.h); if (!b.hidden) n++; });
+      cnt.hidden = !only;
+      cnt.firstElementChild.textContent = F.can.replace('{h}', F.hosts[S.h]).replace('{n}', n);
+      hBtns.forEach(function (b) { b.disabled = !p.h[b.dataset.host]; b.title = b.disabled ? F.no : ''; });
+      if (drawn !== S.p + S.h) { // 軟體清單有變才重畫，按鍵盤操作時焦點才不會不見
+        drawn = S.p + S.h;
+        swBox.textContent = '';
+        sws.forEach(function (x) {
           var b = document.createElement('button');
-          b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.sw = id;
-          b.className = 'ft-' + picked.host;
-          b.setAttribute('aria-checked', id === picked.sw ? 'true' : 'false');
-          b.innerHTML = '<span></span><small></small>';
-          b.firstChild.textContent = s.name; b.lastChild.textContent = s.tag;
-          b.addEventListener('click', function () { picked.sw = id; save('mbc.sw', id); render(); });
+          b.type = 'button'; b.className = 'opt'; b.dataset.sw = x[0]; b.textContent = x[1];
+          b.addEventListener('click', function () { S.s = x[0]; draw(); save(); });
           swBox.appendChild(b);
         });
-      } else picked.sw = null;
-      if (p && h && picked.sw) {
-        var hostName = data.hosts[picked.host].name, swName = data.hosts[picked.host].sws[picked.sw].name;
-        result.innerHTML = '<div class="fr-links"><a></a></div>';
-        var a = result.querySelector('a');
-        a.href = h.sws[picked.sw];
-        a.textContent = data.labels.go + ' ' + p.name + ' › ' + hostName + ' › ' + swName + ' →';
-      } else result.innerHTML = '<p>' + data.labels.result + '</p>';
-    }
-    finder.querySelectorAll('.finder-prods button').forEach(function (b) {
-      b.addEventListener('click', function () { picked.key = b.dataset.key; mark('.finder-prods', 'key', picked.key); save('mbc.product', picked.key); render(); });
-    });
-    finder.querySelectorAll('.finder-hosts button').forEach(function (b) {
-      b.addEventListener('click', function () { if (b.disabled) return; picked.host = b.dataset.host; save('mbc.host', picked.host); render(); });
-    });
-    if (!data.products[picked.key]) picked.key = null;
-    mark('.finder-prods', 'key', picked.key);
-    render();
+      }
+      press(pBtns, 'key', S.p); press(hBtns, 'host', S.h); press(swBox.querySelectorAll('.opt'), 'sw', S.s);
+      result.querySelector('b').textContent = [p.n, F.hosts[S.h], cur[1]].join(' × ');
+      result.querySelector('.mute').textContent = has(F.cm, S.p, S.h) ? F.soon : has(F.un, S.p, S.h) ? F.warn : F.hint;
+      goDoc.href = cur[2];
+      goPlay.hidden = !cur[3];
+      if (cur[3]) goPlay.href = cur[3];
+    };
+    var fromHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (F.hosts[id]) { only = true; S.h = id; return true; }
+      if (F.products[id] || F.alias[id]) { only = false; S.p = F.products[id] ? id : F.alias[id]; return true; }
+      return false;
+    };
+    try { S.p = localStorage.getItem('mbc.product') || ''; S.h = localStorage.getItem('mbc.host') || ''; S.s = localStorage.getItem('mbc.sw') || ''; } catch (e) {}
+    if (!F.products[S.p]) { S.p = 'line8'; if (!S.h) { S.h = 'spike'; S.s = 'pybricks'; } }
+    fromHash();
+    draw();
+    window.addEventListener('hashchange', function () { if (fromHash()) draw(); });
+    pBtns.forEach(function (b) { b.addEventListener('click', function () { S.p = b.dataset.key; draw(); save(); }); });
+    hBtns.forEach(function (b) { b.addEventListener('click', function () { S.h = b.dataset.host; draw(); save(); }); });
+    cnt.querySelector('button').addEventListener('click', function () { only = false; history.replaceState(null, '', location.pathname); draw(); pBtns[0].focus(); });
   }
 
   // --- 切換列（第 2、3 層頁面）：一次只開一個下拉；Esc 關閉；點外面關閉；記住目前的產品／主機／軟體 ---
