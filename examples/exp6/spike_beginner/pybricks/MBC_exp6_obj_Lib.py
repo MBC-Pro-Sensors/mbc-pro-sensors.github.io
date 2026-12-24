@@ -100,6 +100,8 @@ _STREAM_HEADER = 0x5A      # 上行串流封包同步頭
 _L1_HEARTBEAT  = 0x01      # L1=1：純心跳，只餵看門狗，不觸發任何指令動作
 _BAUD          = 115200
 _STREAM_PAYLOAD = 32       # 內層 payload 固定 32 bytes（R1~R8，各 int32 little-endian）
+_STATUS_PAYLOAD = 24       # 2026-12-16 狀態封包 [0x5A][24][資料][xor]（EXP3 起；協定 MBC_LegoUART\protocol\expander_status.md）
+_STATUS_TAG     = 0x53     # 狀態資料第 1 byte＝'S'
 _HEARTBEAT_MS   = 100      # 距上次送出超過此值就搭便車補心跳
 
 _L1_MODE_BASE = 69
@@ -174,7 +176,41 @@ _cache_time = 0
 _CACHE_MS   = 10
 _STALE_MS   = 25    # 超過這麼久沒讀，緩衝區裡就可能是舊資料（見 _fresh_sync）
 _FRESH_MS   = 40    # 清掉之後最多等這麼久拿新的一包（板子每 10 ms 送一包）
+_STATUS_FRESH_MS = 150   # 狀態封包超過這麼久沒更新，status_raw() 就連續讀到下一包（韌體每 100 ms 送一包）
+_STATUS_WAIT_MS  = 130   # 重抓最多等這麼久（> 送包週期 100 ms）
+_STATUS_ABSENT_N = 3     # 連續幾次重抓都只收到一般封包 → 認定是不送狀態的舊韌體，之後不再等
+_PWRUP_VOLT      = 4.5   # EXP3：主機送電後電壓到這個值才算有電（SPIKE 電池約 7～8.3 V）
+_PWRUP_WAIT_MS   = 1000  # EXP3：最多等電壓上來這麼久（等不到就照常繼續，不卡住程式）
+_PWRUP_SETTLE_MS = 800   # EXP3：剛送電時韌體會重新偵測三孔裝置，有電之後最多再等這麼久（實機 12-16 量到 430 ms）
+_JUMP_DEG        = 300   # 2026-12-17 壞封包過濾：馬達角度一包跳超過「300°＋距上次採用毫秒數×2」算可疑（大型馬達最快約 1°/ms）
 _watch      = _StopWatch()
+
+# ── 2026-12-17 壞封包過濾 ──────────────────────────────────
+# XOR 只有 1 byte：EXP3 實機約每 800 包有 1 包被雜訊打壞卻剛好對上（裝置碼、角度都錯）。
+# 跟上一包採用的比，可疑就先暫扣；下一包裝置碼跟暫扣那包一樣（＝真的變了）才採用 → 插拔、送電、歸零只慢 1 包（10 ms）。
+# 斷線重連後第一包沒得比，直接採用。正常串流（連續轉動、速度模式、組模式）一包都不擋。
+def _pkt_sig(raw):
+    # 裝置碼簽章：孔 1（R7 bit12-14）＋孔 2～6（R8 bit0-14）
+    return ((raw[25] >> 4) & 7) | (((raw[28] | (raw[29] << 8)) & 0x7FFF) << 3)
+
+def _u16(b, i):
+    return b[i] | (b[i + 1] << 8)
+
+def _status_chk(b, prev):
+    # 狀態封包：0＝內容不合理（協定 expander_status.md 的固定位元／範圍）丟掉；1＝合理但版本／孔數／過流跟上一包不同；2＝正常
+    if not (b[0] == _STATUS_TAG and b[1] and b[2] & 0x80 and not b[3] & 0x88 and b[4] < 64 and 0 < b[5] <= 16):
+        return 0
+    # 2026-12-18 範圍：過流位元不能超過孔數、「現在」要包含在「發生過」裡；電壓／電流／上限 ≤ 15 V／15 A
+    # （上機 12-18：校驗碼剛好對的壞包 port_oc＝0x4E20、i＝20223 mA 被採用 → 誤報過流）
+    m = (1 << b[5]) - 1
+    oc, seen = _u16(b, 8), _u16(b, 10)
+    if oc & ~m or seen & ~m or oc & ~seen or _u16(b, 12) > 15000 or _u16(b, 14) > 15000 \
+            or _u16(b, 16) > 15000 or _u16(b, 18) > 15000:
+        return 0
+    if prev is None:
+        return 2
+    # 過流旗標新出現也要連 2 包一樣才採用（跟版本／孔數一樣暫扣一包，晚 100 ms）
+    return 2 if prev[1] == b[1] and prev[5] == b[5] and not (oc & ~_u16(prev, 8)) else 1
 
 def _clip(v):
     return max(0, min(100, int(v)))
@@ -822,6 +858,9 @@ class MBC_EXP6:
     DEV_MOTOR = DEV_MOTOR
     DEV_MBC = DEV_MBC
 
+    _POWER_PIN = 0      # EXP6 有自己的電池，不請主機送電；EXP3 子類別改 1 / EXP6 has its own battery
+    _NAME = 'EXP6'
+
     DIR_HOLD = DIR_HOLD
     DIR_CW = DIR_CW
     DIR_CCW = DIR_CCW
@@ -856,6 +895,10 @@ class MBC_EXP6:
         self._async_mode     = False
         self._cache          = None
         self._cache_time     = 0
+        self._status         = None    # 2026-12-16 最後一包狀態資料（24 byte）；舊韌體不送 → 一直 None
+        self._status_time    = 0
+        self._status_n       = 0       # 收到幾包狀態（status_raw 判斷「有沒有新的一包」）
+        self._status_miss    = 0       # 連續重抓失敗次數（只收到一般封包）
         self._last_drain_ms  = -_STALE_MS - 1
         self._port_mode_cache = {}
         self._inverted        = {i: False for i in range(1, 7)}   # 各孔正/反裝，預設全部正裝；斷線重連時據此重送給韌體
@@ -871,12 +914,12 @@ class MBC_EXP6:
         # 未連線提示 / 重新連線提示：不論開機時是否偵測到都先建好，讓熱插拔恢復
         # 機制隨時可用（開機沒插→中途插上→自動翻回 connected 並印「已重新連線」）。
         letter = _PORT_LETTER.get(port, str(port))
-        self._err_msg = ("[EXP6] Port {L}（孔{n}）未偵測到擴充板 / "
-                         "No EXP6 board detected".format(L=letter, n=port))
-        self._reconn_msg = ("[EXP6] Port {L}（孔{n}）已重新連線 / "
-                            "EXP6 board reconnected".format(L=letter, n=port))
-        self._disc_msg = ("[EXP6] Port {L}（孔{n}）連線中斷（板子被拔掉？）/ "
-                          "EXP6 board disconnected".format(L=letter, n=port))
+        self._err_msg = ("[" + self._NAME + "] Port {L}（孔{n}）未偵測到擴充板 / "
+                         "No " + self._NAME + " board detected").format(L=letter, n=port)
+        self._reconn_msg = ("[" + self._NAME + "] Port {L}（孔{n}）已重新連線 / "
+                            "" + self._NAME + " board reconnected").format(L=letter, n=port)
+        self._disc_msg = ("[" + self._NAME + "] Port {L}（孔{n}）連線中斷（板子被拔掉？）/ "
+                          "" + self._NAME + " board disconnected").format(L=letter, n=port)
 
         self._open_uart(port, self._multitask)
 
@@ -899,6 +942,8 @@ class MBC_EXP6:
             # 回傳格式打回 255(自動)，並且只對「目前偵測到接著馬達」的孔位
             # 做角度歸零（STM32_exp6_dma.ino case 0：逐孔檢查 get_port_id==5
             # 才歸零），不會動到其他孔的格式。
+            if self._POWER_PIN:
+                self._wait_power_up()   # EXP3：等主機送的電上來、三孔裝置認完，再歸零與核對宣告
             # 如果改成逐孔送 MODE_RESET，韌體那邊的 case 70~75 對 L2==3 的處理
             # 「不論裝置種類」都會把該孔的回傳格式強制設成 1(角度)（同檔案
             # case 70~75）；超音波/力量感測器的孔會因此被切到角度格式，而
@@ -930,10 +975,19 @@ class MBC_EXP6:
             raise ValueError("port 必須為 1~6（對應 Port.A~F），收到：{} / port must be 1~6 (Port.A~F)".format(port))
         self._selected_port = port
         self._async_mode    = bool(multitask)
-        self._uart          = UARTDevice(_PORT_MAP[port], baudrate=_BAUD)
+        if self._POWER_PIN:   # EXP3：請主機從 M1/M2 送電給擴充板的馬達電源 / EXP3: hub powers the board via M1/M2
+            self._uart      = UARTDevice(_PORT_MAP[port], baudrate=_BAUD, power_pin=self._POWER_PIN)
+        else:
+            self._uart      = UARTDevice(_PORT_MAP[port], baudrate=_BAUD)
         self._rx             = bytearray()
         self._cache          = None
         self._cache_time     = 0
+        self._status         = None
+        self._status_miss    = 0
+        self._hold           = None    # 2026-12-17 壞封包過濾：暫扣那包的裝置碼簽章
+        self._held_n         = 0       # 　　　　　　　　　　　 開機以來暫扣幾包（測試看這個）
+        self._held_pkt       = None
+        self._st_hold        = 0       # 　　　　　　　　　　　 狀態封包：版本／孔數不同的那包
         self._last_tx_ms     = 0
         self._uart_busy      = False
         self._port_mode_cache = {}
@@ -956,6 +1010,38 @@ class MBC_EXP6:
             raise RuntimeError(
                 "EXP6 未初始化（Port {}）。請先建立 MBC_EXP6(port, multitask) 物件。/ EXP6 is not set up: create MBC_EXP6(port, multitask) first.".format(letter)
             )
+
+    def _wait_power_up(self):
+        # EXP3 沒有電池，馬達電源由主機這一孔的 M1/M2 送（UARTDevice power_pin=1）。
+        # 2026-12-16 實機（EXP3 上機 B1）：前一支程式沒送電（例如 MBC_EXP6）時，這次建好物件
+        # 馬上讀到「電壓 0.02、裝置碼 0 0 0」——電壓約 50 ms 上來，但韌體一有電就把三孔裝置碼
+        # 清掉重新偵測，馬達約 350～400 ms、顏色感應器約 430 ms 才認到。
+        # 做法：等電壓 ≥ _PWRUP_VOLT；第一包就已經有電（本來就送著電）→ 不多等。
+        # 有看到送電的過程 → 再等三孔都認到裝置，或有電之後 _PWRUP_SETTLE_MS（有空孔時）。
+        # __init__ 不能 await，跟 _probe_board 一樣用同步 wait。
+        t0 = _watch.time()
+        seen_low = False
+        t_up = None
+        while True:
+            now = _watch.time()
+            self._drain_and_parse()
+            raw = self._cache
+            if raw is not None:
+                if t_up is None:
+                    if _parse_voltage(raw) >= _PWRUP_VOLT:
+                        if not seen_low:
+                            return          # 本來就有電：裝置碼早就認好了
+                        t_up = now
+                    else:
+                        seen_low = True
+                if t_up is not None:
+                    if all(_parse_device_id(raw, p) != DEV_NONE for p in (1, 2, 3)):
+                        return
+                    if now - t_up >= _PWRUP_SETTLE_MS:
+                        return
+            if t_up is None and now - t0 >= _PWRUP_WAIT_MS:
+                return                      # 一直沒電（主機沒送電？）：照常繼續，讀電壓會是 0
+            wait(5)
 
     def _probe_board(self, timeout_ms=_PROBE_TIMEOUT_MS):
         # 偵測這個孔是否真的插著 EXP6 擴充板：策反成功的板子會每 10ms 送一包
@@ -1020,6 +1106,8 @@ class MBC_EXP6:
         # 「if self._cache is not None」會被這包舊資料誤判成「已收到串流→已重連」，
         # 拔掉後下一次讀取就假性恢復。清成 None 後，重連只有真的 drain 到新封包才成立。
         self._cache = None
+        self._status = None                              # 狀態也是斷線前的，不能再拿來當現在的
+        self._status_miss = 0                            # 重連後可能換了板子／韌體，重新判斷有沒有狀態封包
         self._reconnect_last_ms = -_RECONNECT_KICK_MS   # 讓重連立即開始 kick
         self._err_last_ms = _watch.time()               # 剛印過中斷提示，暫緩 no-board 洗版
         print(self._disc_msg)
@@ -1108,6 +1196,30 @@ class MBC_EXP6:
                 break
             length = rx[i + 1]
             total = 2 + length + 1
+            if length == _STATUS_PAYLOAD:
+                # 2026-12-16 狀態封包：存起來給 status_raw()，不當一般封包（校驗同一般封包：長度 byte＋資料全部 XOR）
+                if n - i < total:
+                    break
+                x = 0
+                for k in range(i + 1, i + 1 + length + 1):
+                    x ^= rx[k]
+                if x == rx[i + 2 + length] and rx[i + 2] == _STATUS_TAG:
+                    b = bytes(rx[i + 2 : i + 2 + length])
+                    c = _status_chk(b, self._status)        # 2026-12-17 內容不合理就丟掉、保留上一包
+                    # 2026-12-19：原本 _u16(b, 8) << 16，校驗碼剛好對的壞包 port_oc ≥ 0x4000 時超過 SPIKE 主機小整數
+                    # （2^30）→ OverflowError 整支程式當掉（12-19 11:09 上機）。只取低位元組：c≠0 時 port_oc < 64，高位元組一定是 0
+                    h = (b[8] << 16) | (b[5] << 8) | b[1]
+                    if c == 2 or (c == 1 and self._st_hold == h):
+                        self._status = b
+                        self._status_time = _watch.time()
+                        self._status_n += 1
+                        self._st_hold = 0
+                    elif c:
+                        self._st_hold = h
+                    i += total if c else 1               # 不合理的可能是錯位，只移 1 byte 重新對齊
+                else:
+                    i += 1
+                continue
             if length != _STREAM_PAYLOAD:
                 i += 1
                 continue
@@ -1126,7 +1238,18 @@ class MBC_EXP6:
                 # bytes 整包當真吃掉、誤跳過真正的下一包。
                 next_i = i + total
                 if next_i >= n or rx[next_i] == _STREAM_HEADER:
-                    latest = bytes(rx[i + 2 : i + 2 + length])
+                    pkt = bytes(rx[i + 2 : i + 2 + length])
+                    if self._pkt_ok(pkt, latest if latest is not None else self._cache):
+                        latest = pkt
+                        self._hold = None
+                    else:
+                        s = _pkt_sig(pkt)
+                        if self._hold == s:          # 連 2 包都這樣＝真的變了（插拔、送電、歸零）→ 採用
+                            latest = pkt
+                        else:                        # 單包突變 → 先暫扣
+                            self._hold = s
+                            self._held_n += 1
+                            self._held_pkt = pkt     # 除錯用：最後一包被暫扣的內容
                     i = next_i
                 else:
                     i += 1
@@ -1137,6 +1260,25 @@ class MBC_EXP6:
             self._cache = latest
             self._cache_time = _watch.time()
             self._check_battery(latest)
+
+    def _pkt_ok(self, raw, ref):
+        # 2026-12-17 壞封包過濾（見 _pkt_sig 上方說明）：沒有上一包可比 → 採用
+        if ref is None:
+            return True
+        if _pkt_sig(raw) != _pkt_sig(ref) or abs((raw[24] | ((raw[25] & 15) << 8)) - (ref[24] | ((ref[25] & 15) << 8))) > 200:
+            return False                                 # 裝置碼變了、或電壓一包跳 > 2 V
+        grp = False
+        for m in self._port_mode_cache.values():
+            if m == _FMT_MBC_GROUP:
+                grp = True
+        if not grp and (raw[26] | raw[27] | raw[30] | raw[31] | ((raw[25] | raw[29]) & 0x80)):
+            return False                                 # 沒用組模式時 R7／R8 bit15～31 一定是 0
+        lim = _JUMP_DEG + 2 * (_watch.time() - self._cache_time)
+        for p in range(1, 7):
+            if (_parse_device_id(raw, p) == DEV_MOTOR and self._port_mode_cache.get(p, MODE_ANGLE) == MODE_ANGLE
+                    and abs(_parse_port_s32(raw, p) - _parse_port_s32(ref, p)) > lim):
+                return False                             # 角度模式的馬達一包跳太多
+        return True
 
     def _check_battery(self, raw):
         # 2026-11-04 實測接 3S 時樂高顏色／超音波感應器會嚴重發燙 → 韌體超過 9V 就停止對它們供電（馬達照常）；這裡提醒使用者一次
@@ -1382,6 +1524,37 @@ class MBC_EXP6:
     def run_task(self, coro):
         return exp_run_task(coro)
 
+    # 保護狀態 / Protection status（2026-12-16；EXP3 起的韌體每 100 ms 送一包，協定 MBC_LegoUART\protocol\expander_status.md）
+    #   status_raw()  最近一包狀態資料（24 bytes）；舊韌體不送、還沒收到、斷線後 → None
+    #                 latest status data (24 bytes); None with older firmware / not yet received / after disconnect
+    #   解讀：MBC_sensors.py 的 exp_status(exp)、exp_faults(exp) / decode with exp_status()/exp_faults() in MBC_sensors.py
+    #       from MBC_sensors import exp_status, exp_faults
+    #       print(exp_faults(exp3))      # [] 正常；例 ['limiting', 'port_oc_2']；None＝舊韌體
+    def status_raw(self):
+        if self._uart is None or not self.connected:
+            return self._status
+        self._drain_and_parse()   # 先把緩衝區裡已收到的讀進來（一般封包照樣更新 _cache）
+        if self._status_miss >= _STATUS_ABSENT_N:
+            return self._status   # 舊韌體（不送狀態）：不再等
+        if self._status is not None and _watch.time() - self._status_time <= _STATUS_FRESH_MS:
+            return self._status
+        # 主機 UART 緩衝只有約 63 byte（滿了丟新資料），一般封包 35＋狀態封包 27＝62 剛好一組：
+        # 隔一陣子沒讀（例如 keep_alive_wait 期間只送心跳不讀），狀態封包幾乎都被丟掉
+        # （2026-12-16 EXP3 上機 C06：等 400 ms 後 status_raw() 回 None）→ 上面那次讀取已經把緩衝區清空，連續讀到下一包狀態
+        n0, c0 = self._status_n, self._cache
+        t0 = _watch.time()
+        while _watch.time() - t0 < _STATUS_WAIT_MS:
+            if not self._async_mode:
+                wait(2)           # 多工模式不能在這裡讓出（同步方法），只能短暫忙等
+            self._drain_and_parse()
+            if self._status_n != n0:
+                self._status_miss = 0
+                return self._status
+        self._last_drain_ms = _watch.time()
+        if self._cache is not c0:
+            self._status_miss += 1   # 一般封包有來、狀態封包沒來
+        return self._status
+
     # 馬達指令 / Motor commands
     #   motor_run(port, speed)             開迴路定速 -100~100 / open-loop run, -100~100
     #   motor_power(port, power)           PWM 直驅 -100~100 / direct PWM drive, -100~100
@@ -1460,6 +1633,27 @@ class MBC_EXP6:
         raise ImportError('要用 MBC 感應器，程式最上面加 from MBC_exp6_line import *（循行者）、MBC_exp6_laser（測距者）、'
                           'MBC_exp6_pad（掌控者）、MBC_exp6_unicam（神攝手）/ import the sensor file first')
     line8 = line16 = laser2 = laser8 = ps2 = ps4 = unicam = sensor = _no_mbc
+
+
+# ── EXP3 三孔擴充器 / EXP3 3-port expander（2026-12-16）──────────────
+#  EXP3 跟 EXP6 用同一套指令與讀值（孔位 1~3；孔 4~6 不存在，讀到 0、指令沒有作用）。
+#  差別：EXP3 沒有自己的電池，馬達電源由 SPIKE 主機那一孔的 M1/M2 供應，所以要用 MBC_EXP3 建立
+#  （用 MBC_EXP6 也連得上、讀得到感應器，但主機不送電 → 馬達不會轉）。
+#  第一次用時 Pybricks 會在輸出視窗問一次「Custom electronics may damage your LEGO hub… Press Y」，
+#  在輸出視窗按 Y 同意即可（Pybricks 會記住）。
+#  EXP3 uses the same commands/readings as EXP6 (ports 1~3; ports 4~6 read 0 and ignore commands).
+#  EXP3 has no battery: motor power comes from the hub port's M1/M2, so create it with MBC_EXP3
+#  (MBC_EXP6 also connects and reads sensors, but the hub sends no power, so motors will not turn).
+#  The first time, Pybricks asks "Custom electronics may damage your LEGO hub... Press Y" — press Y.
+#      from MBC_exp6_obj_Lib import MBC_EXP3
+#      exp3 = MBC_EXP3(1)             # EXP3 插在 Hub 的 A 孔 / EXP3 on hub port A
+#      exp3.motor_run(1, 50)          # EXP3 的 1 號孔馬達 / motor on EXP3 port 1
+class MBC_EXP3(MBC_EXP6):
+    _POWER_PIN = 1
+    _NAME = 'EXP3'
+
+    def __init__(self, port, multitask=False, p1=None, p2=None, p3=None):
+        MBC_EXP6.__init__(self, port, multitask, p1, p2, p3)
 
 
 
