@@ -32,5 +32,6 @@
 <li><big>學校、社團</big><p>整班採購可以提供報價單和採購資料</p><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%A0%B1%E5%83%B9%E5%96%AE">索取報價單</a></li>
 <li><big>其他國家</big><p>寄信告訴我們國家、產品和數量，我們回覆含運費的報價。循行者也能在授權線上商店 AXIONE 直接下單，全球出貨，售價和運費以他們的網站為準</p><span class="bt"><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E6%B5%B7%E5%A4%96%E8%A9%A2%E5%83%B9">Email 詢價</a><a class="ubtn ghost" href="https://www.axione.shop/" target="_blank" rel="noopener">到 AXIONE</a></span></li>
 <li><big>各國經銷商</big><p>第一批招募中。當地有經銷商的話建議先找他們，有當地庫存、貨幣和發票，到貨也比較快；要直接向我們訂也可以</p><a class="ubtn ghost" href="/distributors.md">成為經銷商</a></li>
+<li id="巴西"><big>巴西</big><p>AstroGenius 是我們在巴西的推廣夥伴，網站有葡文產品資料和支援，也可以登記第一批進口的購買意願。現在要訂購就寄信給我們，可以寄到巴西</p><span class="bt"><a class="ubtn ghost" href="https://www.astrogenius.com.br/sensores" target="_blank" rel="noopener" hreflang="pt-BR">到 AstroGenius（葡文）</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Brazil">Email 詢價</a></span></li>
 </ul>
 </section>
