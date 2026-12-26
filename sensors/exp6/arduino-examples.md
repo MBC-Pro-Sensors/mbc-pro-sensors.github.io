@@ -1320,14 +1320,17 @@ void loop() {
 // 把顏色代號換成中文（樂高標準色碼）
 void printColorName(uint8_t c) {
   switch (c) {
-    case 0:  Serial.print(F("黑"));   break;
-    case 1:  Serial.print(F("紫"));   break;
-    case 3:  Serial.print(F("藍"));   break;
-    case 4:  Serial.print(F("天藍")); break;
-    case 5:  Serial.print(F("綠"));   break;
-    case 7:  Serial.print(F("黃"));   break;
-    case 9:  Serial.print(F("紅"));   break;
-    case 10: Serial.print(F("白"));   break;
+    case 0:  Serial.print(F("黑")); break;
+    case 1:  Serial.print(F("洋紅")); break;
+    case 2:  Serial.print(F("紫")); break;
+    case 3:  Serial.print(F("藍")); break;
+    case 4:  Serial.print(F("淺藍")); break;
+    case 5:  Serial.print(F("青綠")); break;
+    case 6:  Serial.print(F("綠")); break;
+    case 7:  Serial.print(F("黃")); break;
+    case 8:  Serial.print(F("橘")); break;
+    case 9:  Serial.print(F("紅")); break;
+    case 10: Serial.print(F("白")); break;
     case 15: Serial.print(F("看不出來")); break;
     default:
       Serial.print(F("其他代號 "));
@@ -1492,9 +1495,11 @@ bool exp6WaitDevice(uint8_t port, uint8_t kind, uint16_t timeoutMs) {
 
 **顏色代號：**
 
-| 代號 | 0 | 1 | 3 | 4 | 5 | 7 | 9 | 10 | 15 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 顏色 | 黑 | 紫 | 藍 | 天藍 | 綠 | 黃 | 紅 | 白 | 看不出來 |
+| 代號 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 15 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 顏色 | 黑 | 洋紅 | 紫 | 藍 | 淺藍 | 青綠 | 綠 | 黃 | 橘 | 紅 | 白 | 看不出來 |
+
+沒接顏色感應器也是 0；綠色的東西可能讀到 5 或 6。
 
 > [!TIP]
 > **試試看：** 把顏色感應器對著黑線和白紙移動，看「反射光」的數字怎麼變。循線車就是靠這個數字判斷自己在線的哪一邊。

@@ -679,7 +679,7 @@ var PYB = {"img":["data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1
     { id: 'get_motor_speed', zh: '馬達速度', grp: '馬達讀值', ret: '整數（度／秒）', what: '馬達現在轉多快，單位是每秒幾度（不是 %）。', act: function (c) { c.run(1, 30); }, out: function (s) { return '速度 ' + s.SP(1); } },
     { id: 'get_ultrasonic_distance', zh: '超音波距離', grp: '樂高感應器（插在擴充孔）', ret: '毫米 mm，看不到東西是 2000', what: '填超音波插的擴充孔（範例是 5）。這個孔接的不是超音波時讀到 0。', out: function (s) { return '距離 ' + s.D(5); } },
     { id: 'get_touch_force', zh: '力量感應器', grp: '樂高感應器（插在擴充孔）', ret: '0 ~ 100', what: '填力量感應器插的擴充孔（範例是 6），0 = 沒有壓。範例用「如果」判斷有沒有被按。', out: function (s) { return s.F(6) > 0 ? '被按了' : '沒有按'; } },
-    { id: 'get_color_color', zh: '顏色代碼', grp: '樂高感應器（插在擴充孔）', ret: '0 ~ 10（看不到顏色是 15）', what: '0 黑、1 洋紅、3 藍、4 淺藍、6 綠、7 黃、9 紅、10 白（跟樂高的顏色號碼一樣）。範例的顏色感應器插在擴充孔 4。', out: function (s) { return '顏色代碼 ' + s.C(4).cc; } },
+    { id: 'get_color_color', zh: '顏色代碼', grp: '樂高感應器（插在擴充孔）', ret: '0 ~ 10（看不到顏色是 15）', what: '0 黑（沒接顏色感應器也是 0）、1 洋紅、2 紫、3 藍、4 淺藍、5 青綠、6 綠、7 黃、8 橘、9 紅、10 白、15 看不到顏色（跟樂高的顏色號碼一樣）。綠色的東西可能讀到 5 或 6。範例的顏色感應器插在擴充孔 4。', out: function (s) { return '顏色代碼 ' + s.C(4).cc; } },
     { id: 'get_color_reflection', zh: '反射光', grp: '樂高感應器（插在擴充孔）', ret: '0 ~ 100', what: '照到的東西有多亮：白紙大、黑線小。範例用「如果」分亮暗。', out: function (s) { return s.C(4).refl > 50 ? '亮（白色）' : '暗（黑色）'; } },
     { id: 'get_color_rgb', zh: '紅綠藍（一次讀）', grp: '樂高感應器（插在擴充孔）', ret: '(紅, 綠, 藍)，各 0 ~ 100', what: '一次讀紅、綠、藍三個數字（tuple）。', out: function (s) { var c = s.C(4); return 'RGB ' + pyT([c.r, c.g, c.b]); } },
     { id: 'get_color_hsv', zh: '色相、飽和度、亮度', grp: '樂高感應器（插在擴充孔）', ret: '(色相 0 ~ 359, 飽和度, 亮度)', what: '把紅綠藍換算成色相、飽和度、亮度（tuple）。判斷顏色用色相比較準。', out: function (s) { return 'HSV ' + pyT(s.C(4).hsv); } },

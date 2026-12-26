@@ -1324,14 +1324,17 @@ void loop() {
 // Print the color code as a word (LEGO standard color codes)
 void printColorName(uint8_t c) {
   switch (c) {
-    case 0:  Serial.print(F("black"));   break;
-    case 1:  Serial.print(F("violet"));   break;
-    case 3:  Serial.print(F("blue"));   break;
-    case 4:  Serial.print(F("azure")); break;
-    case 5:  Serial.print(F("green"));   break;
-    case 7:  Serial.print(F("yellow"));   break;
-    case 9:  Serial.print(F("red"));   break;
-    case 10: Serial.print(F("white"));   break;
+    case 0:  Serial.print(F("black")); break;
+    case 1:  Serial.print(F("magenta")); break;
+    case 2:  Serial.print(F("purple")); break;
+    case 3:  Serial.print(F("blue")); break;
+    case 4:  Serial.print(F("light blue")); break;
+    case 5:  Serial.print(F("turquoise")); break;
+    case 6:  Serial.print(F("green")); break;
+    case 7:  Serial.print(F("yellow")); break;
+    case 8:  Serial.print(F("orange")); break;
+    case 9:  Serial.print(F("red")); break;
+    case 10: Serial.print(F("white")); break;
     case 15: Serial.print(F("cannot tell")); break;
     default:
       Serial.print(F("other code "));
@@ -1497,9 +1500,11 @@ Port 6 force: 57
 
 **Color codes:**
 
-| Code | 0 | 1 | 3 | 4 | 5 | 7 | 9 | 10 | 15 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Color | black | violet | blue | azure | green | yellow | red | white | cannot tell |
+| Code | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 15 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Color | black | magenta | purple | blue | light blue | turquoise | green | yellow | orange | red | white | cannot tell |
+
+It is also 0 with no color sensor. Green things may read 5 or 6.
 
 > [!TIP]
 > **Try this:** move the color sensor over a black line and white paper, and watch how the "reflected" number changes. A line-following car uses this number to know which side of the line it is on.

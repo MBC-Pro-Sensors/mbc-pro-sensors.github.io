@@ -112,14 +112,17 @@ void loop() {
 // 把顏色代號換成中文（樂高標準色碼）
 void printColorName(uint8_t c) {
   switch (c) {
-    case 0:  Serial.print(F("黑"));   break;
-    case 1:  Serial.print(F("紫"));   break;
-    case 3:  Serial.print(F("藍"));   break;
-    case 4:  Serial.print(F("天藍")); break;
-    case 5:  Serial.print(F("綠"));   break;
-    case 7:  Serial.print(F("黃"));   break;
-    case 9:  Serial.print(F("紅"));   break;
-    case 10: Serial.print(F("白"));   break;
+    case 0:  Serial.print(F("黑")); break;
+    case 1:  Serial.print(F("洋紅")); break;
+    case 2:  Serial.print(F("紫")); break;
+    case 3:  Serial.print(F("藍")); break;
+    case 4:  Serial.print(F("淺藍")); break;
+    case 5:  Serial.print(F("青綠")); break;
+    case 6:  Serial.print(F("綠")); break;
+    case 7:  Serial.print(F("黃")); break;
+    case 8:  Serial.print(F("橘")); break;
+    case 9:  Serial.print(F("紅")); break;
+    case 10: Serial.print(F("白")); break;
     case 15: Serial.print(F("看不出來")); break;
     default:
       Serial.print(F("其他代號 "));
