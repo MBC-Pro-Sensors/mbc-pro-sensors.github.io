@@ -2,7 +2,7 @@
 <!-- toc: h4 -->
 # 🧩 Pybricks Blocks Extension (MBC Sensor blocks)
 
-A Chrome extension that adds the MBC Expander and MBC Sensor categories to block mode in Pybricks Code (code.pybricks.com, versions 3.1 and 3.2), so you can drag blocks for the Line Follower, Laser distance sensors, Gamepad receivers, cameras, the EXP6 6-Motor Expander and the EXP3 3-Port Expander just like the built-in LEGO sensors, and sort your file list into folders. The block language follows Pybricks Code (15 languages).
+A Chrome extension that adds the MBC Expander and MBC Sensor categories to block mode in Pybricks Code 3.2 (code.pybricks.com), so you can drag blocks for the Line Follower, Laser distance sensors, Gamepad receivers, cameras, the EXP6 6-Motor Expander and the EXP3 3-Port Expander just like the built-in LEGO sensors, and sort your file list into folders. The block language follows Pybricks Code (15 languages).
 
 <style>#notice + blockquote p:not(.callout-title) { font-weight: 400; }</style>
 <div id="notice"></div>
@@ -27,7 +27,7 @@ A Chrome extension that adds the MBC Expander and MBC Sensor categories to block
 > 2. LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site or this extension. Pybricks and these names are referenced only to describe compatibility.
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.13.0</b> (2026-12-26): Google Chrome on Windows, macOS or Linux, for Pybricks Code 3.1 and 3.2. No account and no other software needed.</p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.13.0</b> (2026-12-26): Google Chrome on Windows, macOS or Linux, for Pybricks Code 3.2. No account and no other software needed.</p>
 <a href="/downloads/MBC_Pybricks_Blocks_v0.13.0.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ Download MBC_Pybricks_Blocks_v0.13.0.zip (518 KB)</a>
 <p style="margin-bottom: 0; font-size: 0.9em;">MD5: <code>70afb598abe771944ff4a6fa33df045b</code></p>
 </div>
@@ -43,7 +43,7 @@ If you have a problem with the extension, click **Report to MBC** at the top rig
 
 ## What you need
 - **Google Chrome** on Windows, macOS or Linux.
-- Pybricks Code in block mode (a "Code with blocks" file). Works with **Pybricks Code 3.1 and 3.2** (both at code.pybricks.com; Pybricks switches to the new version automatically).
+- Pybricks Code in block mode (a "Code with blocks" file). Works with **Pybricks Code 3.2** (the version you get at code.pybricks.com).
 - No account and no other software.
 
 ## Install (about 3 minutes, once per computer)
@@ -937,7 +937,7 @@ What changed in v0.13.0 (since v0.12.1):
 - **The EXP3 3-Port Expander is officially supported.** For how to use it, and the "press Y" step on the first run, see [EXP3 3-Port Expander](#exp3).
 
 What changed in v0.12.1 (since v0.12.0):
-- Supports **Pybricks Code 3.2** (the new version released in 2026-12, now built on Blockly 13). v0.12.0 pauses itself on 3.2, so please update to v0.12.1; 3.1 still works.
+- Supports **Pybricks Code 3.2** (the new version released in 2026-12, now built on Blockly 13). v0.12.0 pauses itself on 3.2, so please update to v0.12.1.
 - Fixed: with the 3.2 Chinese interface the extension could not find the "Input" category and paused; the MBC category icon now shows the white logo when selected.
 - Blocks, dropdowns and generated code are exactly the same as v0.12.0, so old files open as before.
 

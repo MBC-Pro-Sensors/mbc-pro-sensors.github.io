@@ -15,7 +15,7 @@
 <!-- ui: ext-download --><a class="ubtn ghost" href="/en/pybricks-blocks.md">Installation steps</a>
 <p class="small">For Chrome, free, not made by the Pybricks team</p>
 </div>
-<img src="/images/home/x-categories.webp" alt="Pybricks block mode with two extra categories on the left, MBC Expander and MBC Sensor" width="1400" height="863">
+<img src="/images/home/x-categories-en.webp" alt="Pybricks block mode with two extra categories, MBC Expander and MBC Sensor; the MBC Sensor blocks are open" width="1400" height="799">
 </div>
 </section>
 <section class="wrap block" id="download">

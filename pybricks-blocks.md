@@ -2,7 +2,7 @@
 <!-- toc: h4 -->
 # 🧩 Pybricks 積木擴充（MBC Sensor blocks）
 
-Chrome 擴充：讓 Pybricks Code（code.pybricks.com，支援 3.1 和 3.2）的積木模式多出「MBC 擴充器」與「MBC 感應器」兩個分類，循行者、測距者、掌控者、神攝手和 EXP6 六路馬達擴充器、EXP3 三孔擴充器都能像原廠感應器一樣拖積木寫程式，左邊的檔案清單還能分資料夾收納。積木語言會跟著 Pybricks Code 切換，共 15 種。
+Chrome 擴充：讓 Pybricks Code 3.2（code.pybricks.com）的積木模式多出「MBC 擴充器」與「MBC 感應器」兩個分類，循行者、測距者、掌控者、神攝手和 EXP6 六路馬達擴充器、EXP3 三孔擴充器都能像原廠感應器一樣拖積木寫程式，左邊的檔案清單還能分資料夾收納。積木語言會跟著 Pybricks Code 切換，共 15 種。
 
 <style>#notice + blockquote p:not(.callout-title) { font-weight: 400; }</style>
 <div id="notice"></div>
@@ -27,7 +27,7 @@ Chrome 擴充：讓 Pybricks Code（code.pybricks.com，支援 3.1 和 3.2）的
 > 2. LEGO®、SPIKE™ 及 MINDSTORMS® 為樂高集團之商標，樂高集團並未贊助、授權或背書本網站或本擴充功能。本頁提及 Pybricks 及上述名稱，僅為說明相容性。
 
 <div style="background: rgba(0,210,255,0.05); border: 1px solid rgba(0,210,255,0.3); border-radius: 12px; padding: 22px; margin: 20px 0;">
-<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.13.0</b>（2026-12-26）：Google Chrome（Windows、macOS、Linux），支援 Pybricks Code 3.1 和 3.2，不需要帳號，不需要安裝其他軟體。</p>
+<p style="margin-top: 0;"><b>MBC Sensor blocks for Pybricks Code v0.13.0</b>（2026-12-26）：Google Chrome（Windows、macOS、Linux），支援 Pybricks Code 3.2，不需要帳號，不需要安裝其他軟體。</p>
 <a href="/downloads/MBC_Pybricks_Blocks_v0.13.0.zip" style="display: inline-block; background: #0b7fab; color: white; text-decoration: none; padding: 10px 22px; border-radius: 30px; font-weight: bold;">⬇️ 下載 MBC_Pybricks_Blocks_v0.13.0.zip（518 KB）</a>
 <p style="margin-bottom: 0; font-size: 0.9em;">MD5：<code>70afb598abe771944ff4a6fa33df045b</code></p>
 </div>
@@ -43,7 +43,7 @@ Chrome 擴充：讓 Pybricks Code（code.pybricks.com，支援 3.1 和 3.2）的
 
 ## 你需要
 - 電腦裝 **Google Chrome**（Windows、macOS、Linux 都可以）。
-- 會用 Pybricks Code 的積木模式（「Code with blocks」檔）。支援 **Pybricks Code 3.1 和 3.2**（網址都是 code.pybricks.com，Pybricks 更新時會自動換新版）。
+- 會用 Pybricks Code 的積木模式（「Code with blocks」檔）。支援 **Pybricks Code 3.2**（打開 code.pybricks.com 就是這一版）。
 - 不需要帳號，不需要安裝其他軟體。
 
 ## 安裝（約 3 分鐘，每台電腦做一次）
@@ -937,7 +937,7 @@ v0.13.0 跟 v0.12.1 不一樣的地方：
 - **EXP3 三孔擴充器正式支援**，用法和第一次執行的「按 Y」見 [EXP3 三孔擴充器](#exp3)。
 
 v0.12.1 跟 v0.12.0 不一樣的地方：
-- 支援 **Pybricks Code 3.2**（2026-12 上線的新版，內部換成 Blockly 13）。v0.12.0 在 3.2 會自動暫停，請更新到 v0.12.1；3.1 照樣可以用。
+- 支援 **Pybricks Code 3.2**（2026-12 上線的新版，內部換成 Blockly 13）。v0.12.0 在 3.2 會自動暫停，請更新到 v0.12.1。
 - 修正 3.2 中文介面時分類找不到「Input」而暫停的問題；選取 MBC 分類時圖示正常顯示白色標誌。
 - 積木、下拉選項、產生的程式都跟 v0.12.0 一模一樣，舊檔照樣打得開。
 

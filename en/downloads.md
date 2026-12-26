@@ -27,7 +27,7 @@ Every MBC library, block extension, example pack and catalog on one page. Check 
 <!-- gen:downloads-table -->
 | File | Contents | Version | Firmware | Size | Date |
 | :--- | :--- | :---: | :--- | :---: | :---: |
-| [MBC_Pybricks_Blocks_v0.13.0.zip](/downloads/MBC_Pybricks_Blocks_v0.13.0.zip) | Pybricks blocks extension (Chrome extension, unofficial): adds MBC Expander and MBC Sensor categories to Pybricks Code 3.1 / 3.2 block mode, [install guide](/en/pybricks-blocks.md) | 0.13.0 | Pybricks Code (Chrome) | 518 KB | 2026-12-26 |
+| [MBC_Pybricks_Blocks_v0.13.0.zip](/downloads/MBC_Pybricks_Blocks_v0.13.0.zip) | Pybricks blocks extension (Chrome extension, unofficial): adds MBC Expander and MBC Sensor categories to Pybricks Code 3.2 block mode, [install guide](/en/pybricks-blocks.md) | 0.13.0 | Pybricks Code (Chrome) | 518 KB | 2026-12-26 |
 | [MBC_EXP6_Pybricks_Lib.zip](/downloads/MBC_EXP6_Pybricks_Lib.zip) | EXP6 expander: Pybricks library + examples (`MBC_exp6_obj_Lib.py`; for MBC sensors add `MBC_exp6_mbc_common.py` and the `MBC_exp6_line/laser/pad/unicam.py` files you use; `Exp6_objMode_Demo.py`, manual `EXP6_Library_Manual.pdf`, 11 `examples/`, `beginner_examples/` with 5 beginner examples (Python and Pybricks blocks each) + a PD line-following example with a Line Follower 8-ch on the EXP6 (Python and blocks)) | 2026-12-19 | EXP6 firmware 2026-11-03 or later | 2.2 MB | 2026-12-19 |
 | [MBC_EXP6_Official_App_Lib.zip](/downloads/MBC_EXP6_Official_App_Lib.zip) | EXP6 expander: official SPIKE App library + examples (`MBC_exp6_SPIKE_App_Lib.py` with install / uninstall scripts in `SPIKE_Education/`, manual `EXP6_Library_Manual.pdf`, 10 `examples/` (10 sends commands to an MBC sensor)) | 2026-11-05 | EXP6 firmware 2026-11-03 or later | 2.1 MB | 2026-11-05 |
 | [MBC_EXP6_Robot_Inventor_Lib.zip](/downloads/MBC_EXP6_Robot_Inventor_Lib.zip) | EXP6 expander: Python library + examples for the LEGO MINDSTORMS Robot Inventor (51515) App (installer `Install_MBC_exp6_Lib.py` (install over USB or Bluetooth), uninstaller, library source, manual `EXP6_Library_Manual.pdf`, 10 `examples/`; [interactive tutorial](/en/learn/exp6/robot-inventor.html)) | 2026-11-05 | EXP6 firmware 2026-11-03 or later | 2.1 MB | 2026-11-05 |
@@ -89,7 +89,7 @@ Line-by-line explanations are on each product's "Arduino Examples" page; start a
 
 ## 🧩 Pybricks blocks extension (Chrome extension)
 
-Adds the **MBC Expander** and **MBC Sensor** categories to block mode in Pybricks Code (code.pybricks.com, versions 3.1 and 3.2), so you can drag blocks for MBC sensors and the EXP6 and EXP3 expanders. The block language follows Pybricks (15 languages). Install it with Chrome "Load unpacked" in about 3 minutes.
+Adds the **MBC Expander** and **MBC Sensor** categories to block mode in Pybricks Code 3.2 (code.pybricks.com), so you can drag blocks for MBC sensors and the EXP6 and EXP3 expanders. The block language follows Pybricks (15 languages). Install it with Chrome "Load unpacked" in about 3 minutes.
 
 | File | Notes |
 | :--- | :--- |

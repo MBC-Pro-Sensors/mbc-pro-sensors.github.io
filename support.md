@@ -15,7 +15,7 @@
 <!-- ui: ext-download --><a class="ubtn ghost" href="/pybricks-blocks.md">安裝步驟</a>
 <p class="small">Chrome 用，免費，不是 Pybricks 官方出的</p>
 </div>
-<img src="/images/home/x-categories.webp" alt="Pybricks 積木模式左側多出 MBC Expander 和 MBC Sensor 兩個分類" width="1400" height="863">
+<img src="/images/home/x-categories-zh.webp" alt="Pybricks 積木模式多出「MBC 擴充器」和「MBC 感應器」兩個分類，圖中打開的是 MBC 感應器的積木" width="1400" height="799">
 </div>
 </section>
 <section class="wrap block" id="download">
