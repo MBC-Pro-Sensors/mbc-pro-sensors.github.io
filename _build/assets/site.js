@@ -63,7 +63,7 @@
   var pd = document.querySelector('.pd');
   if (pd) {
     var big = pd.querySelector('.tile img'), thumbs = pd.querySelectorAll('.thumbs button');
-    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), opts = pd.querySelectorAll('.seg .opt');
+    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), num = document.querySelector('.stats .by-host'), opts = pd.querySelectorAll('.seg .opt');
     var show = function (src) {
       if (big) big.src = src;
       thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
@@ -76,6 +76,7 @@
         if (askP) askP.hidden = !('ask' in b.dataset);
         if (quote) quote.href = b.dataset.href;
         if (b.dataset.img) show(b.dataset.img);
+        if (num) { num.querySelector('big').textContent = b.dataset.n; num.querySelector('span').textContent = b.dataset.nText; }
       });
     });
   }

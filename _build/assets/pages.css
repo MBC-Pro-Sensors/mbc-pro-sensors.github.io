@@ -156,7 +156,10 @@ main { padding-bottom: 96px; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; line-height: 1.6; vertical-align: middle; }
 thead th { font-size: 15px; color: var(--ink-3); }
-.cmp { margin-top: 40px; }
+.cmp + .small { margin-top: 12px; }
+.cmp ~ h3 { margin: 48px 0 8px; }
+#compare { scroll-margin-top: 16px; }
+.which a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .cmp th:first-child, .cmp td:first-child { padding-left: 0; color: var(--ink-3); width: 24%; }
 .cmp .me { background: var(--teal-soft); font-weight: 600; color: var(--ink); }
 .vs { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; }
@@ -168,6 +171,12 @@ thead th { font-size: 15px; color: var(--ink-3); }
 .stats.row li { display: block; padding: 16px 0 0; border: 0; border-top: 6px solid var(--ink); }
 .stats.row big, .stats.row span { display: block; }
 .stats.row span { margin-top: 4px; }
+.modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.modes svg { width: 100%; height: auto; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--rule); }
+.modes h3 { margin-top: 12px; }
+.modes p { color: var(--ink-2); }
+.modes + .stats { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+.stats .link { display: inline-flex; align-items: center; min-height: 44px; }
 .yt-lite .vid { display: block; height: 100%; }
 .pick-hosts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
 .pick-hosts a { display: flex; align-items: center; min-height: 56px; padding: 8px 16px; border-radius: var(--r-s); background: var(--mat-2); }
@@ -380,7 +389,8 @@ details[open] summary .ico { transform: rotate(180deg); }
   .dl { gap: 0; }
   .buy h1 { font-size: 32px; } .buy .lead { font-size: 18px; } .hint { min-height: 0; }
   .cta .ubtn { padding-inline: 12px; font-size: 17px; }
-  .cmp { overflow-x: auto; } .cmp th, .cmp td { padding: 12px 10px; font-size: 15px; } .cmp th:first-child, .cmp td:first-child { width: 26%; }
+  .cmp { overflow-x: auto; } .cmp th, .cmp td { padding: 12px 10px; font-size: 15px; } .cmp th:first-child, .cmp td:first-child { width: 24%; }
+  .modes { grid-template-columns: 1fr; gap: 20px; } .modes li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; } .modes h3 { margin-top: 0; }
   .stats big { font-size: 36px; min-width: 132px; } .stats.row { grid-template-columns: 1fr; gap: 20px; }
   .dt .tw th, .dt .tw td { padding-right: 16px; } .dt tbody th { white-space: normal; min-width: 88px; } .dt pre { padding: 16px; }
   .pick-hosts { grid-template-columns: 1fr 1fr; gap: 8px; }

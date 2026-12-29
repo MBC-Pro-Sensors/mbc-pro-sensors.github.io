@@ -104,7 +104,7 @@
 <!-- gen:unicam-counts -->
 | 相機模式・子選項 | Pybricks 函式庫 | App 教育版 | App 家用版 | Pybricks 積木 | EV3 | MATRIX | I2C |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 顏色追蹤 ① 最多色 | [14 色](/sensors/unicam/reference.md#pyb-11) | [14 色](/sensors/unicam/reference.md#edu-11) | [4 色](/sensors/unicam/reference.md#toy-11) | [2 色](/sensors/unicam/reference.md#pyblk-11) | [12 色](/sensors/unicam/reference.md#ev3-11) | [16 色](/sensors/unicam/reference.md#mx-11) | [16 色 XY](/sensors/unicam/reference.md#i2c-11) |
+| 1 顏色追蹤 ① 最多色 | [14 色](/sensors/unicam/reference.md#pyb-11) | [14 色（積木 7 色）](/sensors/unicam/reference.md#edu-11) | [4 色](/sensors/unicam/reference.md#toy-11) | [2 色](/sensors/unicam/reference.md#pyblk-11) | [12 色](/sensors/unicam/reference.md#ev3-11) | [16 色](/sensors/unicam/reference.md#mx-11) | [16 色 XY](/sensors/unicam/reference.md#i2c-11) |
 | 1 顏色追蹤 ② 多色 | [7 色](/sensors/unicam/reference.md#pyb-12) | [7 色](/sensors/unicam/reference.md#edu-12) | [4 色](/sensors/unicam/reference.md#toy-12) | [2 色](/sensors/unicam/reference.md#pyblk-12) | [8 色](/sensors/unicam/reference.md#ev3-12) | [10 色](/sensors/unicam/reference.md#mx-12) | [16 色 XY＋數量](/sensors/unicam/reference.md#i2c-12) |
 | 1 顏色追蹤 ③ 標準（XY＋面積） | [4 色 XY＋面積](/sensors/unicam/reference.md#pyb-13) | [4 色 XY＋面積](/sensors/unicam/reference.md#edu-13) | [4 色 XY＋面積](/sensors/unicam/reference.md#toy-13) | [2 色 XY](/sensors/unicam/reference.md#pyblk-13) | [4 色 XY＋面積](/sensors/unicam/reference.md#ev3-13) | [5 色 XY＋面積](/sensors/unicam/reference.md#mx-13) | [16 色 XY＋面積＋數量](/sensors/unicam/reference.md#i2c-13) |
 | 1 顏色追蹤 ④ 精細（XYWH） | [2 色 XYWH](/sensors/unicam/reference.md#pyb-14) | [2 色 XYWH](/sensors/unicam/reference.md#edu-14) | [2 色 XYWH](/sensors/unicam/reference.md#toy-14) | [1 色 XYWH](/sensors/unicam/reference.md#pyblk-14) | [2 色 XYWH](/sensors/unicam/reference.md#ev3-14) | [3 色 XYWH](/sensors/unicam/reference.md#mx-14) | [16 色 XYWH＋數量＋面積](/sensors/unicam/reference.md#i2c-14) |
@@ -115,6 +115,8 @@
 | 4 循線 ①②③ 黑線／白線／色線 | [14 個值](/sensors/unicam/reference.md#pyb-41) | [13 個值](/sensors/unicam/reference.md#edu-41) | [5 個值](/sensors/unicam/reference.md#toy-41) | [4 個值](/sensors/unicam/reference.md#pyblk-41) | [12 個值](/sensors/unicam/reference.md#ev3-41) | [14 個值](/sensors/unicam/reference.md#mx-41) | [14 個值](/sensors/unicam/reference.md#i2c-41) |
 | 5 物體偵測 ① 物體清單 | [4 個物體](/sensors/unicam/reference.md#pyb-51) | [7 個物體](/sensors/unicam/reference.md#edu-51) | [2 個物體](/sensors/unicam/reference.md#toy-51) | [1 個物體](/sensors/unicam/reference.md#pyblk-51) | [5 個物體](/sensors/unicam/reference.md#ev3-51) | [4 個物體](/sensors/unicam/reference.md#mx-51) | [8 個物體 色號、形狀、XY](/sensors/unicam/reference.md#i2c-51) |
 | 5 物體偵測 ② 物體詳細 | [2 個物體＋大小、面積](/sensors/unicam/reference.md#pyb-52) | [2 個物體＋大小、面積、角度](/sensors/unicam/reference.md#edu-52) | [1 個物體＋面積](/sensors/unicam/reference.md#toy-52) | [1 個物體＋面積](/sensors/unicam/reference.md#pyblk-52) | [2 個物體＋面積、角度](/sensors/unicam/reference.md#ev3-52) | [3 個物體＋大小、面積](/sensors/unicam/reference.md#mx-52) | [8 個物體＋大小、面積、角度](/sensors/unicam/reference.md#i2c-52) |
+
+App 教育版那一欄是相機送出的數量。官方積木只讀得到前面一段，剩下的要用 App 的 Python 讀，點數字看哪幾格積木讀得到。
 <!-- /gen -->
 
 每一格放什麼、範圍多少、怎麼拆，看[讀值參考](/sensors/unicam/reference.md)。

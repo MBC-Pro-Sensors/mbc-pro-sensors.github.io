@@ -12,7 +12,7 @@ The SharpShot Vision works with SPIKE Prime (yellow hub) and Robot Inventor (tea
 | :--- | :--- | :---: | :--- |
 | **Pybricks library** (modes 9 / 6) | Pybricks firmware on the hub + the MBC library | 14 colors | Competitions, the most data, every line-following value |
 | **Pybricks built-in blocks** (modes 5 / 7) | Pybricks firmware, no library | 2 colors | One or two colors, written with Pybricks blocks |
-| **Official SPIKE App, Education** (mode 0) | Stock SPIKE Prime firmware | 7 colors in blocks | Classes, no reflashing |
+| **Official SPIKE App, Education** (mode 0) | Stock SPIKE Prime firmware | 7 colors in blocks, 13 in the app's Python | Classes, no reflashing |
 | **Robot Inventor App, home edition** (mode 0) | Stock Robot Inventor firmware | 4 colors | Home-edition hubs |
 
 How many colors each way gets in the other camera modes: see [colors per host](/en/sensors/unicam/reference.md#counts).
@@ -21,7 +21,7 @@ How many colors each way gets in the other camera modes: see [colors per host](/
 
 1. Plug the camera into **any port A~F**. It is powered by the hub, no battery needed.
 2. The top-left corner of the camera screen shows the host name: **green = connected**, red = disconnected.
-3. Pick the camera mode and sub-option in the camera's **MODE** menu (see "On the camera" on the [product page](/en/sensors/unicam/index.md)). The sub-option names show how many colors this hub actually gets (e.g. color tracking ① / ② / ③: 14 / 7 / 4 with the Pybricks library and the Education app, 2 / 2 / 2 with Pybricks built-in blocks, 4 / 4 / 4 with home-edition blocks). The numbers are fixed **at the moment you enter the menu**: go back to the live view, let the hub's program start reading the camera, then open the MODE menu; while you stay in the menu they do not change.
+3. Pick the camera mode and sub-option in the camera's **MODE** menu (see "On the camera" on the [product page](/en/sensors/unicam/index.md)). The sub-option names show how many colors this hub actually gets (e.g. color tracking ① / ② / ③: 14 / 7 / 4 with the Pybricks library and the Education app, where blocks read only the first 7 of the 14, 2 / 2 / 2 with Pybricks built-in blocks, 4 / 4 / 4 with home-edition blocks). The numbers are fixed **at the moment you enter the menu**: go back to the live view, let the hub's program start reading the camera, then open the MODE menu; while you stay in the menu they do not change.
 4. **The mode must match**: pass the mode number to the Pybricks library (camera mode × 10 + sub-option, e.g. `mode=13`; color order = `30`); when the object is created the library **sends a command that switches the camera to this mode**. The official app and the Pybricks built-in blocks cannot send commands: set the mode in the camera's MODE menu yourself and decode according to the mode you picked.
 
 **Current draw** (measured on a SPIKE hub, battery 7.0 V): full speed 93 mA (lamp off) / 115 mA (lamp 100 %), power saving 89 / 113 mA, standby 47 mA (the lamp turns off by itself in standby).

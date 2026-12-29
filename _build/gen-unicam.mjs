@@ -227,6 +227,11 @@ function lineValueCount(h) {
   }
   return keys.size;
 }
+// App 教育版送出的數量，官方積木只讀得到第一段，後面要用 App 的 Python 讀。顏色追蹤 ① 積木讀得到幾色：
+function eduBlockColors() {
+  const { rows } = entry('edu', 1, 1), end = rows.findIndex((r, i) => i && r.g);
+  return new Set(rows.slice(0, end).flatMap((r) => String(r.lab || r.t).match(/色 \d+/g) || [])).size;
+}
 function countsTable(lang) {
   const ref = `${pre(lang)}/sensors/unicam/reference.md`;
   const head = `| ${T(lang, '相機模式・子選項', 'Camera mode · sub-option')} | ${HOSTS.map((h) => L(h.short, lang)).join(' | ')} |`;
@@ -235,10 +240,11 @@ function countsTable(lang) {
     const label = `${m} ${L(MODE[m], lang)} ${m === 3 ? '' : L(sub, lang)}`.trim();
     rows.push(`| ${label} | ${HOSTS.map((h) => {
       const e = entry(h.id, m, s);
-      const txt = m === 4 ? T(lang, `${lineValueCount(h.id)} 個值`, `${lineValueCount(h.id)} values`) : tx(e.lab, lang);
+      const txt = m === 4 ? T(lang, `${lineValueCount(h.id)} 個值`, `${lineValueCount(h.id)} values`) : tx(e.lab, lang) + (h.id === 'edu' && m === 1 && s === 1 ? T(lang, `（積木 ${eduBlockColors()} 色）`, ` (${eduBlockColors()} in blocks)`) : '');
       return `[${txt}](${ref}#${anchor(h.id, m, s)})`;
     }).join(' | ')} |`);
   }
+  rows.push('', T(lang, 'App 教育版那一欄是相機送出的數量。官方積木只讀得到前面一段，剩下的要用 App 的 Python 讀，點數字看哪幾格積木讀得到。', 'The SPIKE App column is what the camera sends. The official blocks read only the first part, the rest needs Python in the app. Click a number to see which slots the blocks can read.'));
   return rows.join('\n');
 }
 
