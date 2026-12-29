@@ -36,7 +36,7 @@ Each reporter first reads the camera "mode number" (value 0x01), then the value 
 
 | Block | Returns | Meaning |
 |---|---|---|
-| SharpShot Vision port [1] sample point [1~16] hue | 0~255 | hue code: 0~240 hue (red 0, yellow 40, green 80, cyan 120, blue 160, purple 200), 241~248 white→grey, 249~255 black |
+| SharpShot Vision port [1] sample point [1~16] hue | 0~255 | hue code: 0~240 hue (red 0, yellow 40, green 80, cyan 120, blue 160, purple 200), 241~248 grey→white (248 = white), 249~255 black |
 | SharpShot Vision port [1] set mode [colour tracking 1 max colours / colour tracking 2 multi / colour tracking 3 standard / colour tracking 4 fine / colour pick 1 hue / colour pick 2 hue + saturation / colour pick 3 hue + sat + brightness / colour order / line follow 1 black line / line follow 2 white line / line follow 3 colour line / object detection 1 object list / object detection 2 object details] | — | switches camera mode and sub-option (E0 [mode, sub], stored in the camera); waits 50 ms afterwards |
 | SharpShot Vision port [1] colour [1~16] found? | true / false | X of colour n is above 0 |
 | SharpShot Vision port [1] colour [1~16] x | 0~159 | blob centre X in pixels (left → right); 0 = not found |

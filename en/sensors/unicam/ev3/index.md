@@ -29,7 +29,7 @@ On the EV3 the SharpShot Vision (EV3 edition) shows up as a **stock LEGO Infrare
 
 - **Positions use an 8×6 grid**: reading = X×10 + Y, so X = reading ÷ 10 (integer part, 1~8), Y = remainder of ÷10 (1~6). **On EV3, Y is small at the bottom** (the bottom row of the frame is 1). 0 = not seen.
 - **Area**: 0~100 %, 0 = not seen.
-- **Hue** (color at points, color order): positive 0~100 = hue code × 100 ÷ 240 (red 0, yellow ≈17, green ≈33, cyan 50, blue ≈67, purple ≈83); **negative = black / white / gray**: −1~−8 white → gray, −9~−15 black.
+- **Hue** (color at points, color order): positive 0~100 = hue code × 100 ÷ 240 (red 0, yellow ≈17, green ≈33, cyan 50, blue ≈67, purple ≈83); **negative = black / white / gray**: −1~−8 gray → white (−8 = white), −9~−15 black.
 - **Line following**: offsets, angle and edges are sent as they are and can be negative (negative = line on the left).
 
 Example: **Color tracking ③ Standard** (4 colors XY + area), all in mode 1:

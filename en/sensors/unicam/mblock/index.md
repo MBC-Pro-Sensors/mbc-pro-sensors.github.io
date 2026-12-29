@@ -74,7 +74,7 @@ Pick the port the sensor is actually plugged into. **Colour c** = target c on th
 | SharpShot Vision port [1] colour [1~16] area % | 0~100 | colour tracking 3/4 (13~14) | `0x10 + (c−1)×k + slot` | blob share of the picture in % (found but under 1% = 1); 3, 4 |
 | SharpShot Vision port [1] colours found | 0~16 | colour tracking (11~14) | `0x10 + (c−1)×k + slot` | how many of the 16 target colours are in view |
 | SharpShot Vision port [1] colour [1~16] found? | true/false | colour tracking (11~14) | `0x10 + (c−1)×k + slot` | X of colour n is above 0 |
-| SharpShot Vision port [1] sample point [1~16] hue | 0~255 | colour pick (21~23) | `0x10 + (i−1)×k + slot` | hue code: 0~240 hue (red 0, yellow 40, green 80, cyan 120, blue 160, purple 200), 241~248 white→grey, 249~255 black |
+| SharpShot Vision port [1] sample point [1~16] hue | 0~255 | colour pick (21~23) | `0x10 + (i−1)×k + slot` | hue code: 0~240 hue (red 0, yellow 40, green 80, cyan 120, blue 160, purple 200), 241~248 grey→white (248 = white), 249~255 black |
 | SharpShot Vision port [1] sample point [1~16] saturation | 0~100 | colour pick 2/3 (22~23) | `0x10 + (i−1)×k + slot` | saturation (3×3 average); 2, 3 |
 | SharpShot Vision port [1] sample point [1~16] brightness | 0~100 | colour pick 3 (23) | `0x10 + (i−1)×k + slot` | brightness (3×3 average); 3 only |
 | SharpShot Vision port [1] order block [1~16] hue | 0~255 | colour order (30) | `0x10~0x1F` | hue code of block n from the left (the hue taught for that colour) |

@@ -170,12 +170,12 @@ The back of the camera has a 1.8" color screen and 4 buttons; everything is set 
 
 ### Hue code 0 to 255
 
-<figure class="ref-fig"><img src="/images/sensors/unicam/hue-code.svg" alt="Hue code ring: 0 to 240 is hue, 241 to 248 white to gray, 249 to 255 black" loading="lazy"></figure>
+<figure class="ref-fig"><img src="/images/sensors/unicam/hue-code.svg" alt="Hue code ring: 0 to 240 is hue, 241 to 248 gray to white (248 = white), 249 to 255 black" loading="lazy"></figure>
 
 | Hue code | Color |
 | :--- | :--- |
 | 0 to 240 | Hue: red 0 (also 240), yellow 40, green 80, cyan 120, blue 160, purple 200 |
-| 241 to 248 | White → gray (248 = white) |
+| 241 to 248 | Gray → white (248 = white) |
 | 249 to 255 | Black (255 = darkest) |
 
 A pixel counts as black / white / gray when chroma (max − min) ≤ 24 or saturation ≤ 12%, and as black when its value is < 64. Saturation and value are both 0 to 100.

@@ -431,7 +431,7 @@ function figHue() {
   }
   s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="${C.ink}">0~240</text>`;
   s += `<text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="12" fill="${C.mute}">hue</text>`;
-  // 241~255：白→灰、黑
+  // 241~255：灰→白（248＝白）、黑
   const bx = 330, by = 40, bh = 230, n = 15;
   for (let i = 0; i < n; i++) {
     const c = 241 + i;
@@ -442,7 +442,7 @@ function figHue() {
   const lab = (c, t) => `<text x="${bx + 54}" y="${r1(by + (c - 241 + 0.5) * bh / n + 5)}" font-size="13" fill="${C.ink}">${t}</text>`;
   s += lab(241, '241') + lab(248, '248 white') + `<text x="${bx + 54}" y="${r1(by + 12 * bh / n + 5)}" font-size="13" fill="${C.ink}">249~255 black</text>`;
   s += `<line x1="${bx - 6}" y1="${r1(by + 8 * bh / n)}" x2="${bx + 44}" y2="${r1(by + 8 * bh / n)}" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-  return svg(480, 300, s, 'Hue code 0-255: 0-240 hue ring, 241-248 white to gray, 249-255 black');
+  return svg(480, 300, s, 'Hue code 0-255: 0-240 hue ring, 241-248 gray to white (248 = white), 249-255 black');
 }
 
 function figGrid() {
