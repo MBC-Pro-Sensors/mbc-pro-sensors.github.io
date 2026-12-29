@@ -33,8 +33,8 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 | [MBC_EXP6_Robot_Inventor_Lib.zip](/downloads/MBC_EXP6_Robot_Inventor_Lib.zip) | MBC EXP6 六路馬達擴充器（適用 SPIKE™）：LEGO MINDSTORMS Robot Inventor（51515）App 的 Python 函式庫＋範例（安裝程式 `Install_MBC_exp6_Lib.py`（USB 線或藍牙都能裝）、移除程式、函式庫原始碼、說明書 `EXP6_Library_Manual.pdf`、`examples/` 10 支；[互動教學](/learn/exp6/robot-inventor.html)） | 2026-11-05 | EXP6 韌體 2026-11-03 以後 | 2.1 MB | 2026-11-05 |
 | [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span class="old-tag">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：Pybricks 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
 | [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span class="old-tag">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：官方 SPIKE App 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
-| [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | 循行者 8 路：SPIKE Pybricks 函式庫與範例（`MBC_sensors.py`、`MBC_line8_obj_Lib.py`＋積木／Python 各 2 支） | 4.x | Pybricks 4.1 | 31 KB | 2026-10-25 |
-| [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | 測距者 8 路 TOF8：SPIKE Pybricks 函式庫（`MBC_sensors.py`、`MBC_laser8_obj_Lib.py`） | 1.0 | Pybricks 4.1 | 21 KB | 2026-10-25 |
+| [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | 循行者 8 路：SPIKE Pybricks 函式庫與範例（`MBC_sensors.py`＋積木／Python 各 2 支） | 4.x | Pybricks 4.1 | 24 KB | 2026-12-29 |
+| [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | 測距者 8 路 TOF8：SPIKE Pybricks 函式庫（`MBC_sensors.py`） | 1.0 | Pybricks 4.1 | 15 KB | 2026-12-29 |
 | [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | MATRIX Mini R4 的 Arduino 函式庫：8 款 MATRIX 版感應器共用，12 支範例，[安裝說明](/matrix.md) | 1.0.0 | MATRIX 版感應器 | 84 KB | 2026-12-29 |
 | [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">舊版</span> | mBlock 5 擴展 v1.0.0（舊版，15 顆積木）— 搭配 2026-10 以前韌體 | 1.0.0 | mBlock v1（2026-10 前） | 1.9 MB | 2026-10-21 |
 <!-- /gen -->
@@ -109,9 +109,6 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 
 目前版本是 **Pybricks 4.1**（code.pybricks.com 正式版 v4.1.1；MBC SPIKE 積木網站燒的 v4.1.0 也可以）。每一包都附 `MBC_sensors.py`：**一個檔適用全部 MBC 感應器**（SPIKE、EV3 共用），新專案只要匯入它，寫 `from MBC_sensors import MBC_LINE8`（類別：`MBC_LINE8`、`MBC_LINE16`、`MBC_LASER2`、`MBC_LASER8`、`MBC_GAMEPAD`、`MBC_CAM_SCHOOL`、`MBC_HUE12`）。
 
-> [!IMPORTANT]
-> 包裡的舊檔名函式庫（例如 `MBC_line8_obj_Lib.py`）是給**舊專案直接換檔**用的：舊專案只換掉原本那一個檔，程式不用改。舊檔名每個都是整份共用檔，一個程式匯入 3 個以上會超過 SPIKE 程式槽約 51 KB 的上限；要混用多款感應器，請改成只匯入 `MBC_sensors.py`。
-
 | 產品 | SPIKE Pybricks 4.1 | EV3 Pybricks |
 | :--- | :--- | :--- |
 | 循行者 8 路 | [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | [line8_pybricks_ev3.zip](/examples/line8/line8_pybricks_ev3.zip) |
@@ -120,6 +117,24 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 | 測距者 8 路 | [tof8_pybricks_spike_v4.x.zip](/examples/tof8/tof8_pybricks_spike_v4.x.zip) | — |
 | 掌控者 PS2 | [ps2_pybricks_spike_v4.x.zip](/examples/ps2/ps2_pybricks_spike_v4.x.zip) | — |
 | 掌控者 PS4／PS5 | [ps4_pybricks_spike_v4.x.zip](/examples/ps4/ps4_pybricks_spike_v4.x.zip) | — |
+
+### 舊專案
+
+以前的程式如果寫 `from MBC_line8_obj_Lib import …` 這類舊檔名，下載同名的新版，換掉專案裡原本那個檔就好，程式不用改。**新程式不用下載這些，一律用 `MBC_sensors.py`。**
+
+| 舊檔名 | 產品 | 主機 |
+| :--- | :--- | :--- |
+| [MBC_line8_obj_Lib.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_line8_obj_Lib.py) | 循行者 8 路 | SPIKE |
+| [MBC_line8_EV3_Lib.py](/examples/line8/ev3/MBC_line8_EV3_Lib.py) | 循行者 8 路 | EV3 |
+| [MBC_line16_obj_Lib.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_line16_obj_Lib.py) | 循行者 16 路 | SPIKE |
+| [MBC_line16_EV3_Lib.py](/examples/line16/ev3/MBC_line16_EV3_Lib.py) | 循行者 16 路 | EV3 |
+| [MBC_laser2_obj_Lib.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_laser2_obj_Lib.py) | 測距者 2 路 | SPIKE |
+| [MBC_laser8_obj_Lib.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_laser8_obj_Lib.py) | 測距者 8 路 | SPIKE |
+| [MBC_gamepad_Lib.py](/examples/ps4/pybricks/MBC_gamepad_Lib.py) | 掌控者 PS2、PS4／PS5 | SPIKE |
+| [MBC_cam_school_Lib.py](/examples/esp32cam/pybricks/MBC_cam_school_Lib.py) | 神攝手（學校版） | SPIKE |
+| [MBC_hue12_Lib.py](/examples/esp32cam/pybricks/MBC_hue12_Lib.py) | 神攝手（WRO 版） | SPIKE |
+
+舊檔名每個都是整份共用檔，一個程式匯入 3 個以上會超過 SPIKE 程式槽約 51 KB 的上限。要混用多款感應器，請改成只匯入 `MBC_sensors.py`。
 
 ### 舊版（不再更新）
 

@@ -33,8 +33,8 @@ Every MBC library, block extension, example pack and catalog on one page. Check 
 | [MBC_EXP6_Robot_Inventor_Lib.zip](/downloads/MBC_EXP6_Robot_Inventor_Lib.zip) | EXP6 expander: Python library + examples for the LEGO MINDSTORMS Robot Inventor (51515) App (installer `Install_MBC_exp6_Lib.py` (install over USB or Bluetooth), uninstaller, library source, manual `EXP6_Library_Manual.pdf`, 10 `examples/`; [interactive tutorial](/en/learn/exp6/robot-inventor.html)) | 2026-11-05 | EXP6 firmware 2026-11-03 or later | 2.1 MB | 2026-11-05 |
 | [MBC_Servo6_Pybricks_Lib.zip](/downloads/MBC_Servo6_Pybricks_Lib.zip) <span class="old-tag">legacy</span> | Servo4 expander: Pybricks library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 8.7 KB | 2026-10-21 |
 | [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span class="old-tag">legacy</span> | Servo4 expander: official SPIKE App library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
-| [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | Line Follower 8-ch: SPIKE Pybricks library + examples (`MBC_sensors.py`, `MBC_line8_obj_Lib.py` plus 2 block-style and 2 Python examples) | 4.x | Pybricks 4.1 | 31 KB | 2026-10-25 |
-| [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | Ranger 8-ch TOF8: SPIKE Pybricks library (`MBC_sensors.py`, `MBC_laser8_obj_Lib.py`) | 1.0 | Pybricks 4.1 | 21 KB | 2026-10-25 |
+| [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | Line Follower 8-ch: SPIKE Pybricks library + examples (`MBC_sensors.py` plus 2 block-style and 2 Python examples) | 4.x | Pybricks 4.1 | 24 KB | 2026-12-29 |
+| [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | Ranger 8-ch TOF8: SPIKE Pybricks library (`MBC_sensors.py`) | 1.0 | Pybricks 4.1 | 15 KB | 2026-12-29 |
 | [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | Arduino library for the MATRIX Mini R4: one package for all eight MATRIX-edition sensors, 12 examples, [install guide](/en/matrix.md) | 1.0.0 | MATRIX-edition sensors | 84 KB | 2026-12-29 |
 | [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">legacy</span> | mBlock 5 extension v1.0.0 (legacy, 15 blocks) — for firmware shipped before 2026-10 | 1.0.0 | mBlock v1 (before 2026-10) | 1.9 MB | 2026-10-21 |
 <!-- /gen -->
@@ -109,9 +109,6 @@ Adds the **MBC Expander** and **MBC Sensor** categories to block mode in Pybrick
 
 The current version is **Pybricks 4.1** (the stable code.pybricks.com is v4.1.1; v4.1.0 from the MBC SPIKE Blocks website works too). Every pack includes `MBC_sensors.py`: **one file for every MBC sensor** (shared by SPIKE and EV3). New projects only need to import it: `from MBC_sensors import MBC_LINE8` (classes: `MBC_LINE8`, `MBC_LINE16`, `MBC_LASER2`, `MBC_LASER8`, `MBC_GAMEPAD`, `MBC_CAM_SCHOOL`, `MBC_HUE12`).
 
-> [!IMPORTANT]
-> The old-name libraries in the packs (such as `MBC_line8_obj_Lib.py`) are for **swapping into existing projects**: an old project just replaces the one file it already uses, with no code changes. Every old-name file is the whole shared library, so importing 3 or more in one program goes over the SPIKE program slot limit of about 51 KB; to mix several sensors, import only `MBC_sensors.py`.
-
 | Product | SPIKE Pybricks 4.1 | EV3 Pybricks |
 | :--- | :--- | :--- |
 | Pathfinder 8-Way | [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | [line8_pybricks_ev3.zip](/examples/line8/line8_pybricks_ev3.zip) |
@@ -120,6 +117,24 @@ The current version is **Pybricks 4.1** (the stable code.pybricks.com is v4.1.1;
 | Ranger 8-Way | [tof8_pybricks_spike_v4.x.zip](/examples/tof8/tof8_pybricks_spike_v4.x.zip) | — |
 | Controller PS2 | [ps2_pybricks_spike_v4.x.zip](/examples/ps2/ps2_pybricks_spike_v4.x.zip) | — |
 | Controller PS4 / PS5 | [ps4_pybricks_spike_v4.x.zip](/examples/ps4/ps4_pybricks_spike_v4.x.zip) | — |
+
+### Old projects
+
+If your old program uses an old file name such as `from MBC_line8_obj_Lib import …`, download the new version with the same name and replace the file in your project; the program needs no changes. **New programs do not need these files: always use `MBC_sensors.py`.**
+
+| Old file name | Product | Hub |
+| :--- | :--- | :--- |
+| [MBC_line8_obj_Lib.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_line8_obj_Lib.py) | Pathfinder 8-Way | SPIKE |
+| [MBC_line8_EV3_Lib.py](/examples/line8/ev3/MBC_line8_EV3_Lib.py) | Pathfinder 8-Way | EV3 |
+| [MBC_line16_obj_Lib.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_line16_obj_Lib.py) | Pathfinder 16-Way | SPIKE |
+| [MBC_line16_EV3_Lib.py](/examples/line16/ev3/MBC_line16_EV3_Lib.py) | Pathfinder 16-Way | EV3 |
+| [MBC_laser2_obj_Lib.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_laser2_obj_Lib.py) | Ranger 2-Way | SPIKE |
+| [MBC_laser8_obj_Lib.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_laser8_obj_Lib.py) | Ranger 8-Way | SPIKE |
+| [MBC_gamepad_Lib.py](/examples/ps4/pybricks/MBC_gamepad_Lib.py) | Controller PS2, PS4 / PS5 | SPIKE |
+| [MBC_cam_school_Lib.py](/examples/esp32cam/pybricks/MBC_cam_school_Lib.py) | SharpShot (school edition) | SPIKE |
+| [MBC_hue12_Lib.py](/examples/esp32cam/pybricks/MBC_hue12_Lib.py) | SharpShot (WRO edition) | SPIKE |
+
+Every old-name file is the whole shared library, so importing 3 or more in one program goes over the SPIKE program slot limit of about 51 KB. To mix several sensors, import only `MBC_sensors.py`.
 
 ### Legacy (no longer updated)
 

@@ -64,7 +64,7 @@ mode 5 v[0] 🔒; mode 0 (edu) byte 6 🔒; mode 6 v[2]; mode 9 v[6] 🔒. Note:
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 buttons16 = w & 0xFFFF   # 16 buttons (int16 back to 0~65535; negative while ■ is held)
@@ -74,9 +74,9 @@ buttons16 = w & 0xFFFF   # 16 buttons (int16 back to 0~65535; negative while ■
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 buttons16 = pad.buttons_psx()
 ```
@@ -169,7 +169,7 @@ mode 0 (edu) byte 1 🔒; mode 0 (toy) byte 0 🔒; mode 1 byte 0; mode 6 v[0] l
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 dpad = w & 0x0F   # D-pad (bits 0~3)
@@ -179,9 +179,9 @@ dpad = w & 0x0F   # D-pad (bits 0~3)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 dpad = pad.pressed('UP')
 ```
@@ -292,7 +292,7 @@ mode 0 (edu) byte 1 🔒; mode 0 (toy) byte 0 🔒; mode 1 byte 0; mode 6 v[0] h
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 shapeKeys = (w >> 4) & 0x0F   # shape buttons (bits 4~7)
@@ -302,9 +302,9 @@ shapeKeys = (w >> 4) & 0x0F   # shape buttons (bits 4~7)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 shapeKeys = pad.pressed('TRIANGLE')
 ```
@@ -407,7 +407,7 @@ mode 0 (edu) byte 0 🔒; mode 2 byte 0; mode 6 v[1] lo; mode 7 v[1] lo 🔒; mo
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 shoulderKeys = w & 0x0F   # shoulder buttons (bits 0~3)
@@ -417,9 +417,9 @@ shoulderKeys = w & 0x0F   # shoulder buttons (bits 0~3)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 shoulderKeys = pad.pressed('L1')
 ```
@@ -519,7 +519,7 @@ mode 0 (edu) byte 0 🔒; mode 0 (toy) byte 1 🔒; mode 2 byte 0; mode 6 v[1] h
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 funcKeys = (w >> 4) & 0x0F   # function buttons (bits 4~7)
@@ -529,9 +529,9 @@ funcKeys = (w >> 4) & 0x0F   # function buttons (bits 4~7)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 funcKeys = pad.pressed('START')
 ```
@@ -623,7 +623,7 @@ mode 3 byte 0. Note: 模式 3 = [已連線, 電量, 0]（3×int8）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 connected = dev.read(3)[0]   # connected
 ```
@@ -632,9 +632,9 @@ connected = dev.read(3)[0]   # connected
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 connected = pad.connected()
 ```
@@ -735,7 +735,7 @@ mode 3 byte 1
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 battery = dev.read(3)[1]   # battery
 ```
@@ -744,9 +744,9 @@ battery = dev.read(3)[1]   # battery
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 battery = pad.battery()
 ```
@@ -1102,7 +1102,7 @@ mode 0 (edu) byte 2 🔒; mode 0 (toy) byte 2 🔒; mode 4 v[0]; mode 7 v[2] �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 ```
@@ -1111,9 +1111,9 @@ stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 stick = pad.stick('LX')
 ```
@@ -1350,7 +1350,7 @@ SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 id_word, proto, fw, seq = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 2, major×100+minor, counter]
 addr = id_word & 0xFF   # 0x42

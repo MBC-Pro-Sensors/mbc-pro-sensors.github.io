@@ -7,7 +7,7 @@ This page covers **MBC SPIKE Blocks website** only: how to set it up for the Ran
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/tof8/spike-mbcblocks.en.md {"product":"Ranger 8-Way (TOF8)","edition":"SPIKE edition","port":"C","lib":"MBC_laser8_obj_Lib.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/tof8/spike-mbcblocks.en.md {"product":"Ranger 8-Way (TOF8)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"the hub display shows **which direction the nearest thing is in** (-7 to 7). Hand on the left shows a negative number, straight ahead shows 0, on the right shows a positive number; nothing around shows ✕.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 8-Way (TOF8): MBC SPIKE Blocks website](/en/sensors/tof8/spike-examples.md).
@@ -33,7 +33,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "nearest distance
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 nearCm = ((w >> 8) & 0xFF)   # nearest distance (cm)（hi byte）
@@ -57,7 +57,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "nearest directio
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 nearDir = (w & 0xFF) - 8   # nearest direction（lo byte）
@@ -81,7 +81,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "farthest distanc
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 farCm = ((w >> 8) & 0xFF)   # farthest distance (cm)（hi byte）
@@ -105,7 +105,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "farthest directi
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 farDir = (w & 0xFF) - 8   # farthest direction（lo byte）
@@ -129,7 +129,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "init bitmap" blo
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 initOk = (w & 0xFF)   # init bitmap（lo byte）
@@ -153,7 +153,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "fault bitmap" bl
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
@@ -177,7 +177,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "sensor 1~8 dista
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 words = dev.read(9)[0:4]
 distCm = []

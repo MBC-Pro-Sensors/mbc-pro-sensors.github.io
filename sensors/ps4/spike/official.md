@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/ps4/spike-official.zh.md {"product":"掌控者 PS4/PS5","edition":"SPIKE 版","port":"C","lib":"MBC_gamepad_Lib.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py","addr":"0x42"} -->
+<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/ps4/spike-official.zh.md {"product":"掌控者 PS4/PS5","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps4/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"主機螢幕一直顯示「按鍵的數字」。按不同的鍵，數字就不一樣，可以用來確認每一個鍵都正常。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS4/PS5：樂高官方 App（SPIKE 3、Robot Inventor） 說明](/sensors/ps4/spike-examples.md)。

@@ -54,7 +54,7 @@ mode 0 (edu) byte 0 🔒. Note: 同 EV3：Pybricks read(0) 得 8 個 int32，每
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 spotColor = dev.read(0)[0]   # spot 1~12 colour code
 ```
@@ -63,9 +63,9 @@ spotColor = dev.read(0)[0]   # spot 1~12 colour code
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # refresh once per loop
 spotColor = cam.get_slot(1)[1]   # list, channel 1 = [0]
 ```
@@ -162,7 +162,7 @@ mode 0 (edu) byte 1 🔒. Note: 同 EV3；鎖住
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 spotVivid = dev.read(0)[1]   # spot 1~12 vividness
 ```
@@ -171,9 +171,9 @@ spotVivid = dev.read(0)[1]   # spot 1~12 vividness
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # refresh once per loop
 spotVivid = cam.get_slot(1)[2]   # list, channel 1 = [0]
 ```
@@ -259,7 +259,7 @@ SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 id_word, proto, fw, seq = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 2, major×100+minor, counter]
 addr = id_word & 0xFF   # 0x4C

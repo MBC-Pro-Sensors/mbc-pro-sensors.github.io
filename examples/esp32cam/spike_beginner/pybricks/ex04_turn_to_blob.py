@@ -4,7 +4,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 cam = MBC_CAM_SCHOOL(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前

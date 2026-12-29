@@ -7,7 +7,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Controller
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/ps4/spike-pybricks.en.md {"product":"Controller PS4/PS5","edition":"SPIKE edition","port":"C","lib":"MBC_gamepad_Lib.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py","addr":"0x42"} -->
+<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/ps4/spike-pybricks.en.md {"product":"Controller PS4/PS5","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps4/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"the hub display keeps showing the \"button number\". Press different buttons and the number changes, so you can check that every button works.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller PS4/PS5: Pybricks (Python)](/en/sensors/ps4/spike-examples.md).
@@ -15,7 +15,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Controller
 
 ## Reading values
 
-Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.
+All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@ Code assumes the sensor is on port A. For the MBC library form, import the libra
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 buttons16 = w & 0xFFFF   # 16 buttons (int16 back to 0~65535; negative while ■ is held)
@@ -41,9 +41,9 @@ buttons16 = w & 0xFFFF   # 16 buttons (int16 back to 0~65535; negative while ■
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 buttons16 = pad.buttons_psx()
 ```
@@ -66,7 +66,7 @@ buttons16 = pad.buttons_psx()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 dpad = w & 0x0F   # D-pad (bits 0~3)
@@ -76,9 +76,9 @@ dpad = w & 0x0F   # D-pad (bits 0~3)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 dpad = pad.pressed('UP')
 ```
@@ -101,7 +101,7 @@ dpad = pad.pressed('UP')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 shapeKeys = (w >> 4) & 0x0F   # shape buttons (bits 4~7)
@@ -111,9 +111,9 @@ shapeKeys = (w >> 4) & 0x0F   # shape buttons (bits 4~7)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 shapeKeys = pad.pressed('TRIANGLE')
 ```
@@ -136,7 +136,7 @@ shapeKeys = pad.pressed('TRIANGLE')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 shoulderKeys = w & 0x0F   # shoulder buttons (bits 0~3)
@@ -146,9 +146,9 @@ shoulderKeys = w & 0x0F   # shoulder buttons (bits 0~3)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 shoulderKeys = pad.pressed('L1')
 ```
@@ -171,7 +171,7 @@ shoulderKeys = pad.pressed('L1')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 funcKeys = (w >> 4) & 0x0F   # function buttons (bits 4~7)
@@ -181,9 +181,9 @@ funcKeys = (w >> 4) & 0x0F   # function buttons (bits 4~7)
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 funcKeys = pad.pressed('START')
 ```
@@ -204,7 +204,7 @@ funcKeys = pad.pressed('START')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 connected = dev.read(3)[0]   # connected
 ```
@@ -213,9 +213,9 @@ connected = dev.read(3)[0]   # connected
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 connected = pad.connected()
 ```
@@ -238,7 +238,7 @@ connected = pad.connected()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 battery = dev.read(3)[1]   # battery
 ```
@@ -247,9 +247,9 @@ battery = dev.read(3)[1]   # battery
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 battery = pad.battery()
 ```
@@ -272,7 +272,7 @@ battery = pad.battery()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 ```
@@ -281,9 +281,9 @@ stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # refresh once per loop
 stick = pad.stick('LX')
 ```
@@ -311,8 +311,7 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 ## Downloads
 
-- [Pybricks library MBC_gamepad_Lib.py](/examples/ps4/pybricks/MBC_gamepad_Lib.py)
-- [Shared library (for new projects, one file for every MBC sensor) MBC_sensors.py](/examples/ps4/pybricks/MBC_sensors.py)
+- [Library (one file for every MBC sensor) MBC_sensors.py](/examples/ps4/pybricks/MBC_sensors.py)
 - [ps4_pybricks_spike_v4.x.zip](/examples/ps4/ps4_pybricks_spike_v4.x.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 

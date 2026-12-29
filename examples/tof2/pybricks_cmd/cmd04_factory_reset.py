@@ -2,14 +2,14 @@
 # 回出廠設定（命令 E3，參數一定要是 0xA5）：先把距離上限改成 30 cm，看讀數被「蓋」在 30；
 # 按中間鍵送 E3 回出廠 → 上限回到 120 cm，讀數又看得到遠的東西
 # 擺法：白板放在左右兩顆雷射的正前方約 60 公分（比 30 遠、比 120 近）
-# 接線：測距者 2 路 → C 埠；跟 MBC_laser2_obj_Lib.py 一起上傳（Pybricks Code 把兩個檔放在一起）
+# 接線：測距者 2 路 → C 埠；跟 MBC_sensors.py 一起上傳（Pybricks Code 把兩個檔放在一起）
 # 命令只有 SPIKE 版能下（感應器韌體 2026-11 以後）；設定存在感應器記憶體，拔線就回出廠
 #   cmd(命令碼, 參數)：送命令；wait_done()：等它做完，True = 完成、False = 失敗（參數超出範圍）或沒回應
 #   命令表：E0 測距模式、E1 濾波、E2 更新時間、E3 回出廠（參數 0xA5）、E4 距離上限
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）

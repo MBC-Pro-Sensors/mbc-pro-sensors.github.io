@@ -3,10 +3,10 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)               # HUE12 插在 C 孔
+cam = MBC_HUE12(Port.C)                 # HUE12 插在 C 孔
 
 while True:
     cam.update()                        # 讀一次最新資料

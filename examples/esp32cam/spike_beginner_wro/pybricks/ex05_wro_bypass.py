@@ -6,10 +6,10 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
 right = Motor(Port.F)
 robot = DriveBase(left, right, wheel_diameter=56, axle_track=112)

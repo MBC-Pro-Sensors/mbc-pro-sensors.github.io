@@ -7,7 +7,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Ranger 2-W
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/tof2/spike-pybricks.en.md {"product":"Ranger 2-Way (TOF2)","edition":"SPIKE edition","port":"C","lib":"MBC_laser2_obj_Lib.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/tof2/spike-pybricks.en.md {"product":"Ranger 2-Way (TOF2)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"the hub display keeps scrolling two numbers, \"left distance right distance\" (in cm), for example \"40 80\".","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): Pybricks (Python)](/en/sensors/tof2/spike-examples.md).
@@ -15,7 +15,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Ranger 2-W
 
 ## Reading values
 
-Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.
+All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@ Code assumes the sensor is on port A. For the MBC library form, import the libra
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 leftCm = (w & 0xFF)   # left distance (cm)（lo byte）
@@ -41,9 +41,9 @@ leftCm = (w & 0xFF)   # left distance (cm)（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 leftCm = laser.left()
 ```
 
@@ -65,7 +65,7 @@ leftCm = laser.left()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 rightCm = ((w >> 8) & 0xFF)   # right distance (cm)（hi byte）
@@ -75,9 +75,9 @@ rightCm = ((w >> 8) & 0xFF)   # right distance (cm)（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 rightCm = laser.right()
 ```
 
@@ -99,7 +99,7 @@ rightCm = laser.right()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 leftMm = dev.read(6)[0]   # left distance (mm)
 ```
@@ -108,9 +108,9 @@ leftMm = dev.read(6)[0]   # left distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 leftMm = laser.left_mm()
 ```
 
@@ -132,7 +132,7 @@ leftMm = laser.left_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 rightMm = dev.read(6)[1]   # right distance (mm)
 ```
@@ -141,9 +141,9 @@ rightMm = dev.read(6)[1]   # right distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 rightMm = laser.right_mm()
 ```
 
@@ -165,7 +165,7 @@ rightMm = laser.right_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 initOk = (w & 0xFF)   # init bitmap（lo byte）
@@ -175,9 +175,9 @@ initOk = (w & 0xFF)   # init bitmap（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -199,7 +199,7 @@ initOk = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
@@ -209,9 +209,9 @@ fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -233,7 +233,7 @@ fault = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 avgMm = dev.read(0)[7]   # average distance (mm)
 ```
@@ -242,9 +242,9 @@ avgMm = dev.read(0)[7]   # average distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 avgMm = laser.average_mm()
 ```
 
@@ -267,8 +267,7 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 ## Downloads
 
-- [Pybricks library MBC_laser2_obj_Lib.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_laser2_obj_Lib.py)
-- [Shared library (for new projects, one file for every MBC sensor) MBC_sensors.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py)
+- [Library (one file for every MBC sensor) MBC_sensors.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py)
 - [tof2_pybricks_spike_v4.x.zip](/examples/tof2/tof2_pybricks_spike_v4.x.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 

@@ -13,7 +13,7 @@
 |---|---|---|
 | 🟨 **樂高官方 SPIKE App**（積木） | 學校、第一次用 SPIKE 的人 | 下載 `.llsp3` → 打開 SPIKE App → 左上「檔案」→「開啟」→ 選檔案 |
 | 🟦 **MBC 積木網站**（中文積木） | 想用中文積木、要讀更多感應器資料的人 | 打開 [MBC SPIKE 積木網站](https://mbc-spike-blocks.mbcrobot.workers.dev) → 上方選單「檔案 → 開啟」（或按 Ctrl+O）→ 選下載的 `.abp` |
-| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_laser8_obj_Lib.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
+| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_sensors.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
 
 > [!IMPORTANT]
 > - **MBC 積木網站與 Pybricks 要先把主機換成 Pybricks 韌體**（MBC 積木網站上方選單「SPIKE 主機 → 安裝／更新 Pybricks 韌體」就能燒，約 3 分鐘；之後也能用 SPIKE App 換回樂高原廠韌體）。樂高官方 App 不用換。
@@ -78,7 +78,7 @@
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex01_nearest_direction.llsp3](/examples/tof8/spike_beginner/official/ex01_nearest_direction.llsp3) | [ex01_nearest_direction.abp](/examples/tof8/spike_beginner/mbcblocks/ex01_nearest_direction.abp) | [ex01_nearest_direction.py](/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex01_nearest_direction.llsp3](/examples/tof8/spike_beginner/official/ex01_nearest_direction.llsp3) | [ex01_nearest_direction.abp](/examples/tof8/spike_beginner/mbcblocks/ex01_nearest_direction.abp) | [ex01_nearest_direction.py](/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -103,7 +103,7 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                      # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）
@@ -157,7 +157,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex02_near_light.llsp3](/examples/tof8/spike_beginner/official/ex02_near_light.llsp3) | [ex02_near_light.abp](/examples/tof8/spike_beginner/mbcblocks/ex02_near_light.abp) | [ex02_near_light.py](/examples/tof8/spike_beginner/pybricks/ex02_near_light.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex02_near_light.llsp3](/examples/tof8/spike_beginner/official/ex02_near_light.llsp3) | [ex02_near_light.abp](/examples/tof8/spike_beginner/mbcblocks/ex02_near_light.abp) | [ex02_near_light.py](/examples/tof8/spike_beginner/pybricks/ex02_near_light.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -182,7 +182,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                  # 3 = C 埠
@@ -233,7 +233,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex03_turn_to_nearest.llsp3](/examples/tof8/spike_beginner/official/ex03_turn_to_nearest.llsp3) | [ex03_turn_to_nearest.abp](/examples/tof8/spike_beginner/mbcblocks/ex03_turn_to_nearest.abp) | [ex03_turn_to_nearest.py](/examples/tof8/spike_beginner/pybricks/ex03_turn_to_nearest.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex03_turn_to_nearest.llsp3](/examples/tof8/spike_beginner/official/ex03_turn_to_nearest.llsp3) | [ex03_turn_to_nearest.abp](/examples/tof8/spike_beginner/mbcblocks/ex03_turn_to_nearest.abp) | [ex03_turn_to_nearest.py](/examples/tof8/spike_beginner/pybricks/ex03_turn_to_nearest.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -259,7 +259,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
@@ -311,7 +311,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex04_avoid_open_side.llsp3](/examples/tof8/spike_beginner/official/ex04_avoid_open_side.llsp3) | [ex04_avoid_open_side.abp](/examples/tof8/spike_beginner/mbcblocks/ex04_avoid_open_side.abp) | [ex04_avoid_open_side.py](/examples/tof8/spike_beginner/pybricks/ex04_avoid_open_side.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex04_avoid_open_side.llsp3](/examples/tof8/spike_beginner/official/ex04_avoid_open_side.llsp3) | [ex04_avoid_open_side.abp](/examples/tof8/spike_beginner/mbcblocks/ex04_avoid_open_side.abp) | [ex04_avoid_open_side.py](/examples/tof8/spike_beginner/pybricks/ex04_avoid_open_side.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -337,7 +337,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
@@ -389,7 +389,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex05_follow_hand.llsp3](/examples/tof8/spike_beginner/official/ex05_follow_hand.llsp3) | [ex05_follow_hand.abp](/examples/tof8/spike_beginner/mbcblocks/ex05_follow_hand.abp) | [ex05_follow_hand.py](/examples/tof8/spike_beginner/pybricks/ex05_follow_hand.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex05_follow_hand.llsp3](/examples/tof8/spike_beginner/official/ex05_follow_hand.llsp3) | [ex05_follow_hand.abp](/examples/tof8/spike_beginner/mbcblocks/ex05_follow_hand.abp) | [ex05_follow_hand.py](/examples/tof8/spike_beginner/pybricks/ex05_follow_hand.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -415,7 +415,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
@@ -471,7 +471,7 @@ while True:
 
 | Pybricks |
 |---|
-| [ex06_nearest_mm.py](/examples/tof8/spike_beginner/pybricks/ex06_nearest_mm.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex06_nearest_mm.py](/examples/tof8/spike_beginner/pybricks/ex06_nearest_mm.py)＋[函式庫](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks 程式碼</summary>
@@ -483,7 +483,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Icon
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                       # 3 = C 埠
@@ -535,4 +535,4 @@ while True:
 
 - 產品介紹、規格、角度分佈與其他平台範例：[測距者 8 路產品頁](/sensors/tof8/index.md)
 - 只需要前方左右兩點：[測距者 2 路 SPIKE 新手範例](/sensors/tof2/spike-examples.md)
-- Pybricks 函式庫的全部功能：打開 `MBC_laser8_obj_Lib.py`，最上面有中文說明（例如 `laser8.distances()` 一次拿到 8 路距離、`laser8.is_ok(3)` 檢查第 3 路是不是正常）。
+- Pybricks 函式庫的全部功能：打開 `MBC_sensors.py`，最上面有中文說明（例如 `laser8.distances()` 一次拿到 8 路距離、`laser8.is_ok(3)` 檢查第 3 路是不是正常）。

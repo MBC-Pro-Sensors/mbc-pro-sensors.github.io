@@ -13,7 +13,7 @@ WRO 版（HUE12）一次看 **12 個點（12 格）** 的顏色：你在畫面�
 |---|---|---|
 | 🟨 **樂高官方 SPIKE App**（**Python**） | 學校、只能用官方 App 的人 | 下載 `.llsp3` → 打開 SPIKE App → 左上「檔案」→「開啟」→ 選檔案（打開後是 Python 程式） |
 | 🟦 **MBC 積木網站**（中文積木） | 想用積木寫 HUE12 的人（**最推薦新手**） | 打開 [MBC SPIKE 積木網站](https://mbc-spike-blocks.mbcrobot.workers.dev) → 上方選單「檔案 → 開啟」（或按 Ctrl+O）→ 選下載的 `.abp` |
-| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_hue12_Lib.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
+| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_sensors.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
 
 > [!IMPORTANT]
 > - **樂高官方 App 沒有 HUE12 可以用的積木**（HUE12 不是樂高的感應器），所以官方 App 的範例是 **Python 程式**（教育版 SPIKE 3 App 的 Python）。想用積木的話，請用 MBC 積木網站。
@@ -72,7 +72,7 @@ Pybricks 的函式庫還會直接給你**顏色名稱**：`Red`（紅）、`Org`
 
 | 樂高官方 App（Python） | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex01_show_slot1.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex01_show_slot1.llsp3) | [ex01_show_slot1.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex01_show_slot1.abp) | [ex01_show_slot1.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex01_show_slot1.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex01_show_slot1.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex01_show_slot1.llsp3) | [ex01_show_slot1.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex01_show_slot1.abp) | [ex01_show_slot1.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex01_show_slot1.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的 Python 程式</summary>
@@ -142,10 +142,10 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)               # HUE12 插在 C 孔
+cam = MBC_HUE12(Port.C)                 # HUE12 插在 C 孔
 
 while True:
     cam.update()                        # 讀一次最新資料
@@ -181,7 +181,7 @@ while True:
 
 | 樂高官方 App（Python） | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex02_is_red.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex02_is_red.llsp3) | [ex02_is_red.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex02_is_red.abp) | [ex02_is_red.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex02_is_red.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex02_is_red.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex02_is_red.llsp3) | [ex02_is_red.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex02_is_red.abp) | [ex02_is_red.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex02_is_red.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的 Python 程式</summary>
@@ -255,10 +255,10 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 
 while True:
     cam.update()
@@ -299,7 +299,7 @@ while True:
 
 | 樂高官方 App（Python） | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex03_count_colors.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex03_count_colors.llsp3) | [ex03_count_colors.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex03_count_colors.abp) | [ex03_count_colors.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex03_count_colors.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex03_count_colors.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex03_count_colors.llsp3) | [ex03_count_colors.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex03_count_colors.abp) | [ex03_count_colors.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex03_count_colors.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的 Python 程式</summary>
@@ -372,10 +372,10 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 
 while True:
     cam.update()
@@ -419,7 +419,7 @@ while True:
 
 | 樂高官方 App（Python） | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex04_turn_by_color.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex04_turn_by_color.llsp3) | [ex04_turn_by_color.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex04_turn_by_color.abp) | [ex04_turn_by_color.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex04_turn_by_color.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex04_turn_by_color.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex04_turn_by_color.llsp3) | [ex04_turn_by_color.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex04_turn_by_color.abp) | [ex04_turn_by_color.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex04_turn_by_color.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的 Python 程式</summary>
@@ -495,9 +495,9 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
 right = Motor(Port.F)
 robot = DriveBase(left, right, wheel_diameter=56, axle_track=112)
@@ -543,7 +543,7 @@ while True:
 
 | 樂高官方 App（Python） | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex05_wro_bypass.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex05_wro_bypass.llsp3) | [ex05_wro_bypass.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex05_wro_bypass.abp) | [ex05_wro_bypass.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex05_wro_bypass.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex05_wro_bypass.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex05_wro_bypass.llsp3) | [ex05_wro_bypass.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex05_wro_bypass.abp) | [ex05_wro_bypass.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex05_wro_bypass.py)＋[函式庫](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的 Python 程式</summary>
@@ -636,10 +636,10 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
 right = Motor(Port.F)
 robot = DriveBase(left, right, wheel_diameter=56, axle_track=112)

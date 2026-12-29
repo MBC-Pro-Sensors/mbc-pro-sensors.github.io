@@ -16,7 +16,7 @@ This page is written for people who have **never written a program before**. The
 |---|---|---|
 | 🟨 **The official LEGO SPIKE App** (blocks) | Schools, first-time SPIKE users | Download the `.llsp3` → open the SPIKE App → top-left "File" → "Open" → pick the file |
 | 🟦 **The MBC Blocks website** (block-based, Chinese UI) | People who want Chinese blocks or need to read more sensor data | Open the [MBC SPIKE Blocks website](https://mbc-spike-blocks.mbcrobot.workers.dev) → top menu "File → Open" (or press Ctrl+O) → pick the downloaded `.abp` |
-| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_laser8_obj_Lib.py` → open the example → press ▶ to run |
+| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_sensors.py` → open the example → press ▶ to run |
 
 > [!IMPORTANT]
 > - **For the MBC Blocks website and Pybricks, you first need to flash the hub with the Pybricks firmware** (on the MBC Blocks website, use the top menu "SPIKE Hub → Install/Update Pybricks firmware"; it takes about 3 minutes, and you can switch back to the original LEGO firmware later with the SPIKE App). The official LEGO App does not need this.
@@ -81,7 +81,7 @@ Example 1 shows you how to split these 5 blocks into 8 variables, "ch1" to "ch8"
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex01_nearest_direction.llsp3](/examples/tof8/spike_beginner/official/ex01_nearest_direction.llsp3) | [ex01_nearest_direction.abp](/examples/tof8/spike_beginner/mbcblocks/ex01_nearest_direction.abp) | [ex01_nearest_direction.py](/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex01_nearest_direction.llsp3](/examples/tof8/spike_beginner/official/ex01_nearest_direction.llsp3) | [ex01_nearest_direction.abp](/examples/tof8/spike_beginner/mbcblocks/ex01_nearest_direction.abp) | [ex01_nearest_direction.py](/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -106,7 +106,7 @@ Example 1 shows you how to split these 5 blocks into 8 variables, "ch1" to "ch8"
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                      # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）
@@ -160,7 +160,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex02_near_light.llsp3](/examples/tof8/spike_beginner/official/ex02_near_light.llsp3) | [ex02_near_light.abp](/examples/tof8/spike_beginner/mbcblocks/ex02_near_light.abp) | [ex02_near_light.py](/examples/tof8/spike_beginner/pybricks/ex02_near_light.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex02_near_light.llsp3](/examples/tof8/spike_beginner/official/ex02_near_light.llsp3) | [ex02_near_light.abp](/examples/tof8/spike_beginner/mbcblocks/ex02_near_light.abp) | [ex02_near_light.py](/examples/tof8/spike_beginner/pybricks/ex02_near_light.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -185,7 +185,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                  # 3 = C 埠
@@ -236,7 +236,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex03_turn_to_nearest.llsp3](/examples/tof8/spike_beginner/official/ex03_turn_to_nearest.llsp3) | [ex03_turn_to_nearest.abp](/examples/tof8/spike_beginner/mbcblocks/ex03_turn_to_nearest.abp) | [ex03_turn_to_nearest.py](/examples/tof8/spike_beginner/pybricks/ex03_turn_to_nearest.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex03_turn_to_nearest.llsp3](/examples/tof8/spike_beginner/official/ex03_turn_to_nearest.llsp3) | [ex03_turn_to_nearest.abp](/examples/tof8/spike_beginner/mbcblocks/ex03_turn_to_nearest.abp) | [ex03_turn_to_nearest.py](/examples/tof8/spike_beginner/pybricks/ex03_turn_to_nearest.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -262,7 +262,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
@@ -314,7 +314,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex04_avoid_open_side.llsp3](/examples/tof8/spike_beginner/official/ex04_avoid_open_side.llsp3) | [ex04_avoid_open_side.abp](/examples/tof8/spike_beginner/mbcblocks/ex04_avoid_open_side.abp) | [ex04_avoid_open_side.py](/examples/tof8/spike_beginner/pybricks/ex04_avoid_open_side.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex04_avoid_open_side.llsp3](/examples/tof8/spike_beginner/official/ex04_avoid_open_side.llsp3) | [ex04_avoid_open_side.abp](/examples/tof8/spike_beginner/mbcblocks/ex04_avoid_open_side.abp) | [ex04_avoid_open_side.py](/examples/tof8/spike_beginner/pybricks/ex04_avoid_open_side.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -340,7 +340,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
@@ -392,7 +392,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex05_follow_hand.llsp3](/examples/tof8/spike_beginner/official/ex05_follow_hand.llsp3) | [ex05_follow_hand.abp](/examples/tof8/spike_beginner/mbcblocks/ex05_follow_hand.abp) | [ex05_follow_hand.py](/examples/tof8/spike_beginner/pybricks/ex05_follow_hand.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex05_follow_hand.llsp3](/examples/tof8/spike_beginner/official/ex05_follow_hand.llsp3) | [ex05_follow_hand.abp](/examples/tof8/spike_beginner/mbcblocks/ex05_follow_hand.abp) | [ex05_follow_hand.py](/examples/tof8/spike_beginner/pybricks/ex05_follow_hand.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -418,7 +418,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
@@ -474,7 +474,7 @@ while True:
 
 | Pybricks |
 |---|
-| [ex06_nearest_mm.py](/examples/tof8/spike_beginner/pybricks/ex06_nearest_mm.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py) |
+| [ex06_nearest_mm.py](/examples/tof8/spike_beginner/pybricks/ex06_nearest_mm.py) + [library](/examples/tof8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks code</summary>
@@ -486,7 +486,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Icon
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                       # 3 = C 埠
@@ -538,4 +538,4 @@ while True:
 
 - Product overview, specs, beam angle layout and examples for other platforms: [Ranger 8-Way product page](/en/sensors/tof8/index.md)
 - Only need two points at the front, left and right: [Ranger 2-Way SPIKE beginner examples](/en/sensors/tof2/spike-examples.md)
-- Everything the Pybricks library can do: open `MBC_laser8_obj_Lib.py`; the notes at the top are in Chinese (for example `laser8.distances()` gets all 8 channel distances at once, and `laser8.is_ok(3)` checks whether channel 3 is working).
+- Everything the Pybricks library can do: open `MBC_sensors.py`; the notes at the top are in Chinese (for example `laser8.distances()` gets all 8 channel distances at once, and `laser8.is_ok(3)` checks whether channel 3 is working).

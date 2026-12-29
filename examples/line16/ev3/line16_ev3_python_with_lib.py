@@ -22,7 +22,7 @@ posLast = 0
 
 
 # The main program starts here.
-line_init_port_multitask(4, False)
+line_init_port_multitask(1, False)
 while True:
     print(line_pos100(), line_width())
     if line_width() > 10:

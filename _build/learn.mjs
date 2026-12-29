@@ -15,8 +15,29 @@ const pick = (label, links) => {
   return `<details class="lp"><summary><span class="vh">${label}：</span>${name}</summary><div class="lp-m">${links.join('')}</div></details>`;
 };
 
+// Pybricks 三種寫法（積木、MicroPython、EV3）的函式庫選項：預設改成 MBC_sensors.py，跟說明頁、範例同一個檔；只含一款的小檔放第二個。
+// 原檔兩種都做好了，只換預設，不改程式。找不到對應的字會在建置時警告，不會做一半。
+const LIB_OPT = {
+  zh: '<b>函式庫 MBC_sensors.py（建議）</b><small>說明頁和範例都用這個檔，一個檔適用全部 MBC 感應器。已經匯入過就不用再裝。</small>',
+  en: '<b>Library MBC_sensors.py (recommended)</b><small>The guide pages and examples use this file; one file for every MBC sensor. Already imported it? Nothing more to install.</small>',
+};
+function sharedLib(t, lang, file) {
+  if (/\/pybricks-builtin\.html$/.test(file)) return t.replace(/<code>MBC_(?:line8|line16|laser2|laser8|gamepad|cam_school)\.py<\/code>/g, '<code>MBC_sensors.py</code>');
+  const own = (t.match(/id="libfile">(MBC_\w+)\.py</) || [])[1];
+  if (!own || !/id="lib-single"/.test(t)) return t;
+  let n = 0;
+  const sub = (re, to) => { t = t.replace(re, (...m) => { n++; return to(...m); }); };
+  sub(/(<button\b[^>]*id="lib-single"[^>]*aria-pressed=")true("[^>]*>[\s\S]*?<\/button>)(\s*)(<button\b[^>]*id="lib-all"[^>]*aria-pressed=")false("[^>]*>)[\s\S]*?(<\/button>)/, (all, a, b, gap, c, d, e) => `${c}true${d}${LIB_OPT[lang]}${e}${gap}${a}false${b}`);
+  sub(/(id="libfile">)MBC_\w+\.py/, (all, a) => `${a}MBC_sensors.py`);
+  sub(new RegExp(`(<a [^>]*>${own}\\.py</a>[^<]*?) ?(?:或|or) ?(<a [^>]*>MBC_sensors\\.py</a>)(（[^）]*）| \\([^)]*\\))`), (all, a, b) => `${b}${lang === 'en' ? ' or ' : ' 或 '}${a.trimEnd()}`);
+  sub(/(var S = \{[^}]*?\blib: ?')(?:single|MBC_\w+)'/, (all, a) => `${a}${/lib: ?'single'/.test(all) ? 'all' : 'MBC_sensors'}'`);
+  if (n !== 4) console.warn(`WARN ${file}: 函式庫預設只換到 ${n}／4 處`);
+  return t.replace(new RegExp(`(<li><b>[^<]*</b>[^<]*)<code>${own}\\.py</code>`, 'g'), '$1<code>MBC_sensors.py</code>');
+}
+
 const FONTS = `<script>if(matchMedia('(min-width:861px)').matches){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap';document.head.appendChild(l);}</script>`;
 export function learnPage(t, { lang, file, v }) {
+  t = sharedLib(t, lang, file);
   const L = T[lang];
   const nav = t.match(/<nav class="learn-nav"[^>]*>([\s\S]*?)<\/nav>/);
   if (!nav) console.warn(`WARN ${file}: 找不到 learn-nav，導覽沒換`);

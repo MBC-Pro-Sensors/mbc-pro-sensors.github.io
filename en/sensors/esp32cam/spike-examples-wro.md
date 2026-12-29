@@ -16,7 +16,7 @@ The WRO edition (HUE12) watches the color at **12 points (12 color points)** at 
 |---|---|---|
 | 🟨 **The official LEGO SPIKE App** (**Python**) | Schools, people who can only use the official App | Download the `.llsp3` → open the SPIKE App → top-left "File" → "Open" → pick the file (it opens as a Python program) |
 | 🟦 **The MBC Blocks website** (Chinese blocks) | People who want to program the HUE12 with blocks (**best choice for beginners**) | Open the [MBC SPIKE Blocks website](https://mbc-spike-blocks.mbcrobot.workers.dev) → top menu "File → Open" (or press Ctrl+O) → pick the downloaded `.abp` |
-| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_hue12_Lib.py` → open the example → press ▶ to run |
+| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_sensors.py` → open the example → press ▶ to run |
 
 > [!IMPORTANT]
 > - **The official LEGO App has no blocks for the HUE12** (it is not a LEGO sensor), so the official App examples are **Python programs** (Python in the SPIKE 3 Education App). If you want blocks, use the MBC Blocks website.
@@ -75,7 +75,7 @@ The Pybricks library also gives you a **color name** directly: `Red`, `Org` (ora
 
 | Official LEGO App (Python) | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex01_show_slot1.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex01_show_slot1.llsp3) | [ex01_show_slot1.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex01_show_slot1.abp) | [ex01_show_slot1.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex01_show_slot1.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex01_show_slot1.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex01_show_slot1.llsp3) | [ex01_show_slot1.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex01_show_slot1.abp) | [ex01_show_slot1.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex01_show_slot1.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App Python program</summary>
@@ -145,10 +145,10 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)               # HUE12 插在 C 孔
+cam = MBC_HUE12(Port.C)                 # HUE12 插在 C 孔
 
 while True:
     cam.update()                        # 讀一次最新資料
@@ -184,7 +184,7 @@ while True:
 
 | Official LEGO App (Python) | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex02_is_red.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex02_is_red.llsp3) | [ex02_is_red.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex02_is_red.abp) | [ex02_is_red.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex02_is_red.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex02_is_red.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex02_is_red.llsp3) | [ex02_is_red.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex02_is_red.abp) | [ex02_is_red.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex02_is_red.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App Python program</summary>
@@ -258,10 +258,10 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 
 while True:
     cam.update()
@@ -302,7 +302,7 @@ while True:
 
 | Official LEGO App (Python) | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex03_count_colors.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex03_count_colors.llsp3) | [ex03_count_colors.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex03_count_colors.abp) | [ex03_count_colors.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex03_count_colors.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex03_count_colors.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex03_count_colors.llsp3) | [ex03_count_colors.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex03_count_colors.abp) | [ex03_count_colors.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex03_count_colors.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App Python program</summary>
@@ -375,10 +375,10 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 
 while True:
     cam.update()
@@ -422,7 +422,7 @@ while True:
 
 | Official LEGO App (Python) | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex04_turn_by_color.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex04_turn_by_color.llsp3) | [ex04_turn_by_color.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex04_turn_by_color.abp) | [ex04_turn_by_color.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex04_turn_by_color.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex04_turn_by_color.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex04_turn_by_color.llsp3) | [ex04_turn_by_color.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex04_turn_by_color.abp) | [ex04_turn_by_color.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex04_turn_by_color.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App Python program</summary>
@@ -498,9 +498,9 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
 right = Motor(Port.F)
 robot = DriveBase(left, right, wheel_diameter=56, axle_track=112)
@@ -546,7 +546,7 @@ while True:
 
 | Official LEGO App (Python) | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex05_wro_bypass.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex05_wro_bypass.llsp3) | [ex05_wro_bypass.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex05_wro_bypass.abp) | [ex05_wro_bypass.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex05_wro_bypass.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_hue12_Lib.py) |
+| [ex05_wro_bypass.llsp3](/examples/esp32cam/spike_beginner_wro/official/ex05_wro_bypass.llsp3) | [ex05_wro_bypass.abp](/examples/esp32cam/spike_beginner_wro/mbcblocks/ex05_wro_bypass.abp) | [ex05_wro_bypass.py](/examples/esp32cam/spike_beginner_wro/pybricks/ex05_wro_bypass.py) + [library](/examples/esp32cam/spike_beginner_wro/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App Python program</summary>
@@ -639,10 +639,10 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
 hub = PrimeHub()
-cam = HUE12Sensor(Port.C)
+cam = MBC_HUE12(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)
 right = Motor(Port.F)
 robot = DriveBase(left, right, wheel_diameter=56, axle_track=112)

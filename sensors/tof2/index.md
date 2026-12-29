@@ -53,7 +53,7 @@
 
 | 主機 | 檔案 |
 | :--- | :--- |
-| SPIKE（Pybricks 4.1） | [全部下載（.zip）](/examples/tof2/tof2_pybricks_spike_v4.x.zip)・[不用函式庫（積木）](/examples/tof2/pybricks/For%20firmware%204.x/tof2_block_native.py)・[函式庫範例（積木）](/examples/tof2/pybricks/For%20firmware%204.x/tof2_block_with_lib.py)・[函式庫 MBC_laser2_obj_Lib.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_laser2_obj_Lib.py)・[共用函式庫 MBC_sensors.py（新專案用）](/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py) |
+| SPIKE（Pybricks 4.1） | [全部下載（.zip）](/examples/tof2/tof2_pybricks_spike_v4.x.zip)・[不用函式庫（積木）](/examples/tof2/pybricks/For%20firmware%204.x/tof2_block_native.py)・[函式庫範例（積木）](/examples/tof2/pybricks/For%20firmware%204.x/tof2_block_with_lib.py)・[函式庫 MBC_sensors.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py) |
 | SPIKE（Pybricks 3.6.1，不再更新） | 舊版檔案在[下載專區](/downloads.md)的「舊版（不再更新）」 |
 | mBot 等（MakeBlock） | [積木擴展與範例](/makeblock.md) |
 

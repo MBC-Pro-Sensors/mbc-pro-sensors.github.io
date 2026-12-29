@@ -5,7 +5,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                                   # 3 = C 埠

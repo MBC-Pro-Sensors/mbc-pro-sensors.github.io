@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/ps2/spike-mbcblocks.zh.md {"product":"掌控者 PS2 (PS2)","edition":"SPIKE 版","port":"C","lib":"MBC_gamepad_Lib.py","libUrl":"/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py","addr":"0x42"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/ps2/spike-mbcblocks.zh.md {"product":"掌控者 PS2 (PS2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps2/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"主機螢幕一直顯示「按鍵的數字」。按不同的鍵，數字就不一樣，可以用來確認每一個鍵都正常。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS2 (PS2)：MBC SPIKE 積木網站 說明](/sensors/ps2/spike-examples.md)。
@@ -33,7 +33,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 buttons16 = w & 0xFFFF   # 十六鍵（int16 轉回 0~65535；按住 ■ 時讀到負數）
@@ -57,7 +57,7 @@ buttons16 = w & 0xFFFF   # 十六鍵（int16 轉回 0~65535；按住 ■ 時讀�
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 dpad = w & 0x0F   # 方向鍵（bit 0~3）
@@ -81,7 +81,7 @@ dpad = w & 0x0F   # 方向鍵（bit 0~3）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 shape = (w >> 4) & 0x0F   # 形狀鍵（bit 4~7）
@@ -105,7 +105,7 @@ shape = (w >> 4) & 0x0F   # 形狀鍵（bit 4~7）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 shoulder = w & 0x0F   # 肩鍵（bit 0~3）
@@ -129,7 +129,7 @@ shoulder = w & 0x0F   # 肩鍵（bit 0~3）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 func = (w >> 4) & 0x0F   # 功能鍵（bit 4~7）
@@ -153,7 +153,7 @@ func = (w >> 4) & 0x0F   # 功能鍵（bit 4~7）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 ```

@@ -3,7 +3,7 @@ from pybricks.pupdevices import ColorSensor
 from pybricks.tools import wait
 
 # Set up.
-Laser2 = ColorSensor(Port.B)
+Laser2 = ColorSensor(Port.C)
 
 
 # The main program starts here.

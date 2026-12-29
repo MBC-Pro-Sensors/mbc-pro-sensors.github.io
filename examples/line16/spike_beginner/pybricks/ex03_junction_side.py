@@ -5,7 +5,7 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
 hub = PrimeHub()
 line16 = MBC_LINE16(3)                    # 3 = C 埠

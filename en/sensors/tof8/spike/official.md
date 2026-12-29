@@ -7,7 +7,7 @@ This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to se
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/tof8/spike-official.en.md {"product":"Ranger 8-Way (TOF8)","edition":"SPIKE edition","port":"C","lib":"MBC_laser8_obj_Lib.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/tof8/spike-official.en.md {"product":"Ranger 8-Way (TOF8)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"the hub display shows **which direction the nearest thing is in** (-7 to 7). Hand on the left shows a negative number, straight ahead shows 0, on the right shows a positive number; nothing around shows ✕.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 8-Way (TOF8): Official LEGO App (SPIKE 3, Robot Inventor)](/en/sensors/tof8/spike-examples.md).

@@ -1,14 +1,14 @@
 # 測距者 2 路 命令範例 03（Pybricks，SPIKE Prime／Robot Inventor 主機）：更新時間：快一點還是準一點
 # 用主機的左、右鍵切換更新時間（命令 E2）：20、33（出廠）、100、200 ms
 # 擺法：盒子或白板放在左右兩顆雷射的正前方約 50 公分不要動。每秒印「值換了幾次」（≈ 更新幾次）和「跳動幾 mm」
-# 接線：測距者 2 路 → C 埠；跟 MBC_laser2_obj_Lib.py 一起上傳（Pybricks Code 把兩個檔放在一起）
+# 接線：測距者 2 路 → C 埠；跟 MBC_sensors.py 一起上傳（Pybricks Code 把兩個檔放在一起）
 # 命令只有 SPIKE 版能下（感應器韌體 2026-11 以後）；設定存在感應器記憶體，拔線就回出廠
 #   cmd(命令碼, 參數)：送命令；wait_done()：等它做完，True = 完成、False = 失敗（參數超出範圍）或沒回應
 #   命令表：E0 測距模式、E1 濾波、E2 更新時間、E3 回出廠（參數 0xA5）、E4 距離上限
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）

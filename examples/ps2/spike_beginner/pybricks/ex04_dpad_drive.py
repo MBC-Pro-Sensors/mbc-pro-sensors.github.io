@@ -3,7 +3,7 @@
 from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 pad = MBC_GAMEPAD(Port.C)                          # 接收器插在 C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)   # 左輪：反過來裝，所以設成逆時針才是往前

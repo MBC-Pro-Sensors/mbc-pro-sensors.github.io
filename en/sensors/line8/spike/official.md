@@ -7,7 +7,7 @@ This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to se
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/line8/spike-official.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"SPIKE edition","port":"C","lib":"MBC_line8_obj_Lib.py","libUrl":"/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py","addr":"0x16"} -->
+<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/line8/spike-official.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line8/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"the hub display keeps showing the line position (-8 to 8). Slowly move the black line from left to right and the number goes from negative to positive.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 8-Way (Line8): Official LEGO App (SPIKE 3, Robot Inventor)](/en/sensors/line8/spike-education.md).

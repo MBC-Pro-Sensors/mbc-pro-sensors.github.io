@@ -13,7 +13,7 @@
 |---|---|---|
 | 🟨 **樂高官方 SPIKE App**（積木） | 學校、第一次用 SPIKE 的人 | 下載 `.llsp3` → 打開 SPIKE App → 左上「檔案」→「開啟」→ 選檔案 |
 | 🟦 **MBC 積木網站**（中文積木） | 想用中文積木、直接選「哪一個鍵」的人 | 打開 [MBC SPIKE 積木網站](https://mbc-spike-blocks.mbcrobot.workers.dev) → 上方選單「檔案 → 開啟」（或按 Ctrl+O）→ 選下載的 `.abp` |
-| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_gamepad_Lib.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
+| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_sensors.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
 
 > [!IMPORTANT]
 > - 接收器要是 **SPIKE 版韌體**（每個平台是不同的出廠版本；EV3 版插在 SPIKE 上不會被認出來）。
@@ -96,7 +96,7 @@ PS 鍵和觸控板讀不到。MBC 積木網站的下拉選單寫的是 SELECT（
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex01_button_number.llsp3](/examples/ps4/spike_beginner/official/ex01_button_number.llsp3) | [ex01_button_number.abp](/examples/ps4/spike_beginner/mbcblocks/ex01_button_number.abp) | [ex01_button_number.py](/examples/ps4/spike_beginner/pybricks/ex01_button_number.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex01_button_number.llsp3](/examples/ps4/spike_beginner/official/ex01_button_number.llsp3) | [ex01_button_number.abp](/examples/ps4/spike_beginner/mbcblocks/ex01_button_number.abp) | [ex01_button_number.py](/examples/ps4/spike_beginner/pybricks/ex01_button_number.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -121,7 +121,7 @@ PS 鍵和觸控板讀不到。MBC 積木網站的下拉選單寫的是 SELECT（
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)       # 接收器插在 C 埠
@@ -173,7 +173,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex02_stick_value.llsp3](/examples/ps4/spike_beginner/official/ex02_stick_value.llsp3) | [ex02_stick_value.abp](/examples/ps4/spike_beginner/mbcblocks/ex02_stick_value.abp) | [ex02_stick_value.py](/examples/ps4/spike_beginner/pybricks/ex02_stick_value.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex02_stick_value.llsp3](/examples/ps4/spike_beginner/official/ex02_stick_value.llsp3) | [ex02_stick_value.abp](/examples/ps4/spike_beginner/mbcblocks/ex02_stick_value.abp) | [ex02_stick_value.py](/examples/ps4/spike_beginner/pybricks/ex02_stick_value.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -198,7 +198,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)       # 接收器插在 C 埠
@@ -244,7 +244,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex03_light_sound.llsp3](/examples/ps4/spike_beginner/official/ex03_light_sound.llsp3) | [ex03_light_sound.abp](/examples/ps4/spike_beginner/mbcblocks/ex03_light_sound.abp) | [ex03_light_sound.py](/examples/ps4/spike_beginner/pybricks/ex03_light_sound.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex03_light_sound.llsp3](/examples/ps4/spike_beginner/official/ex03_light_sound.llsp3) | [ex03_light_sound.abp](/examples/ps4/spike_beginner/mbcblocks/ex03_light_sound.abp) | [ex03_light_sound.py](/examples/ps4/spike_beginner/pybricks/ex03_light_sound.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -270,7 +270,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)               # 接收器插在 C 埠
@@ -332,7 +332,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex04_dpad_drive.llsp3](/examples/ps4/spike_beginner/official/ex04_dpad_drive.llsp3) | [ex04_dpad_drive.abp](/examples/ps4/spike_beginner/mbcblocks/ex04_dpad_drive.abp) | [ex04_dpad_drive.py](/examples/ps4/spike_beginner/pybricks/ex04_dpad_drive.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex04_dpad_drive.llsp3](/examples/ps4/spike_beginner/official/ex04_dpad_drive.llsp3) | [ex04_dpad_drive.abp](/examples/ps4/spike_beginner/mbcblocks/ex04_dpad_drive.abp) | [ex04_dpad_drive.py](/examples/ps4/spike_beginner/pybricks/ex04_dpad_drive.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -357,7 +357,7 @@ while True:
 from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 pad = MBC_GAMEPAD(Port.C)                          # 接收器插在 C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)   # 左輪：反過來裝，所以設成逆時針才是往前
@@ -425,7 +425,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex05_tank_drive.llsp3](/examples/ps4/spike_beginner/official/ex05_tank_drive.llsp3) | [ex05_tank_drive.abp](/examples/ps4/spike_beginner/mbcblocks/ex05_tank_drive.abp) | [ex05_tank_drive.py](/examples/ps4/spike_beginner/pybricks/ex05_tank_drive.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex05_tank_drive.llsp3](/examples/ps4/spike_beginner/official/ex05_tank_drive.llsp3) | [ex05_tank_drive.abp](/examples/ps4/spike_beginner/mbcblocks/ex05_tank_drive.abp) | [ex05_tank_drive.py](/examples/ps4/spike_beginner/pybricks/ex05_tank_drive.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -451,7 +451,7 @@ from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)                          # 接收器插在 C 埠
@@ -522,7 +522,7 @@ while True:
 
 | Pybricks |
 |---|
-| [ex06_connected_battery.py](/examples/ps4/spike_beginner/pybricks/ex06_connected_battery.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex06_connected_battery.py](/examples/ps4/spike_beginner/pybricks/ex06_connected_battery.py)＋[函式庫](/examples/ps4/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks 程式碼</summary>
@@ -534,7 +534,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)                    # 接收器插在 C 埠

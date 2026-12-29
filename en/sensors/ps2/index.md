@@ -76,7 +76,7 @@ Commands `E5` (rumble) and `E6` (light bar) are acknowledged but ignored by the 
 
 | Hub | Files |
 | :--- | :--- |
-| SPIKE (Pybricks 4.1) | [Download all (.zip)](/examples/ps2/ps2_pybricks_spike_v4.x.zip) · [Library MBC_gamepad_Lib.py](/examples/ps2/pybricks/MBC_gamepad_Lib.py) · [Shared library MBC_sensors.py (for new projects)](/examples/ps2/pybricks/MBC_sensors.py) · [Beginner examples](/en/sensors/ps2/spike-examples.md) |
+| SPIKE (Pybricks 4.1) | [Download all (.zip)](/examples/ps2/ps2_pybricks_spike_v4.x.zip) · [Library MBC_sensors.py](/examples/ps2/pybricks/MBC_sensors.py) · [Beginner examples](/en/sensors/ps2/spike-examples.md) |
 | SPIKE (Pybricks 3.6.1, no longer updated) | Old files are under "Legacy (no longer updated)" on the [Downloads page](/en/downloads.md) |
 | EV3 / SPIKE App / Pybricks blocks | [Command guide (PDF)](/examples/ps2/PS2_Controller_Command_Guide_EN_Taiwan_only.pdf) |
 | mBot etc. (MakeBlock) | [Block extension and controller example](/en/makeblock.md) |

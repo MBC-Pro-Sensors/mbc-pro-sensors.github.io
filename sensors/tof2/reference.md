@@ -60,7 +60,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 leftCm = (w & 0xFF)   # 左距離 cm（低 byte）
@@ -70,9 +70,9 @@ leftCm = (w & 0xFF)   # 左距離 cm（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 leftCm = laser.left()
 ```
 
@@ -177,7 +177,7 @@ let leftCm = mbc.tof2Distance(MbcTofSide.Left, MbcDistUnit.Cm)   // 左距離 cm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 rightCm = ((w >> 8) & 0xFF)   # 右距離 cm（高 byte）
@@ -187,9 +187,9 @@ rightCm = ((w >> 8) & 0xFF)   # 右距離 cm（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 rightCm = laser.right()
 ```
 
@@ -376,7 +376,7 @@ mbc.onTof2Near(10, function () {
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 leftMm = dev.read(6)[0]   # 左距離 mm
 ```
@@ -385,9 +385,9 @@ leftMm = dev.read(6)[0]   # 左距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 leftMm = laser.left_mm()
 ```
 
@@ -480,7 +480,7 @@ let leftMm = mbc.tof2Distance(MbcTofSide.Left, MbcDistUnit.Mm)   // 左距離 mm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 rightMm = dev.read(6)[1]   # 右距離 mm
 ```
@@ -489,9 +489,9 @@ rightMm = dev.read(6)[1]   # 右距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 rightMm = laser.right_mm()
 ```
 
@@ -585,7 +585,7 @@ let rightMm = mbc.tof2Distance(MbcTofSide.Right, MbcDistUnit.Mm)   // 右距離 
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
@@ -595,9 +595,9 @@ initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -674,7 +674,7 @@ let initOk = mbc.readValue(0x29, 0x06)   // 初始化位元圖：0~3 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
@@ -684,9 +684,9 @@ fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -762,7 +762,7 @@ let fault = mbc.readValue(0x29, 0x07)   // 故障位元圖：0~3 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 avgMm = dev.read(0)[7]   # 左右平均 mm
 ```
@@ -771,9 +771,9 @@ avgMm = dev.read(0)[7]   # 左右平均 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 avgMm = laser.average_mm()
 ```
 
@@ -866,7 +866,7 @@ SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到�
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 id_word, proto, fw, seq = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 2, 主版×100+次版, 更新序號]
 addr = id_word & 0xFF   # 0x29

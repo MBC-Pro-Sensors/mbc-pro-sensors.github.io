@@ -2,7 +2,7 @@
 # 接線：測距者 2 路 → C 埠
 from pybricks.hubs import PrimeHub
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)              # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）

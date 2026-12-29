@@ -16,7 +16,7 @@ This page is written for people who have **never written a program before**. The
 |---|---|---|
 | 🟨 **The official LEGO SPIKE App** (blocks) | Schools, first-time SPIKE users | Download the `.llsp3` → open the SPIKE App → top-left "File" → "Open" → pick the file |
 | 🟦 **The MBC Blocks website** (blocks, Chinese interface) | Anyone who wants to use the Chinese-language blocks or needs to read more sensor data | Open the [MBC SPIKE Blocks website](https://mbc-spike-blocks.mbcrobot.workers.dev) → top menu "File → Open" (or press Ctrl+O) → pick the downloaded `.abp` |
-| 🐍 **Pybricks** (Python text code) | Anyone who wants to learn to write code by typing | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → **import both** the example file and `MBC_line8_obj_Lib.py` → open the example → press ▶ to run |
+| 🐍 **Pybricks** (Python text code) | Anyone who wants to learn to write code by typing | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → **import both** the example file and `MBC_sensors.py` → open the example → press ▶ to run |
 
 > [!IMPORTANT]
 > - **For the MBC Blocks website and Pybricks, the hub must be switched to Pybricks firmware first** (on the MBC Blocks website, top menu "SPIKE Hub → Install/Update Pybricks firmware" flashes it, about 3 minutes; you can switch back to the original LEGO firmware with the SPIKE App later). The official LEGO App does not need this.
@@ -69,7 +69,7 @@ In the official LEGO App the Pathfinder shows up as a "Color Sensor", so you rea
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex01_show_position.llsp3](/examples/line8/spike_beginner/official/ex01_show_position.llsp3) | [ex01_show_position.abp](/examples/line8/spike_beginner/mbcblocks/ex01_show_position.abp) | [ex01_show_position.py](/examples/line8/spike_beginner/pybricks/ex01_show_position.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex01_show_position.llsp3](/examples/line8/spike_beginner/official/ex01_show_position.llsp3) | [ex01_show_position.abp](/examples/line8/spike_beginner/mbcblocks/ex01_show_position.abp) | [ex01_show_position.py](/examples/line8/spike_beginner/pybricks/ex01_show_position.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -93,7 +93,7 @@ In the official LEGO App the Pathfinder shows up as a "Color Sensor", so you rea
 # 接線：循行者 8 路 → C 埠
 from pybricks.hubs import PrimeHub
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)          # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）
@@ -137,7 +137,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex02_line_alarm.llsp3](/examples/line8/spike_beginner/official/ex02_line_alarm.llsp3) | [ex02_line_alarm.abp](/examples/line8/spike_beginner/mbcblocks/ex02_line_alarm.abp) | [ex02_line_alarm.py](/examples/line8/spike_beginner/pybricks/ex02_line_alarm.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex02_line_alarm.llsp3](/examples/line8/spike_beginner/official/ex02_line_alarm.llsp3) | [ex02_line_alarm.abp](/examples/line8/spike_beginner/mbcblocks/ex02_line_alarm.abp) | [ex02_line_alarm.py](/examples/line8/spike_beginner/pybricks/ex02_line_alarm.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -162,7 +162,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                  # 3 = C 埠
@@ -206,7 +206,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex03_which_side.llsp3](/examples/line8/spike_beginner/official/ex03_which_side.llsp3) | [ex03_which_side.abp](/examples/line8/spike_beginner/mbcblocks/ex03_which_side.abp) | [ex03_which_side.py](/examples/line8/spike_beginner/pybricks/ex03_which_side.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex03_which_side.llsp3](/examples/line8/spike_beginner/official/ex03_which_side.llsp3) | [ex03_which_side.abp](/examples/line8/spike_beginner/mbcblocks/ex03_which_side.abp) | [ex03_which_side.py](/examples/line8/spike_beginner/pybricks/ex03_which_side.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -231,7 +231,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                      # 3 = C 埠
@@ -283,7 +283,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex04_simple_follow.llsp3](/examples/line8/spike_beginner/official/ex04_simple_follow.llsp3) | [ex04_simple_follow.abp](/examples/line8/spike_beginner/mbcblocks/ex04_simple_follow.abp) | [ex04_simple_follow.py](/examples/line8/spike_beginner/pybricks/ex04_simple_follow.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex04_simple_follow.llsp3](/examples/line8/spike_beginner/official/ex04_simple_follow.llsp3) | [ex04_simple_follow.abp](/examples/line8/spike_beginner/mbcblocks/ex04_simple_follow.abp) | [ex04_simple_follow.py](/examples/line8/spike_beginner/pybricks/ex04_simple_follow.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -309,7 +309,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 line8 = MBC_LINE8(3)                                   # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
@@ -358,7 +358,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex05_smooth_follow_stop.llsp3](/examples/line8/spike_beginner/official/ex05_smooth_follow_stop.llsp3) | [ex05_smooth_follow_stop.abp](/examples/line8/spike_beginner/mbcblocks/ex05_smooth_follow_stop.abp) | [ex05_smooth_follow_stop.py](/examples/line8/spike_beginner/pybricks/ex05_smooth_follow_stop.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex05_smooth_follow_stop.llsp3](/examples/line8/spike_beginner/official/ex05_smooth_follow_stop.llsp3) | [ex05_smooth_follow_stop.abp](/examples/line8/spike_beginner/mbcblocks/ex05_smooth_follow_stop.abp) | [ex05_smooth_follow_stop.py](/examples/line8/spike_beginner/pybricks/ex05_smooth_follow_stop.py) + [library](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -385,7 +385,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                                   # 3 = C 埠
@@ -424,4 +424,4 @@ while True:
 ## Next steps
 
 - For more precise line following: [SPIKE line following PID tutorial](/articles/spike-pid-line-following.md)
-- Full explanation of every value: [official App, Education edition](/en/sensors/line8/spike-education.md), [Pybricks](/en/sensors/line8/spike-pybricks.md)
+- Full explanation of every value: [official App, Education edition](/en/sensors/line8/spike-education.md), [Pybricks](/en/sensors/line8/spike/pybricks.md)

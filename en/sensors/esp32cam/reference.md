@@ -62,7 +62,7 @@ mode 0 (edu) byte 0 🔒; mode 0 (toy) byte 1 🔒; mode 5 v[0] 🔒; mode 9 v[0
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 hue = (w & 0xFF)   # hue（lo byte）
@@ -72,9 +72,9 @@ hue = (w & 0xFF)   # hue（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 hue = cam.hue()
 ```
 
@@ -179,7 +179,7 @@ mode 9 v[0] hi 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 saturation = ((w >> 8) & 0xFF)   # saturation（hi byte）
@@ -189,9 +189,9 @@ saturation = ((w >> 8) & 0xFF)   # saturation（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 saturation = cam.saturation()
 ```
 
@@ -284,7 +284,7 @@ mode 9 v[1] lo 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 value = (w & 0xFF)   # brightness（lo byte）
@@ -294,9 +294,9 @@ value = (w & 0xFF)   # brightness（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 value = cam.brightness()
 ```
 
@@ -386,7 +386,7 @@ mode 0 (edu) byte 1 🔒; mode 0 (toy) byte 0 🔒; mode 9 v[1] hi 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 motion = ((w >> 8) & 0xFF)   # motion（hi byte）
@@ -396,9 +396,9 @@ motion = ((w >> 8) & 0xFF)   # motion（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 motion = cam.motion()
 ```
 
@@ -488,7 +488,7 @@ mode 0 (edu) byte 2 🔒; mode 0 (toy) byte 2 🔒; mode 6 v[0]; mode 7 v[2] �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[2]
 blobX = (w & 0xFF)   # blob X（lo byte）
@@ -498,9 +498,9 @@ blobX = (w & 0xFF)   # blob X（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobX = cam.blob_x()
 ```
 
@@ -590,7 +590,7 @@ mode 0 (edu) byte 4 🔒; mode 0 (toy) byte 4 🔒; mode 6 v[1]; mode 7 v[2] �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[2]
 blobY = ((w >> 8) & 0xFF)   # blob Y（hi byte）
@@ -600,9 +600,9 @@ blobY = ((w >> 8) & 0xFF)   # blob Y（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobY = cam.blob_y()
 ```
 
@@ -692,7 +692,7 @@ mode 9 v[3] lo 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[3]
 blobW = (w & 0xFF)   # blob width（lo byte）
@@ -702,9 +702,9 @@ blobW = (w & 0xFF)   # blob width（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobW = cam.blob_w()
 ```
 
@@ -794,7 +794,7 @@ mode 9 v[3] hi 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[3]
 blobH = ((w >> 8) & 0xFF)   # blob height（hi byte）
@@ -804,9 +804,9 @@ blobH = ((w >> 8) & 0xFF)   # blob height（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobH = cam.blob_h()
 ```
 
@@ -895,7 +895,7 @@ mode 0 (edu) byte 6 🔒; mode 0 (toy) byte 6 🔒; mode 6 v[2]; mode 9 v[4] �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 blobArea = dev.read(9)[4]   # blob area
 ```
@@ -904,9 +904,9 @@ blobArea = dev.read(9)[4]   # blob area
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobArea = cam.area()
 ```
 
@@ -1042,7 +1042,7 @@ SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 id_word, proto, fw, seq = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 2, major×100+minor, counter]
 addr = id_word & 0xFF   # 0x4C

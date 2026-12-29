@@ -63,7 +63,7 @@ mode 2 byte 0; mode 3 byte 1; mode 4 v[0] hi; mode 7 v[2] 🔒; mode 9 v[4] hi �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 nearCm = ((w >> 8) & 0xFF)   # nearest distance (cm)（hi byte）
@@ -73,9 +73,9 @@ nearCm = ((w >> 8) & 0xFF)   # nearest distance (cm)（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearCm = laser.min_distance()
 ```
 
@@ -176,7 +176,7 @@ mode 1 byte 0 −8; mode 3 byte 0 −8; mode 4 v[0] lo −8; mode 5 v[0] 🔒; m
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 nearDir = (w & 0xFF) - 8   # nearest direction（lo byte）
@@ -186,9 +186,9 @@ nearDir = (w & 0xFF) - 8   # nearest direction（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearDir = laser.min_direction()
 ```
 
@@ -285,7 +285,7 @@ mode 9 v[5] hi 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 farCm = ((w >> 8) & 0xFF)   # farthest distance (cm)（hi byte）
@@ -295,9 +295,9 @@ farCm = ((w >> 8) & 0xFF)   # farthest distance (cm)（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farCm = laser.max_distance()
 ```
 
@@ -391,7 +391,7 @@ mode 9 v[5] lo −8 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 farDir = (w & 0xFF) - 8   # farthest direction（lo byte）
@@ -401,9 +401,9 @@ farDir = (w & 0xFF) - 8   # farthest direction（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farDir = laser.max_direction()
 ```
 
@@ -581,7 +581,7 @@ mode 6 v[0]. Note: [最近 mm, 正前方 mm, 方向]
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 nearMm = dev.read(6)[0]   # nearest distance (mm)
 ```
@@ -590,9 +590,9 @@ nearMm = dev.read(6)[0]   # nearest distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearMm = laser.nearest_mm()
 ```
 
@@ -686,7 +686,7 @@ mode 9 v[6] lo 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 initOk = (w & 0xFF)   # init bitmap（lo byte）
@@ -696,9 +696,9 @@ initOk = (w & 0xFF)   # init bitmap（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -775,7 +775,7 @@ mode 9 v[6] hi 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
@@ -785,9 +785,9 @@ fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -863,7 +863,7 @@ mode 6 v[1]. Note: 正前方 mm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 frontMm = dev.read(6)[1]   # front distance (mm)
 ```
@@ -872,9 +872,9 @@ frontMm = dev.read(6)[1]   # front distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 frontMm = laser.front_mm()
 ```
 
@@ -968,7 +968,7 @@ mode 0 (edu) byte 0 🔒; mode 0 (toy) byte 0 🔒; mode 3 byte 2; mode 4 v[1]; 
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 words = dev.read(9)[0:4]
 distCm = []
@@ -981,9 +981,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 distCm = laser.distances()   # list, channel 1 = [0]
 ```
 
@@ -1157,7 +1157,7 @@ SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 id_word, proto, fw, seq = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 2, major×100+minor, counter]
 addr = id_word & 0xFF   # 0x29

@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/line16/spike-pybricks.zh.md {"product":"循行者 16 路 (Line16)","edition":"SPIKE 版","port":"C","lib":"MBC_line16_obj_Lib.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_line16_obj_Lib.py","addr":"0x16"} -->
+<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/line16/spike-pybricks.zh.md {"product":"循行者 16 路 (Line16)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line16/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"主機螢幕一直顯示線的位置（-16 ～ 16）。把黑線從左邊慢慢移到右邊，數字會從負的變成正的。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 16 路 (Line16)：Pybricks（Python） 說明](/sensors/line16/spike-pybricks.md)。
@@ -15,7 +15,7 @@
 
 ## 讀值
 
-程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。
+程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 linePos = (w & 0xFF) - 16   # 線位置（低 byte）
@@ -41,9 +41,9 @@ linePos = (w & 0xFF) - 16   # 線位置（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 linePos = line.pos16()
 ```
 
@@ -65,7 +65,7 @@ linePos = line.pos16()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 linePosFine = (w & 0xFF) - 100   # 細位置（低 byte）
@@ -75,9 +75,9 @@ linePosFine = (w & 0xFF) - 100   # 細位置（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 linePosFine = line.pos100()
 ```
 
@@ -99,7 +99,7 @@ linePosFine = line.pos100()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 lineWidth = ((w >> 8) & 0xFF)   # 線寬（高 byte）
@@ -109,9 +109,9 @@ lineWidth = ((w >> 8) & 0xFF)   # 線寬（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 lineWidth = line.width()
 ```
 
@@ -133,7 +133,7 @@ lineWidth = line.width()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 groupCount = ((w >> 8) & 0xFF)   # 線段數（高 byte）
@@ -143,9 +143,9 @@ groupCount = ((w >> 8) & 0xFF)   # 線段數（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 groupCount = line.junction()
 ```
 
@@ -167,7 +167,7 @@ groupCount = line.junction()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 bitmap = dev.read(9)[6]   # 壓線位元圖
 ```
@@ -176,9 +176,9 @@ bitmap = dev.read(9)[6]   # 壓線位元圖
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 bitmap = line.bin_raw()
 ```
 
@@ -200,7 +200,7 @@ bitmap = line.bin_raw()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 words = dev.read(9)[0:4]
 light = []
@@ -213,9 +213,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 light = line.ir_calibration()   # list，第 1 路 = [0]
 ```
 
@@ -244,7 +244,7 @@ light = line.ir_calibration()   # list，第 1 路 = [0]
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE0)   # 切黑線
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -263,7 +263,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE1)   # 切白線
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -282,7 +282,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE2)   # 黑色校準
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -301,7 +301,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE3)   # 白色校準
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -320,7 +320,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE4, 50)   # 設定門檻（門檻 1~99）
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -339,7 +339,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE7)   # 5 秒動態校準
 ok = line.wait_done(8000)   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -358,7 +358,7 @@ ok = line.wait_done(8000)   # True＝做完；False＝失敗／拒絕／逾時
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE9, 1)   # 左右反向（反向 0~1）
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -380,8 +380,7 @@ ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 
 ## 下載
 
-- [Pybricks 函式庫 MBC_line16_obj_Lib.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_line16_obj_Lib.py)
-- [共用函式庫（新專案用，一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_sensors.py)
+- [函式庫（一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_sensors.py)
 - [line16_pybricks_spike_v4.x.zip](/examples/line16/line16_pybricks_spike_v4.x.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 

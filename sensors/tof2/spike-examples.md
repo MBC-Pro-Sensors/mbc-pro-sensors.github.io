@@ -13,7 +13,7 @@
 |---|---|---|
 | 🟨 **樂高官方 SPIKE App**（積木） | 學校、第一次用 SPIKE 的人 | 下載 `.llsp3` → 打開 SPIKE App → 左上「檔案」→「開啟」→ 選檔案 |
 | 🟦 **MBC 積木網站**（中文積木） | 想用中文積木、要讀更多感應器資料的人 | 打開 [MBC SPIKE 積木網站](https://mbc-spike-blocks.mbcrobot.workers.dev) → 上方選單「檔案 → 開啟」（或按 Ctrl+O）→ 選下載的 `.abp` |
-| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_laser2_obj_Lib.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
+| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_sensors.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
 
 > [!IMPORTANT]
 > - **MBC 積木網站與 Pybricks 要先把主機換成 Pybricks 韌體**（MBC 積木網站上方選單「SPIKE 主機 → 安裝／更新 Pybricks 韌體」就能燒，約 3 分鐘；之後也能用 SPIKE App 換回樂高原廠韌體）。樂高官方 App 不用換。
@@ -67,7 +67,7 @@
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex01_show_distance.llsp3](/examples/tof2/spike_beginner/official/ex01_show_distance.llsp3) | [ex01_show_distance.abp](/examples/tof2/spike_beginner/mbcblocks/ex01_show_distance.abp) | [ex01_show_distance.py](/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex01_show_distance.llsp3](/examples/tof2/spike_beginner/official/ex01_show_distance.llsp3) | [ex01_show_distance.abp](/examples/tof2/spike_beginner/mbcblocks/ex01_show_distance.abp) | [ex01_show_distance.py](/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -91,7 +91,7 @@
 # 接線：測距者 2 路 → C 埠
 from pybricks.hubs import PrimeHub
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)              # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）
@@ -140,7 +140,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex02_too_close_beep.llsp3](/examples/tof2/spike_beginner/official/ex02_too_close_beep.llsp3) | [ex02_too_close_beep.abp](/examples/tof2/spike_beginner/mbcblocks/ex02_too_close_beep.abp) | [ex02_too_close_beep.py](/examples/tof2/spike_beginner/pybricks/ex02_too_close_beep.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex02_too_close_beep.llsp3](/examples/tof2/spike_beginner/official/ex02_too_close_beep.llsp3) | [ex02_too_close_beep.abp](/examples/tof2/spike_beginner/mbcblocks/ex02_too_close_beep.abp) | [ex02_too_close_beep.py](/examples/tof2/spike_beginner/pybricks/ex02_too_close_beep.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -165,7 +165,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                  # 3 = C 埠
@@ -209,7 +209,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex03_which_closer.llsp3](/examples/tof2/spike_beginner/official/ex03_which_closer.llsp3) | [ex03_which_closer.abp](/examples/tof2/spike_beginner/mbcblocks/ex03_which_closer.abp) | [ex03_which_closer.py](/examples/tof2/spike_beginner/pybricks/ex03_which_closer.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex03_which_closer.llsp3](/examples/tof2/spike_beginner/official/ex03_which_closer.llsp3) | [ex03_which_closer.abp](/examples/tof2/spike_beginner/mbcblocks/ex03_which_closer.abp) | [ex03_which_closer.py](/examples/tof2/spike_beginner/pybricks/ex03_which_closer.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -234,7 +234,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                      # 3 = C 埠
@@ -287,7 +287,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex04_obstacle_back.llsp3](/examples/tof2/spike_beginner/official/ex04_obstacle_back.llsp3) | [ex04_obstacle_back.abp](/examples/tof2/spike_beginner/mbcblocks/ex04_obstacle_back.abp) | [ex04_obstacle_back.py](/examples/tof2/spike_beginner/pybricks/ex04_obstacle_back.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex04_obstacle_back.llsp3](/examples/tof2/spike_beginner/official/ex04_obstacle_back.llsp3) | [ex04_obstacle_back.abp](/examples/tof2/spike_beginner/mbcblocks/ex04_obstacle_back.abp) | [ex04_obstacle_back.py](/examples/tof2/spike_beginner/pybricks/ex04_obstacle_back.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -314,7 +314,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                                 # 3 = C 埠
@@ -364,7 +364,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex05_square_up.llsp3](/examples/tof2/spike_beginner/official/ex05_square_up.llsp3) | [ex05_square_up.abp](/examples/tof2/spike_beginner/mbcblocks/ex05_square_up.abp) | [ex05_square_up.py](/examples/tof2/spike_beginner/pybricks/ex05_square_up.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex05_square_up.llsp3](/examples/tof2/spike_beginner/official/ex05_square_up.llsp3) | [ex05_square_up.abp](/examples/tof2/spike_beginner/mbcblocks/ex05_square_up.abp) | [ex05_square_up.py](/examples/tof2/spike_beginner/pybricks/ex05_square_up.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -391,7 +391,7 @@ from pybricks.parameters import Direction, Icon, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                                 # 3 = C 埠
@@ -454,7 +454,7 @@ hub.display.icon(Icon.HAPPY)
 
 | Pybricks |
 |---|
-| [ex06_park_mm.py](/examples/tof2/spike_beginner/pybricks/ex06_park_mm.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex06_park_mm.py](/examples/tof2/spike_beginner/pybricks/ex06_park_mm.py)＋[函式庫](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks 程式碼</summary>
@@ -468,7 +468,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                                 # 3 = C 埠
@@ -517,4 +517,4 @@ print('停在', mm, 'mm')
 
 - 產品介紹、規格與其他平台範例：[測距者 2 路產品頁](/sensors/tof2/index.md)
 - 想要看到左右 180 度、做相撲或全方位避障：[測距者 8 路](/sensors/tof8/index.md)、[測距者 8 路 SPIKE 新手範例](/sensors/tof8/spike-examples.md)
-- Pybricks 函式庫的全部功能：打開 `MBC_laser2_obj_Lib.py`，最上面有中文說明（例如 `laser2.is_ok(1)` 檢查左邊雷射是不是正常）。
+- Pybricks 函式庫的全部功能：打開 `MBC_sensors.py`，最上面有中文說明（例如 `laser2.is_ok(1)` 檢查左邊雷射是不是正常）。

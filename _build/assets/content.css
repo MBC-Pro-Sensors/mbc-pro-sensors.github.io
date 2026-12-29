@@ -119,6 +119,7 @@ body.docs .markdown-section p.ref-missing { margin: 24px 0 0; padding: 0; border
 
 /* ---------- 下載按鈕：同一種樣子，不用漸層 ---------- */
 body.docs .markdown-section a:is(.btn-download, .btn-download-lib):is(*, [style*="x"]) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px !important; border: 0; border-radius: var(--r-s) !important; background: var(--ink) !important; box-shadow: none !important; color: #fff !important; font-size: 16px !important; font-weight: 600 !important; text-decoration: none; }
+body.docs .markdown-section .dl-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 body.docs .markdown-section a:is(.btn-download, .btn-download-lib) + a:is(.btn-download, .btn-download-lib) { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--ink) !important; color: var(--ink) !important; }
 
 /* ---------- 互動教學入口（軟體頁）：一列小按鈕 ---------- */

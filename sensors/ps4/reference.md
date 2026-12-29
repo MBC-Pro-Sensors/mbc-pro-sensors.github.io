@@ -64,7 +64,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 buttons16 = w & 0xFFFF   # 十六鍵（int16 轉回 0~65535；按住 ■ 時讀到負數）
@@ -74,9 +74,9 @@ buttons16 = w & 0xFFFF   # 十六鍵（int16 轉回 0~65535；按住 ■ 時讀�
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 buttons16 = pad.buttons_psx()
 ```
@@ -169,7 +169,7 @@ mbc.onPadButton(MbcPadButton.Cross, MbcPadButtonEvent.Pressed, function () {
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 dpad = w & 0x0F   # 方向鍵（bit 0~3）
@@ -179,9 +179,9 @@ dpad = w & 0x0F   # 方向鍵（bit 0~3）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 dpad = pad.pressed('UP')
 ```
@@ -292,7 +292,7 @@ let dpad = mbc.padGroup(MbcPadGroup.Dpad)   // 方向鍵：0~15 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 shapeKeys = (w >> 4) & 0x0F   # 形狀鍵（bit 4~7）
@@ -302,9 +302,9 @@ shapeKeys = (w >> 4) & 0x0F   # 形狀鍵（bit 4~7）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 shapeKeys = pad.pressed('TRIANGLE')
 ```
@@ -407,7 +407,7 @@ let shapeKeys = mbc.padGroup(MbcPadGroup.Shapes)   // 形狀鍵：0~15 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 shoulderKeys = w & 0x0F   # 肩鍵（bit 0~3）
@@ -417,9 +417,9 @@ shoulderKeys = w & 0x0F   # 肩鍵（bit 0~3）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 shoulderKeys = pad.pressed('L1')
 ```
@@ -519,7 +519,7 @@ let shoulderKeys = mbc.padGroup(MbcPadGroup.Shoulders)   // 肩鍵：0~15 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 funcKeys = (w >> 4) & 0x0F   # 功能鍵（bit 4~7）
@@ -529,9 +529,9 @@ funcKeys = (w >> 4) & 0x0F   # 功能鍵（bit 4~7）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 funcKeys = pad.pressed('START')
 ```
@@ -623,7 +623,7 @@ let funcKeys = mbc.padGroup(MbcPadGroup.Functions)   // 功能鍵：0~15 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 connected = dev.read(3)[0]   # 已連線
 ```
@@ -632,9 +632,9 @@ connected = dev.read(3)[0]   # 已連線
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 connected = pad.connected()
 ```
@@ -735,7 +735,7 @@ let connected = mbc.padConnected()   // 已連線：0~1
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 battery = dev.read(3)[1]   # 電量
 ```
@@ -744,9 +744,9 @@ battery = dev.read(3)[1]   # 電量
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 battery = pad.battery()
 ```
@@ -1102,7 +1102,7 @@ let padType = mbc.padType()   // 手把類型：0~4
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 ```
@@ -1111,9 +1111,9 @@ stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 stick = pad.stick('LX')
 ```
@@ -1350,7 +1350,7 @@ SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到�
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 id_word, proto, fw, seq = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 2, 主版×100+次版, 更新序號]
 addr = id_word & 0xFF   # 0x42
