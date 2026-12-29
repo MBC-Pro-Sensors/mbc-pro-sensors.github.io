@@ -19,6 +19,7 @@ import { createUi } from './site-ui.mjs';
 import { createProductPage } from './product-page.mjs';
 import { tables, files, codes, refItems, foldBy, foldPage, foldExamples, testedNotes, longNotes, plain, splitParts, dropFirstH2, tidyValues, PARTS, PART_NAME, plainText, levels } from './tidy.mjs';
 import { learnPage } from './learn.mjs';
+import { createImgSizes } from './img-sizes.mjs';
 
 const require = createRequire(import.meta.url);
 const marked = require('marked'); // v1.2.9 — same version Docsify 4.13 bundles
@@ -37,8 +38,8 @@ const DEFAULT_OG = '/images/brand/og-image.jpg';
 // Google Analytics (GA4): set gaMeasurementId in _build/site-config.json to enable
 const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-config.json'), 'utf8'));
 const GA_ID = (SITE_CONFIG.gaMeasurementId || '').trim();
-const GA_SNIPPET = GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>` : '';
+// gtag.js（181 KB）等頁面載入完就自動載，不跟主圖搶網路和處理器；瀏覽紀錄先排進 dataLayer，載好就送出，不用等使用者點擊
+const GA_SNIPPET = GA_ID ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);},0);});</script>` : '';
 
 const git = (args) => execSync(`git ${args}`, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const tracked = git('-c core.quotepath=off ls-files --cached --others --exclude-standard').split('\n').filter(Boolean);
@@ -229,6 +230,7 @@ const sizeImages = (html) => html.replace(/<img\b[^>]*>/g, (tag) => {
 // YouTube embeds -> click-to-load facade: self-hosted thumbnail (images/yt/<ID>.webp, from _build/tools/yt_thumbs.py),
 // nothing is fetched from YouTube until the visitor clicks; without JS the link opens the video on YouTube.
 const ytMissing = new Set();
+const IMG = createImgSizes(ROOT);
 const ytLite = (html, en) => html.replace(/<iframe\b([^>]*?)\bsrc="https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})[^"]*"([^>]*)>\s*<\/iframe>/g, (all, a1, id, a2) => {
   const attrs = a1 + a2;
   const title = (attrs.match(/\btitle="([^"]*)"/) || [])[1] || '';
@@ -244,7 +246,7 @@ const dropNotes = (html) => html.replace(/<(script|style|pre|textarea)\b[\s\S]*?
 const finishPage = (doc) => {
   const i = doc.indexOf('<body');
   const lang = /<html lang="en/.test(doc) ? 'en' : 'zh';
-  return doc.slice(0, i) + levels(sizeImages(iconize(ytLite(codes(tables(files(dropNotes(doc.slice(i)), lang), lang), lang), lang === 'en'))));
+  return doc.slice(0, i) + IMG.html(levels(sizeImages(iconize(ytLite(codes(tables(files(dropNotes(doc.slice(i)), lang), lang), lang), lang === 'en')))));
 };
 
 // ------------------------------------------------------------------- helpers
@@ -1175,5 +1177,6 @@ const notFound = page({
 });
 fs.writeFileSync(path.join(OUT, '404.html'), finishPage(notFound));
 
+if (IMG.missing.size) console.warn(`WARN 產品照缺小尺寸 ${[...IMG.missing].join(' ')}：跑 py -3 _build/tools/img_sizes.py`);
 if (ytMissing.size) console.warn(`WARN YouTube 縮圖缺 ${[...ytMissing].join(' ')}：跑 py -3 _build/tools/yt_thumbs.py ${[...ytMissing].join(' ')}`);
 console.log(`Built ${written} pages -> ${path.relative(ROOT, OUT)}/`);
