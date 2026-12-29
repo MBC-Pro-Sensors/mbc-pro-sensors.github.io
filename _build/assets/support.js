@@ -65,16 +65,28 @@
     return out.join('\n');
   }
 
+  // 必填欄位：漏填時紅框，欄位正下方寫原因（文字在頁面上的 .sp-need），報讀軟體跟著欄位一起唸
+  var need = fields.filter(function (f) { return f.required; });
+  function mark(f, bad) {
+    var why = document.getElementById(f.id + '-need');
+    f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    why.hidden = !bad;
+    if (bad) f.setAttribute('aria-describedby', why.id); else f.removeAttribute('aria-describedby');
+  }
+  function empty() { return need.filter(function (f) { return !f.value.trim(); }); }
+  // 按鈕下面那行只列還沒填的
+  function sayMissing() {
+    var names = empty().map(function (f) { return root.querySelector('label[for="' + f.id + '"]').firstChild.textContent.trim(); });
+    say(names.length ? T.missing + names.join(T.sepList) : '', names.length ? 'err' : '');
+  }
   function check() {
-    var bad = null;
-    ['cat', 'prod', 'summary', 'desc'].forEach(function (k) {
-      var f = byK[k];
-      var ok = !!(f && f.value.trim());
-      if (f) f.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok && !bad) bad = f;
-    });
-    if (bad) { say(T.missing, 'err'); bad.focus(); return false; }
-    return true;
+    var bad = empty();
+    need.forEach(function (f) { mark(f, bad.indexOf(f) > -1); });
+    if (!bad.length) return true;
+    sayMissing();
+    bad[0].closest('.sp-f').scrollIntoView({ block: 'center' });
+    bad[0].focus({ preventScroll: true });
+    return false;
   }
   function say(msg, kind) {
     status.textContent = msg;
@@ -103,7 +115,11 @@
   root.addEventListener('input', function (e) {
     if (e.target === byK.cat) onCat();
     if (e.target === byK.media) onMedia();
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) e.target.setAttribute('aria-invalid', 'false');
+    // 按過一次寄信之後：填好就拿掉原因，又清空就再出現
+    if (e.target.required && e.target.hasAttribute('aria-invalid')) {
+      mark(e.target, !e.target.value.trim());
+      if (status.classList.contains('sp-err')) sayMissing();
+    }
     refresh();
   });
   root.addEventListener('change', function (e) {
@@ -128,7 +144,10 @@
       var act = btn.dataset.act;
       if (act === 'reset') {
         e.preventDefault();
-        fields.forEach(function (f) { if (f.type === 'checkbox') f.checked = false; else f.value = ''; f.removeAttribute('aria-invalid'); });
+        var filled = fields.some(function (f) { return f.type === 'checkbox' ? f.checked : f.value; });
+        if (filled && !window.confirm(T.resetAsk)) return;
+        fields.forEach(function (f) { if (f.type === 'checkbox') f.checked = false; else f.value = ''; });
+        need.forEach(function (f) { mark(f, false); f.removeAttribute('aria-invalid'); });
         onCat(); onMedia(); refresh(); say('');
         return;
       }

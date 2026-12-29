@@ -10,6 +10,12 @@
     { "zh": "用手把遙控", "en": "Drive with a gamepad", "items": ["ps4", "ps2"] },
     { "zh": "多接幾顆馬達", "en": "Connect more motors", "items": ["exp6"] }
   ],
+  "_fix": "支援頁「讀不到值、壞掉了」每格連到產品頁的哪個 ## 標題；沒列的產品用 _",
+  "fix": {
+    "_": { "zh": "常見問題", "en": "Questions" },
+    "ps4": { "zh": "接線和配對", "en": "Wiring and pairing" },
+    "ps2": { "zh": "接線和連線", "en": "Wiring and connecting" }
+  },
   "soon": ["servo6", "ov3660"],
   "_cards": "三段是品名、賣點、主機。主機那段的 {ok}＝可以直接訂的主機，{hosts}＝全部主機一句話，兩個都照下面的 ask、unverified、coming 產生",
   "cards": {
