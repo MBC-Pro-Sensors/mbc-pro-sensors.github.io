@@ -1035,9 +1035,12 @@ for (const file of pages) {
 
 
   if (guide) {
-    html = html.replace('<!-- sw-grid -->', swGridHtml(lang, guide.key, guide.host) + learnBox(lang, guide.key, guide.host, null, 'host'));
+    const lb = learnBox(lang, guide.key, guide.host, null, 'host'), own = html.includes('<!-- learn-box -->');   // 頁面自己指定互動教學框的位置
+    html = html.replace('<!-- sw-grid -->', swGridHtml(lang, guide.key, guide.host) + (own ? '' : lb)).replace('<!-- learn-box -->', lb);
     if (!guide.sw) html = switcherHtml(lang, guide) + html;
   }
+  // 沒進三層導覽的平台頁（神攝手 × MATRIX）自己寫格子：<!-- tiles: 主機 [[圖示, 連結, 名稱, 說明], …] -->
+  html = html.replace(/<!-- tiles: (\w+) (\[\[.*\]\]) -->/g, (_, h, j) => `<div class="pick-grid pick-sw pg-${h}">${JSON.parse(j).map(([ic, href, n, tag]) => `<a class="pick-tile" href="${mapHref(href, file)}"><span class="pt-img">${icon(ic, 'i gi')}</span><span class="pt-name">${n}</span><span class="pt-tag">${tag}</span></a>`).join('')}</div>`);
   // 軟體頁拆成 開始使用｜讀值｜命令｜範例；段落太少的不拆
   const GUIDE_HEAD = /^[\s\S]*?<\/h1>(?:<nav class="breadcrumbs"[\s\S]*?<\/nav>)?/;
   const guideHead = guide && guide.sw ? (html.match(GUIDE_HEAD) || [''])[0] : '';

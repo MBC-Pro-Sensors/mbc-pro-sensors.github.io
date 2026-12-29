@@ -211,7 +211,7 @@ const FOLD = [
   [/^pybricks-blocks\.md$/, [[4, { min: 2, desc: false }], [2, { open: 1, desc: false }]]],
   [/^guide\.md$/, [[3, { min: 2, desc: false }], [2, { min: 1, desc: false, only: /已經有感應器|[Aa]lready/ }]]],
   [/^faq\.md$/, [[3, { min: 1, desc: false }]]],
-  [/^sensors\/unicam\/(?!index\.md)/, [[2, {}]]],
+  [/^sensors\/unicam\/(?!(?:matrix\/)?index\.md)/, [[2, {}]]],   // matrix/index.md 是入口頁，兩種用法要直接看得到
 ];
 export function foldPage(html, file) {
   const f = FOLD.find(([re]) => re.test(file.replace(/^en\//, '')));

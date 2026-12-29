@@ -18,7 +18,7 @@ Each edition has its own connector and firmware, so buy the one that matches you
 | SPIKE Prime and Robot Inventor (51515) | Official app, Pybricks blocks and the Pybricks library, [how to read it](/en/sensors/unicam/spike/index.md), [examples](/en/sensors/unicam/spike-examples.md) |
 | SPIKE Essential | Not supported |
 | EV3 | EV3-G, EV3 Classroom, Pybricks, clev3r and ev3dev through the infrared sensor blocks, [how to read it](/en/sensors/unicam/ev3/index.md), [examples](/en/sensors/unicam/ev3-examples.md) |
-| MATRIX Mini R4 | mVision camera blocks, [how to read it](/en/sensors/unicam/matrix/mvision.md), [examples](/en/sensors/unicam/matrix-examples.md) |
+| MATRIX Mini R4 | mVision camera blocks, [how to read it](/en/sensors/unicam/matrix/mvision.md), [examples](/en/sensors/unicam/matrix-examples.md); or the [Arduino library](/en/sensors/unicam/matrix/arduino.md) |
 | Arduino and ESP32 | Universal I2C edition, address `0x4C`, needs 5 V, [how to read it](/en/sensors/unicam/arduino/index.md), [examples](/en/sensors/unicam/arduino-examples.md) |
 | micro:bit | Universal I2C edition, needs 5 V, [how to read it](/en/sensors/unicam/microbit/index.md), [examples](/en/sensors/unicam/microbit-examples.md) |
 | mBot and other Makeblock boards | mBlock 5, extension in development, [how to read it](/en/sensors/unicam/mblock/index.md), [examples](/en/sensors/unicam/mblock-examples.md) |

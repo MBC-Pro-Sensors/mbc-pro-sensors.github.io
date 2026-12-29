@@ -35,6 +35,7 @@ Every MBC library, block extension, example pack and catalog on one page. Check 
 | [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span class="old-tag">legacy</span> | Servo4 expander: official SPIKE App library — for firmware shipped before 2026-10 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
 | [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | Line Follower 8-ch: SPIKE Pybricks library + examples (`MBC_sensors.py`, `MBC_line8_obj_Lib.py` plus 2 block-style and 2 Python examples) | 4.x | Pybricks 4.1 | 31 KB | 2026-10-25 |
 | [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | Ranger 8-ch TOF8: SPIKE Pybricks library (`MBC_sensors.py`, `MBC_laser8_obj_Lib.py`) | 1.0 | Pybricks 4.1 | 21 KB | 2026-10-25 |
+| [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | Arduino library for the MATRIX Mini R4: one package for all eight MATRIX-edition sensors, 12 examples, [install guide](/en/matrix.md) | 1.0.0 | MATRIX-edition sensors | 47 KB | 2026-12-29 |
 | [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">legacy</span> | mBlock 5 extension v1.0.0 (legacy, 15 blocks) — for firmware shipped before 2026-10 | 1.0.0 | mBlock v1 (before 2026-10) | 1.9 MB | 2026-10-21 |
 <!-- /gen -->
 
@@ -67,7 +68,13 @@ Nothing to download: MakeCode → Extensions → paste `https://github.com/conta
 Method A (stock 0x22 blocks) needs no download. Both methods and every product's byte table: [MATRIX overview](/en/matrix.md).
 <!-- /hide -->
 <!-- show:hideMatrixBigChannel -->
-MATRIX uses the stock colour-sensor blocks (0x22): nothing to download. Mapping for every product: [MATRIX overview](/en/matrix.md).
+| File | Contents |
+| :--- | :--- |
+| [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | Arduino library 1.0.0 for the MATRIX Mini R4: C++ in the Arduino IDE, one package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English, MIT licence. Only for MATRIX-edition sensors on the Mini R4; it is not the library for "Arduino edition" sensors |
+
+The data format of every sensor was checked and everything compiles; it has not been tested with every sensor on a real Mini R4 yet. Installation and a guide for each sensor: [MATRIX overview](/en/matrix.md).
+
+With MATRIXblock the stock colour-sensor blocks (0x22) read the sensors, nothing to download.
 <!-- /show -->
 
 ## ∿ Arduino examples (.zip, 5~6 sketches each)

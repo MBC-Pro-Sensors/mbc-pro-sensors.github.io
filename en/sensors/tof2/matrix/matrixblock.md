@@ -5,6 +5,9 @@
 
 This page covers **MATRIXblock stock colour-sensor blocks (0x22)** only: how to set it up for the Ranger 2-Way (TOF2) on MATRIX Mini R4, how to read every value, the commands it supports and examples. Use the switcher above to change product, host or software.
 
+> [!TIP]
+> **Prefer to write Arduino code?** There is a library you can download: [Arduino library](/en/sensors/tof2/matrix/arduino.md).
+
 ## Which edition and how to connect
 
 Get the **MATRIX edition** and connect it with the stock MATRIX 4-pin cable to I2C1 or I2C2 of the Mini R4 (address `0x22`); pick that port in the block.

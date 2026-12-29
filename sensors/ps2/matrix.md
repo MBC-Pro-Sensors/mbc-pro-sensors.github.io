@@ -1,7 +1,7 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 <!-- 本頁由 _build/gen-reference.mjs 從 _build/protocol/ps2.json 產生（matrix），請勿手改；改內容請改 JSON 後重跑 node _build/gen-reference.mjs -->
-<!-- moved: /sensors/ps2/matrix/matrixblock.md -->
-<p class="moved-note">這頁內容已整合到新的說明頁：<a href="/sensors/ps2/matrix/matrixblock.md">掌控者 PS2 › MATRIX › MATRIXblock 原廠積木</a></p>
+<!-- moved: /sensors/ps2/matrix/index.md -->
+<p class="moved-note">這頁內容已整合到新的說明頁：<a href="/sensors/ps2/matrix/index.md">掌控者 PS2 › MATRIX</a></p>
 
 # 掌控者 PS2 × MATRIX Mini R4
 

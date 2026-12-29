@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ROOT, BUILD, loadProducts, loadSiteProducts, makeWriter, siteKey, L, T, table, pageHref, valueName } from './gen-lib.mjs';
 import { AI_NOTE, fence } from './protocol/pages/common.mjs';
 import { FLAGS } from './site-flags.mjs';
+import * as r4lib from './r4lib.mjs';
 import * as spike from './protocol/snippets/spike.mjs';
 import * as ev3 from './protocol/snippets/ev3.mjs';
 import * as i2c from './protocol/snippets/i2c.mjs';
@@ -353,11 +354,18 @@ function swPage(key, host, sw, lang, sp, protos, avail) {
   const out = [AI_NOTE, genNote(`${key} × ${host} × ${sw}`), `<!-- guide: ${key}/${host}/${sw} -->`];
   out.push(`# ${T(lang, `${name} × ${hName} × ${swName}`, `${name} × ${hName} × ${swName}`)}`, '');
   if (topNotice(key, lang)) out.push(topNotice(key, lang), '');
+  // MATRIX Mini R4 的 Arduino 函式庫：讀值、命令、範例都照函式庫寫，內容在 r4lib.mjs；安裝步驟照樣由 build.mjs 展開
+  if (def.r4lib) {
+    const setup = `<!-- setup: _build/guides/software/${host}-${sw}.${lang}.md + _build/guides/product/${key}/${host}-${sw}.${lang}.md ${JSON.stringify({ ...vars, ...r4lib.setupExtra(key) })} -->`;
+    out.push(...r4lib.swBody({ key, lang, name: shortName(sp, lang), wiring: wiringFig(key, host, name, lang), setup }));
+    return out.join('\n') + '\n';
+  }
   out.push(T(lang,
     `這一頁只講 **${L(def.longName, lang)}**：在 ${h.fullName[lang]} 上用它讀${name}的安裝步驟、每個值怎麼讀${protos.length ? '、能用的命令' : ''}與範例。要換產品、主機或軟體，用上方的切換列。`,
     `This page covers **${L(def.longName, lang)}** only: how to set it up for the ${name} on ${h.fullName[lang]}, how to read every value${protos.length ? ', the commands it supports' : ''} and examples. Use the switcher above to change product, host or software.`), '');
-  // 這個平台只有一種軟體：沒經過平台頁，版本與接線放這裡
-  if (ah.sws.length === 1) {
+  if (host === 'matrix' && sw === 'matrixblock' && ah.sws.includes('arduino')) out.push(r4lib.blockPageNote(key, lang), '');
+  // 這個平台只有一種軟體：沒經過平台頁，版本與接線放這裡（guides.json 的 editionOnSw：有兩種也照放）
+  if (ah.sws.length === 1 || h.editionOnSw) {
     out.push(`## ${T(lang, '要買哪個版本、怎麼接', 'Which edition and how to connect')}`, '', editionText(key, host, lang, vars), '');
     const fig = wiringFig(key, host, name, lang);
     if (fig) out.push(fig, '');
@@ -413,6 +421,12 @@ function hostPage(key, host, lang, sp, protos, avail) {
   if (ah.sws.length === 1) out.push('<!-- noindex -->');
   out.push(`# ${name} × ${h.fullName[lang]}`, '');
   if (topNotice(key, lang)) out.push(topNotice(key, lang), '');
+  // MATRIX：MATRIXblock 積木和 Arduino 函式庫兩種用法並列，函式庫直接在這頁下載
+  if (ah.sws.some((s) => swDef(host, s).r4lib)) {
+    out.push(...r4lib.entryBody({ key, lang, name: shortName(sp, lang), wiring: wiringFig(key, host, name, lang), tiles: '<!-- sw-grid -->', learn: '<!-- learn-box -->' }));
+    out.push(...moreLinks(key, lang, name));
+    return out.join('\n') + '\n';
+  }
   out.push(T(lang, `${name}用在 ${h.fullName[lang]}：先確認要買哪個版本、怎麼接，再選你用的軟體，之後整頁都只講那個軟體。`, `Using the ${name} with ${h.fullName[lang]}: check the edition and the wiring, then pick your software; its page covers that software only.`), '');
   // 平台頁頂圖：guides.json 的 illust（主機實體照片 images/home/h-<主機>.webp）
   const top = [h.illust && h.illust.replace(/\.svg$/, '.webp'), h.illust].find((x) => x && exists(x));
@@ -421,11 +435,12 @@ function hostPage(key, host, lang, sp, protos, avail) {
   const fig = wiringFig(key, host, name, lang);
   if (fig) out.push(`## ${T(lang, '怎麼接', 'Wiring')}`, '', fig, '');
   out.push(`## ${T(lang, '選你用的軟體', 'Pick your software')}`, '', '<!-- sw-grid -->', '');
-  out.push(`## ${T(lang, '其他資料', 'More')}`, '');
-  out.push(`- [${T(lang, `${name}產品介紹、規格與校準`, `${name}: overview, specs and calibration`)}](${productMd(lang, key)})`);
-  out.push(`- [${T(lang, '下載中心', 'Download centre')}](${pageHref(lang, '/downloads.md')})`);
+  out.push(...moreLinks(key, lang, name));
   return out.join('\n') + '\n';
 }
+const moreLinks = (key, lang, name) => [`## ${T(lang, '其他資料', 'More')}`, '',
+  `- [${T(lang, `${name}產品介紹、規格與校準`, `${name}: overview, specs and calibration`)}](${productMd(lang, key)})`,
+  `- [${T(lang, '下載中心', 'Download centre')}](${pageHref(lang, '/downloads.md')})`];
 
 // ---------------------------------------------------------------- 主程式
 function main() {
@@ -451,6 +466,12 @@ function main() {
         for (const sw of ah.sws) { w.write(swMd(lang, key, ah.id, sw).slice(1), swPage(key, ah.id, sw, lang, sp, ps, avail)); nSw++; }
       }
     }
+  }
+
+  // 神攝手不在三層導覽裡：MATRIX 入口頁、Arduino 函式庫頁由 r4lib.mjs 產生（mvision.md 是手寫的）
+  if (!ONLY || ONLY.includes('unicam')) for (const lang of LANGS) {
+    const pages = r4lib.unicamPages(lang, [AI_NOTE, genNote('unicam × matrix')]);
+    for (const [f, text] of Object.entries(pages)) w.write(`${pre(lang)}sensors/unicam/matrix/${f}`, text);
   }
 
   // 舊頁：補 moved 標記（gen-reference 產的頁由 gen-reference 自己加，內容一樣）

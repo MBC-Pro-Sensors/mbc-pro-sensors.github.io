@@ -60,6 +60,18 @@ for (const it of spec.items) {
     continue;
   }
   const entry = { out: '/' + it.out, label: it.label, version: it.version, firmware: it.firmware, legacy: !!it.legacy, files: null, size: null };
+  // copyFrom：產品 agent 已經包好的檔，原檔照放（不重包，雜湊值要跟正本一樣）
+  if (it.copyFrom) {
+    const from = resolveSrc(it.copyFrom);
+    if (!fs.existsSync(from)) { console.log(`找不到正本：${from}`); bad++; }
+    else if (!fs.existsSync(outAbs) || !fs.readFileSync(outAbs).equals(fs.readFileSync(from))) {
+      if (CHECK) { console.log(`跟正本不同：${it.out}`); bad++; }
+      else if (!ONLY || ONLY.has(path.basename(it.out)) || !fs.existsSync(outAbs)) { fs.copyFileSync(from, outAbs); console.log(`已複製：${it.out}`); }
+    }
+    if (fs.existsSync(outAbs)) entry.size = fs.statSync(outAbs).size;
+    generated.push(entry);
+    continue;
+  }
   if (it.legacy || !it.src) {
     if (!fs.existsSync(outAbs)) { console.log(`缺既有檔：${it.out}`); bad++; }
     else entry.size = fs.statSync(outAbs).size;

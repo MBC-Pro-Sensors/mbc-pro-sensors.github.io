@@ -18,7 +18,7 @@
 | SPIKE Prime、Robot Inventor（51515） | 官方 App、Pybricks 積木、Pybricks 函式庫，[怎麼讀](/sensors/unicam/spike/index.md)、[範例](/sensors/unicam/spike-examples.md) |
 | SPIKE Essential | 不支援 |
 | EV3 | EV3-G、EV3 Classroom、Pybricks、clev3r、ev3dev，用紅外線感應器的積木讀，[怎麼讀](/sensors/unicam/ev3/index.md)、[範例](/sensors/unicam/ev3-examples.md) |
-| MATRIX Mini R4 | mVision 攝影機積木，[怎麼讀](/sensors/unicam/matrix/mvision.md)、[範例](/sensors/unicam/matrix-examples.md) |
+| MATRIX Mini R4 | mVision 攝影機積木，[怎麼讀](/sensors/unicam/matrix/mvision.md)、[範例](/sensors/unicam/matrix-examples.md)；或用 [Arduino 函式庫](/sensors/unicam/matrix/arduino.md) |
 | Arduino、ESP32 | 通用 I2C 版，位址 `0x4C`，要接 5 V，[怎麼讀](/sensors/unicam/arduino/index.md)、[範例](/sensors/unicam/arduino-examples.md) |
 | micro:bit | 通用 I2C 版，要接 5 V，[怎麼讀](/sensors/unicam/microbit/index.md)、[範例](/sensors/unicam/microbit-examples.md) |
 | mBot 等 Makeblock 主板 | mBlock 5，擴展還在開發，[怎麼讀](/sensors/unicam/mblock/index.md)、[範例](/sensors/unicam/mblock-examples.md) |

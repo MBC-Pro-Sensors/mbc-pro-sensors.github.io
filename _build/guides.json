@@ -204,12 +204,13 @@
       "id": "matrix",
       "name": { "zh": "MATRIX", "en": "MATRIX" },
       "fullName": { "zh": "MATRIX Mini R4", "en": "MATRIX Mini R4" },
-      "tagline": { "zh": "MATRIX Mini R4 主機，用 MATRIXblock 積木", "en": "MATRIX Mini R4 controller with MATRIXblock" },
+      "tagline": { "zh": "MATRIX Mini R4 主機，用 MATRIXblock 積木或 Arduino", "en": "MATRIX Mini R4 controller with MATRIXblock or Arduino" },
       "icon": "blocks",
       "illust": "/images/home/h-matrix.webp",
       "colorToken": "--matrix",
       "protocolHost": "matrix",
       "wiring": "matrix",
+      "editionOnSw": true,
       "port": "I2C1",
       "edition": {
         "zh": "買 **MATRIX 版**，用 MATRIX 原廠 4 pin 感應器線接 Mini R4 的 I2C1 或 I2C2（位址 `0x22`），積木裡選對應的孔。",
@@ -224,12 +225,22 @@
           "id": "matrixblock",
           "name": { "zh": "MATRIXblock 原廠積木", "en": "MATRIXblock stock blocks" },
           "longName": { "zh": "MATRIXblock 原廠顏色感應器積木（0x22）", "en": "MATRIXblock stock colour-sensor blocks (0x22)" },
-          "tagline": { "zh": "不用換函式庫，R~K 七個數就夠用", "en": "No library change; seven numbers R~K" },
+          "tagline": { "zh": "用積木寫程式，不用另外裝函式庫", "en": "Program with blocks, no library to install" },
           "icon": "blocks",
           "requires": "matrix.ch22",
           "examplesFrom": null,
           "readWith": "matrix.matrixblock",
           "legacyPages": ["matrix"]
+        },
+        {
+          "id": "arduino",
+          "name": { "zh": "Arduino 函式庫", "en": "Arduino library" },
+          "longName": { "zh": "Arduino 函式庫（Arduino IDE，C++）", "en": "Arduino library (Arduino IDE, C++)" },
+          "tagline": { "zh": "用 Arduino IDE 寫 C++，每個數值都有函式", "en": "Write C++ in the Arduino IDE, one function per value" },
+          "icon": "code",
+          "requires": "matrix.ch22",
+          "examplesFrom": null,
+          "r4lib": true
         },
         {
           "id": "bigchannel",

@@ -953,7 +953,7 @@
         ],
         [
           "MATRIX 版",
-          "/sensors/unicam/matrix/mvision.md"
+          "/sensors/unicam/matrix/index.md"
         ],
         [
           "通用 I2C 版",
@@ -993,7 +993,7 @@
         ],
         [
           "MATRIX",
-          "/en/sensors/unicam/matrix/mvision.md"
+          "/en/sensors/unicam/matrix/index.md"
         ],
         [
           "Universal I2C",
@@ -1031,7 +1031,7 @@
         "lib": "/sensors/unicam/mblock-examples.md"
       },
       "matrix": {
-        "start": "/sensors/unicam/matrix/mvision.md",
+        "start": "/sensors/unicam/matrix/index.md",
         "ref": "/sensors/unicam/reference.md",
         "lib": "/sensors/unicam/matrix-examples.md"
       },

@@ -5,7 +5,7 @@
 MBC MATRIX-edition sensors plug into a Mini R4 **I2C port** (address `0x22`) and are read with the stock "colour sensor" blocks in MATRIXblock; the SharpShot uses the **serial port** and the stock "mVision" camera blocks. This page is the overview of the three methods; each product has its own page at the bottom.
 <!-- /hide -->
 <!-- show:hideMatrixBigChannel -->
-MBC MATRIX-edition sensors plug into a Mini R4 **I2C port** (address `0x22`) and are read with the stock "colour sensor" blocks in MATRIXblock; the SharpShot uses the **serial port** and the stock "mVision" camera blocks. Neither needs any file to be installed or replaced. This page is the overview; each product has its own page at the bottom.
+MBC MATRIX-edition sensors plug into a Mini R4 **I2C port** (address `0x22`) and are read with the stock "colour sensor" blocks in MATRIXblock; the SharpShot uses the **serial port** and the stock "mVision" camera blocks. The blocks need no file to be installed or replaced; to write C++, download the [Arduino library](/downloads/MBC_MiniR4_Sensors-1.0.0.zip). This page is the overview; each product has its own page at the bottom.
 <!-- /show -->
 
 <!-- hide:hideMatrixBigChannel -->
@@ -14,6 +14,7 @@ MBC MATRIX-edition sensors plug into a Mini R4 **I2C port** (address `0x22`) and
 | **A. Stock blocks (0x22)** | Pathfinder 8 / 16, Ranger 2 / 8, IMU, Controller PS2 / PS4 | Nothing, built into MATRIXblock | R, G, B, C, M, Y, K: seven 0~255 numbers |
 | **B. LauMo big channel** | same | Swap two library files ([download](/downloads/MiniR4ColorSensorExt_LauMo_v2.zip)) | one 30-byte packet with every product value (mm, bitmaps, status) |
 | **C. mVision (serial)** | SharpShot Vision (also the legacy school / WRO editions) | Nothing | camera blocks "mVision data 0~9" |
+| **Arduino library (C++)** | Pathfinder 8 / 16, Ranger 2 / 8, IMU, Controller PS2 / PS4, SharpShot Vision | Arduino IDE, the original MatrixMiniR4 and [this ZIP](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | one function per value, nothing to decode |
 
 > [!IMPORTANT]
 > A and B need **different library files**; one computer can use only one at a time. The firmware supports both, so switching methods never needs a sensor re-flash.
@@ -23,6 +24,7 @@ MBC MATRIX-edition sensors plug into a Mini R4 **I2C port** (address `0x22`) and
 | :--- | :--- | :--- | :--- |
 | **A. Stock blocks (0x22)** | Pathfinder 8 / 16, Ranger 2 / 8, IMU, Controller PS2 / PS4 | Nothing, built into MATRIXblock | R, G, B, C, M, Y, K: seven 0~255 numbers |
 | **B. mVision (serial)** | SharpShot Vision (also the legacy school / WRO editions) | Nothing | camera blocks "mVision data 0~9" |
+| **Arduino library (C++)** | Pathfinder 8 / 16, Ranger 2 / 8, IMU, Controller PS2 / PS4, SharpShot Vision | Arduino IDE, the original MatrixMiniR4 and [this ZIP](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | one function per value, nothing to decode |
 <!-- /show -->
 
 <!-- ui: ask-host matrix -->
@@ -259,13 +261,38 @@ Ranges match the EV3 / SPIKE editions, so program logic carries over. The HUE12 
 
 ---
 
+## Arduino library (C++ in the Arduino IDE)
+
+If you prefer C++ to blocks, use this package: every value has its own function and nothing needs decoding. One ZIP covers all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English. MIT licence.
+
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>Download the Arduino library (ZIP, 47 KB)</a></p>
+
+- **Only for MATRIX-edition sensors on the MATRIX Mini R4.** It is not the library for the "Arduino edition" (Universal I2C edition), and the two cannot be mixed.
+- Select the board **Arduino UNO R4 WiFi** and also install the original **MatrixMiniR4** library; this package does not change its files.
+- The data format of every sensor was checked and everything compiles. The library has not been tested with every sensor on a real Mini R4 yet, and the line-following examples have not been run on a robot.
+
+For installation, functions and examples, open the guide of your sensor:
+
+| Product | Arduino library guide |
+| :--- | :--- |
+| Pathfinder 8-Way | [Pathfinder 8-Way: setup, functions, examples](/en/sensors/line8/matrix/arduino.md) |
+| Pathfinder 16-Way | [Pathfinder 16-Way: setup, functions, examples](/en/sensors/line16/matrix/arduino.md) |
+| Ranger 2-Way | [Ranger 2-Way: setup, functions, examples](/en/sensors/tof2/matrix/arduino.md) |
+| Ranger 8-Way | [Ranger 8-Way: setup, functions, examples](/en/sensors/tof8/matrix/arduino.md) |
+| Controller PS2 | [Controller PS2: setup, functions, examples](/en/sensors/ps2/matrix/arduino.md) |
+| Controller PS4 / PS5 | [Controller PS4 / PS5: setup, functions, examples](/en/sensors/ps4/matrix/arduino.md) |
+| IMU gyro | [IMU gyro: setup, functions, examples](/en/sensors/imu/matrix/arduino.md) |
+| SharpShot Vision | [SharpShot Vision: setup, functions, examples](/en/sensors/unicam/matrix/arduino.md) |
+
+---
+
 ## 📖 Per-product MATRIX pages
 
 <!-- hide:hideMatrixBigChannel -->
 One page per product: wiring figure, the 0x22 seven-slot map, the big-channel byte table (linked to each value's command reference) and the Arduino form.
 <!-- /hide -->
 <!-- show:hideMatrixBigChannel -->
-One page per product: wiring figure, the 0x22 seven-slot map (linked to each value's command reference) and the Arduino form.
+One page per product: wiring figure, the 0x22 seven-slot map (linked to each value's command reference) and the Arduino library.
 <!-- /show -->
 
 | Product | MATRIX page |
@@ -277,7 +304,7 @@ One page per product: wiring figure, the 0x22 seven-slot map (linked to each val
 | Controller PS2 | [ps2 × MATRIX](/en/sensors/ps2/matrix.md) |
 | Controller PS4 / PS5 | [ps4 × MATRIX](/en/sensors/ps4/matrix.md) |
 | IMU gyro | [imu × MATRIX](/en/sensors/imu/matrix.md) |
-| SharpShot Vision | [SharpShot Vision × MATRIX (mVision)](/en/sensors/unicam/matrix/mvision.md) |
+| SharpShot Vision | [SharpShot Vision × MATRIX](/en/sensors/unicam/matrix/index.md) |
 | SharpShot Vision legacy (no longer supported) | [esp32cam × MATRIX (mVision)](/en/sensors/esp32cam/matrix.md) |
 
 The EXP6 and Servo4 have no MATRIX edition. Library downloads and files for the other platforms: [Downloads](/en/downloads.md).

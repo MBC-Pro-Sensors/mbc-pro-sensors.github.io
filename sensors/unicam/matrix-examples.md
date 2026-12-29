@@ -9,6 +9,8 @@
 
 神攝手（MATRIX 版韌體）對 MATRIX Mini R4 來說就是一台 **mVision 攝影機**：相機每 **20 ms** 送一包 10 格資料，走 **Serial1 115200**，MATRIXblock 的「mVision」積木就能讀，不用裝函式庫、不走 I2C。
 
+想寫 C++ 又不想自己拆資料，可以改用現成的 [Arduino 函式庫](/sensors/unicam/matrix/arduino.md)。
+
 這一頁有兩部分：
 1. **只用 MATRIXblock 積木**：下面的「積木怎麼拆」表，告訴你每個模式的「mVision 資料 0～9」各放了什麼、要怎麼算出來。
 2. **三支 C++ 範例**（跟著色塊轉、循線小車、開到紅色三角形前面），用 **Arduino IDE** 上傳。

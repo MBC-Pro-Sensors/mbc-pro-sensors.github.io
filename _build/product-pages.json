@@ -6,7 +6,7 @@
       "ev3": "買 EV3 版，插 EV3 主機的 1～4 號孔",
       "arduino": "買通用 I2C 版，用 4 條線（5V、GND、SDA、SCL）接 Arduino、ESP32",
       "mblock": "買 MakeBlock 版，接 RJ25 孔，mBot、mBot Ranger 等主板都能用",
-      "matrix": "買 MATRIX 版，插 Mini R4 的 I2C 孔，用原廠顏色感應器積木就能讀",
+      "matrix": "買 MATRIX 版，插 Mini R4 的 I2C 孔，用原廠顏色感應器積木就能讀，也有 Arduino 函式庫可以下載",
       "microbit": "買通用 I2C 版，接 micro:bit V1、V2，用 MakeCode 積木讀"
     },
     "en": {
@@ -14,7 +14,7 @@
       "ev3": "Get the EV3 edition and plug it into sensor ports 1–4",
       "arduino": "Get the Universal I2C edition, 4 wires (5V, GND, SDA, SCL) to an Arduino or ESP32",
       "mblock": "Get the MakeBlock edition for the RJ25 ports of mBot, mBot Ranger and other Makeblock boards",
-      "matrix": "Get the MATRIX edition for the I2C ports of the Mini R4. The stock color sensor blocks read it",
+      "matrix": "Get the MATRIX edition for the I2C ports of the Mini R4. The stock color sensor blocks read it, and there is an Arduino library to download",
       "microbit": "Get the Universal I2C edition for micro:bit V1 and V2, read with MakeCode blocks"
     }
   },

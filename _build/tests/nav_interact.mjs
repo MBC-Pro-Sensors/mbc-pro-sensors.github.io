@@ -22,9 +22,10 @@ const PRODUCTS = JSON.parse(fs.readFileSync(path.join(BUILD, 'products.json'), '
 const UI = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8'));
 const hostsOf = (p) => Object.fromEntries(GI.products[p].hosts.map((h) => [h.id, h.sws]));
 const pre = (en) => (en ? '/en' : '');
-const UNICAM = Object.fromEntries(fs.readdirSync(path.join(BUILD, '..', 'sensors', 'unicam'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => [d.name, fs.readdirSync(path.join(BUILD, '..', 'sensors', 'unicam', d.name)).map((f) => f.replace(/\.md$/, '.html').replace(/^index\.html$/, ''))[0]]));
+// 神攝手每個主機：有 index.md 就進入口頁（''），不然是那一頁
+const UNICAM = Object.fromEntries(fs.readdirSync(path.join(BUILD, '..', 'sensors', 'unicam'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => { const f = fs.readdirSync(path.join(BUILD, '..', 'sensors', 'unicam', d.name)); return [d.name, f.includes('index.md') ? '' : f[0].replace(/\.md$/, '.html')]; }));
 function bestFor(en, p, h, s) {
-  if (p === 'unicam') return UNICAM[h] ? `${pre(en)}/sensors/unicam/${h}/${UNICAM[h]}` : `${pre(en)}/sensors/unicam/`; // 神攝手不在 guides-index，每個主機一頁
+  if (p === 'unicam') return h in UNICAM ? `${pre(en)}/sensors/unicam/${h}/${UNICAM[h]}` : `${pre(en)}/sensors/unicam/`; // 神攝手不在 guides-index，每個主機一個入口
   const hs = hostsOf(p)[h];
   if (!hs) return `${pre(en)}/sensors/${p}/`;
   if (s && hs.includes(s)) return `${pre(en)}/sensors/${p}/${h}/${s}.html`;
@@ -62,7 +63,7 @@ const cases = [
   ['/sensors/line8/spike/official.html', 'p', 'exp6', '換到 EXP6 保留官方 App'],
   ['/sensors/exp6/spike/mbcblocks.html', 'p', 'servo6', 'Servo6 沒有 MBC 積木網站 → 平台頁'],
   ['/sensors/line8/arduino/ide.html', 'p', 'tof2', '換產品保留 Arduino IDE'],
-  ['/sensors/imu/matrix/matrixblock.html', 'p', 'unicam', '神攝手 MATRIX 只有 mVision → 直接到 mVision'],
+  ['/sensors/imu/matrix/matrixblock.html', 'p', 'unicam', '神攝手 MATRIX → 入口頁（積木、Arduino 函式庫）'],
   ['/sensors/line8/mblock/mblock5.html', 'h', 'microbit', '換主機到只有一種軟體的 micro:bit'],
   ['/en/sensors/line8/spike/pybricks.html', 'p', 'tof2', '英文頁換產品'],
   ['/en/sensors/ps4/ev3/pybricks.html', 'h', 'arduino', '英文頁換主機'],
@@ -228,7 +229,7 @@ if (nojs.err) ok('停用 JS：對照表', false, nojs.err);
 else {
   let miss = 0;
   for (const l of nojs.links) { const r = await fetch(BASE + encodeURI(l), { method: 'HEAD' }); if (r.status !== 200) miss++; }
-  // 現在賣的和即將推出的都要在；舊版（products.json 的 legacy）不放。神攝手每個主機一頁
+  // 現在賣的和即將推出的都要在；舊版（products.json 的 legacy）不放。神攝手每個主機一個入口
   const wantN = Object.keys(GI.products).filter((p) => !(PRODUCTS[p] || {}).legacy).reduce((n, p) => n + 1 + GI.products[p].hosts.reduce((m, h) => m + h.sws.length, 0), 0) + 1 + Object.keys(UNICAM).length;
   ok('停用 JS：三步選擇藏起、對照表展開、連結全部 200', nojs.open && nojs.pickHidden && miss === 0 && nojs.links.length === wantN, `連結 ${nojs.links.length}（預期 ${wantN}），非 200 ${miss}`);
 }

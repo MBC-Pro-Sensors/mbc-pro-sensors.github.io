@@ -9,6 +9,8 @@
 
 To a MATRIX Mini R4, SharpShot Vision (MATRIX firmware) is an **mVision camera**: every **20 ms** it sends a packet of 10 cells over **Serial1 at 115200**. The MATRIXblock "mVision" blocks read it — no library to install, no I2C.
 
+To write C++ without decoding the cells yourself, use the ready-made [Arduino library](/en/sensors/unicam/matrix/arduino.md).
+
 This page has two parts:
 1. **MATRIXblock blocks only**: the "how to split the cells" tables below tell you what each "mVision data 0~9" holds in each mode and how to calculate it.
 2. **Three C++ examples** (follow a colour blob, line-following car, drive to the red triangle), uploaded with the **Arduino IDE**.

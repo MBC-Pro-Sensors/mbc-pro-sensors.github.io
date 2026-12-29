@@ -5,7 +5,7 @@
 MBC 的 MATRIX 版感應器接在 Mini R4 的 **I2C 孔**（位址 `0x22`），在 MATRIXblock 裡用原廠「顏色感應器」積木就能讀；神攝手走 **串口**，用原廠「mVision」攝影機積木。本頁是三種用法的總覽，每個產品各自的頁面在最後。
 <!-- /hide -->
 <!-- show:hideMatrixBigChannel -->
-MBC 的 MATRIX 版感應器接在 Mini R4 的 **I2C 孔**（位址 `0x22`），在 MATRIXblock 裡用原廠「顏色感應器」積木就能讀；神攝手走 **串口**，用原廠「mVision」攝影機積木。兩種都不用安裝或更換任何檔案。本頁是總覽，每個產品各自的頁面在最後。
+MBC 的 MATRIX 版感應器接在 Mini R4 的 **I2C 孔**（位址 `0x22`），在 MATRIXblock 裡用原廠「顏色感應器」積木就能讀；神攝手走 **串口**，用原廠「mVision」攝影機積木。用積木不用安裝或更換任何檔案；想寫 C++，可以下載 [Arduino 函式庫](/downloads/MBC_MiniR4_Sensors-1.0.0.zip)。本頁是總覽，每個產品各自的頁面在最後。
 <!-- /show -->
 
 <!-- hide:hideMatrixBigChannel -->
@@ -14,6 +14,7 @@ MBC 的 MATRIX 版感應器接在 Mini R4 的 **I2C 孔**（位址 `0x22`），�
 | **A. 原廠積木（0x22）** | 循行者 8／16 路、測距者 2／8 路、IMU、掌控者 PS2／PS4 | 不用裝，MATRIXblock 內建 | R、G、B、C、M、Y、K 七個 0~255 的數 |
 | **B. LauMo 大通道** | 同上 | 換兩個函式庫檔（[下載](/downloads/MiniR4ColorSensorExt_LauMo_v2.zip)） | 一包 30 byte，產品所有數值（含 mm、位元圖、狀態） |
 | **C. mVision（串口）** | 神攝手（舊版學校版／WRO 版也是） | 不用裝 | 攝影機積木「mVision 資料 0~9」 |
+| **Arduino 函式庫（C++）** | 循行者 8／16 路、測距者 2／8 路、IMU、掌控者 PS2／PS4、神攝手 | Arduino IDE、原廠 MatrixMiniR4、[這包 ZIP](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | 每個數值一個函式，不用換算 |
 
 > [!IMPORTANT]
 > A 和 B 要裝**不同的函式庫檔**，同一台電腦一次只能用一種；韌體兩種都支援，換用法不用重燒感應器。
@@ -23,6 +24,7 @@ MBC 的 MATRIX 版感應器接在 Mini R4 的 **I2C 孔**（位址 `0x22`），�
 | :--- | :--- | :--- | :--- |
 | **A. 原廠積木（0x22）** | 循行者 8／16 路、測距者 2／8 路、IMU、掌控者 PS2／PS4 | 不用裝，MATRIXblock 內建 | R、G、B、C、M、Y、K 七個 0~255 的數 |
 | **B. mVision（串口）** | 神攝手（舊版學校版／WRO 版也是） | 不用裝 | 攝影機積木「mVision 資料 0~9」 |
+| **Arduino 函式庫（C++）** | 循行者 8／16 路、測距者 2／8 路、IMU、掌控者 PS2／PS4、神攝手 | Arduino IDE、原廠 MatrixMiniR4、[這包 ZIP](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | 每個數值一個函式，不用換算 |
 <!-- /show -->
 
 <!-- ui: ask-host matrix -->
@@ -259,13 +261,38 @@ MATRIXblock 的攝影機積木只有 mVision（Serial1 115200）和 HuskyLens，
 
 ---
 
+## Arduino 函式庫（用 Arduino IDE 寫 C++）
+
+不想用積木、要寫 C++，就用這一包：每個數值都有函式，不用自己換算。8 款 MATRIX 版感應器共用同一個 ZIP，附 12 支範例和中英文註解，MIT 授權。
+
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+
+- **只給「MATRIX 版感應器＋MATRIX Mini R4」用**，跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
+- 開發板選 **Arduino UNO R4 WiFi**，另外要裝原廠函式庫 **MatrixMiniR4**；這包不會改到原廠的檔案。
+- 每一款的資料格式都對照過，也都能編譯；還沒有全部接上 Mini R4 測試，循線範例也還沒放到車上跑過。
+
+安裝步驟、函式和範例，看你那一款的說明：
+
+| 產品 | Arduino 函式庫說明 |
+| :--- | :--- |
+| 循行者 8 路 | [循行者 8 路：安裝、函式、範例](/sensors/line8/matrix/arduino.md) |
+| 循行者 16 路 | [循行者 16 路：安裝、函式、範例](/sensors/line16/matrix/arduino.md) |
+| 測距者 2 路 | [測距者 2 路：安裝、函式、範例](/sensors/tof2/matrix/arduino.md) |
+| 測距者 8 路 | [測距者 8 路：安裝、函式、範例](/sensors/tof8/matrix/arduino.md) |
+| 掌控者 PS2 | [掌控者 PS2：安裝、函式、範例](/sensors/ps2/matrix/arduino.md) |
+| 掌控者 PS4／PS5 | [掌控者 PS4／PS5：安裝、函式、範例](/sensors/ps4/matrix/arduino.md) |
+| IMU 陀螺儀 | [IMU 陀螺儀：安裝、函式、範例](/sensors/imu/matrix/arduino.md) |
+| 神攝手 | [神攝手：安裝、函式、範例](/sensors/unicam/matrix/arduino.md) |
+
+---
+
 ## 📖 各產品的 MATRIX 頁
 
 <!-- hide:hideMatrixBigChannel -->
 每款產品一頁：接線圖、0x22 七格對照、大通道 byte 表（連到該值的指令參考）與 Arduino 寫法。
 <!-- /hide -->
 <!-- show:hideMatrixBigChannel -->
-每款產品一頁：接線圖、0x22 七格對照（連到該值的指令參考）與 Arduino 寫法。
+每款產品一頁：接線圖、0x22 七格對照（連到該值的指令參考），還有 Arduino 函式庫。
 <!-- /show -->
 
 | 產品 | MATRIX 頁 |
@@ -277,7 +304,7 @@ MATRIXblock 的攝影機積木只有 mVision（Serial1 115200）和 HuskyLens，
 | 掌控者 PS2 | [ps2 × MATRIX](/sensors/ps2/matrix.md) |
 | 掌控者 PS4／PS5 | [ps4 × MATRIX](/sensors/ps4/matrix.md) |
 | IMU 陀螺儀 | [imu × MATRIX](/sensors/imu/matrix.md) |
-| 神攝手 | [神攝手 × MATRIX（mVision）](/sensors/unicam/matrix/mvision.md) |
+| 神攝手 | [神攝手 × MATRIX](/sensors/unicam/matrix/index.md) |
 | 神攝手舊版（停止支援） | [esp32cam × MATRIX（mVision）](/sensors/esp32cam/matrix.md) |
 
 EXP6／Servo4 沒有 MATRIX 版。函式庫下載與其他平台的檔案：[下載專區](/downloads.md)。

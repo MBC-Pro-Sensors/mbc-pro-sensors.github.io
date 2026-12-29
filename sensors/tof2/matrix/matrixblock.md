@@ -5,6 +5,9 @@
 
 這一頁只講 **MATRIXblock 原廠顏色感應器積木（0x22）**：在 MATRIX Mini R4 上用它讀測距者 2 路 (TOF2)的安裝步驟、每個值怎麼讀、能用的命令與範例。要換產品、主機或軟體，用上方的切換列。
 
+> [!TIP]
+> **想用 Arduino 寫程式？** 有現成的函式庫可以下載：[Arduino 函式庫](/sensors/tof2/matrix/arduino.md)。
+
 ## 要買哪個版本、怎麼接
 
 買 **MATRIX 版**，用 MATRIX 原廠 4 pin 感應器線接 Mini R4 的 I2C1 或 I2C2（位址 `0x22`），積木裡選對應的孔。
