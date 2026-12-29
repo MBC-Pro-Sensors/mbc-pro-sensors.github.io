@@ -63,7 +63,7 @@
   var pd = document.querySelector('.pd');
   if (pd) {
     var big = pd.querySelector('.tile img'), thumbs = pd.querySelectorAll('.thumbs button');
-    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), opts = pd.querySelectorAll('.seg .opt');
+    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), gmail = pd.querySelector('.mailrow a'), opts = pd.querySelectorAll('.seg .opt');
     var show = function (src) {
       if (big) big.src = src;
       thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
@@ -75,6 +75,7 @@
         if (hint) hint.textContent = b.dataset.hint;
         if (askP) askP.hidden = !('ask' in b.dataset);
         if (quote) quote.href = b.dataset.href;
+        if (gmail) gmail.href = b.dataset.href.replace(/^mailto:([^?]+)\??/, 'https://mail.google.com/mail/?view=cm&fs=1&to=$1&').replace('&subject=', '&su=');
         if (b.dataset.img) show(b.dataset.img);
       });
     });
@@ -103,10 +104,23 @@
     if (!a || typeof window.gtag !== 'function') return;
     var href = a.getAttribute('href') || '';
     var name = /line\.me/.test(href) ? 'line_inquiry'
-      : /^mailto:/.test(href) ? 'email_inquiry'
+      : /^mailto:|mail\.google\.com/.test(href) ? 'email_inquiry'
       : /\.(zip|py|pdf|llsp3|lms|lmsp|ev3|bp|ino)(\?|$)/i.test(href) ? 'file_download'
       : null;
     if (name) window.gtag('event', name, { link_url: href, page_path: location.pathname, placement: a.className || 'link' });
+  });
+
+  // --- 信箱地址旁的「複製」：瀏覽器不讓複製時，改成把地址選起來 ---
+  document.querySelectorAll('.mailrow button').forEach(function (b) {
+    var label = b.textContent, addr = b.previousElementSibling;
+    var pick = function () { window.getSelection().selectAllChildren(addr); };
+    b.addEventListener('click', function () {
+      if (!navigator.clipboard) { pick(); return; }
+      navigator.clipboard.writeText(addr.textContent).then(function () {
+        b.textContent = lang === 'en' ? 'Copied ✓' : '已複製 ✓';
+        setTimeout(function () { b.textContent = label; }, 2000);
+      }, pick);
+    });
   });
 
   // --- 程式碼區塊右上角「複製」按鈕（新手照抄範例用）---

@@ -20,6 +20,10 @@
 <p class="note">能不能在比賽使用由主辦單位決定，購買前請先確認</p>
 </div>
 </section>
+<section class="wrap block" id="how">
+<h2>下單流程</h2>
+<ol class="four how"><li><big>詢價</big><p>用 LINE 或 Email 告訴我們主機型號、產品、數量和寄送地點</p></li><li><big>收到報價</big><p>3 個工作天內回覆。台灣運費 NT$150，離島另計</p></li><li><big>付款</big><p>付款方式請寫信問我們 <a class="link" href="mailto:contactmbcrobot@gmail.com?subject=%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F">contactmbcrobot<wbr>@gmail.com</a></p></li><li><big>出貨</big><p>確認訂單後 3～5 個工作天出貨，本島再 1～3 天送達</p></li></ol>
+</section>
 <section class="wrap block" id="shipping">
 <h2>寄送與保固</h2>
 <ul class="four"><li><big>NT$150</big><p>台灣寄送，每筆運費；離島另計</p></li><li><big><span class="nb">3～5 個</span><span class="nb">工作天</span></big><p>確認訂單後出貨，本島再 1～3 天送達</p></li><li><big>30 天內</big><p>故障免費換新，寄回運費我們付</p></li><li><big>6 個月</big><p>產品保固</p></li></ul>
@@ -31,7 +35,7 @@
 <li id="台灣"><big>台灣</big><p>直接向我們買，加 LINE 或寄信</p><a class="ubtn ghost" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE 詢價</a></li>
 <li><big>學校、社團</big><p>整班採購可以提供報價單和採購資料</p><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%A0%B1%E5%83%B9%E5%96%AE">索取報價單</a></li>
 <li><big>其他國家</big><p>寄信告訴我們國家、產品和數量，我們回覆含運費的報價。循行者也能在授權線上商店 AXIONE 直接下單，全球出貨，售價和運費以他們的網站為準</p><span class="bt"><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E6%B5%B7%E5%A4%96%E8%A9%A2%E5%83%B9">Email 詢價</a><a class="ubtn ghost" href="https://www.axione.shop/" target="_blank" rel="noopener">到 AXIONE</a></span></li>
-<li><big>各國經銷商</big><p>第一批招募中。當地有經銷商的話建議先找他們，有當地庫存、貨幣和發票，到貨也比較快；要直接向我們訂也可以</p><a class="ubtn ghost" href="/distributors.md">成為經銷商</a></li>
 <li id="巴西"><big>巴西</big><p>AstroGenius 是我們在巴西的推廣夥伴，網站有葡文產品資料和支援，也可以登記第一批進口的購買意願。現在要訂購就寄信給我們，可以寄到巴西</p><span class="bt"><a class="ubtn ghost" href="https://www.astrogenius.com.br/sensores" target="_blank" rel="noopener" hreflang="pt-BR">到 AstroGenius（葡文）</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Brazil">Email 詢價</a></span></li>
+<li><big>各國經銷商</big><p>第一批招募中。當地有經銷商的話建議先找他們，有當地庫存、貨幣和發票，到貨也比較快；要直接向我們訂也可以</p><a class="ubtn ghost" href="/distributors.md">成為經銷商</a></li>
 </ul>
 </section>

@@ -23,7 +23,7 @@
     "en": { "spike": "SPIKE edition", "ev3": "EV3 edition", "arduino": "Universal I2C edition for Arduino", "mblock": "MakeBlock edition", "matrix": "MATRIX edition", "microbit": "Universal I2C edition for micro:bit" }
   },
   "facts": {
-    "zh": { "power": "由主機供電，不需電池", "fit": "每種主機的接頭不同，版本不能互換", "ship": "確認訂單後 3～5 個工作天出貨，保固 6 個月" },
+    "zh": { "power": "由主機供電，不需電池", "fit": "每種主機的接頭不同，版本不能互換", "ship": "確認訂單後 3～5 個工作天出貨，台灣運費 NT$150，離島另計，保固 6 個月" },
     "en": { "power": "Powered by the hub, no battery needed", "fit": "Each host has its own connector, so editions are not interchangeable", "ship": "6-month warranty, shipping quoted per order" }
   },
   "pages": {

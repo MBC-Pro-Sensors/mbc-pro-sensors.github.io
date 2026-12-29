@@ -11,6 +11,8 @@ const ICO = {
   chev: '<path d="m6 9 6 6 6-6"/>',
   play: '<path d="M6 3v18l14-9z"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   file: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
 };
 export const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICO[n]}</svg>`;
@@ -32,7 +34,7 @@ function navKey(url) {
 
 const T = {
   zh: {
-    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 詢價',
+    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 詢價', copy: '複製', gmail: '用 Gmail 開啟',
     ask: '有問題，直接問工程師', askSub: '告訴我們你的主機型號，3 個工作天內回覆', company: '公司', social: '看我們的影片和貼文',
     companyLinks: [['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
     owner: '少伯創意機器人有限公司（MBC Robot）',
@@ -46,7 +48,7 @@ const T = {
     soon: '開發中', n: (c) => `${c} 款可用`, nAsk: (c) => `另 ${c} 款請先問`, play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
   },
   en: {
-    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Get a quote',
+    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Get a quote', copy: 'Copy', gmail: 'Open in Gmail',
     ask: 'Ask our engineers', askSub: 'Tell us which hub or board you use. We reply within 3 business days', company: 'Company', social: 'Videos and posts',
     companyLinks: [['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
     owner: 'Shaobo Creative Robotics Company Limited (MBC Robot)',
@@ -60,6 +62,8 @@ const T = {
     soon: 'In development', n: (c) => `${c} products`, nAsk: (c) => `${c} more, ask first`, play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
   },
 };
+
+const MAIL = 'contactmbcrobot@gmail.com';
 
 export function createUi(ctx) {
   const { BUILD, GI, PRODUCTS, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL } = ctx;
@@ -111,15 +115,19 @@ export function createUi(ctx) {
     return `<header class="hd"><div class="hd-in"><a class="hd-logo" href="${t.home}"><img src="/images/brand/logo-nav.webp" alt="" width="58" height="40">MBC-Pro Sensors</a>` +
       `<nav class="hd-nav" id="hd-nav" aria-label="${t.nav}">${NAV[lang].map(([k, l, u]) => `<a href="${u}"${k === cur ? ` aria-current="${u === url ? 'page' : 'true'}"` : ''}>${l}</a>`).join('')}` +
       `<a class="hd-lang tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}" lang="${lang === 'en' ? 'zh-TW' : 'en'}">${t.lang}</a></nav>` +
-      `${ask(lang, 'ubtn hd-cta', t.cta)}` +
+      // 英文帶到購買頁的詢價區：直接開 mailto 的話，電腦沒設郵件程式就沒反應
+      (lang === 'en' ? `<a class="ubtn hd-cta" href="/en/where-to-buy.html#quote">${t.cta}</a>` : ask(lang, 'ubtn hd-cta', t.cta)) +
       `<button class="hd-menu" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="hd-nav">${ico('menu')}</button></div></header>`;
   }
 
   function footer(lang, { credit = false } = {}) {
     const t = T[lang];
+    // 聯絡按鈕：中文 LINE 在前，英文 Email 在前；第一個用主色
+    const ct = [['LINE @692vcvuk', `href="${LINE_URL}" target="_blank" rel="noopener"`], [MAIL, `href="mailto:${MAIL}"`]];
+    if (lang === 'en') ct.reverse();
     const links = (a, ext) => a.map(([n, u]) => `<dd><a href="${u}"${ext ? ' target="_blank" rel="noopener me"' : ''}>${n}</a></dd>`).join('');
     return `<footer class="ft"><div class="ft-in"><div class="ft-g">` +
-      `<div><p class="q">${t.ask}</p><p class="mute">${t.askSub}</p><div class="ct"><a class="ubtn" href="${LINE_URL}" target="_blank" rel="noopener">LINE @692vcvuk</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com">contactmbcrobot@gmail.com</a></div></div>` +
+      `<div><p class="q">${t.ask}</p><p class="mute">${t.askSub}</p><div class="ct">${ct.map(([n, a], i) => `<a class="ubtn${i ? ' ghost' : ''}" ${a}>${n}</a>`).join('')}</div></div>` +
       `<dl><dt>${t.company}</dt>${links(t.companyLinks)}</dl><dl><dt>${t.social}</dt>${links(SOCIAL.filter(([n]) => n !== 'LINE'), true)}</dl></div>` +
       `<p class="legal">${LEGAL[lang]}<br>© ${new Date().getFullYear()} ${t.owner}</p>` +
       (credit ? `<details class="cred"><summary>${t.credit}</summary><p>${t.creditText}</p></details>` : '') + '</div></footer>';
@@ -237,6 +245,16 @@ export function createUi(ctx) {
     return `<a class="ubtn" href="/downloads/MBC_Pybricks_Blocks_v${v}.zip">${ico('file')}${lang === 'en' ? 'Download' : '下載'} v${v}</a>`;
   };
 
+  // 支援頁「讀不到值、壞掉了」：每款產品一格，連到產品頁的常見問題（掌控者沒有常見問題，連到接線那一段）；site.js 的 openTarget 會打開那個收合區
+  const fix = (lang) => `<div class="o9 fix">${D.order.map((k) => {
+    const h = ((D.fix[k] || D.fix._)[lang]).toLowerCase().replace(/ /g, '-');
+    return `<a class="opt" href="${pre(lang)}/sensors/${k}/#${h}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><span>${pickName(k, lang).replace(/\d+-Way/, '<span class="nb">$&</span>')}</span></a>`;
+  }).join('')}</div>`;
+
+  // Email 按鈕下面：看得到、選得到的信箱地址，加「複製」和「用 Gmail 開啟」（電腦沒設郵件程式時用）。href＝那顆按鈕的 mailto
+  const gmail = (href) => href.replace(/^mailto:([^?]+)\??/, 'https://mail.google.com/mail/?view=cm&fs=1&to=$1&').replace('&subject=', '&su=');
+  const mailRow = (lang, href = QUOTE_MAIL) => `<p class="mailrow"><span>${MAIL}</span><button class="link" type="button">${T[lang].copy}</button><a class="link" href="${gmail(href).replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${T[lang].gmail}</a></p>`;
+
   // 說明文件裡的提醒：<!-- ui: ask-note tof8 -->＝這款哪些主機要先問，<!-- ui: ask-host spike -->＝這個主機哪些產品要先問；都不用問就不印
   const askBox = (lang, text) => `<blockquote class="callout callout-note"><p class="callout-title">${T[lang].askTitle}</p><p>${text}</p></blockquote>`;
   const askNote = (lang, k) => {
@@ -255,7 +273,7 @@ export function createUi(ctx) {
       : `接 ${HN(h, lang)} 的這幾款，訂購前請先${ask(lang, 'link', '用 LINE 問我們')}，我們會確認能不能出貨、什麼時候出貨：${list}。`);
   };
 
-  const blocks = { 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, 'ask-note': askNote, 'ask-host': askHost };
+  const blocks = { 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
     if (!blocks[n] || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
@@ -266,5 +284,5 @@ export function createUi(ctx) {
     const [name, s, h] = card(k, lang);
     return { '@type': 'ListItem', position: i + 1, name, description: lang === 'en' ? `${s} (${h})` : `${s}（${h}）`, url: `${site}${pre(lang)}/sensors/${k}/`, image: `${site}/images/home/p-${k}.webp` };
   });
-  return { D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, header, footer, side, expand, blocks, navKey };
+  return { D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey };
 }

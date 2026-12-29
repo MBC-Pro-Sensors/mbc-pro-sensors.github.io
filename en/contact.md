@@ -7,8 +7,10 @@
 </section>
 <section class="wrap">
 <div class="two">
-<div class="panel"><h2>LINE @692vcvuk</h2><p>Quick questions, short clips and screenshots. The fastest way</p><a class="ubtn lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">Message us on LINE</a></div>
-<div class="panel"><h2>Email</h2><p>Files, orders and partnership proposals</p><a class="ubtn ghost lg first" href="mailto:contactmbcrobot@gmail.com">contactmbcrobot@gmail.com</a></div>
+<div class="panel"><h2>Email</h2><p>Questions, orders, files and partnership proposals</p><a class="ubtn lg first" href="mailto:contactmbcrobot@gmail.com?subject=MBC-Pro%20Sensors%20question">Email us</a>
+<!-- ui: mail-row question -->
+</div>
+<div class="panel"><h2>LINE @692vcvuk</h2><p>If you already use LINE: quick questions, short clips and screenshots</p><a class="ubtn ghost lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">Message us on LINE</a></div>
 </div>
 </section>
 <section class="wrap block">
