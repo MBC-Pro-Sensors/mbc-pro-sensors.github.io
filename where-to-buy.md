@@ -22,7 +22,7 @@
 </section>
 <section class="wrap block" id="how">
 <h2>下單流程</h2>
-<ol class="four how"><li><big>詢價</big><p>用 LINE 或 Email 告訴我們主機型號、產品、數量和寄送地點</p></li><li><big>收到報價</big><p>3 個工作天內回覆。台灣運費 NT$150，離島另計</p></li><li><big>付款</big><p>付款方式請寫信問我們 <a class="link" href="mailto:contactmbcrobot@gmail.com?subject=%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F">contactmbcrobot<wbr>@gmail.com</a></p></li><li><big>出貨</big><p>確認訂單後 3～5 個工作天出貨，本島再 1～3 天送達</p></li></ol>
+<ol class="four how"><li><big>詢價</big><p>用 LINE 或 Email 告訴我們主機型號、產品、數量和寄送地點</p></li><li><big>收到報價</big><p>3 個工作天內回覆。台灣運費 NT$150，離島另計</p></li><li><big>付款</big><p>付款方式請來信詢問 <a class="link" href="mailto:contactmbcrobot@gmail.com?subject=%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F">contactmbcrobot<wbr>@gmail.com</a></p></li><li><big>出貨</big><p>確認訂單後 3～5 個工作天出貨，本島再 1～3 天送達</p></li></ol>
 </section>
 <section class="wrap block" id="shipping">
 <h2>寄送與保固</h2>
