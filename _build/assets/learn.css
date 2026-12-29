@@ -6,7 +6,7 @@
   --bg: #fff; --surface: #fff; --muted: #5c676d; --rule: rgba(20, 24, 27, .14);
   --accent: #08706c; --accent-soft: #e0f5f4; --warn: #8a4b00; --radius: 10px;
   --code-bg: #f3f5f5; --code-ink: #14181b; --code-dim: #66717a; --code-kw: #a3324a; --code-str: #2c6b2f; --code-num: #8a4b00; --code-fn: #1a5a99; --code-hl: #d9f1ef;
-  --font-body: Barlow, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: Barlow, "Barlow Fallback", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   color-scheme: light;
 }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -129,6 +129,15 @@ pre.code:not(:has(.ln)) { padding: 16px; white-space: pre; overflow-x: auto; }
 .js .tips.fold > .fh { font-size: 20px; }
 .tips ol { gap: 10px; }
 
+/* 積木圖放不下、要左右滑的時候（learn.js 加 wide）：上面一行提示跟著不動，還沒看到的那一邊淡出 */
+.ws.wide { scrollbar-width: thin; }
+.ws.wide::before { content: "往右滑看完整積木 →"; position: sticky; left: 0; justify-self: start; margin-bottom: -10px; padding: 2px 10px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.ws.wide:lang(en)::before { content: "Swipe to see the whole block →"; }
+.ws.to-r { -webkit-mask-image: linear-gradient(to left, transparent, #000 44px); mask-image: linear-gradient(to left, transparent, #000 44px); }
+.ws.to-l::before { left: 44px; }
+.ws.to-l { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px); mask-image: linear-gradient(to right, transparent, #000 44px); }
+.ws.to-l.to-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent); mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent); }
+
 .learn-legal { max-width: 1200px !important; margin-top: 64px !important; padding: 20px 0 0 !important; color: var(--ink-3) !important; }
 
 @media (max-width: 900px) {
@@ -138,6 +147,7 @@ pre.code:not(:has(.ln)) { padding: 16px; white-space: pre; overflow-x: auto; }
 @media (max-width: 760px) {
   body { padding-inline: 20px; }
   .wrap { gap: 40px; }
+  .ws:is(*, .mini *, .card *) { padding-inline: 6px; }
   .learn-nav, body .learn-nav { width: auto; margin: 0 -20px 28px; }
   .learn-nav .in, body .learn-nav .in { padding: 8px 20px 10px; gap: 4px 12px; }
   /* 各頁自己的樣式把手機頂列壓到 36px，這裡改回手指按得準的 44px */

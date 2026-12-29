@@ -7,7 +7,7 @@
   --teal: #0abab5; --teal-hover: #18c9c4; --teal-ink: #08706c; --teal-soft: #e0f5f4;
   --h-spike: #f2c200; --h-ev3: #d62828; --h-arduino: #0a7c78; --h-mblock: #1e6fe8; --h-matrix: #2e9e4f; --h-microbit: #e8711e;
   --r: 10px; --r-s: 6px;
-  --font: Barlow, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font: Barlow, "Barlow Fallback", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --mono: "JetBrains Mono", Consolas, "Noto Sans TC", "Microsoft JhengHei", monospace;
 }
 .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -80,6 +80,10 @@
 @font-face { font-family: Barlow; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/barlow-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: Barlow; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/barlow-500.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: Barlow; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/barlow-600.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Barlow 還沒下載好之前先用裝置內建字型，寬度調成跟 Barlow 一樣，換字型時版面才不會跳 */
+@font-face { font-family: "Barlow Fallback"; font-style: normal; font-weight: 400; src: local("Arial"), local("Roboto"); size-adjust: 95.9%; ascent-override: 104.3%; descent-override: 20.9%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF; }
+@font-face { font-family: "Barlow Fallback"; font-style: normal; font-weight: 500; src: local("Arial"), local("Roboto"); size-adjust: 96.9%; ascent-override: 103.2%; descent-override: 20.6%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF; }
+@font-face { font-family: "Barlow Fallback"; font-style: normal; font-weight: 600; src: local("Arial Bold"), local("Roboto Bold"); size-adjust: 91.1%; ascent-override: 109.8%; descent-override: 22%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF; }
 
 /* 影片縮圖：點了才載入 YouTube */
 .yt-lite { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r); background: var(--mat-3); }

@@ -65,7 +65,7 @@
     var big = pd.querySelector('.tile img'), thumbs = pd.querySelectorAll('.thumbs button');
     var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), gmail = pd.querySelector('.mailrow a'), num = document.querySelector('.stats .by-host'), opts = pd.querySelectorAll('.seg .opt');
     var show = function (src) {
-      if (big) big.src = src;
+      if (big && big.getAttribute('src') !== src) { big.removeAttribute('srcset'); big.src = src; }
       thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
     };
     thumbs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.src); }); });
