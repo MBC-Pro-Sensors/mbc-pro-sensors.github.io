@@ -46,7 +46,8 @@ for (const page of pages) {
     const code = fs.readFileSync(path.join(ROOT, ino), 'utf8').replace(/\r\n/g, '\n').trimEnd();
     return `${head}\`\`\`cpp\n${code}\n\`\`\``;
   });
-  if (out !== src) {
+  const lf = (t) => t.replace(/\r\n/g, '\n'); // Windows 取出的檔是 CRLF，只差換行不算沒同步
+  if (lf(out) !== lf(src)) {
     stale++;
     if (CHECK) console.log('未同步：' + path.relative(ROOT, page));
     else { fs.writeFileSync(page, out); console.log('已同步：' + path.relative(ROOT, page)); }

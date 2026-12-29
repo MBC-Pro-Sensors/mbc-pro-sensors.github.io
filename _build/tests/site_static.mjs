@@ -3,7 +3,7 @@
 //   node _build/tests/site_static.mjs --http http://localhost:8772   另外對切換列／格子的每個連結目標發 HTTP 要求（要 200）
 // 有錯結束碼 1。檢查：
 //   軟體頁（sensors/<p>/<host>/<sw>.html，中英）：切換列存在、data-p/h/s、三段目前值、aria-current、下拉連結目標存在且符合規則、
-//     麵包屑、h2「安裝與設定／讀值／範例」（沒有範例要有說明）、範例區只有本軟體的 <details>
+//     麵包屑、「安裝與設定／讀值／範例」都在（說明拆成 開始使用｜讀值｜命令｜範例 幾頁，沒拆的在同一頁）、分頁列、範例區只有本軟體的 <details>
 //   平台頁：軟體格子＝這款這個主機的軟體，連結存在
 //   產品頁：① 選你的主機 格子＝這款可用的主機
 //   全部頁：未展開的建置指令（<!-- setup: / examples: / include… / sw-grid / platform-grid / product-hero / finder -->）、{{佔位}}、安裝步驟的備用文字
@@ -131,6 +131,7 @@ for (const lang of ['zh', 'en']) {
         // 產品段：每款其他產品 → 同主機同軟體 > 平台頁 > 產品頁
         for (const l of sg.seg.p?.links || []) {
           const q = (l.href.match(/\/sensors\/([^/]+)\//) || [])[1];
+          if (q === 'unicam') continue; // 神攝手自成一套（不在 guides-index），連結有沒有目標上面已查
           if (!q || !GI.products[q]) { bad(rel, `產品段連結 ${l.href} 認不出產品`); continue; }
           const exp = bestFor(lang, q, h, s);
           if (l.href !== exp) bad(rel, `產品段 ${q} 連到 ${l.href}，預期 ${exp}`);
@@ -156,15 +157,32 @@ for (const lang of ['zh', 'en']) {
           if (hrefs.join(',') !== wantBc.join(',')) bad(rel, `麵包屑 ${hrefs} ≠ ${wantBc}`);
           for (const x of hrefs) checkTarget(rel, x, '麵包屑');
         }
+        // 分頁：開始使用（這一頁）｜讀值｜命令｜範例
+        const parts = {};
+        for (const k of ['values', 'commands', 'examples']) { const x = read(rel.replace(/\.html$/, `-${k}.html`)); if (x) parts[k] = x; }
+        const tabsOf = (x) => { const t = (x.match(/<nav class="parts"[^>]*>([\s\S]*?)<\/nav>/) || [])[1]; return t ? [...t.matchAll(/<a href="([^"]+)"( aria-current="page")?/g)].map((m) => [m[1], !!m[2]]) : []; };
+        const wantTabs = Object.keys(parts).length ? [url, ...Object.keys(parts).map((k) => url.replace(/\.html$/, `-${k}.html`))] : [];
+        for (const [k, x] of [['', html], ...Object.entries(parts)]) {
+          const at = k ? rel.replace(/\.html$/, `-${k}.html`) : rel, me = '/' + at;
+          const t = tabsOf(x);
+          if (t.map((y) => y[0]).join() !== wantTabs.join()) bad(at, `分頁列 ${t.map((y) => y[0])} ≠ ${wantTabs}`);
+          else if (t.length && t.filter((y) => y[1]).map((y) => y[0]).join() !== me) bad(at, '分頁列標的目前頁不對');
+          if (k && !segs(x)) bad(at, '沒有切換列');
+          if ((x.match(/<h1[\s>]/g) || []).length !== 1) bad(at, 'h1 不是剛好一個');
+          const body = decode((x.match(/<article[^>]*>([\s\S]*?)<\/article>/) || [])[1] || '').replace(/\s+/g, ' ');
+          if (k && body.length < 200) bad(at, `內容太少（${body.length} 字）`);
+        }
         // h2
         const ids = [...html.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
         const H = lang === 'en' ? { setup: 'setup', read: 'reading-values', ex: 'examples' } : { setup: '安裝與設定', read: '讀值', ex: '範例' };
         if (!ids.includes(H.setup)) bad(rel, '缺 h2「安裝與設定」');
-        if (!ids.some((i) => i === H.read || i.startsWith(H.read))) {
+        if (!parts.values && !ids.some((i) => i === H.read || i.startsWith(H.read))) {
           if (p !== 'exp6' && p !== 'servo6') bad(rel, '缺 h2「讀值」');
         }
-        const article = (html.match(/<article[^>]*>([\s\S]*?)<\/article>/) || [])[1] || html;
-        const exIds = ids.filter((i) => i === H.ex || i.startsWith(H.ex));
+        // 範例自己一頁的：整頁就是範例區
+        const exPage = parts.examples && ((parts.examples.match(/<article[^>]*>([\s\S]*?)<\/article>/) || [])[1] || parts.examples);
+        const article = exPage ? `<h2 id="${H.ex}">${exPage.replace(/<h2 /g, '<h3 ')}` : (html.match(/<article[^>]*>([\s\S]*?)<\/article>/) || [])[1] || html;
+        const exIds = exPage ? [H.ex] : ids.filter((i) => i === H.ex || i.startsWith(H.ex));
         if (!exIds.length) bad(rel, '缺 h2「範例」');
         else if (/class="[^"]*no-examples/.test(article)) noExamples.push(rel);
         for (const exId of exIds) {
@@ -175,7 +193,7 @@ for (const lang of ['zh', 'en']) {
           if (/no-examples/.test(sec)) continue;
           const own = new RegExp(SWDEF[`${h}/${s}`].summaryMatch?.[lang] || '(?!)', 'i');
           const others = sws.filter((x) => x !== s).map((x) => [x, new RegExp(SWDEF[`${h}/${x}`].summaryMatch?.[lang] || '(?!)', 'i')]);
-          const sums = [...sec.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => decode(m[1]));
+          const sums = [...sec.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)].map((m) => decode(m[1].replace(/<span class="d">[\s\S]*?<\/span>/, ''))); // 只看標題，不看說明
           for (const t of sums) {
             if (own.test(t)) continue;
             const o = others.find(([, re]) => re.test(t));

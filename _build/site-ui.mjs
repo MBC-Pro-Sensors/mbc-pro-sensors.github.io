@@ -37,7 +37,7 @@ const T = {
     companyLinks: [['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
     owner: '少伯創意機器人有限公司（MBC Robot）',
     credit: '照片出處', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a>（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>），已去背；SPIKE 和 EV3 是 LEGO 原廠照片，mBot 是 Makeblock 原廠照片，MATRIX 是 MATRIX Robotics 原廠照片，micro:bit 是賣場商品照',
-    d1: ['我要挑產品', '9 款感應器和擴充器，', '看照片和價格'], d2: ['我已經有產品', '選產品、主機、軟體，', '三步到教學'],
+    d1: '我要挑產品', d2: '我已經有產品',
     search: '搜尋說明文件', intro: '產品介紹', ref: '讀值參考', other: '換產品', sideBtn: '全部說明',
     f1: '選產品', f2: '選主機', f3: '選軟體', can: '{h} 能用 {n} 款', canAsk: '，另 {m} 款請先問', all: '看全部 9 款', noHost: '這款沒有這個主機的版本',
     goDoc: '看說明和範例', goPlay: '先在網頁上玩', fHint: '說明頁教接線和程式，互動教學不用接線就能玩', fWarn: '這個組合還沒上機驗證', fSoon: '這個版本即將推出，要買請先用 LINE 問', fAsk: '還沒買的話，訂購這個版本前請先問我們', table: '全部產品和主機一覽', product: '產品', guide: '讀值教學',
@@ -51,7 +51,7 @@ const T = {
     companyLinks: [['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
     owner: 'Shaobo Creative Robotics Company Limited (MBC Robot)',
     credit: 'Photo credits', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), background removed. SPIKE and EV3: LEGO product photos. mBot: Makeblock product photo. MATRIX: MATRIX Robotics product photo. micro:bit: retailer product photo',
-    d1: ['Find a product', '9 sensors and expanders', 'with photos'], d2: ['I already have one', 'Pick product, host and software,', 'then open the tutorial'],
+    d1: 'Find a product', d2: 'I already have one',
     search: 'Search the docs', intro: 'Product page', ref: 'Reading reference', other: 'Change product', sideBtn: 'All pages',
     f1: 'Pick your product', f2: 'Pick your hub or board', f3: 'Pick your software', can: '{n} products work with {h}', canAsk: ', ask us about {m} more', all: 'Show all 9', noHost: 'No edition for this host',
     goDoc: 'Open the guide', goPlay: 'Try it in the browser', fHint: 'The guide covers wiring and code. The interactive tutorial needs no wiring', fWarn: 'This combination has not been tested on hardware yet', fSoon: 'This edition is coming soon. Ask us before you order', fAsk: 'Haven’t bought it yet? Ask us before you order this edition', table: 'All products and hosts', product: 'Product', guide: 'Guide',
@@ -126,21 +126,23 @@ export function createUi(ctx) {
   }
 
   // ---------------------------------------------------------------- 首頁
-  const doors = (lang) => {
-    const t = T[lang], pic = (c, k) => `<img class="${c}" src="/images/home/p-${k}.webp" alt="" width="800" height="600" fetchpriority="${c === 'a' ? 'high' : 'auto'}">`;
-    return `<div class="fork" aria-hidden="true"><svg viewBox="0 0 1200 92" preserveAspectRatio="none"><path d="M-900 34H880Q906 34 906 60V92"/><path d="M294 34V92"/></svg></div>` +
-      `<div class="doors"><a class="door" href="#products"><span class="t"><b>${t.d1[0]}</b><span>${nb(lang, t.d1[1], t.d1[2])}</span></span><span class="go">${ico('down')}</span><span class="pic">${pic('a', 'line16')}${pic('b', 'tof8')}${pic('c', 'exp6')}${pic('d', 'unicam')}</span></a>` +
-      `<a class="door" href="${pre(lang)}/learn/"><span class="t"><b>${t.d2[0]}</b><span>${nb(lang, t.d2[1], t.d2[2])}</span></span><span class="go">${ico('right')}</span><span class="pic"><img class="shot" src="/images/home/learn-shot${lang === 'en' ? '-en' : ''}.webp" alt="" width="1486" height="555"></span></a></div>`;
-  };
+  // 兩個並列的入口：挑產品、已經有產品
+  const doors = (lang) => `<div class="hero-go"><a class="ubtn lg" href="#products">${T[lang].d1}</a><a class="ubtn ghost lg" href="${pre(lang)}/learn/">${T[lang].d2}</a></div>`;
+  // 黑線從右邊進來、穿過感應器底下；寬螢幕再彎到左邊，接 elbow 往下串各區塊
+  const heroPic = () => '<div class="hero-pic"><img src="/images/home/p-line16.webp" alt="" width="800" height="600" fetchpriority="high"></div>' +
+    '<svg class="hero-line" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M2400 5H334Q294 5 294 45V170"/><path class="n" d="M-1200 5H2400"/></svg>';
   const elbow = () => '<svg class="elbow" viewBox="0 0 363 84" aria-hidden="true"><path d="M358 0V14Q358 40 332 40H31Q5 40 5 66V84"/></svg><div class="rail" aria-hidden="true"></div>';
   // 英文卡片不放價格（價目表在 en/where-to-buy.md）
   const price = (k, lang) => (lang === 'zh' && PRODUCTS[k].msrp ? `<span class="price">NT$${money(PRODUCTS[k].msrp.twd)}</span>` : '');
-  const cards = (lang) => `<div class="pgrid">${D.order.map((k) => {
-    const [n, s, h] = card(k, lang);
-    return `<a class="pcard" href="${pre(lang)}/sensors/${k}/"><div class="tile"><img src="/images/home/p-${k}.webp" alt="${n}" width="800" height="600" loading="lazy"></div><div class="r1"><h3>${n}</h3>${price(k, lang)}</div><p class="s">${s}</p><p class="h">${h}</p></a>`;
-  }).join('')}</div>`;
+  // 照「想做什麼」分組；每款只放照片、名稱、價格、一句話，主機和限制在產品頁
+  const left = D.order.filter((k) => D.tasks.flatMap((t) => t.items).filter((x) => x === k).length !== 1);
+  if (left.length) throw new Error(`site-ui.json：tasks 裡每款產品要剛好出現一次：${left.join(', ')}`);
+  const cards = (lang) => `<div class="tasks">${D.tasks.map((t) => `<section class="task n${t.items.length}"><h3>${t[lang]}</h3><div class="ps">${t.items.map((k) => {
+    const [n, s] = card(k, lang);
+    return `<a class="p" href="${pre(lang)}/sensors/${k}/"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><span class="px"><b>${n}</b>${price(k, lang)}<span class="s">${s}</span></span></a>`;
+  }).join('')}</div></section>`).join('')}</div>`;
   const soon = (lang) => `<p class="soon">${T[lang].soon}${D.soon.map((k) => `<a href="${pre(lang)}/sensors/${k}/">${D.soonNames[k][lang]}</a>`).join('')}</p>`;
-  const hosts = (lang) => `<div class="hosts">${HOSTS.map((h) => `<a class="host" href="${pre(lang)}/learn/#${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480" loading="lazy">${hn(h, lang)}<span class="small">${T[lang].n(productsIn(h, 'ok').length)}</span>${productsIn(h, 'ask').length ? `<span class="small">${T[lang].nAsk(productsIn(h, 'ask').length)}</span>` : ''}</a>`).join('')}</div>`;
+  const hosts = (lang) => `<div class="hosts">${HOSTS.map((h) => `<a class="host" href="${pre(lang)}/learn/#${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480" loading="lazy"><b>${HN(h, lang)}</b><span class="small">${T[lang].n(productsIn(h, 'ok').length)}</span></a>`).join('')}</div>`;
 
   // 購買頁價格表：中文台幣、英文美金（沒有美金價的 PS2 只在台灣賣，英文不列）。有限制的產品寫限制，其他寫賣點
   const prices = (lang) => `<table class="pt"><tbody>${D.order.filter((k) => PRODUCTS[k].msrp[lang === 'zh' ? 'twd' : 'usd']).map((k) => {
@@ -150,13 +152,15 @@ export function createUi(ctx) {
 
   // ---------------------------------------------------------------- 比賽成績
   const vid = (id, alt, attrs = '') => `<span class="vid"${attrs}><img src="/images/yt/${id}.webp" alt="${alt}" width="640" height="360" loading="lazy"><span class="pl">${ico('play')}</span></span>`;
+  // 首頁：一支影片，旁邊兩行名次
   const resultsHome = (lang) => {
     const t = T[lang], url = `${pre(lang)}/competitions.html`;
-    return `<div class="res">${D.resultsHome.map((r) => {
-      const [title, text] = r[lang], src = r.ref === undefined ? null : D.results[r.ref];
-      const top = src ? `<span class="rk"><big>${src[lang].rank}</big><span class="w">${ico('play')}${t.play}</span></span>` : vid(r.video, t.video(title));
-      return `<a class="rc" href="${url}${src ? '#' + src.video : ''}">${top}<span class="tx"><b class="rt">${title}</b><span class="rp">${text}</span></span></a>`;
-    }).join('')}</div>`;
+    const tx = (r) => `<span class="tx"><b class="rt">${r[lang][0]}</b><span class="rp">${r[lang][1]}</span></span>`;
+    const big = D.resultsHome.filter((r) => r.ref === undefined), rows = D.resultsHome.filter((r) => r.ref !== undefined);
+    return `<div class="res">${big.map((r) => `<a class="rc" href="${url}">${vid(r.video, t.video(r[lang][0]))}${tx(r)}</a>`).join('')}<div class="rl">${rows.map((r) => {
+      const src = D.results[r.ref];
+      return `<a href="${url}#${src.video}"><big>${src[lang].rank}</big>${tx(r)}</a>`;
+    }).join('')}</div></div>`;
   };
   const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
   const resultsBig = (lang) => `<div class="two">${D.results.filter((r) => r.thumb).map((r) => `<a class="rc" id="${r.video}" href="${yt(r.video)}" target="_blank" rel="noopener">${vid(r.video, T[lang].video(r[lang].title))}<b class="rt">${r[lang].cap}</b></a>`).join('')}</div>`;
@@ -251,7 +255,7 @@ export function createUi(ctx) {
       : `接 ${HN(h, lang)} 的這幾款，訂購前請先${ask(lang, 'link', '用 LINE 問我們')}，我們會確認能不能出貨、什麼時候出貨：${list}。`);
   };
 
-  const blocks = { 'ext-download': extDownload, doors, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, 'ask-note': askNote, 'ask-host': askHost };
+  const blocks = { 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
     if (!blocks[n] || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);

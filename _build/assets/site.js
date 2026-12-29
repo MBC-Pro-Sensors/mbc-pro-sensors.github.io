@@ -84,8 +84,10 @@
   function openTarget() {
     var id = decodeURIComponent(location.hash.slice(1));
     var el = id && document.getElementById(id);
-    var box = el && el.closest('details');
-    if (box && !box.open) { box.open = true; el.scrollIntoView(); }
+    var shut = false;
+    // 目標在收起來的一列裡（或自己就是那一段）：從外到裡全部打開
+    for (var box = el && (el.querySelector(':scope > details.row') || el.closest('details')); box; box = box.parentElement.closest('details')) if (!box.open) { box.open = shut = true; }
+    if (shut) el.scrollIntoView();
   }
   openTarget();
   window.addEventListener('hashchange', openTarget);
@@ -115,16 +117,28 @@
       btn.type = 'button';
       btn.className = 'code-copy';
       btn.textContent = lang === 'en' ? 'Copy' : '複製';
-      pre.style.position = 'relative';
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText(pre.querySelector('code').innerText).then(function () {
           btn.textContent = lang === 'en' ? 'Copied ✓' : '已複製 ✓';
           setTimeout(function () { btn.textContent = lang === 'en' ? 'Copy' : '複製'; }, 2000);
         });
       });
-      pre.appendChild(btn);
+      // 程式碼框有標題列就放那裡，才不會蓋住程式
+      var bar = pre.parentElement.querySelector(':scope > .code-h');
+      if (!bar) pre.style.position = 'relative';
+      (bar || pre).appendChild(btn);
     });
   }
+  // --- 長程式：先露出前面幾行，按了才展開 ---
+  document.querySelectorAll('.code-more').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var open = b.parentElement.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? (lang === 'en' ? 'Show less' : '收起來') : label;
+      if (!open) b.parentElement.scrollIntoView({ block: 'nearest' });
+    });
+  });
 
   // --- Scratch 積木圖 ---
   if (typeof renderScratchBlocks === 'function' && document.querySelector('.blocks')) renderScratchBlocks();
@@ -246,7 +260,7 @@
     var sw = s && host.sws[s];
     var a = document.createElement('a');
     a.href = sw ? sw.url : host.url;
-    a.textContent = d.cont + ' ' + host.name + (sw ? ' › ' + sw.name : '') + ' →';
+    a.textContent = d.cont + ' ' + host.name + (sw ? ' › ' + sw.name : '');
     cont.appendChild(a);
     cont.hidden = false;
     var tile = box.querySelector('.pick-tile[data-host="' + h + '"]');

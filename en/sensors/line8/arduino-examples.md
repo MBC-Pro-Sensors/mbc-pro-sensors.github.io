@@ -27,7 +27,7 @@ This page has **7 product examples + 3 shared examples**, from "is it connected?
 | SDA | A4 | GPIO 21 | SDA |
 | SCL | A5 | GPIO 22 | SCL |
 
-Figure: `/images/figures/line8/wiring-uno.svg`
+![Wiring to an Arduino UNO](/images/figures/line8/wiring-uno.svg)
 
 > [!IMPORTANT]
 > - Use the **universal I2C edition** of the Pathfinder. The SPIKE and EV3 editions have different firmware and cannot connect to Arduino directly.

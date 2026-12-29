@@ -89,7 +89,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const cols = ['', 'line8', 'line16'], me = cols.indexOf(key), C = D.cmp[lang];
     if (me < 1) return '';
     const cls = (i) => (i === me ? ' class="me"' : '');
-    return `<div class="cmp"><table><thead><tr><td></td>${C.head.map((h, i) => `<th scope="col"${cls(i)}>${i && i !== me ? `<a class="link" href="${ui.pre(lang)}/sensors/${cols[i]}/">${h}</a>` : h}</th>`).join('')}</tr></thead><tbody>${C.rows.map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((c, i) => `<td${cls(i)}>${both(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="cmp"><table data-tidy="no"><thead><tr><td></td>${C.head.map((h, i) => `<th scope="col"${cls(i)}>${i && i !== me ? `<a class="link" href="${ui.pre(lang)}/sensors/${cols[i]}/">${h}</a>` : h}</th>`).join('')}</tr></thead><tbody>${C.rows.map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((c, i) => `<td${cls(i)}>${both(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
 
   function numbers(key, lang) {

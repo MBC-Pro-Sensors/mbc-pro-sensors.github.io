@@ -93,7 +93,7 @@ body.docs .markdown-section:has(.gsw) :is(h2, h3, h4)[id] { scroll-margin-top: 7
 .markdown-section .gsw-menu a small { font-size: 14px; color: var(--ink-3); }
 .markdown-section .gsw-menu a[aria-current="page"] { background: var(--teal-soft); color: var(--ink); }
 /* 有切換列的頁面，舊的麵包屑只留給搜尋引擎和螢幕報讀器 */
-.markdown-section:has(.gsw) .breadcrumbs { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.markdown-section:has(.gsw) .breadcrumbs, .markdown-section .breadcrumbs[data-quiet] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .markdown-section .breadcrumbs { margin: 0 0 24px; font-size: 14px; color: var(--ink-3); }
 
 /* 本頁目錄 */
@@ -150,13 +150,6 @@ body.docs .markdown-section .func-card > div[style*="space-between"] { flex-wrap
   body.docs .markdown-section h1 { font-size: 28px; } body.docs .markdown-section h2 { margin-top: 48px; font-size: 24px; } body.docs .markdown-section h3 { font-size: 19px; }
   body.docs .markdown-section pre > code { padding: 16px; font-size: 13px; }
   .markdown-section .gsw { margin-inline: 0; }
-  /* 下載檔的表格：手機改成一檔一塊，不用左右捲 */
-  body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) :is(tbody, tr, td), body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) { display: block; width: auto; min-width: 0; }
-  body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) thead { display: none; }
-  body.docs .markdown-section table:has(td:first-child > a[href^="/downloads/"]) tr:nth-child(n) { padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  body.docs .markdown-section table:not(.mbc-blockref):has(td:first-child > a[href^="/downloads/"]) td { padding: 2px 0; border: 0; text-align: left; }
-  body.docs .markdown-section table:not(.mbc-blockref):has(td:nth-child(6)):has(td:first-child > a[href^="/downloads/"]) td:nth-child(n+3) { display: inline; font-size: 14px; color: var(--ink-3); }
-  body.docs .markdown-section table:has(td:nth-child(6)):has(td:first-child > a[href^="/downloads/"]) td:nth-child(n+4)::before { content: "｜"; }
   .markdown-section .gsw-seg > summary { padding: 4px 22px 4px 6px; font-size: 15px; }
   .markdown-section .gsw-p > summary { margin-left: -6px; }
 }
@@ -182,3 +175,6 @@ body.docs .markdown-section :is(th, td) { min-width: 3.6em; }
   body.docs .toc summary::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
   body.docs .toc details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
 }
+/* 有分頁列（開始使用｜讀值｜命令｜範例）的頁面：往下滑時固定分頁列，切換列跟著捲走 */
+.markdown-section .gsw:has(+ .parts) { position: relative; margin-bottom: 0; border-bottom: 0; }
+body.docs .markdown-section:has(> .parts) :is(h2, h3, h4)[id] { scroll-margin-top: 76px; }

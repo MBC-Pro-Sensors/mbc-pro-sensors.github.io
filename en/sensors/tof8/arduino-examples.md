@@ -27,7 +27,7 @@ This page has **11 product examples (5 of them use commands) + 3 shared examples
 | SDA | A4 | GPIO 21 | SDA |
 | SCL | A5 | GPIO 22 | SCL |
 
-Figure: `/images/figures/tof8/wiring-uno.svg`
+![Wiring to an Arduino UNO](/images/figures/tof8/wiring-uno.svg)
 
 > [!IMPORTANT]
 > - Use the **universal I2C edition** of the Ranger 8-Way. The SPIKE and EV3 editions have different firmware and cannot connect to Arduino directly.

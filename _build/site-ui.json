@@ -1,6 +1,15 @@
 {
   "_about": "2026-12 改版的短文案：產品卡、主機、比賽成績。首頁、教學、購買、支援共用。價格在 products.json（msrp），比賽規則由主辦單位公布，這兩樣都不寫在這裡。",
   "order": ["line8", "line16", "tof2", "tof8", "unicam", "ps4", "ps2", "exp6", "imu"],
+  "_tasks": "首頁產品照「想做什麼」分組；兩款的佔兩格、一款的佔一格，湊滿 3 格一列。每款都要出現一次",
+  "tasks": [
+    { "zh": "跟著線走", "en": "Follow a line", "items": ["line8", "line16"] },
+    { "zh": "認顏色和形狀", "en": "Recognize colors and shapes", "items": ["unicam"] },
+    { "zh": "量距離，閃開障礙", "en": "Measure distance", "items": ["tof2", "tof8"] },
+    { "zh": "走直，轉準", "en": "Drive straight, turn exactly", "items": ["imu"] },
+    { "zh": "用手把遙控", "en": "Drive with a gamepad", "items": ["ps4", "ps2"] },
+    { "zh": "多接幾顆馬達", "en": "Connect more motors", "items": ["exp6"] }
+  ],
   "soon": ["servo6", "ov3660"],
   "_cards": "三段是品名、賣點、主機。主機那段的 {ok}＝可以直接訂的主機，{hosts}＝全部主機一句話，兩個都照下面的 ask、unverified、coming 產生",
   "cards": {

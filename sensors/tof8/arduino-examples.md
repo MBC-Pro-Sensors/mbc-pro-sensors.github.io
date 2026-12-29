@@ -27,7 +27,7 @@
 | SDA | A4 | GPIO 21 | SDA |
 | SCL | A5 | GPIO 22 | SCL |
 
-圖：`/images/figures/tof8/wiring-uno.svg`
+![接 Arduino UNO 的接線圖](/images/figures/tof8/wiring-uno.svg)
 
 > [!IMPORTANT]
 > - 請用 **通用 I2C 版** 的測距者 8 路。SPIKE 版、EV3 版的韌體不同，不能直接接 Arduino。

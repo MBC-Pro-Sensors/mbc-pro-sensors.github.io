@@ -1,0 +1,171 @@
+/* 內文元件（2026-12 排版改版）：表格、程式碼框、一列一個的讀值／範例、說明頁分頁列。
+   三種版型都載入（網站頁、說明文件、互動教學），所以顏色都給預設值。HTML 由 _build/tidy.mjs 產生。 */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.at { display: block; scroll-margin-top: 132px; }
+
+/* ---------- 表格：只用橫線，欄名小字灰色，數字等寬 ---------- */
+table.tb.tb { display: table; width: 100%; margin: 16px 0 24px; border: 0; border-collapse: collapse; border-radius: 0; box-shadow: none; background: none; overflow: visible; font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; table-layout: auto; }
+table.tb.tb :is(th, td):is(*, body.docs *) { min-width: 0; padding: 11px 18px 11px 0; border: 0; border-bottom: 1px solid var(--rule, rgba(20, 24, 27, .14)); background: none; color: inherit; text-align: left; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
+table.tb.tb :is(th, td):last-child:is(*, body.docs *) { padding-right: 0; }
+table.tb.tb thead th:is(*, body.docs *) { padding-block: 0 8px; border-bottom: 1px solid var(--ink, #14181b); color: var(--ink-3, #596269); font-size: 14px; font-weight: 500; vertical-align: bottom; word-break: keep-all; }
+table.tb.tb tr:is(*, body.docs *):nth-child(n) { background: none; border: 0; }
+table.tb.tb .nw:is(*, body.docs *) { white-space: nowrap; }
+table.tb.tb .nw code { white-space: nowrap; }
+table.tb.tb p { margin: 0; }
+.tb-wrap { margin: 16px 0 24px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.tb-wrap > table.tb.tb { width: max-content; min-width: 100%; margin: 0; }
+.tb-wrap > table.tb.tb :is(th, td) { max-width: 16em; white-space: nowrap; }
+.tb-wrap > table.tb.tb td:has(p, br, ul) { white-space: normal; }
+.tb-wrap > table.tb.tb :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--mat, #fff); }
+.tb-wrap:focus-visible { outline: 3px solid var(--teal-ink, #06716d); outline-offset: 2px; }
+.dl-line { margin: 8px 0 16px; }
+
+@media (max-width: 760px) {
+  table.tb.tb { font-size: 15px; }
+  table.tb.tb :is(th, td):is(*, body.docs *) { padding: 10px 14px 10px 0; }
+  .tb-wrap { margin-right: -20px; padding-right: 20px; }
+  .tb-wrap > table.tb.tb :is(th, td):first-child { box-shadow: 8px 0 8px -8px rgba(20, 24, 27, .18); }
+  /* 有長文字的表：一列變一塊，第一欄當標題，其他欄前面寫欄名 */
+  table.tb.tb-card, table.tb.tb-card > tbody, table.tb.tb-card > tbody > tr, table.tb.tb-card > tbody > tr > :is(td, th) { display: block; width: auto; }
+  table.tb.tb-card > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.tb.tb-card { border-top: 1px solid var(--ink, #14181b); }
+  table.tb.tb-card > tbody > tr:is(*, body.docs *):nth-child(n) { padding: 14px 0; border-bottom: 1px solid var(--rule, rgba(20, 24, 27, .14)); }
+  table.tb.tb-card > tbody > tr > :is(td, th):is(*, body.docs *) { padding: 2px 0; border: 0; white-space: normal; overflow-wrap: anywhere; color: var(--ink-2, #3c454b); }
+  table.tb.tb-card > tbody > tr > :is(td, th):first-child:is(*, body.docs *) { padding-bottom: 4px; color: var(--ink, #14181b); font-size: 16px; font-weight: 600; }
+  table.tb.tb-card > tbody > tr > [data-l]::before { content: attr(data-l); margin-right: .7em; color: var(--ink-3, #596269); font-size: 14px; }
+  table.tb.tb-card > tbody > tr > :is(.no-v, [data-none]) { display: none; }
+  table.tb.tb-card > tbody > tr > .same:is(*, body.docs *) { display: inline-block; margin-right: 20px; }
+}
+
+/* ---------- 程式碼：上面一條放語言和複製，不蓋住程式 ---------- */
+.code { margin: 16px 0 20px; border-radius: var(--r, 10px); background: var(--mat-2, #f3f5f5); overflow: hidden; }
+.code-h { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 6px 0 20px; border-bottom: 1px solid var(--rule, rgba(20, 24, 27, .14)); color: var(--ink-3, #596269); font-size: 14px; line-height: 1.4; }
+.code .code-copy:is(*, body.docs *) { position: static; min-width: 64px; min-height: 44px; margin: 0; padding: 0 14px; border: 0; border-radius: var(--r-s, 6px); background: transparent; box-shadow: none; color: var(--ink, #14181b); font: 500 15px/1.4 var(--font, inherit); opacity: 1; cursor: pointer; }
+.code .code-copy:hover { background: var(--mat-3, #e8ecec); }
+.code .code-copy:focus-visible, .code-more:focus-visible { outline: 3px solid var(--teal-ink, #06716d); outline-offset: -3px; }
+.code > pre:is(*, body.docs .markdown-section *) { margin: 0; border-radius: 0; background: transparent; }
+.code-more { display: none; }
+.js .code.long:not(.open) > pre { max-height: 300px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.js .code.long > .code-more { display: block; width: 100%; min-height: 48px; padding: 0 20px; border: 0; background: transparent; color: var(--teal-ink, #06716d); font: 600 15px/1.4 var(--font, inherit); text-align: center; cursor: pointer; }
+.js .code.long > .code-more:hover { background: var(--mat-3, #e8ecec); }
+
+/* ---------- 一列一個：讀值、命令、範例 ---------- */
+details.row { border-bottom: 1px solid var(--rule, rgba(20, 24, 27, .14)); }
+section.ref-item:is(*, body.docs .markdown-section *) { margin: 0; padding: 0; border: 0; scroll-margin-top: 120px; }
+section.ref-item:first-of-type > details.row, details.row:first-of-type { border-top: 1px solid var(--ink, #14181b); }
+section.ref-item + section.ref-item > details.row, details.row + details.row { border-top: 0; }
+details.row > summary { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; min-height: 64px; padding: 14px 36px 14px 0; box-sizing: border-box; list-style: none; cursor: pointer; }
+details.row > summary::-webkit-details-marker { display: none; }
+details.row > summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px; margin-top: -8px; border: solid var(--ink-3, #596269); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details.row[open] > summary::after { margin-top: -3px; transform: rotate(-135deg); }
+details.row > summary:hover :is(h2, h3, h4) { color: var(--teal-ink, #06716d); }
+details.row > summary:focus-visible { outline: 3px solid var(--teal-ink, #06716d); outline-offset: 2px; border-radius: var(--r-s, 6px); }
+details.row > summary:is(*, body.docs .markdown-section *) > :is(h2, h3, h4) { grid-column: 1; margin: 0; padding: 0; border: 0; font-size: 18px; font-weight: 600; line-height: 1.45; }
+details.row > summary small { margin-left: 8px; color: var(--ink-3, #596269); font: 400 14px/1.4 var(--font-mono, monospace); overflow-wrap: anywhere; }
+details.row > summary > .d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; grid-column: 1; color: var(--ink-3, #596269); font-size: 15px; line-height: 1.55; }
+details.row > summary > .d.rg { display: block; grid-column: 2; grid-row: 1; max-width: 15em; color: var(--ink-2, #3c454b); font-variant-numeric: tabular-nums; text-align: right; }
+details.row > summary:has(> .no) { grid-template-columns: 34px minmax(0, 1fr); column-gap: 0; }
+details.row > summary > .no { grid-column: 1; grid-row: 1; align-self: baseline; color: var(--ink-3, #596269); font-size: 18px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+details.row > summary:is(*, body.docs .markdown-section *):has(> .no) > :is(h2, h3, h4, .d) { grid-column: 2; }
+.row-b { padding: 4px 0 32px; }
+.row-b > :first-child { margin-top: 0; }
+.row-b .mean { margin: 0 0 16px; }
+details.adv, details.tested { margin: 12px 0; }
+details.adv > summary, details.tested > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink-3, #596269); font-size: 15px; list-style: none; cursor: pointer; }
+:is(details.adv, details.tested) > summary::-webkit-details-marker { display: none; }
+:is(details.adv, details.tested) > summary::after { content: ""; width: 6px; height: 6px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+:is(details.adv, details.tested)[open] > summary::after { margin-top: 3px; transform: rotate(-135deg); }
+details.tested > summary::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal, #0abab5); }
+/* 有標題的長提示：灰底一行，點開看全文 */
+details.note { margin: 12px 0; border-radius: var(--r, 8px); background: var(--mat-2, #f2f4f4); }
+details.note > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 18px; font-size: 16px; font-weight: 600; line-height: 1.5; list-style: none; cursor: pointer; }
+details.note > summary::-webkit-details-marker { display: none; }
+details.note > summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 auto; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details.note[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+details.note > .row-b { padding: 0 18px 16px; font-size: 16px; }
+/* 只有連結的一行 */
+.markdown-section p.links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 20px; font-size: 16px; }
+.markdown-section p.links a { display: inline-flex; align-items: center; min-height: 44px; }
+.markdown-section .panel { margin: 20px 0; padding: 20px; border-radius: var(--r, 8px); background: var(--mat-2, #f2f4f4); }
+.markdown-section .panel > :first-child { margin-top: 0; }
+.markdown-section .panel > :last-child { margin-bottom: 0; }
+details.tested > p { color: var(--ink-2, #3c454b); font-size: 15px; }
+
+/* ---------- 說明頁的四個分頁、上一頁／下一頁 ---------- */
+.parts { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; margin: 0 0 28px; background: var(--mat, #fff); border-bottom: 1px solid var(--rule, rgba(20, 24, 27, .14)); }
+body.docs .markdown-section .parts a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--ink-2, #3c454b); font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+body.docs .markdown-section .parts a:hover { color: var(--ink, #14181b); border-color: var(--rule, rgba(20, 24, 27, .14)); }
+body.docs .markdown-section .parts a[aria-current] { border-color: var(--teal, #0abab5); color: var(--ink, #14181b); font-weight: 600; }
+body.docs .markdown-section .parts a:focus-visible { outline: 3px solid var(--teal-ink, #06716d); outline-offset: -3px; }
+.nextp { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule, rgba(20, 24, 27, .14)); }
+body.docs .markdown-section .nextp a { display: grid; gap: 2px; min-height: 52px; color: var(--ink, #14181b); text-decoration: none; }
+body.docs .markdown-section .nextp a span { color: var(--ink-3, #596269); font-size: 14px; font-weight: 400; }
+body.docs .markdown-section .nextp a b { font-size: 18px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+body.docs .markdown-section .nextp .nx { margin-left: auto; text-align: right; }
+@media (max-width: 760px) {
+  .parts { gap: 0; margin-bottom: 24px; }
+  body.docs .markdown-section .parts a { flex: 1; min-height: 50px; padding: 0 4px; font-size: 16px; }
+  .code-h { padding-left: 16px; }
+  details.row > summary { min-height: 60px; }
+}
+
+/* ---------- 提示框：一種灰底，只有「警告」用黃底，不用一種提示一個顏色 ---------- */
+body.docs .markdown-section blockquote.callout { --c: #596269; margin: 16px 0; padding: 14px 18px; border: 0; border-radius: var(--r); background: var(--mat-2); font-size: 16px; }
+body.docs .markdown-section blockquote.callout:is(.callout-warning, .callout-caution) { background: #fdf6dc; }
+body.docs .markdown-section blockquote.callout .callout-title { margin: 0 0 2px; color: var(--ink-3); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+body.docs .markdown-section blockquote.callout:is(.callout-warning, .callout-caution) .callout-title { color: #6b5400; }
+body.docs .markdown-section blockquote > :last-child { margin-bottom: 0; }
+body.docs .markdown-section p.ref-missing { margin: 24px 0 0; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: 16px; }
+
+/* ---------- 下載按鈕：同一種樣子，不用漸層 ---------- */
+body.docs .markdown-section a:is(.btn-download, .btn-download-lib):is(*, [style*="x"]) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px !important; border: 0; border-radius: var(--r-s) !important; background: var(--ink) !important; box-shadow: none !important; color: #fff !important; font-size: 16px !important; font-weight: 600 !important; text-decoration: none; }
+body.docs .markdown-section a:is(.btn-download, .btn-download-lib) + a:is(.btn-download, .btn-download-lib) { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--ink) !important; color: var(--ink) !important; }
+
+/* ---------- 互動教學入口（軟體頁）：一列小按鈕 ---------- */
+body.docs .markdown-section .learn-box.lb-sw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 32px; padding: 14px 18px; }
+body.docs .markdown-section .learn-box.lb-sw .lb-title { margin: 0; font-size: 16px; }
+body.docs .markdown-section .learn-box.lb-sw .lb-sub { display: none; }
+body.docs .markdown-section .learn-box.lb-sw .lb-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
+body.docs .markdown-section .learn-box.lb-sw .lb-links a { min-height: 44px; margin: 0; padding: 0; box-shadow: none; color: var(--teal-ink); font-size: 16px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+/* 說明頁手機版：上面只留「產品 › 主機 › 軟體」和分頁列，整份說明的選單和搜尋移到內文後面 */
+@media (max-width: 1000px) {
+  .dm-in:has(.gsw) > .side { order: 2; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .dm-in:has(.gsw) .gsw { margin-top: 0; }
+}
+
+/* ---------- 下載清單：左邊看得懂的名稱和大小，右邊一顆按鈕，細節收起來 ---------- */
+:is(*, body.docs *) > ul.files { margin: 16px 0 24px; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+:is(*, body.docs *) > ul.files > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; margin: 0; padding: 14px 0 6px; border-bottom: 1px solid var(--rule); }
+ul.files .f-t b { display: block; color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.5; }
+ul.files .f-m { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 2px; color: var(--ink-3); font-size: 15px; line-height: 1.6; }
+ul.files .f-m strong { font-weight: 500; }
+body.docs .markdown-section ul.files a.f-dl, .markdown-section ul.files a.f-dl { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; min-height: 44px; padding: 0 16px; border-radius: var(--r-s); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+body.docs .markdown-section ul.files a.f-dl:hover { background: var(--ink); color: #fff; }
+ul.files details.adv { grid-column: 1 / -1; margin: 0; }
+ul.files details.adv p { margin: 0 0 8px; overflow-wrap: anywhere; }
+details.f-old > ul.files { margin-top: 0; }
+/* 程式框的標題列已經寫了語言，舊的右上角小字不用 */
+body.docs .markdown-section .code > pre::after, .code > pre::after { content: none !important; }
+body.docs .markdown-section table.tb-fit td:not(.nw) { min-width: 6em; }
+table.tb.tb-fit > tbody > tr > td:first-child:nth-last-child(2):not(.nw):is(*, body.docs *) { min-width: 8em; }
+
+/* ---------- 標題不放小圖示、段落之間不畫橫線：靠留白分段 ---------- */
+body.docs .markdown-section :is(h1, h2, h3, h4) svg { display: none; }
+body.docs .markdown-section hr { display: none; }
+details.row > summary :is(h2, h3, h4) { text-wrap: wrap; }
+/* 平板、電腦：五欄以內的表，每一欄至少放得下六個字，不會有一欄被別的長欄位擠成直排 */
+@media (min-width: 761px) {
+  table.tb.tb-card > tbody > tr > td:first-child:nth-last-child(-n+5):is(*, body.docs *):not(.nw), table.tb.tb-card > tbody > tr > td:first-child:nth-last-child(-n+5) ~ td:is(*, body.docs *):not(.nw) { min-width: 7.5em; }
+}
+/* 六欄以上又有長文字的表：左右滑，第一欄固定在左邊；手機上照樣一列變一塊 */
+@media (min-width: 761px) {
+  .tb-wide { margin: 16px 0 24px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .tb-wide > table.tb.tb { width: max-content; min-width: 100%; max-width: none; margin: 0; }
+  .tb-wide > table.tb.tb > tbody > tr > td:is(*, body.docs *):not(.nw) { min-width: 8.5em; max-width: 17em; }
+  .tb-wide > table.tb.tb > * > tr > :is(th, td):first-child:is(*, body.docs *) { position: sticky; left: 0; z-index: 1; background: var(--mat, #fff); }
+  .tb-wide:focus-visible { outline: 3px solid var(--teal-ink, #06716d); outline-offset: 2px; }
+}
+/* 右邊還有欄位沒露出來時，右緣有一道淡陰影；滑到底就不見 */
+.tb-wrap, .tb-wide { background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 70%) right / 48px 100% no-repeat local, linear-gradient(270deg, rgba(20, 24, 27, .2), rgba(20, 24, 27, 0)) right / 16px 100% no-repeat scroll; }
+/* 舊頁裡用行內樣式並排的圖：放不下就換行 */
+.markdown-section div[style*="display: flex"] { flex-wrap: wrap; }

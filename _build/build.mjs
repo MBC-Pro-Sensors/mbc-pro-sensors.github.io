@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { stripHidden } from './site-flags.mjs';
 import { createUi } from './site-ui.mjs';
 import { createProductPage } from './product-page.mjs';
+import { tables, files, codes, refItems, foldBy, foldPage, foldExamples, testedNotes, longNotes, plain, splitParts, dropFirstH2, tidyValues, PARTS, PART_NAME, plainText, levels } from './tidy.mjs';
+import { learnPage } from './learn.mjs';
 
 const require = createRequire(import.meta.url);
 const marked = require('marked'); // v1.2.9 — same version Docsify 4.13 bundles
@@ -241,7 +243,8 @@ const dropNotes = (html) => html.replace(/<(script|style|pre|textarea)\b[\s\S]*?
 // Page-level post-processing of everything inside <body>
 const finishPage = (doc) => {
   const i = doc.indexOf('<body');
-  return doc.slice(0, i) + sizeImages(iconize(ytLite(dropNotes(doc.slice(i)), /<html lang="en/.test(doc))));
+  const lang = /<html lang="en/.test(doc) ? 'en' : 'zh';
+  return doc.slice(0, i) + levels(sizeImages(iconize(ytLite(codes(tables(files(dropNotes(doc.slice(i)), lang), lang), lang), lang === 'en'))));
 };
 
 // ------------------------------------------------------------------- helpers
@@ -640,7 +643,7 @@ function extractExamples(srcRel, host, sw, whole, lang) {
     if (!/^##\s.*?(範例|Example)\s*\d+/i.test(head)) continue;
     const idx = s.lines;
     const keep = [];
-    let had = 0, kept = 0;
+    let had = 0, kept = 0, only = null;
     for (let j = 0; j < idx.length; j++) {
       const i = idx[j];
       const l = lines[i];
@@ -656,19 +659,26 @@ function extractExamples(srcRel, host, sw, whole, lang) {
         const block = idx.slice(j, k + 1).map((x) => lines[x]);
         const sum = (block.join('\n').match(/<summary>([\s\S]*?)<\/summary>/) || [])[1] || '';
         had++;
-        if (sumRe && sumRe.test(sum)) { kept++; block[0] = block[0].replace(/^<details(?![^>]*\bopen\b)/, '<details open'); keep.push(...block); }
+        if (sumRe && sumRe.test(sum)) { kept++; only = { at: keep.length, n: block.length }; block[0] = block[0].replace(/^<details(?![^>]*\bopen\b)/, '<details open'); keep.push(...block); }
         j = k;
         continue;
       }
       keep.push(fence[i] ? l : l);
     }
     if (had && !kept) { skipped.push(head.replace(/^##\s+/, '')); continue; }
+    if (kept === 1) unwrapDetails(keep, only);
     out.push(...filterDownloads(keep, colRes, sw));
   }
   const ofence = fenceMap(out);
   let res = demote(out, ofence, 3).join('\n');
   if (skipped.length) res += `\n\n> [!NOTE]\n> ${EX_LABEL[lang].only}${skipped.join(lang === 'en' ? '; ' : '；')}\n`;
   return absLinks(res, srcRel);
+}
+// 這個範例只剩一個軟體的程式：<details><summary>…</summary> 拿掉，程式直接看得到（外層那一列已經可以收合）
+function unwrapDetails(lines, { at, n }) {
+  const b = lines.slice(at, at + n);
+  if (!/^<details[^>]*>\s*$/.test(b[0]) || !/^<summary>.*<\/summary>\s*$/.test(b[1] || '') || !/^<\/details>\s*$/.test(b[b.length - 1])) return;
+  lines.splice(at, n, '', ...b.slice(2, -1), '');
 }
 // 下載表（表頭有 2 個以上軟體欄）只留本軟體那欄；「[⬇ A] ｜ [⬇ B]」連結列只留本軟體
 function filterDownloads(lines, colRes, sw) {
@@ -815,7 +825,7 @@ function faqLd(html) {
 
 
 // 字型不擋畫面：Barlow 放在自己網站（shell.css）；思源黑體只給電腦載入（手機系統字型就是同一類），等寬字只有說明文件用
-const fontScript = (layout) => `if(matchMedia('(min-width:861px)').matches){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600${layout === 'site' ? '' : '&family=JetBrains+Mono:wght@400'}&display=swap';document.head.appendChild(l);}`;
+const fontScript = (layout) => `document.documentElement.classList.add('js');if(matchMedia('(min-width:861px)').matches){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600${layout === 'site' ? '' : '&family=JetBrains+Mono:wght@400'}&display=swap';document.head.appendChild(l);}`;
 
 function page({ lang, url, title, description, ogImage, alternates, jsonLd, extraHead = '', sidebar, body, langHref, layout = 'docs', bodyClass = '', noindex = false, toc = '', canonical = null, wide = false }) {
   const htmlLang = lang === 'en' ? 'en' : 'zh-TW';
@@ -856,6 +866,7 @@ function page({ lang, url, title, description, ogImage, alternates, jsonLd, extr
   <link rel="stylesheet" href="/assets/${layout === 'site' ? 'pages' : 'docs-base'}.css?v=${BUILD_ID}">${layout === 'site' ? '' : `
   <link rel="stylesheet" href="/assets/site.css?v=${BUILD_ID}">
   <link rel="stylesheet" href="/assets/docs.css?v=${BUILD_ID}">`}
+  <link rel="stylesheet" href="/assets/content.css?v=${BUILD_ID}">
   <script>${fontScript(layout)}</script>
 </head>
 ${layout === 'site' ? `<body class="ready site${bodyClass ? ' ' + bodyClass : ''}">
@@ -909,12 +920,19 @@ for (const f of tracked) {
     // 商標聲明：插在 </body> 前（頁面自己的 <script> 都在前面，不影響）
     const j = t.lastIndexOf('</body>');
     if (j < 0) throw new Error(`${f}: 找不到 </body>，沒辦法加商標聲明`);
-    fs.writeFileSync(dst, t.slice(0, j) + learnFooter(lang) + '\n' + t.slice(j));
+    fs.writeFileSync(dst, learnPage(t.slice(0, j) + learnFooter(lang) + '\n' + t.slice(j), { lang, file: f, v: BUILD_ID }));
     continue;
   }
   fs.copyFileSync(src, dst);
 }
 fs.cpSync(path.join(BUILD, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+// 互動教學頁的樣式：字型跟 shell.css 一樣，表格跟 content.css 一樣，建置時接在後面，不用維護兩份
+{
+  const css = (f) => fs.readFileSync(path.join(BUILD, 'assets', f), 'utf8');
+  const table = (css('content.css').match(/\/\* -+ 表格[\s\S]*?(?=\/\* -+ 程式碼)/) || [''])[0];
+  if (!table) throw new Error('content.css 找不到表格段落，互動教學頁會沒有表格樣式');
+  fs.writeFileSync(path.join(OUT, 'assets', 'learn.css'), [...(css('shell.css').match(/^@font-face .*$/gm) || []), css('learn.css'), table].join('\n'));
+}
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 // 2. render pages
@@ -922,6 +940,16 @@ const pageSet = new Set(pages);
 const homeHead = JSON.parse(fs.readFileSync(path.join(BUILD, 'home.json'), 'utf8'));
 const searchIndex = { zh: [], en: [] };
 const sitemap = [];
+// 先把每一頁的內文準備好（jobs），全部準備完才輸出：說明頁拆成幾頁、段落搬到哪一頁，別頁的連結要跟著改
+const jobs = [];
+const partsOf = new Map(); // 原稿檔名 → 這頁拆成哪幾頁（'', values, commands, examples）
+const anchorUrl = new Map(); // 「/…/ide.html#錨點」→ 錨點搬到的網址
+const partUrl = (url, k) => (k ? url.replace(/\.html$/, `-${k}.html`) : url);
+// page＝這份說明的第一頁（同頁錨點「#ex1」是照原稿寫的，要用原稿那一頁去查）
+const relink = (doc, url, page = url) => doc.replace(/href="(\/[^"#]*\.html|)#([^"]+)"/g, (all, u, id) => {
+  const to = anchorUrl.get(`${u || page}#${decodeURIComponent(id)}`);
+  return to && to !== url ? `href="${to}#${id}"` : u && to === url ? `href="#${id}"` : all;
+});
 
 for (const file of pages) {
   const lang = file.startsWith('en/') ? 'en' : 'zh';
@@ -931,6 +959,8 @@ for (const file of pages) {
   const gm = src.match(/^<!-- guide: ([^/\s]+)\/([^/\s]+)(?:\/([^/\s]+))? -->/m);
   const guide = gm ? { key: gm[1], host: gm[2], sw: gm[3] || null } : null;
   if (guide) src = expandExamples(expandIncludes(src), lang);
+  // 英文的六角形積木 <Pathfinder …> 會被瀏覽器當成標籤吃掉（圖變空白），先跳脫
+  src = src.replace(/(<pre class="blocks"[^>]*>)([\s\S]*?)(<\/pre>)/g, (m, a, b, c) => a + b.replace(/<(?=[A-Za-z])/g, '&lt;') + c);
   // 舊頁：<!-- moved: 新頁 -->（gen-guides 補的標記；標記被別的產生器蓋掉時用 guides-index 的對照）
   const movedMd = (src.match(/^<!-- moved: (\S+) -->/m) || [])[1] || GI.moved[file] || null;
   const movedUrl = movedMd ? mapHref(movedMd, file) : null;
@@ -942,6 +972,15 @@ for (const file of pages) {
   // 舊版（legacy）產品的子頁：最上面放停止支援提示（產品首頁＝舊版總覽，自己寫）
   const legacyM = file.match(/^(?:en\/)?sensors\/([^/]+)\/(.+)$/);
   if (legacyM && isLegacy(legacyM[1]) && legacyM[2] !== 'index.md') html = legacyBar(lang) + html;
+  html = refItems(longNotes(testedNotes(plain(html))), lang);
+  // 舊的範例頁：每個範例收成一列
+  let folded = false;
+  if (!guide) {
+    const EX = { only: /^(?:App )?(?:範例|Example)\s*\d|^\d\uFE0F?\u20E3/i };
+    html = foldBy(html, 3, EX);
+    const f = movedUrl ? null : foldPage(html, file);
+    if (f) { folded = f !== html; html = f; } else html = foldBy(html, 2, EX);
+  }
   for (const tag of ['div', 'section']) {
     const open = (html.match(new RegExp(`<${tag}[\\s>]`, 'g')) || []).length;
     const close = (html.match(new RegExp(`</${tag}>`, 'g')) || []).length;
@@ -960,11 +999,11 @@ for (const file of pages) {
   const hasOther = pageSet.has(otherFile);
   const zhUrl = lang === 'zh' ? url : (hasOther ? urlFor(otherFile) : null);
   const enUrl = lang === 'en' ? url : (hasOther ? urlFor(otherFile) : null);
-  const alternates = [];
-  if (zhUrl) alternates.push({ hreflang: 'zh-TW', url: zhUrl });
-  if (enUrl) alternates.push({ hreflang: 'en', url: enUrl });
-  if (zhUrl) alternates.push({ hreflang: 'x-default', url: zhUrl });
-  const langHref = hasOther ? urlFor(otherFile) : (lang === 'en' ? '/' : '/en/');
+  const alternates0 = [];
+  if (zhUrl) alternates0.push({ hreflang: 'zh-TW', url: zhUrl });
+  if (enUrl) alternates0.push({ hreflang: 'en', url: enUrl });
+  if (zhUrl) alternates0.push({ hreflang: 'x-default', url: zhUrl });
+  const langHref0 = hasOther ? urlFor(otherFile) : (lang === 'en' ? '/' : '/en/');
 
   // title / description
   const home = homeHead[url];
@@ -988,7 +1027,7 @@ for (const file of pages) {
   if (!home) crumbs.push({ name: h1Text, url });
   if (crumbs.length > 2) {
     const trail = crumbs.slice(0, -1).map((c) => `<a href="${c.url}">${escAttr(c.name)}</a>`).join('<span>›</span>');
-    html = html.replace(/<\/h1>/, `</h1><nav class="breadcrumbs" aria-label="breadcrumb">${trail}</nav>`);
+    html = html.replace(/<\/h1>/, `</h1><nav class="breadcrumbs"${product ? ' data-quiet' : ''} aria-label="breadcrumb">${trail}</nav>`);
   }
   const isProductPage = isProductIndex && !isLegacy(product);
   if (isProductPage) html = productPage.render(product, lang, file, html.replace(/<h1[\s\S]*?<\/h1>/, ''));
@@ -997,12 +1036,54 @@ for (const file of pages) {
 
   if (guide) {
     html = html.replace('<!-- sw-grid -->', swGridHtml(lang, guide.key, guide.host) + learnBox(lang, guide.key, guide.host, null, 'host'));
-    // 軟體頁：互動教學入口放最上面（標題、麵包屑之後）
-    if (guide.sw) {
-      const box = learnBox(lang, guide.key, guide.host, [guide.sw], 'sw');
-      if (box) html = html.replace(/<\/h1>(?:<nav class="breadcrumbs"[\s\S]*?<\/nav>)?/, (m) => m + box);
+    if (!guide.sw) html = switcherHtml(lang, guide) + html;
+  }
+  // 軟體頁拆成 開始使用｜讀值｜命令｜範例；段落太少的不拆
+  const GUIDE_HEAD = /^[\s\S]*?<\/h1>(?:<nav class="breadcrumbs"[\s\S]*?<\/nav>)?/;
+  const guideHead = guide && guide.sw ? (html.match(GUIDE_HEAD) || [''])[0] : '';
+  const parts = guideHead ? splitParts(html.slice(guideHead.length), file) || { '': html.slice(guideHead.length) } : null;
+  const movedIds = {}; // 錨點 → 搬到哪一頁（values、commands、examples）
+  if (parts) {
+    partsOf.set(file, Object.keys(parts));
+    for (const [k, h] of Object.entries(parts)) for (const m of h.matchAll(/<(?:h[2-6]|section|span)\b[^>]*\bid="([^"]+)"/g)) {
+      anchorUrl.set(`${url}#${m[1]}`, partUrl(url, k));
+      if (k) movedIds[m[1]] = k;
     }
-    html = switcherHtml(lang, guide) + html;
+  }
+  const whole = { html, url, title, description, crumbs, langHref: langHref0, alternates: () => alternates0 };
+  jobs.push((part) => {
+  let { html, url, title, description, crumbs } = whole;
+  const alternates = part ? (() => {
+    const has = (l) => (partsOf.get(l === lang ? file : otherFile) || []).includes(part);
+    return whole.alternates().filter((x) => (x.hreflang === 'en' ? has('en') : has('zh'))).map((x) => ({ ...x, url: partUrl(x.url, part) }));
+  })() : whole.alternates();
+  const langHref = part ? ((alternates.find((x) => x.hreflang === (lang === 'en' ? 'zh-TW' : 'en')) || {}).url || whole.langHref) : whole.langHref;
+  if (parts) {
+    const name = PART_NAME[lang], list = PARTS.filter((k) => parts[k] !== undefined);
+    let body = parts[part];
+    if (part) {
+      const names = [...body.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => stripEmoji(plainText(m[1].replace(/<small>[\s\S]*?<\/small>/, '')).replace(/^(?:\d\uFE0F?\u20E3\s*)+|^(?:範例|Example)\s*\d+\s*[：:]\s*/i, ''))).filter((x) => x && !Object.values(name).includes(x));
+      url = partUrl(url, part);
+      title = `${name[part]} – ${h1Text} | MBC-Pro Sensors`;
+      description = lang === 'en' ? `${h1Text}, ${name[part].toLowerCase()}: ${names.join(', ')}` : `${h1Text} 的${name[part]}：${names.join('、')}`;
+      if (description.length > 155) description = description.slice(0, 152) + '…';
+      crumbs = [...crumbs, { name: name[part], url }];
+      const h2 = (body.match(/<h2 id=/g) || []).length;
+      if ((h2 === 1 || part === 'examples') && !/^\s*<h2 id="(?:更多寫法|more-ways)/.test(body)) body = dropFirstH2(body);
+      if (part === 'values') body = tidyValues(body, name[part]);
+      if (part === 'examples') body = foldExamples(body);
+    } else {
+      body = body.replace(/^\s*<p>(?:這一頁只講|This page covers)[\s\S]*?<\/p>/, '');
+      body = learnBox(lang, guide.key, guide.host, [guide.sw], 'sw') + body;
+    }
+    const at = list.indexOf(part), step = (k, cls, label) => (k === undefined ? '' : `<a class="${cls}" href="${partUrl(whole.url, k)}"><span>${label}</span><b>${name[k]}</b></a>`);
+    const tabs = list.length > 1 ? `<nav class="parts" aria-label="${lang === 'en' ? 'Sections of this guide' : '這份說明的四個部分'}">${list.map((k) => `<a href="${partUrl(whole.url, k)}"${k === part ? ' aria-current="page"' : ''}>${name[k]}</a>`).join('')}</nav>` : '';
+    const next = list.length > 1 ? `<nav class="nextp" aria-label="${lang === 'en' ? 'Previous and next' : '上一頁、下一頁'}">${step(list[at - 1], 'pv', lang === 'en' ? 'Previous' : '上一頁')}${step(list[at + 1], 'nx', lang === 'en' ? 'Next' : '下一頁')}</nav>` : '';
+    // 舊連結的錨點（#讀值、#v01…）搬到別頁了：一打開就轉過去
+    const jump = !part && Object.keys(movedIds).length ? `<script>(function(m){function go(){var h=location.hash,k=m[decodeURIComponent(h.slice(1))];if(k)location.replace(location.pathname.replace(/(\\.html)?$/,'-'+k+'.html')+h);}go();addEventListener('hashchange',go);})(${JSON.stringify(movedIds).replace(/</g, '\\u003c')})</script>` : '';
+    const h1Html = guideHead.replace(/<h1([^>]*)>[\s\S]*?<\/h1>/, (m, at_) => `<h1${at_}>${list.length > 1 ? `${name[part]}<span class="vh"> – ${escAttr(h1Text)}</span>` : escAttr(h1Text)}</h1>`)
+      .replace(/(<nav class="breadcrumbs"[^>]*>[\s\S]*?)<\/nav>/, (m, t) => (part ? `${t}<span>›</span><a href="${whole.url}">${escAttr(h1Text)}</a></nav>` : m));
+    html = jump + switcherHtml(lang, guide) + tabs + h1Html + body + next;
   }
   const layout = isProductPage || src.includes('<!-- layout: site -->') ? 'site' : 'docs';
   // 網站版型的標題不當連結（id 還在，別頁照樣連得到）：手機上才不會有一排按不準的小連結
@@ -1013,7 +1094,7 @@ for (const file of pages) {
   // 只有一種軟體的平台頁（產品頁直接連軟體頁）標 <!-- noindex -->
   const noindex = /(spike|ev3)-hub\.md$/.test(file) || /microbit-examples\.md$/.test(file) || src.includes('<!-- noindex -->');
   // 右側目錄：文件頁（非產品 index，產品 index 的 h2 已摺成 details）
-  const toc = layout === 'docs' && !isProductIndex && !src.includes('<!-- toc: none -->') ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
+  const toc = layout === 'docs' && !isProductIndex && !folded && !(parts && Object.keys(parts).length > 1) && !src.includes('<!-- toc: none -->') ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
 
   // 首頁的產品清單跟產品卡同一份資料，home.json 只留清單名稱
   if (home) home.jsonLd['@graph'].find((x) => x['@type'] === 'ItemList').itemListElement = ui.itemList(lang, SITE);
@@ -1045,17 +1126,21 @@ for (const file of pages) {
   const out = page({
     lang, url, title, description, ogImage: ogImageFor(product, lang), alternates, jsonLd,
     extraHead: home && home.keywords ? `<meta name="keywords" content="${escAttr(home.keywords)}">` : '',
-    sidebar: layout === 'site' ? '' : ui.side(lang, url, { product, guide }), body: html, langHref, layout, bodyClass: url === '/' || url === '/en/' ? 'home' : '', noindex, toc, wide: src.includes('<!-- layout: wide -->'),
+    sidebar: layout === 'site' ? '' : ui.side(lang, whole.url, { product, guide }), body: html, langHref, layout, bodyClass: url === '/' || url === '/en/' ? 'home' : '', noindex, toc, wide: src.includes('<!-- layout: wide -->'),
     canonical: movedUrl ? movedUrl.replace(/#.*$/, '') : null,
   });
   const outFile = path.join(OUT, url.endsWith('/') ? url + 'index.html' : url);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  fs.writeFileSync(outFile, finishPage(out));
+  fs.writeFileSync(outFile, relink(finishPage(out), url, whole.url));
 
   // 舊頁（已整合到新頁）不進站內搜尋與 sitemap
-  if (!movedUrl) searchIndex[lang].push({ t: h1Text + (productName && !isProductIndex ? ` – ${productName}` : ''), u: url, x: stripEmoji(stripTags(html.replace(/<h1[\s\S]*?<\/h1>/, ''))).slice(0, 4000) });
-  if (!noindex && !movedUrl) sitemap.push({ url, lastmod: lastmod(file), alternates, priority: home ? '1.0' : isProductIndex ? '0.9' : '0.7' });
+  if (!movedUrl) searchIndex[lang].push({ t: (part ? `${PART_NAME[lang][part]}：` : '') + h1Text + (productName && !isProductIndex && !h1Text.includes(productName) ? ` – ${productName}` : ''), u: url, x: stripEmoji(stripTags(html.replace(/<h1[\s\S]*?<\/h1>/, ''))).slice(0, 4000) });
+  if (!noindex && !movedUrl) sitemap.push({ url, lastmod: lastmod(file), alternates, priority: home ? '1.0' : isProductIndex ? '0.9' : part ? '0.6' : '0.7' });
+  });
+  jobs[jobs.length - 1].parts = parts ? PARTS.filter((k) => parts[k] !== undefined) : [''];
 }
+let written = 0;
+for (const job of jobs) for (const part of job.parts) { job(part); written++; }
 
 fs.writeFileSync(path.join(OUT, 'search-index-zh.json'), JSON.stringify(searchIndex.zh));
 fs.writeFileSync(path.join(OUT, 'search-index-en.json'), JSON.stringify(searchIndex.en));
@@ -1091,4 +1176,4 @@ const notFound = page({
 fs.writeFileSync(path.join(OUT, '404.html'), finishPage(notFound));
 
 if (ytMissing.size) console.warn(`WARN YouTube 縮圖缺 ${[...ytMissing].join(' ')}：跑 py -3 _build/tools/yt_thumbs.py ${[...ytMissing].join(' ')}`);
-console.log(`Built ${pages.length} pages -> ${path.relative(ROOT, OUT)}/`);
+console.log(`Built ${written} pages -> ${path.relative(ROOT, OUT)}/`);

@@ -199,10 +199,10 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
   await tab.click('.finder .cnt button'); await sleep(120);
   const all = await tab.eval(PICKED), allTags = (await tab.eval(TAGGED)).tags;
   ok(`${label}：按「看全部」回到 ${UI.order.length} 款，不標「先詢問」`, all.shown === UI.order.length && !all.cnt && !allTags.length, JSON.stringify(all));
-  // 首頁主機方塊的數量跟資料一致
+  // 首頁主機方塊的數量跟資料一致（只寫能用的款數；要先問的在教學頁和產品頁標）
   await tab.goto(BASE + '/');
   const tiles = await tab.eval(`[...document.querySelectorAll('.hosts .host')].map((a) => a.getAttribute('href').split('#')[1] + ':' + [...a.querySelectorAll('.small')].map((s) => s.textContent.match(/\\d+/)[0]).join('+')).join(' ')`);
-  const wantTiles = GI.hosts.map(({ id: h }) => `${h}:${[onHost(h).length - askOn(h).length, ...(askOn(h).length ? [askOn(h).length] : [])].join('+')}`).join(' ');
+  const wantTiles = GI.hosts.map(({ id: h }) => `${h}:${onHost(h).length - askOn(h).length}`).join(' ');
   ok(`${label}：首頁主機方塊的數量對`, tiles === wantTiles, tiles);
   // 產品頁：要先問的主機有標籤，選到才出現提醒
   for (const [en, k] of [[false, 'tof8'], [true, 'tof8'], [false, 'ps4'], [false, 'line8']]) {

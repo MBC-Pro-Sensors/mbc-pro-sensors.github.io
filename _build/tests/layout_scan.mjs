@@ -1,5 +1,5 @@
 // 手機版量測＋文字對比掃描（chrome-mbc，CDP 9223）
-//   node _build/tests/layout_scan.mjs [--base http://localhost:8772] [--shots 截圖資料夾] [--mobile-only | --contrast-only] [--all（對比掃 _site 全部頁）[--no-learn（不掃互動教學）]]
+//   node _build/tests/layout_scan.mjs [--base http://localhost:8772] [--shots 截圖資料夾] [--mobile-only | --contrast-only] [--shard 1/4] [--all（對比掃 _site 全部頁）[--no-learn（不掃互動教學）]]
 // 手機（390×844，mobile 模擬）：橫向捲動、觸控目標 <44px（段落內的行內連結不算，同 hq-site-uiux-audit/mobile_metrics.js）、
 //   切換列 sticky 捲動後仍在頂部、目錄放在切換列下方
 // 對比（桌機 1280，所有 <details> 先展開）：同 hq-site-uiux-audit/contrast_scan.js，列出 <4.5（大字 <3）的元素
@@ -15,8 +15,8 @@ const SHOTS = opt('--shots', '');
 
 const MOBILE_PAGES = ['/', '/en/', '/sensors/line8/', '/sensors/tof8/', '/sensors/exp6/', '/sensors/line8/spike/', '/sensors/ps4/ev3/', '/sensors/imu/matrix/',
   '/sensors/line8/spike/pybricks.html', '/sensors/tof2/mblock/mblock5.html', '/sensors/line16/microbit/makecode.html', '/sensors/ps2/matrix/matrixblock.html',
-  '/sensors/tof8/arduino/ide.html', '/en/sensors/esp32cam/ev3/classroom.html', '/downloads.html', '/i2c-protocol.html', '/reference.html', '/en/sensors/line8/',
-  '/learn/', '/en/learn/', '/competitions.html', '/where-to-buy.html', '/en/where-to-buy.html', '/support.html', '/en/support.html', '/faq.html', '/contact.html'];
+  '/sensors/tof8/arduino/ide.html', '/sensors/tof8/arduino/ide-values.html', '/sensors/line8/spike/pybricks-values.html', '/sensors/line8/spike/pybricks-commands.html', '/sensors/line8/spike/pybricks-examples.html', '/en/sensors/esp32cam/ev3/classroom.html', '/downloads.html', '/i2c-protocol.html', '/reference.html', '/en/sensors/line8/',
+  '/learn/', '/en/learn/', '/learn/line8/pybricks-builtin.html', '/en/learn/line8/arduino.html', '/competitions.html', '/where-to-buy.html', '/en/where-to-buy.html', '/support.html', '/en/support.html', '/faq.html', '/contact.html'];
 const CONTRAST_PAGES = [...MOBILE_PAGES, '/en/downloads.html', '/en/i2c-protocol.html', '/guide.html', '/distributors.html', '/en/distributors.html',
   '/sensors/esp32cam/', '/sensors/servo6/', '/sensors/ps2/spike/mbcblocks.html', '/sensors/line8/ev3/ev3g.html', '/sensors/imu/arduino/ide.html',
   '/en/sensors/tof8/spike/official.html', '/en/sensors/ps4/mblock/mblock5.html', '/en/sensors/line16/matrix/', '/articles/', '/makeblock.html', '/microbit.html', '/matrix.html', '/404.html'];
@@ -32,12 +32,13 @@ const MOBILE_FN = `(async () => {
     if (cs.visibility === 'hidden') return;
     total++; if (r.height < 43.5 || r.width < 24) small.push((el.className || el.tagName) + ':' + Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 14));
   });
-  const gsw = d.querySelector('nav.gsw');
+  // 捲動時留在上方的那一列：拆成幾頁的說明是分頁列（開始使用｜讀值｜命令｜範例），其他是切換列
+  const gsw = d.querySelector('nav.parts') || d.querySelector('nav.gsw');
   let sticky = null, tocBelow = null;
   if (gsw) {
     const toc = d.querySelector('nav.toc');
     if (toc) { const a = gsw.getBoundingClientRect(), b = toc.getBoundingClientRect(); tocBelow = toc.previousElementSibling === gsw && b.top >= a.bottom - 1; }
-    w.scrollTo(0, Math.min(1500, d.documentElement.scrollHeight - H - 10)); await new Promise(r => setTimeout(r, 300));
+    w.scrollTo(0, Math.min(1500, (d.querySelector('article') || d.documentElement).getBoundingClientRect().bottom - H)); /* 內文結束後這一列本來就會跟著內文走 */ await new Promise(r => setTimeout(r, 300));
     const r = gsw.getBoundingClientRect();
     sticky = { pos: getComputedStyle(gsw).position, top: Math.round(r.top), h: Math.round(r.height), visible: r.top >= -1 && r.top < 140 && r.height > 0 };
     w.scrollTo(0, 0);
@@ -76,6 +77,9 @@ if (argv.includes('--all')) {
   (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (f !== 'archive_homepage') walk(p); } else if (f.endsWith('.html') && !/^google/.test(f)) all.push('/' + path.relative(SITE, p).replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '$1')); } })(SITE);
   CONTRAST_PAGES.splice(0, CONTRAST_PAGES.length, ...all.filter((u) => !argv.includes('--no-learn') || !/\/learn\/./.test(u)).sort());
 }
+// --shard 1/4：只跑第 1 份（共 4 份），開 4 個一起跑
+const [SI, SN] = opt('--shard', '1/1').split('/').map(Number);
+for (const l of [MOBILE_PAGES, CONTRAST_PAGES]) l.splice(0, l.length, ...l.filter((_, i) => i % SN === SI - 1));
 const tab = await openTab('about:blank');
 await tab.send('Page.enable'); await tab.send('Runtime.enable');
 let fails = 0;
