@@ -255,9 +255,10 @@
       "keepOld": [
         "README.md",
         "arduino/MBC_UniCam.h",
-        "microbit/MBC_UniCam_microbit.ts"
+        "microbit/MBC_UniCam_microbit.ts",
+        "matrix/MBC_UniCam_MATRIX.h"
       ],
-      "_keepOld說明": "2026-11-28：這三檔正本含未上機的 Arduino／micro:bit 命令版（#103），內容沿用舊 zip；#103 通過後刪掉 keepOld 重打",
+      "_keepOld說明": "2026-11-28：這三檔正本含未上機的 Arduino／micro:bit 命令版（#103），內容沿用舊 zip；#103 通過後刪掉 keepOld 重打。2026-12-29：arduino、matrix 兩個 .h 換成中英並列註解（程式沒變），色相碼 241～248 的說明在網站版改成灰到白；MATRIX 正本的註解改好後，就可以把 matrix 從 keepOld 拿掉",
       "include": [
         "README.md",
         "pybricks",
