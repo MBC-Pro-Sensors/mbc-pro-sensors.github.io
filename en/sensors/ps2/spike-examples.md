@@ -16,7 +16,7 @@ This page is written for people who have **never written a program before**. The
 |---|---|---|
 | 🟨 **The official LEGO SPIKE App** (blocks) | Schools, and anyone using SPIKE for the first time | Download the `.llsp3` → open the SPIKE App → top-left "File" → "Open" → pick the file |
 | 🟦 **The MBC Blocks website** (Chinese blocks) | People who want to pick "which button" directly from a block | Open the [MBC SPIKE Blocks website](https://mbc-spike-blocks.mbcrobot.workers.dev) → top menu "File → Open" (or press Ctrl+O) → pick the downloaded `.abp` |
-| 🐍 **Pybricks** (Python text code) | People who want to learn to type real code | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file area on the left → import **both** the example file and `MBC_gamepad_Lib.py` → open the example → press ▶ to run |
+| 🐍 **Pybricks** (Python text code) | People who want to learn to type real code | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file area on the left → import **both** the example file and `MBC_sensors.py` → open the example → press ▶ to run |
 
 > [!IMPORTANT]
 > - The receiver must have the **SPIKE firmware** (each platform ships as a different factory version; an EV3-version receiver plugged into SPIKE will not be recognized).
@@ -90,7 +90,7 @@ In the official LEGO App, the receiver shows up as a "Color Sensor", so you read
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex01_button_number.llsp3](/examples/ps2/spike_beginner/official/ex01_button_number.llsp3) | [ex01_button_number.abp](/examples/ps2/spike_beginner/mbcblocks/ex01_button_number.abp) | [ex01_button_number.py](/examples/ps2/spike_beginner/pybricks/ex01_button_number.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex01_button_number.llsp3](/examples/ps2/spike_beginner/official/ex01_button_number.llsp3) | [ex01_button_number.abp](/examples/ps2/spike_beginner/mbcblocks/ex01_button_number.abp) | [ex01_button_number.py](/examples/ps2/spike_beginner/pybricks/ex01_button_number.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -115,7 +115,7 @@ In the official LEGO App, the receiver shows up as a "Color Sensor", so you read
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)       # 接收器插在 C 埠
@@ -166,7 +166,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex02_stick_value.llsp3](/examples/ps2/spike_beginner/official/ex02_stick_value.llsp3) | [ex02_stick_value.abp](/examples/ps2/spike_beginner/mbcblocks/ex02_stick_value.abp) | [ex02_stick_value.py](/examples/ps2/spike_beginner/pybricks/ex02_stick_value.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex02_stick_value.llsp3](/examples/ps2/spike_beginner/official/ex02_stick_value.llsp3) | [ex02_stick_value.abp](/examples/ps2/spike_beginner/mbcblocks/ex02_stick_value.abp) | [ex02_stick_value.py](/examples/ps2/spike_beginner/pybricks/ex02_stick_value.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -191,7 +191,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)       # 接收器插在 C 埠
@@ -238,7 +238,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex03_light_sound.llsp3](/examples/ps2/spike_beginner/official/ex03_light_sound.llsp3) | [ex03_light_sound.abp](/examples/ps2/spike_beginner/mbcblocks/ex03_light_sound.abp) | [ex03_light_sound.py](/examples/ps2/spike_beginner/pybricks/ex03_light_sound.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex03_light_sound.llsp3](/examples/ps2/spike_beginner/official/ex03_light_sound.llsp3) | [ex03_light_sound.abp](/examples/ps2/spike_beginner/mbcblocks/ex03_light_sound.abp) | [ex03_light_sound.py](/examples/ps2/spike_beginner/pybricks/ex03_light_sound.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -264,7 +264,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)               # 接收器插在 C 埠
@@ -326,7 +326,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex04_dpad_drive.llsp3](/examples/ps2/spike_beginner/official/ex04_dpad_drive.llsp3) | [ex04_dpad_drive.abp](/examples/ps2/spike_beginner/mbcblocks/ex04_dpad_drive.abp) | [ex04_dpad_drive.py](/examples/ps2/spike_beginner/pybricks/ex04_dpad_drive.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex04_dpad_drive.llsp3](/examples/ps2/spike_beginner/official/ex04_dpad_drive.llsp3) | [ex04_dpad_drive.abp](/examples/ps2/spike_beginner/mbcblocks/ex04_dpad_drive.abp) | [ex04_dpad_drive.py](/examples/ps2/spike_beginner/pybricks/ex04_dpad_drive.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -351,7 +351,7 @@ while True:
 from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 pad = MBC_GAMEPAD(Port.C)                          # 接收器插在 C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)   # 左輪：反過來裝，所以設成逆時針才是往前
@@ -419,7 +419,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex05_tank_drive.llsp3](/examples/ps2/spike_beginner/official/ex05_tank_drive.llsp3) | [ex05_tank_drive.abp](/examples/ps2/spike_beginner/mbcblocks/ex05_tank_drive.abp) | [ex05_tank_drive.py](/examples/ps2/spike_beginner/pybricks/ex05_tank_drive.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex05_tank_drive.llsp3](/examples/ps2/spike_beginner/official/ex05_tank_drive.llsp3) | [ex05_tank_drive.abp](/examples/ps2/spike_beginner/mbcblocks/ex05_tank_drive.abp) | [ex05_tank_drive.py](/examples/ps2/spike_beginner/pybricks/ex05_tank_drive.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -445,7 +445,7 @@ from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)                          # 接收器插在 C 埠
@@ -516,7 +516,7 @@ while True:
 
 | Pybricks |
 |---|
-| [ex06_connected_battery.py](/examples/ps2/spike_beginner/pybricks/ex06_connected_battery.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py) |
+| [ex06_connected_battery.py](/examples/ps2/spike_beginner/pybricks/ex06_connected_battery.py) + [library](/examples/ps2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks code</summary>
@@ -528,7 +528,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)                    # 接收器插在 C 埠

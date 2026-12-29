@@ -581,7 +581,7 @@ const stripMoved = (t) => t.replace(/^<!-- moved: .* -->\r?\n(?:<p class="moved-
 
 function expandIncludes(src) {
   let resolved = 0;
-  const fillVars = (text, v) => text.replace(/\{\{(\w+)\}\}/g, (a, k) => (v[k] != null && typeof v[k] !== 'boolean' ? v[k] : a));
+  const fillVars = (text, v) => text.replace(/^\{\{#(\w+)\}\}(.*(?:\r?\n|$))/gm, (all, k, line) => (v[k] ? line : '')).replace(/\{\{(\w+)\}\}/g, (a, k) => (v[k] != null && typeof v[k] !== 'boolean' ? v[k] : a));
   const prep = (rel, v) => {
     const lines = fillVars(readSrc(rel), v).split(/\r?\n/);
     return absLinks(demote(lines, fenceMap(lines), 3).join('\n'), rel);

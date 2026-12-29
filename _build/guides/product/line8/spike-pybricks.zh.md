@@ -12,24 +12,17 @@
 
 <iframe src="https://www.youtube.com/embed/TKi7b20x8UY" title="循行者校準教學" frameborder="0" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:none;border-radius:12px;"></iframe>
 
-### 函式庫與範例下載
+### 更多範例下載
 
-主機要是 **Pybricks 韌體 v4.1**（2026-10-29～11-01 在 Pybricks 4.1.2 實測通過：函式庫、內建 ColorSensor、Pybricks Code 積木、下命令範例都在主機上跑過）。zip 裡有 `MBC_sensors.py`、`MBC_line8_obj_Lib.py` 和 4 支範例：
+主機要是 **Pybricks 韌體 v4.1**（2026-10-29～11-01 在 Pybricks 4.1.2 實測通過：函式庫、內建 ColorSensor、Pybricks Code 積木、下命令範例都在主機上跑過）。zip 裡有 `MBC_sensors.py` 和 4 支範例（積木、Python 各 2 支）：
 
 - [📥 打包下載（Pybricks 4.1）](/examples/line8/line8_pybricks_spike_v4.x.zip)
-
-單獨下載函式庫：[MBC_sensors.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py)（新專案用這個，一個檔適用全部 MBC 感應器）・[MBC_line8.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_line8.py)（只接循行者 8 路時用，檔案小、上傳快：`from MBC_line8 import MBC_LINE8`）・[MBC_line8_obj_Lib.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_line8_obj_Lib.py)（本頁範例與舊程式用）
-
-> [!IMPORTANT]
-> 範例程式寫的是 `from MBC_line8_obj_Lib import MBC_LINE8`，所以要匯入 `MBC_line8_obj_Lib.py`（檔名不用改）。自己寫新程式改成 `from MBC_sensors import MBC_LINE8`，只匯入 `MBC_sensors.py`。函式庫要跟主程式放在**同一個專案列表**裡。
 
 > [!WARNING]
 > 2026-10-29 以前下載的 MBC 函式庫，在 Pybricks 4.1.2 一匯入就出現 `NameError: name 'property' isn't defined`（4.1.2 主機沒有 `property`）。請重新下載本頁的檔案（已修好，4.1.2 實測通過）。
 
 > [!NOTE]
 > Pybricks 3.6.1 版已不再更新，舊檔放在[下載專區](/downloads.md)的「舊版（不再更新）」。3.6.1 的內建讀法範例只適用 2026-10-30 以前的感應器韌體（新韌體用舊拆法，線寬會讀成 ×10）。
-
-![把函式庫匯入 Pybricks 專案](/images/sensors/line8/pybricks-upload-lib.webp)
 
 ### 方式一：內建感應器指令（不用函式庫）
 
@@ -55,27 +48,35 @@
 > - 方向：線在左＝負、在右＝正（從車子後面往前看）。整排在白紙上（找不到線）時線寬＝0，位置**停在最後看到線的那一側**（例如 +8），不會回 0；判斷有沒有線要看線寬。
 > - 進階（只有 Python）：`line.hsv(surface=False).h`＝(細位置＋100)×100＋線寬，可以拿到完整的線寬。
 
-### 方式二：匯入專屬函式庫
+### 方式二：用函式庫 MBC_sensors.py
+
+先建立物件，再用下面的寫法讀值：
+
+```python
+from pybricks.parameters import Port
+from MBC_sensors import MBC_LINE8
+
+line = MBC_LINE8(Port.C)   # 感應器插 C 孔
+```
 
 | 函數 | 範圍 | 說明 |
 | :--- | :--- | :--- |
-| `line_init_port_multitask(port, multitask)` | — | 初始化。`port` = 1~6 對應 A~F；`multitask` 可以不填，自動判斷同步／多工（需要 Pybricks 3.4 以上；舊寫法填 `True` 照樣能用），多工程式搭配 `await` |
-| `line_pos8()` | `-8 ~ +8` | 整數循線位置，比較不挑校準品質（沒校準時每一路都會被當成黑色） |
-| `line_pos100()` | `-100 ~ +100` | 高解析插值位置，最佳 PID 選擇，要確實校準 |
-| `line_width()` | `0 ~ 8` | 特徵線寬，兩種位置函數都適用 |
-| `line_ir_calibration()` | `list[8]` | 8 路校正後光值陣列（每值 `0 ~ 100`）。從車子後面往前看：index 0 = 最左（ch1） |
-| `line_ir_ch(ch)` | `0 ~ 100` | 單一通道校正光值，`ch` = 1~8，可連續呼叫（共用快取） |
-| `line_junction()` | `0, 1, 2+` | 線群數量：0 無線、1 單線、2 以上路口分叉 |
-| `line_junction_name()` | `str` | `"none"`、`"line"`、`"junction"` |
-| `line_bin_raw()` | `0 ~ 255` | 8 位元觸發遮罩，bit0 = ch1，1 = 偵測到線 |
-| `line_on_sensors()` | `list[int]` | 偵測到線的通道編號，例如 `[4, 5]` |
-| `line_read_all()` | `dict` | 一次讀全部：`ir_calibration`、`line_pos8`、`line_pos100`、`line_width`、`bin_raw`、`on_sensors`、`junction`、`junction_name` |
+| `line.pos8()` | `-8 ~ +8` | 整數循線位置，比較不挑校準品質（沒校準時每一路都會被當成黑色） |
+| `line.pos100()` | `-100 ~ +100` | 高解析插值位置，最佳 PID 選擇，要確實校準 |
+| `line.width()` | `0 ~ 8` | 特徵線寬，兩種位置函數都適用 |
+| `line.ir_calibration()` | `list[8]` | 8 路校正後光值陣列（每值 `0 ~ 100`）。從車子後面往前看：index 0 = 最左（ch1） |
+| `line.ir_ch(ch)` | `0 ~ 100` | 單一通道校正光值，`ch` = 1~8，可連續呼叫（共用快取） |
+| `line.junction()` | `0, 1, 2+` | 線群數量：0 無線、1 單線、2 以上路口分叉 |
+| `line.junction_name()` | `str` | `"none"`、`"line"`、`"junction"` |
+| `line.bin_raw()` | `0 ~ 255` | 8 位元觸發遮罩，bit0 = ch1，1 = 偵測到線 |
+| `line.on_sensors()` | `list[int]` | 偵測到線的通道編號，例如 `[4, 5]` |
+| `line.read_all()` | `dict` | 一次讀全部：`ir_calibration`、`line_pos8`、`line_pos100`、`line_width`、`bin_raw`、`on_sensors`、`junction`、`junction_name` |
 
 範例：積木版 [line8_block_with_lib.py](/examples/line8/pybricks/For%20firmware%204.x/line8_block_with_lib.py)；Python 版 [line8_python_with_lib.py](/examples/line8/pybricks/For%20firmware%204.x/line8_python_with_lib.py)
 
 ### 下命令範例（校準、左右反向）
 
-用 MBC 統一函式庫下命令（寫法和每個命令的說明見本頁下方「命令」段）。先把 [MBC_sensors.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py) 上傳到 Pybricks Code，跟範例放在同一個專案列表；感應器接 **C 埠**；照輸出區的提示按主機**左鍵**進下一步（中間鍵照常是停止程式）。要 2026-10 以後的感應器韌體。3 支都在主機上跑過。
+用函式庫 `MBC_sensors.py` 下命令（寫法和每個命令的說明在「命令」分頁）。先把 [MBC_sensors.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py) 匯入 Pybricks Code，跟範例放在同一個專案列表；感應器接 **C 埠**；照輸出區的提示按主機**左鍵**進下一步（中間鍵照常是停止程式）。要 2026-10 以後的感應器韌體。3 支都在主機上跑過。
 
 | 範例 | 做什麼 | 怎麼確認成功 |
 | :--- | :--- | :--- |
@@ -88,20 +89,19 @@
 
 ### PD 循線示範（速度 50）
 
-同一套 PD 循線邏輯，4 種讀法各有積木版和 Python 版，共 8 支；看到十字路口（整排踩到線）會停車。8 支都在 Pybricks 主機上跑過。
+同一套 PD 循線邏輯，3 種讀法各有積木版和 Python 版，共 6 支；看到十字路口（整排踩到線）會停車。6 支都在 Pybricks 主機上跑過。
 
-- [📥 打包下載（Pybricks 8 支＋函式庫＋官方 App 版）](/examples/line8/line8_pd50_examples.zip)
+- [📥 打包下載（Pybricks 6 支＋函式庫＋官方 App 版）](/examples/line8/line8_pd50_examples.zip)
 
 | 讀法 | 讀什麼 | 建議 KP／KD | 十字路口停車 | 積木版 | Python 版 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 內建反射光（模式 5） | `ColorSensor.reflection()`：粗位置＋線寬 | 5／20 | 線寬 > 5 | [mode5_block](/examples/line8/pd50/pybricks/line8_pd50_mode5_block.py) | [mode5_python](/examples/line8/pd50/pybricks/line8_pd50_mode5_python.py) |
 | 內建環境光（模式 7） | `ColorSensor.ambient()`：細位置＋線寬（要 2026-10-30 以後的韌體） | 0.4／1.5 | 線寬 > 5 | [mode7_block](/examples/line8/pd50/pybricks/line8_pd50_mode7_block.py) | [mode7_python](/examples/line8/pd50/pybricks/line8_pd50_mode7_python.py) |
-| 專屬函式庫 | `MBC_line8_obj_Lib`：`pos100()`＋`width()`（模式 9） | 0.4／1.5 | 線寬 > 5 | [lib_block](/examples/line8/pd50/pybricks/line8_pd50_lib_block.py) | [lib_python](/examples/line8/pd50/pybricks/line8_pd50_lib_python.py) |
-| 統一函式庫 | `MBC_sensors`：同上 | 0.4／1.5 | 線寬 > 5 | [sensors_block](/examples/line8/pd50/pybricks/line8_pd50_sensors_block.py) | [sensors_python](/examples/line8/pd50/pybricks/line8_pd50_sensors_python.py) |
+| 函式庫 | `MBC_sensors`：`pos100()`＋`width()`（模式 9） | 0.4／1.5 | 線寬 > 5 | [sensors_block](/examples/line8/pd50/pybricks/line8_pd50_sensors_block.py) | [sensors_python](/examples/line8/pd50/pybricks/line8_pd50_sensors_python.py) |
 
 - **接線**：感應器 C 埠、左馬達 E 埠（程式設成反轉 COUNTERCLOCKWISE）、右馬達 F 埠。
 - 速度 50（功率 %）。KP、KD 是建議值，要在自己的車上調：車子左右甩就調小 KP，轉彎太慢就調小 KD。
-- 用函式庫的兩種，要先把 `MBC_line8_obj_Lib.py` 或 `MBC_sensors.py` 上傳到 Pybricks Code，跟主程式放在同一個專案列表（zip 裡有附）。
+- 用函式庫的兩支，要先把 `MBC_sensors.py` 匯入 Pybricks Code，跟主程式放在同一個專案列表（zip 裡有附）。
 - 積木版打開就是 Pybricks 積木畫面；第一行是積木資料，請整個檔案匯入，不要只複製下面的 Python。
 
 ### 想學更厲害的循線方法？

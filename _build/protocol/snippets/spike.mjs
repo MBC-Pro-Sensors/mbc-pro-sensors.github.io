@@ -5,21 +5,21 @@ export function available(product) { return !!(product.hosts && product.hosts.sp
 
 const PY = 'python';
 
-// 各產品 Pybricks 函式庫：模組名、類別名、值 key → 方法（沒有的值就只給原生讀法）
+// 各產品在共用函式庫 MBC_sensors.py 裡的類別名、值 key → 方法（沒有的值就只給原生讀法）；感應器一律寫 C 孔，跟新手範例相同
 export const LIB = {
-  line8: { module: 'MBC_line8_obj_Lib', cls: 'MBC_LINE8', obj: 'line', methods: { linePos: 'pos8()', linePosFine: 'pos100()', lineWidth: 'width()', groupCount: 'junction()', bitmap: 'bin_raw()', light: 'ir_calibration()' }, file: '/examples/line8/pybricks/For%20firmware%204.x/MBC_line8_obj_Lib.py' },
-  line16: { module: 'MBC_line16_obj_Lib', cls: 'MBC_LINE16', obj: 'line', methods: { linePos: 'pos16()', linePosFine: 'pos100()', lineWidth: 'width()', groupCount: 'junction()', bitmap: 'bin_raw()', light: 'ir_calibration()' }, file: '/examples/line16/pybricks/For%20firmware%204.x/MBC_line16_obj_Lib.py' },
+  line8: { cls: 'MBC_LINE8', obj: 'line', methods: { linePos: 'pos8()', linePosFine: 'pos100()', lineWidth: 'width()', groupCount: 'junction()', bitmap: 'bin_raw()', light: 'ir_calibration()' }, file: '/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py' },
+  line16: { cls: 'MBC_LINE16', obj: 'line', methods: { linePos: 'pos16()', linePosFine: 'pos100()', lineWidth: 'width()', groupCount: 'junction()', bitmap: 'bin_raw()', light: 'ir_calibration()' }, file: '/examples/line16/pybricks/For%20firmware%204.x/MBC_sensors.py' },
   // 2026-10-22 H7 定稿（函式庫 v2 新方法：模式 3／6／8）
-  tof2: { module: 'MBC_laser2_obj_Lib', cls: 'MBC_LASER2', obj: 'laser', methods: { leftCm: 'left()', rightCm: 'right()', nearCm: 'min_distance()', leftMm: 'left_mm()', rightMm: 'right_mm()', avgMm: 'average_mm()', initOk: 'is_ok(1)', fault: 'is_ok(1)' }, file: '/examples/tof2/pybricks/For%20firmware%204.x/MBC_laser2_obj_Lib.py' },
-  tof8: { module: 'MBC_laser8_obj_Lib', cls: 'MBC_LASER8', obj: 'laser', methods: { nearCm: 'min_distance()', nearDir: 'min_direction()', farCm: 'max_distance()', farDir: 'max_direction()', nearMm: 'nearest_mm()', frontMm: 'front_mm()', frontCm: 'front_mm() // 10', distCm: 'distances()', initOk: 'is_ok(1)', fault: 'is_ok(1)' }, file: '/examples/tof8/pybricks/For%20firmware%204.x/MBC_laser8_obj_Lib.py' },
-  ps2: { module: 'MBC_gamepad_Lib', cls: 'MBC_GAMEPAD', obj: 'pad', pre: 'pad.update()', methods: { buttons16: 'buttons_psx()', dpad: "pressed('UP')", shape: "pressed('TRIANGLE')", shoulder: "pressed('L1')", func: "pressed('START')", connected: 'connected()', battery: 'battery()', padType: 'kind()', stick: "stick('LX')" }, file: '/examples/ps2/pybricks/MBC_gamepad_Lib.py' },
-  ps4: { module: 'MBC_gamepad_Lib', cls: 'MBC_GAMEPAD', obj: 'pad', pre: 'pad.update()', methods: { buttons16: 'buttons_psx()', dpad: "pressed('UP')", shapeKeys: "pressed('TRIANGLE')", shoulderKeys: "pressed('L1')", funcKeys: "pressed('START')", connected: 'connected()', battery: 'battery()', padType: 'kind()', stick: "stick('LX')" }, file: '/examples/ps4/pybricks/MBC_gamepad_Lib.py' },
-  cam_school: { module: 'MBC_cam_school_Lib', cls: 'MBC_CAM_SCHOOL', obj: 'cam', methods: { hue: 'hue()', saturation: 'saturation()', value: 'brightness()', motion: 'motion()', blobX: 'blob_x()', blobY: 'blob_y()', blobW: 'blob_w()', blobH: 'blob_h()', blobArea: 'area()', found: 'found()' }, file: '/examples/esp32cam/pybricks/MBC_cam_school_Lib.py' },
-  cam_wro: { module: 'MBC_hue12_Lib', cls: 'HUE12Sensor', obj: 'cam', pre: 'cam.update()', methods: { spotColor: 'get_slot(1)[1]', spotVivid: 'get_slot(1)[2]' }, file: '/examples/esp32cam/pybricks/MBC_hue12_Lib.py' },
+  tof2: { cls: 'MBC_LASER2', obj: 'laser', methods: { leftCm: 'left()', rightCm: 'right()', nearCm: 'min_distance()', leftMm: 'left_mm()', rightMm: 'right_mm()', avgMm: 'average_mm()', initOk: 'is_ok(1)', fault: 'is_ok(1)' }, file: '/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py' },
+  tof8: { cls: 'MBC_LASER8', obj: 'laser', methods: { nearCm: 'min_distance()', nearDir: 'min_direction()', farCm: 'max_distance()', farDir: 'max_direction()', nearMm: 'nearest_mm()', frontMm: 'front_mm()', frontCm: 'front_mm() // 10', distCm: 'distances()', initOk: 'is_ok(1)', fault: 'is_ok(1)' }, file: '/examples/tof8/pybricks/For%20firmware%204.x/MBC_sensors.py' },
+  ps2: { cls: 'MBC_GAMEPAD', obj: 'pad', pre: 'pad.update()', methods: { buttons16: 'buttons_psx()', dpad: "pressed('UP')", shape: "pressed('TRIANGLE')", shoulder: "pressed('L1')", func: "pressed('START')", connected: 'connected()', battery: 'battery()', padType: 'kind()', stick: "stick('LX')" }, file: '/examples/ps2/pybricks/MBC_sensors.py' },
+  ps4: { cls: 'MBC_GAMEPAD', obj: 'pad', pre: 'pad.update()', methods: { buttons16: 'buttons_psx()', dpad: "pressed('UP')", shapeKeys: "pressed('TRIANGLE')", shoulderKeys: "pressed('L1')", funcKeys: "pressed('START')", connected: 'connected()', battery: 'battery()', padType: 'kind()', stick: "stick('LX')" }, file: '/examples/ps4/pybricks/MBC_sensors.py' },
+  cam_school: { cls: 'MBC_CAM_SCHOOL', obj: 'cam', methods: { hue: 'hue()', saturation: 'saturation()', value: 'brightness()', motion: 'motion()', blobX: 'blob_x()', blobY: 'blob_y()', blobW: 'blob_w()', blobH: 'blob_h()', blobArea: 'area()', found: 'found()' }, file: '/examples/esp32cam/pybricks/MBC_sensors.py' },
+  cam_wro: { cls: 'MBC_HUE12', obj: 'cam', pre: 'cam.update()', methods: { spotColor: 'get_slot(1)[1]', spotVivid: 'get_slot(1)[2]' }, file: '/examples/esp32cam/pybricks/MBC_sensors.py' },
 };
 
 function head(lang) {
-  return `from pybricks.iodevices import PUPDevice\nfrom pybricks.parameters import Port\n\ndev = PUPDevice(Port.A)   # ${T(lang, '感應器插 A 孔', 'sensor on port A')}`;
+  return `from pybricks.iodevices import PUPDevice\nfrom pybricks.parameters import Port\n\ndev = PUPDevice(Port.C)   # ${T(lang, '感應器插 C 孔', 'sensor on port C')}`;
 }
 
 function nativeLine(v, e, lang) {
@@ -69,7 +69,7 @@ export function value(product, v, lang) {
   const code = `${head(lang)}\n\n${nativeLine(v, pref, lang)}`;
   const extra = [];
   if (m) {
-    extra.push({ title: T(lang, 'MBC 函式庫', 'MBC library'), code: `from pybricks.parameters import Port\nfrom ${lib.module} import ${lib.cls}\n\n${lib.obj} = ${lib.cls}(Port.A)\n${lib.pre ? lib.pre + '   # ' + T(lang, '每圈先更新一次', 'refresh once per loop') + '\n' : ''}${v.key} = ${lib.obj}.${m}${v.count && !/\('/.test(m) ? '   # ' + T(lang, `list，第 1 路 = [0]`, 'list, channel 1 = [0]') : ''}`, codeLang: PY });
+    extra.push({ title: T(lang, 'MBC 函式庫', 'MBC library'), code: `from pybricks.parameters import Port\nfrom MBC_sensors import ${lib.cls}\n\n${lib.obj} = ${lib.cls}(Port.C)\n${lib.pre ? lib.pre + '   # ' + T(lang, '每圈先更新一次', 'refresh once per loop') + '\n' : ''}${v.key} = ${lib.obj}.${m}${v.count && !/\('/.test(m) ? '   # ' + T(lang, `list，第 1 路 = [0]`, 'list, channel 1 = [0]') : ''}`, codeLang: PY });
   }
   const locked = (product.lego && product.lego.spikeLocked) || [];
   const where = v.spike.map((e) => `${T(lang, '模式', 'mode')} ${e.mode}${e.hub ? ` (${e.hub})` : ''}${e.v != null ? ` v[${e.v}]${e.part ? ' ' + e.part : ''}` : e.byte != null ? ` byte ${e.byte}` : ''}${e.offset ? ` −${e.offset}` : ''}${locked.includes(e.mode) ? ' 🔒' : ''}`).join(T(lang, '；', '; '));
@@ -95,7 +95,7 @@ function cmdCode(product, c, lang) {
   return `from pybricks.parameters import Port
 from MBC_sensors import ${lib.cls}
 
-${lib.obj} = ${lib.cls}(Port.A)
+${lib.obj} = ${lib.cls}(Port.C)
 ` +
     `${lib.obj}.cmd(0x${c.id}${sample.length ? ', ' + sample.join(', ') : ''})   # ${L(c.name, lang)}${args.length ? `（${args.join(T(lang, '、', ', '))}）` : ''}
 ` +

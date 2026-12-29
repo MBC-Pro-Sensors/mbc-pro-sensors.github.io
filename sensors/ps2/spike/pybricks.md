@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/ps2/spike-pybricks.zh.md {"product":"掌控者 PS2 (PS2)","edition":"SPIKE 版","port":"C","lib":"MBC_gamepad_Lib.py","libUrl":"/examples/ps2/spike_beginner/pybricks/MBC_gamepad_Lib.py","addr":"0x42"} -->
+<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/ps2/spike-pybricks.zh.md {"product":"掌控者 PS2 (PS2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps2/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"主機螢幕一直顯示「按鍵的數字」。按不同的鍵，數字就不一樣，可以用來確認每一個鍵都正常。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS2 (PS2)：Pybricks（Python） 說明](/sensors/ps2/spike-examples.md)。
@@ -15,7 +15,7 @@
 
 ## 讀值
 
-程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。
+程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 buttons16 = w & 0xFFFF   # 十六鍵（int16 轉回 0~65535；按住 ■ 時讀到負數）
@@ -41,9 +41,9 @@ buttons16 = w & 0xFFFF   # 十六鍵（int16 轉回 0~65535；按住 ■ 時讀�
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 buttons16 = pad.buttons_psx()
 ```
@@ -66,7 +66,7 @@ buttons16 = pad.buttons_psx()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 dpad = w & 0x0F   # 方向鍵（bit 0~3）
@@ -76,9 +76,9 @@ dpad = w & 0x0F   # 方向鍵（bit 0~3）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 dpad = pad.pressed('UP')
 ```
@@ -101,7 +101,7 @@ dpad = pad.pressed('UP')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 shape = (w >> 4) & 0x0F   # 形狀鍵（bit 4~7）
@@ -111,9 +111,9 @@ shape = (w >> 4) & 0x0F   # 形狀鍵（bit 4~7）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 shape = pad.pressed('TRIANGLE')
 ```
@@ -136,7 +136,7 @@ shape = pad.pressed('TRIANGLE')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 shoulder = w & 0x0F   # 肩鍵（bit 0~3）
@@ -146,9 +146,9 @@ shoulder = w & 0x0F   # 肩鍵（bit 0~3）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 shoulder = pad.pressed('L1')
 ```
@@ -171,7 +171,7 @@ shoulder = pad.pressed('L1')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 func = (w >> 4) & 0x0F   # 功能鍵（bit 4~7）
@@ -181,9 +181,9 @@ func = (w >> 4) & 0x0F   # 功能鍵（bit 4~7）
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 func = pad.pressed('START')
 ```
@@ -204,7 +204,7 @@ func = pad.pressed('START')
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 connected = dev.read(3)[0]   # 已連線
 ```
@@ -213,9 +213,9 @@ connected = dev.read(3)[0]   # 已連線
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 connected = pad.connected()
 ```
@@ -236,7 +236,7 @@ connected = pad.connected()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 battery = dev.read(3)[1]   # 電量
 ```
@@ -245,9 +245,9 @@ battery = dev.read(3)[1]   # 電量
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 battery = pad.battery()
 ```
@@ -270,7 +270,7 @@ battery = pad.battery()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 ```
@@ -279,9 +279,9 @@ stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 
 ```python
 from pybricks.parameters import Port
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
-pad = MBC_GAMEPAD(Port.A)
+pad = MBC_GAMEPAD(Port.C)
 pad.update()   # 每圈先更新一次
 stick = pad.stick('LX')
 ```
@@ -309,8 +309,7 @@ SPIKE 接頭是唯讀的，這個軟體不能送命令：校準用感應器上�
 
 ## 下載
 
-- [Pybricks 函式庫 MBC_gamepad_Lib.py](/examples/ps2/pybricks/MBC_gamepad_Lib.py)
-- [共用函式庫（新專案用，一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/ps2/pybricks/MBC_sensors.py)
+- [函式庫（一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/ps2/pybricks/MBC_sensors.py)
 - [ps2_pybricks_spike_v4.x.zip](/examples/ps2/ps2_pybricks_spike_v4.x.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 

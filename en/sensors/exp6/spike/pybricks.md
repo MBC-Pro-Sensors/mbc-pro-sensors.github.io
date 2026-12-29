@@ -10,7 +10,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the MBC EXP6 6
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/exp6/spike-pybricks.en.md {"product":"MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)","edition":"SPIKE edition","port":"A","lib":"MBC_exp6_obj_Lib.py","libUrl":"/examples/exp6/spike_beginner/pybricks/MBC_exp6_obj_Lib.py","addr":""} -->
+<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/exp6/spike-pybricks.en.md {"product":"MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)","edition":"SPIKE edition","port":"A","lib":"MBC_exp6_obj_Lib.py","libUrl":"/examples/exp6/spike_beginner/pybricks/MBC_exp6_obj_Lib.py","addr":"","ex1":"ex01_one_turn.py","ex1Url":"/examples/exp6/spike_beginner/pybricks/ex01_one_turn.py","ex1Does":"the motor on expansion port 1 turns one full turn (360 degrees) and the hub display shows the angle; then it turns one full turn back to where it started and the display shows about 0."} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™): Pybricks (Python)](/en/sensors/exp6/spike-pybricks.md).

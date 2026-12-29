@@ -4,7 +4,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 line8 = MBC_LINE8(3)                                   # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前

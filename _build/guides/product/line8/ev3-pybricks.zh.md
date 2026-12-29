@@ -23,7 +23,7 @@
 ### 函式庫與範例下載
 
 - [📥 打包下載（範例＋函式庫）](/examples/line8/line8_pybricks_ev3.zip)
-- 函式庫：[MBC_line8_EV3_Lib.py](/examples/line8/ev3/MBC_line8_EV3_Lib.py)。要直接匯入你的 Pybricks 專案，**檔名必須完全一致**，`import` 才載得進來。
+- **新手範例不用裝函式庫**，這一包是給想用函式庫的人。包裡兩支範例用的是 [MBC_line8_EV3_Lib.py](/examples/line8/ev3/MBC_line8_EV3_Lib.py)，要匯入同一個 Pybricks 專案，檔名不要改；感應器插 **1 號孔**。
 
 ![把函式庫匯入 EV3 Pybricks 專案](/images/sensors/line8/ev3-pybricks-upload-lib.webp)
 

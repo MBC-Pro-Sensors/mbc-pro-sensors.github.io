@@ -145,29 +145,25 @@
       "firmware": "Pybricks 4.1",
       "legacy": false,
       "files": [
-        "MBC_line8_obj_Lib.py",
         "MBC_sensors.py",
         "line8_block_native.py",
         "line8_block_with_lib.py",
         "line8_python_native.py",
         "line8_python_with_lib.py"
       ],
-      "size": 40328
+      "size": 24922
     },
     {
       "out": "/examples/line8/line8_pd50_examples.zip",
       "label": {
-        "zh": "循行者 8 路：速度 50 的 PD 循線示範（Pybricks 8 支＋官方 App 4 支）",
-        "en": "Line Follower 8-ch: speed-50 PD line-following demos (8 Pybricks + 4 official app)"
+        "zh": "循行者 8 路：速度 50 的 PD 循線示範（Pybricks 6 支＋官方 App 4 支）",
+        "en": "Line Follower 8-ch: speed-50 PD line-following demos (6 Pybricks + 4 official app)"
       },
       "version": "2026-10-30",
       "firmware": "Pybricks 4.1／SPIKE App 3／Robot Inventor",
       "legacy": false,
       "files": [
-        "pybricks/MBC_line8_obj_Lib.py",
         "pybricks/MBC_sensors.py",
-        "pybricks/line8_pd50_lib_block.py",
-        "pybricks/line8_pd50_lib_python.py",
         "pybricks/line8_pd50_mode5_block.py",
         "pybricks/line8_pd50_mode5_python.py",
         "pybricks/line8_pd50_mode7_block.py",
@@ -179,22 +175,19 @@
         "spike_app/line8_pd50_ri_blocks.lms",
         "spike_app/line8_pd50_ri_python.py"
       ],
-      "size": 114552
+      "size": 93581
     },
     {
       "out": "/examples/line16/line16_pd50_examples.zip",
       "label": {
-        "zh": "循行者 16 路：速度 50 的 PD 循線示範（Pybricks 8 支＋官方 App 4 支）",
-        "en": "Line Follower 16-ch: speed-50 PD line-following demos (8 Pybricks + 4 official app)"
+        "zh": "循行者 16 路：速度 50 的 PD 循線示範（Pybricks 6 支＋官方 App 4 支）",
+        "en": "Line Follower 16-ch: speed-50 PD line-following demos (6 Pybricks + 4 official app)"
       },
       "version": "2026-10-30",
       "firmware": "Pybricks 4.1／SPIKE App 3／Robot Inventor",
       "legacy": false,
       "files": [
-        "pybricks/MBC_line16_obj_Lib.py",
         "pybricks/MBC_sensors.py",
-        "pybricks/line16_pd50_lib_block.py",
-        "pybricks/line16_pd50_lib_python.py",
         "pybricks/line16_pd50_mode5_block.py",
         "pybricks/line16_pd50_mode5_python.py",
         "pybricks/line16_pd50_mode7_block.py",
@@ -206,7 +199,7 @@
         "spike_app/line16_pd50_ri_blocks.lms",
         "spike_app/line16_pd50_ri_python.py"
       ],
-      "size": 115456
+      "size": 94475
     },
     {
       "out": "/downloads/MBC_TOF8_Pybricks_Lib.zip",
@@ -218,10 +211,9 @@
       "firmware": "Pybricks 4.1",
       "legacy": false,
       "files": [
-        "MBC_laser8_obj_Lib.py",
         "MBC_sensors.py"
       ],
-      "size": 29789
+      "size": 15034
     },
     {
       "out": "/downloads/MBC_UniCam_v1_Host_Libraries.zip",

@@ -161,9 +161,8 @@ function downloads(key, host, sw, lang, protos) {
   const add = (href, label) => { if (href && !items.some((x) => x[0] === href)) items.push([href, label]); };
   const base = (h) => decodeURIComponent(h.split('/').pop());
   if (host === 'spike' && sw === 'pybricks') {
-    for (const p of protos) { const lib = spike.LIB[p.id]; if (lib && exists(decodeURIComponent(lib.file))) add(lib.file, `${T(lang, 'Pybricks 函式庫', 'Pybricks library')} ${base(lib.file)}`); }
-    // 共用函式庫 MBC_sensors.py（2026-10-25 起跟各產品函式庫放同一個資料夾）
-    for (const p of protos) { const lib = spike.LIB[p.id]; const f = lib && lib.file.replace(/[^/]+$/, 'MBC_sensors.py'); if (f && exists(decodeURIComponent(f))) add(f, `${T(lang, '共用函式庫（新專案用，一個檔適用全部 MBC 感應器）', 'Shared library (for new projects, one file for every MBC sensor)')} MBC_sensors.py`); }
+    // 只列共用函式庫 MBC_sensors.py；舊檔名（MBC_line8_obj_Lib.py 等）只放在下載專區的「舊專案」
+    for (const p of protos) { const lib = spike.LIB[p.id]; if (lib && exists(decodeURIComponent(lib.file))) add(lib.file, `${T(lang, '函式庫（一個檔適用全部 MBC 感應器）', 'Library (one file for every MBC sensor)')} ${base(lib.file)}`); }
     // 3.6.1 已不再更新（2026-10-25）：說明頁只列 4.x，3.6.1 zip 只放在下載專區的「舊版」區
     // v4.0.0 檔名的 zip 只是舊連結相容用的複本（內容＝v4.x），不列出
     for (const f of listDir(`examples/${key}`, /pybricks_spike.*\.zip$/i)) if (!/v3\.6\.1|v4\.0\.0/.test(f)) add(f, base(f));
@@ -194,7 +193,7 @@ function readIntro(host, sw, p, lang) {
   const M = {
     'spike/official': T(lang, '官方 App 會把感應器顯示成「顏色感應器」。用「更多感應器」分類裡的顏色、反射光、原始紅／綠／藍積木讀，再照表換算。', 'The official app shows the sensor as a Color Sensor. Read it with the color, reflected light and raw red / green / blue blocks under More Sensors, then decode as shown.'),
     'spike/mbcblocks': T(lang, '主機要先換成 Pybricks 韌體。MBC 積木網站的感應器積木讀的是感應器的模式 9（一次讀完全部數值）。', 'The hub needs Pybricks firmware. The MBC Blocks website reads mode 9 of the sensor (all values in one read).'),
-    'spike/pybricks': T(lang, '程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。', 'Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.'),
+    'spike/pybricks': T(lang, '程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。', 'All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.'),
     'ev3/ev3g': T(lang, '感應器在 EV3 會顯示成樂高原廠感應器，用原廠感應器積木讀就好。', 'The EV3 sees a stock LEGO sensor, so read it with the stock sensor block.'),
     'ev3/classroom': T(lang, '感應器在 EV3 會顯示成樂高原廠感應器，用 Classroom 的原廠感應器積木讀（Classroom 沒有繁中介面，積木名稱用英文）。', 'The EV3 sees a stock LEGO sensor; read it with the stock Classroom sensor blocks.'),
     'ev3/pybricks': T(lang, '程式假設感應器插 1 號孔，用 `LUMPDevice` 讀原始模式；EV3 MicroPython v2 寫法相同。', 'Code assumes port 1 and reads raw modes with `LUMPDevice`; EV3 MicroPython v2 works the same way.'),
@@ -330,13 +329,23 @@ function setupVars(key, host, sw, lang, sp, protos) {
     if (best) port = best[0];
   }
   if (host === 'ev3') { const m = ex('ev3-examples').match(/([1-4]) 號孔/); if (m) port = m[1]; }
-  let lib = '', libUrl = '';
+  let lib = '', libUrl = '', ex1 = '', ex1Url = '', ex1Does = '';
   if (host === 'spike') {
     const m = ex('spike-examples').match(/\[函式庫\]\((\/[^)\s]+\.py)\)/);
     if (m) { libUrl = m[1]; lib = decodeURIComponent(m[1].split('/').pop()); }
     else if (p0 && spike.LIB[p0.id]) { libUrl = spike.LIB[p0.id].file; lib = decodeURIComponent(libUrl.split('/').pop()); }
+    else if (exists(`examples/${key}/pybricks/MBC_${key}_Lib.py`)) { lib = `MBC_${key}_Lib.py`; libUrl = `/examples/${key}/pybricks/${lib}`; }   // Servo4：沒有範例頁
+    // 「第一次測試」的下載按鈕：範例頁的範例 1（第一個 ex01_*.py）和它「會做什麼」那一句
+    const en = `en/sensors/${key}/spike-examples.md`;
+    const page = lang === 'en' && exists(en) ? fs.readFileSync(path.join(ROOT, en), 'utf8') : ex('spike-examples');
+    const e1 = page.match(/\]\((\/[^)\s]+\/(ex01_[^)\s/]+\.py))\)/);
+    const does = page.match(/^\*\*(?:這個範例會做什麼|What this example does)\*\*[：:]\s*(.+?)\s*$/m);
+    if (e1) { [, ex1Url, ex1] = e1; ex1Does = does ? does[1] : ''; }
+    else if (exists(`examples/${key}/pybricks/${key}_demo.py`)) { ex1 = `${key}_demo.py`; ex1Url = `/examples/${key}/pybricks/${ex1}`; ex1Does = T(lang, '第一次執行先按 Y。插在 CN1 的舵機先轉到 90°，再慢慢轉到 0° 和 180°。', 'Press Y the first time you run it. The servo on CN1 turns to 90°, then slowly to 0° and 180°.'); }
   }
   const v = { product: L(sp.name, lang), edition, port, lib, libUrl, addr: p0 ? p0.addr : '' };
+  if (ex1) Object.assign(v, { ex1, ex1Url, ex1Does });
+  if (lib === 'MBC_sensors.py') v.all = true;   // 說明裡 {{#all}} 開頭的行只給用共用函式庫的產品
   if (key === 'exp6' && host === 'arduino') { v.skipWiring = true; v.edition = T(lang, '序列埠（UART）連接', 'serial (UART) connection'); }
   return v;
 }

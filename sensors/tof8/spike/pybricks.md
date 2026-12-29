@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/tof8/spike-pybricks.zh.md {"product":"測距者 8 路 (TOF8)","edition":"SPIKE 版","port":"C","lib":"MBC_laser8_obj_Lib.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/tof8/spike-pybricks.zh.md {"product":"測距者 8 路 (TOF8)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"主機螢幕顯示**最近的東西在哪個方向**（-7 ～ 7）。手放左邊顯示負的、放正前方顯示 0、放右邊顯示正的；四周都沒東西顯示 ✕。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 8 路 (TOF8)：Pybricks（Python） 說明](/sensors/tof8/spike-examples.md)。
@@ -15,7 +15,7 @@
 
 ## 讀值
 
-程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。
+程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 nearCm = ((w >> 8) & 0xFF)   # 最近距離 cm（高 byte）
@@ -41,9 +41,9 @@ nearCm = ((w >> 8) & 0xFF)   # 最近距離 cm（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearCm = laser.min_distance()
 ```
 
@@ -65,7 +65,7 @@ nearCm = laser.min_distance()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 nearDir = (w & 0xFF) - 8   # 最近方向（低 byte）
@@ -75,9 +75,9 @@ nearDir = (w & 0xFF) - 8   # 最近方向（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearDir = laser.min_direction()
 ```
 
@@ -99,7 +99,7 @@ nearDir = laser.min_direction()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 farCm = ((w >> 8) & 0xFF)   # 最空曠距離 cm（高 byte）
@@ -109,9 +109,9 @@ farCm = ((w >> 8) & 0xFF)   # 最空曠距離 cm（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farCm = laser.max_distance()
 ```
 
@@ -133,7 +133,7 @@ farCm = laser.max_distance()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 farDir = (w & 0xFF) - 8   # 最空曠方向（低 byte）
@@ -143,9 +143,9 @@ farDir = (w & 0xFF) - 8   # 最空曠方向（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farDir = laser.max_direction()
 ```
 
@@ -167,7 +167,7 @@ farDir = laser.max_direction()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 nearMm = dev.read(6)[0]   # 最近距離 mm
 ```
@@ -176,9 +176,9 @@ nearMm = dev.read(6)[0]   # 最近距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearMm = laser.nearest_mm()
 ```
 
@@ -200,7 +200,7 @@ nearMm = laser.nearest_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
@@ -210,9 +210,9 @@ initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -234,7 +234,7 @@ initOk = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
@@ -244,9 +244,9 @@ fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -268,7 +268,7 @@ fault = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 frontMm = dev.read(6)[1]   # 正前方距離 mm
 ```
@@ -277,9 +277,9 @@ frontMm = dev.read(6)[1]   # 正前方距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 frontMm = laser.front_mm()
 ```
 
@@ -301,7 +301,7 @@ frontMm = laser.front_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 words = dev.read(9)[0:4]
 distCm = []
@@ -314,9 +314,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 distCm = laser.distances()   # list，第 1 路 = [0]
 ```
 
@@ -339,8 +339,7 @@ distCm = laser.distances()   # list，第 1 路 = [0]
 
 ## 下載
 
-- [Pybricks 函式庫 MBC_laser8_obj_Lib.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_laser8_obj_Lib.py)
-- [共用函式庫（新專案用，一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_sensors.py)
+- [函式庫（一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_sensors.py)
 - [tof8_pybricks_spike_v4.x.zip](/examples/tof8/tof8_pybricks_spike_v4.x.zip)
 - [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)

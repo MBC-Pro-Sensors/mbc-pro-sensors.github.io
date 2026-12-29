@@ -3,7 +3,7 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 hub = PrimeHub()
 laser8 = MBC_LASER8(3)                      # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）

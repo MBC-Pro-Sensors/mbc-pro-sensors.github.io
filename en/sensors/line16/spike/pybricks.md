@@ -7,7 +7,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Pathfinder
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/line16/spike-pybricks.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"SPIKE edition","port":"C","lib":"MBC_line16_obj_Lib.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_line16_obj_Lib.py","addr":"0x16"} -->
+<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/line16/spike-pybricks.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line16/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"the hub display keeps showing the line position (-16 to 16). Slowly move the black line from left to right and the number goes from negative to positive.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 16-Way (Line16): Pybricks (Python)](/en/sensors/line16/spike-pybricks.md).
@@ -15,7 +15,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Pathfinder
 
 ## Reading values
 
-Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.
+All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@ Code assumes the sensor is on port A. For the MBC library form, import the libra
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 linePos = (w & 0xFF) - 16   # line position（lo byte）
@@ -41,9 +41,9 @@ linePos = (w & 0xFF) - 16   # line position（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 linePos = line.pos16()
 ```
 
@@ -65,7 +65,7 @@ linePos = line.pos16()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 linePosFine = (w & 0xFF) - 100   # fine position（lo byte）
@@ -75,9 +75,9 @@ linePosFine = (w & 0xFF) - 100   # fine position（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 linePosFine = line.pos100()
 ```
 
@@ -99,7 +99,7 @@ linePosFine = line.pos100()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 lineWidth = ((w >> 8) & 0xFF)   # line width（hi byte）
@@ -109,9 +109,9 @@ lineWidth = ((w >> 8) & 0xFF)   # line width（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 lineWidth = line.width()
 ```
 
@@ -133,7 +133,7 @@ lineWidth = line.width()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 groupCount = ((w >> 8) & 0xFF)   # line segments（hi byte）
@@ -143,9 +143,9 @@ groupCount = ((w >> 8) & 0xFF)   # line segments（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 groupCount = line.junction()
 ```
 
@@ -167,7 +167,7 @@ groupCount = line.junction()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 bitmap = dev.read(9)[6]   # line bitmap
 ```
@@ -176,9 +176,9 @@ bitmap = dev.read(9)[6]   # line bitmap
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 bitmap = line.bin_raw()
 ```
 
@@ -200,7 +200,7 @@ bitmap = line.bin_raw()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 words = dev.read(9)[0:4]
 light = []
@@ -213,9 +213,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 light = line.ir_calibration()   # list, channel 1 = [0]
 ```
 
@@ -244,7 +244,7 @@ follow a black line (default); RAM only, back to the default after reset
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE0)   # black line mode
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -263,7 +263,7 @@ follow a white line (F3 b1 = 1); RAM only, back to the default after reset
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE1)   # white line mode
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -282,7 +282,7 @@ store the current reading as black (sensor over the black line), ~50 ms; saved t
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE2)   # calibrate black
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -301,7 +301,7 @@ store the current reading as white (sensor over the white surface), ~50 ms; save
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE3)   # calibrate white
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -320,7 +320,7 @@ threshold 1~99 (RAM only, back to 40 after reboot); on SPIKE an out-of-range val
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE4, 50)   # set threshold（threshold 1~99）
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -339,7 +339,7 @@ sweep the sensor across black line and white surface for 5 s; min/max become the
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE7)   # 5-second auto calibration
 ok = line.wait_done(8000)   # True = done; False = failed / rejected / timed out
 ```
@@ -358,7 +358,7 @@ ok = line.wait_done(8000)   # True = done; False = failed / rejected / timed out
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE9, 1)   # mirror left/right（mirrored 0~1）
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -380,8 +380,7 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 ## Downloads
 
-- [Pybricks library MBC_line16_obj_Lib.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_line16_obj_Lib.py)
-- [Shared library (for new projects, one file for every MBC sensor) MBC_sensors.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_sensors.py)
+- [Library (one file for every MBC sensor) MBC_sensors.py](/examples/line16/pybricks/For%20firmware%204.x/MBC_sensors.py)
 - [line16_pybricks_spike_v4.x.zip](/examples/line16/line16_pybricks_spike_v4.x.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 

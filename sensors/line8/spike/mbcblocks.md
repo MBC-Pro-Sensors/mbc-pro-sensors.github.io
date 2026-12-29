@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/line8/spike-mbcblocks.zh.md {"product":"循行者 8 路 (Line8)","edition":"SPIKE 版","port":"C","lib":"MBC_line8_obj_Lib.py","libUrl":"/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py","addr":"0x16"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/line8/spike-mbcblocks.zh.md {"product":"循行者 8 路 (Line8)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line8/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"主機螢幕一直顯示線的位置（-8 ～ 8）。把黑線從左邊慢慢移到右邊，數字會從負的變成正的。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 8 路 (Line8)：MBC SPIKE 積木網站 說明](/sensors/line8/spike-examples.md)。
@@ -33,7 +33,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 linePos = (w & 0xFF) - 8   # 線位置（低 byte）
@@ -57,7 +57,7 @@ linePos = (w & 0xFF) - 8   # 線位置（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 linePosFine = (w & 0xFF) - 100   # 細位置（低 byte）
@@ -81,7 +81,7 @@ linePosFine = (w & 0xFF) - 100   # 細位置（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 lineWidth = ((w >> 8) & 0xFF)   # 線寬（高 byte）
@@ -105,7 +105,7 @@ lineWidth = ((w >> 8) & 0xFF)   # 線寬（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 groupCount = ((w >> 8) & 0xFF)   # 線段數（高 byte）
@@ -129,7 +129,7 @@ groupCount = ((w >> 8) & 0xFF)   # 線段數（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 bitmap = (w & 0xFF)   # 壓線位元圖（低 byte）
@@ -153,7 +153,7 @@ bitmap = (w & 0xFF)   # 壓線位元圖（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 words = dev.read(9)[0:4]
 light = []

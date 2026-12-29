@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/tof8/spike-mbcblocks.zh.md {"product":"測距者 8 路 (TOF8)","edition":"SPIKE 版","port":"C","lib":"MBC_laser8_obj_Lib.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/tof8/spike-mbcblocks.zh.md {"product":"測距者 8 路 (TOF8)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"主機螢幕顯示**最近的東西在哪個方向**（-7 ～ 7）。手放左邊顯示負的、放正前方顯示 0、放右邊顯示正的；四周都沒東西顯示 ✕。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 8 路 (TOF8)：MBC SPIKE 積木網站 說明](/sensors/tof8/spike-examples.md)。
@@ -33,7 +33,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 nearCm = ((w >> 8) & 0xFF)   # 最近距離 cm（高 byte）
@@ -57,7 +57,7 @@ nearCm = ((w >> 8) & 0xFF)   # 最近距離 cm（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 nearDir = (w & 0xFF) - 8   # 最近方向（低 byte）
@@ -81,7 +81,7 @@ nearDir = (w & 0xFF) - 8   # 最近方向（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 farCm = ((w >> 8) & 0xFF)   # 最空曠距離 cm（高 byte）
@@ -105,7 +105,7 @@ farCm = ((w >> 8) & 0xFF)   # 最空曠距離 cm（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 farDir = (w & 0xFF) - 8   # 最空曠方向（低 byte）
@@ -129,7 +129,7 @@ farDir = (w & 0xFF) - 8   # 最空曠方向（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
@@ -153,7 +153,7 @@ initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
@@ -177,7 +177,7 @@ fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 words = dev.read(9)[0:4]
 distCm = []

@@ -54,7 +54,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 spotColor = dev.read(0)[0]   # 色點 1~12 顏色碼
 ```
@@ -63,9 +63,9 @@ spotColor = dev.read(0)[0]   # 色點 1~12 顏色碼
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # 每圈先更新一次
 spotColor = cam.get_slot(1)[1]   # list，第 1 路 = [0]
 ```
@@ -162,7 +162,7 @@ let camSpotIs = mbc.camSpotIs(1, MbcCamSpotKind.Colour)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 spotVivid = dev.read(0)[1]   # 色點 1~12 鮮豔度
 ```
@@ -171,9 +171,9 @@ spotVivid = dev.read(0)[1]   # 色點 1~12 鮮豔度
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # 每圈先更新一次
 spotVivid = cam.get_slot(1)[2]   # list，第 1 路 = [0]
 ```
@@ -259,7 +259,7 @@ SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到�
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 id_word, proto, fw, seq = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 2, 主版×100+次版, 更新序號]
 addr = id_word & 0xFF   # 0x4C

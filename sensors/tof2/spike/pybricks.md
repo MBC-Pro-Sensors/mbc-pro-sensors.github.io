@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/tof2/spike-pybricks.zh.md {"product":"測距者 2 路 (TOF2)","edition":"SPIKE 版","port":"C","lib":"MBC_laser2_obj_Lib.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/tof2/spike-pybricks.zh.md {"product":"測距者 2 路 (TOF2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"主機螢幕一直捲動顯示「左距離 右距離」兩個數字（單位公分），例如「40 80」。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 2 路 (TOF2)：Pybricks（Python） 說明](/sensors/tof2/spike-examples.md)。
@@ -15,7 +15,7 @@
 
 ## 讀值
 
-程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。
+程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 leftCm = (w & 0xFF)   # 左距離 cm（低 byte）
@@ -41,9 +41,9 @@ leftCm = (w & 0xFF)   # 左距離 cm（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 leftCm = laser.left()
 ```
 
@@ -65,7 +65,7 @@ leftCm = laser.left()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 rightCm = ((w >> 8) & 0xFF)   # 右距離 cm（高 byte）
@@ -75,9 +75,9 @@ rightCm = ((w >> 8) & 0xFF)   # 右距離 cm（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 rightCm = laser.right()
 ```
 
@@ -99,7 +99,7 @@ rightCm = laser.right()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 leftMm = dev.read(6)[0]   # 左距離 mm
 ```
@@ -108,9 +108,9 @@ leftMm = dev.read(6)[0]   # 左距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 leftMm = laser.left_mm()
 ```
 
@@ -132,7 +132,7 @@ leftMm = laser.left_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 rightMm = dev.read(6)[1]   # 右距離 mm
 ```
@@ -141,9 +141,9 @@ rightMm = dev.read(6)[1]   # 右距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 rightMm = laser.right_mm()
 ```
 
@@ -165,7 +165,7 @@ rightMm = laser.right_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
@@ -175,9 +175,9 @@ initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -199,7 +199,7 @@ initOk = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
@@ -209,9 +209,9 @@ fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -233,7 +233,7 @@ fault = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 avgMm = dev.read(0)[7]   # 左右平均 mm
 ```
@@ -242,9 +242,9 @@ avgMm = dev.read(0)[7]   # 左右平均 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
-laser = MBC_LASER2(Port.A)
+laser = MBC_LASER2(Port.C)
 avgMm = laser.average_mm()
 ```
 
@@ -267,8 +267,7 @@ avgMm = laser.average_mm()
 
 ## 下載
 
-- [Pybricks 函式庫 MBC_laser2_obj_Lib.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_laser2_obj_Lib.py)
-- [共用函式庫（新專案用，一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py)
+- [函式庫（一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/tof2/pybricks/For%20firmware%204.x/MBC_sensors.py)
 - [tof2_pybricks_spike_v4.x.zip](/examples/tof2/tof2_pybricks_spike_v4.x.zip)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 

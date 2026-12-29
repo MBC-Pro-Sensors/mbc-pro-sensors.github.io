@@ -4,7 +4,7 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Direction, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 

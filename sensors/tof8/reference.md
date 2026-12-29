@@ -63,7 +63,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 nearCm = ((w >> 8) & 0xFF)   # 最近距離 cm（高 byte）
@@ -73,9 +73,9 @@ nearCm = ((w >> 8) & 0xFF)   # 最近距離 cm（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearCm = laser.min_distance()
 ```
 
@@ -176,7 +176,7 @@ mbc.onTof8Near(10, function () {
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 nearDir = (w & 0xFF) - 8   # 最近方向（低 byte）
@@ -186,9 +186,9 @@ nearDir = (w & 0xFF) - 8   # 最近方向（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearDir = laser.min_direction()
 ```
 
@@ -285,7 +285,7 @@ let nearDir = mbc.tof8NearestDirection()   // 最近方向：-8~+8
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 farCm = ((w >> 8) & 0xFF)   # 最空曠距離 cm（高 byte）
@@ -295,9 +295,9 @@ farCm = ((w >> 8) & 0xFF)   # 最空曠距離 cm（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farCm = laser.max_distance()
 ```
 
@@ -391,7 +391,7 @@ let farCm = mbc.tof8OpenCm()   // 最空曠距離 cm：0~120 cm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 farDir = (w & 0xFF) - 8   # 最空曠方向（低 byte）
@@ -401,9 +401,9 @@ farDir = (w & 0xFF) - 8   # 最空曠方向（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farDir = laser.max_direction()
 ```
 
@@ -581,7 +581,7 @@ let frontCm = mbc.tof8Front(MbcDistUnit.Cm)   // 正前方 cm：0~120 cm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 nearMm = dev.read(6)[0]   # 最近距離 mm
 ```
@@ -590,9 +590,9 @@ nearMm = dev.read(6)[0]   # 最近距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearMm = laser.nearest_mm()
 ```
 
@@ -686,7 +686,7 @@ let nearMm = mbc.tof8Nearest(MbcDistUnit.Mm)   // 最近距離 mm：0~1200 mm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
@@ -696,9 +696,9 @@ initOk = (w & 0xFF)   # 初始化位元圖（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -775,7 +775,7 @@ let initOk = mbc.readValue(0x29, 0x07)   // 初始化位元圖：0~255 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[6]
 fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
@@ -785,9 +785,9 @@ fault = ((w >> 8) & 0xFF)   # 故障位元圖（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -863,7 +863,7 @@ let fault = mbc.readValue(0x29, 0x08)   // 故障位元圖：0~255 bit
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 frontMm = dev.read(6)[1]   # 正前方距離 mm
 ```
@@ -872,9 +872,9 @@ frontMm = dev.read(6)[1]   # 正前方距離 mm
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 frontMm = laser.front_mm()
 ```
 
@@ -968,7 +968,7 @@ let frontMm = mbc.tof8Front(MbcDistUnit.Mm)   // 正前方距離 mm：0~1200 mm
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 words = dev.read(9)[0:4]
 distCm = []
@@ -981,9 +981,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 distCm = laser.distances()   # list，第 1 路 = [0]
 ```
 
@@ -1157,7 +1157,7 @@ SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到�
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 id_word, proto, fw, seq = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 2, 主版×100+次版, 更新序號]
 addr = id_word & 0xFF   # 0x29

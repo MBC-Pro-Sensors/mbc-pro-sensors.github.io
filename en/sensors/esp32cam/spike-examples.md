@@ -16,7 +16,7 @@ This page is written for people who have **never written a program before**. The
 |---|---|---|
 | 🟨 **The official LEGO SPIKE App** (blocks) | Schools, first-time SPIKE users | Download the `.llsp3` → open the SPIKE App → top-left "File" → "Open" → pick the file |
 | 🟦 **The MBC Blocks website** (Chinese blocks) | People who want Chinese blocks or need more sensor data | Open the [MBC SPIKE Blocks website](https://mbc-spike-blocks.mbcrobot.workers.dev) → top menu "File → Open" (or press Ctrl+O) → pick the downloaded `.abp` |
-| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_cam_school_Lib.py` → open the example → press ▶ to run |
+| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_sensors.py` → open the example → press ▶ to run |
 
 > [!IMPORTANT]
 > - **The MBC Blocks website and Pybricks need the hub flashed with the Pybricks firmware first** (on the MBC Blocks website, the top menu "SPIKE Hub → Install/Update Pybricks firmware" does it, about 3 minutes; you can switch back to the original LEGO firmware with the SPIKE App any time). The official LEGO App needs no change.
@@ -82,7 +82,7 @@ In the official LEGO App the SharpShot shows up as a "Color Sensor", so you read
 > [!CAUTION]
 > In the official App, **do not use the "color is [red]?" block where you pick a color**; it compares against LEGO's own color codes, not the SharpShot hue. Always put "color" into a variable and compare the numbers.
 
-The data read by the MBC Blocks website and Pybricks (the "SharpShot school edition" blocks on the Blocks website, `MBC_cam_school_Lib.py` in Pybricks) adds **saturation, brightness, blob width and blob height** on top of what the official App gets, but has **no area**, so "blob width > 0" is used as "found" instead.
+The data read by the MBC Blocks website and Pybricks (the "SharpShot school edition" blocks on the Blocks website, `MBC_sensors.py` in Pybricks) adds **saturation, brightness, blob width and blob height** on top of what the official App gets, but has **no area**, so "blob width > 0" is used as "found" instead.
 
 ---
 
@@ -101,7 +101,7 @@ The data read by the MBC Blocks website and Pybricks (the "SharpShot school edit
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex01_show_hue.llsp3](/examples/esp32cam/spike_beginner/official/ex01_show_hue.llsp3) | [ex01_show_hue.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex01_show_hue.abp) | [ex01_show_hue.py](/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex01_show_hue.llsp3](/examples/esp32cam/spike_beginner/official/ex01_show_hue.llsp3) | [ex01_show_hue.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex01_show_hue.abp) | [ex01_show_hue.py](/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App blocks</summary>
@@ -126,7 +126,7 @@ The data read by the MBC Blocks website and Pybricks (the "SharpShot school edit
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)      # 神攝手插在 C 孔
@@ -170,7 +170,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex02_red_beep.llsp3](/examples/esp32cam/spike_beginner/official/ex02_red_beep.llsp3) | [ex02_red_beep.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex02_red_beep.abp) | [ex02_red_beep.py](/examples/esp32cam/spike_beginner/pybricks/ex02_red_beep.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex02_red_beep.llsp3](/examples/esp32cam/spike_beginner/official/ex02_red_beep.llsp3) | [ex02_red_beep.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex02_red_beep.abp) | [ex02_red_beep.py](/examples/esp32cam/spike_beginner/pybricks/ex02_red_beep.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App blocks</summary>
@@ -195,7 +195,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)
@@ -240,7 +240,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex03_blob_arrow.llsp3](/examples/esp32cam/spike_beginner/official/ex03_blob_arrow.llsp3) | [ex03_blob_arrow.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex03_blob_arrow.abp) | [ex03_blob_arrow.py](/examples/esp32cam/spike_beginner/pybricks/ex03_blob_arrow.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex03_blob_arrow.llsp3](/examples/esp32cam/spike_beginner/official/ex03_blob_arrow.llsp3) | [ex03_blob_arrow.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex03_blob_arrow.abp) | [ex03_blob_arrow.py](/examples/esp32cam/spike_beginner/pybricks/ex03_blob_arrow.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App blocks</summary>
@@ -265,7 +265,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)
@@ -318,7 +318,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex04_turn_to_blob.llsp3](/examples/esp32cam/spike_beginner/official/ex04_turn_to_blob.llsp3) | [ex04_turn_to_blob.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex04_turn_to_blob.abp) | [ex04_turn_to_blob.py](/examples/esp32cam/spike_beginner/pybricks/ex04_turn_to_blob.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex04_turn_to_blob.llsp3](/examples/esp32cam/spike_beginner/official/ex04_turn_to_blob.llsp3) | [ex04_turn_to_blob.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex04_turn_to_blob.abp) | [ex04_turn_to_blob.py](/examples/esp32cam/spike_beginner/pybricks/ex04_turn_to_blob.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App blocks</summary>
@@ -344,7 +344,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 cam = MBC_CAM_SCHOOL(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
@@ -395,7 +395,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex05_motion_alarm.llsp3](/examples/esp32cam/spike_beginner/official/ex05_motion_alarm.llsp3) | [ex05_motion_alarm.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex05_motion_alarm.abp) | [ex05_motion_alarm.py](/examples/esp32cam/spike_beginner/pybricks/ex05_motion_alarm.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex05_motion_alarm.llsp3](/examples/esp32cam/spike_beginner/official/ex05_motion_alarm.llsp3) | [ex05_motion_alarm.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex05_motion_alarm.abp) | [ex05_motion_alarm.py](/examples/esp32cam/spike_beginner/pybricks/ex05_motion_alarm.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Official LEGO App blocks</summary>
@@ -420,7 +420,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)
@@ -472,7 +472,7 @@ while True:
 
 | Pybricks |
 |---|
-| [ex06_area_stop.py](/examples/esp32cam/spike_beginner/pybricks/ex06_area_stop.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex06_area_stop.py](/examples/esp32cam/spike_beginner/pybricks/ex06_area_stop.py) + [library](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks code</summary>
@@ -484,7 +484,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Direction, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 

@@ -7,7 +7,7 @@ This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to se
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/servo6/spike-official.en.md {"product":"MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)","edition":"SPIKE edition","port":"A","lib":"","libUrl":"","addr":""} -->
+<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/servo6/spike-official.en.md {"product":"MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)","edition":"SPIKE edition","port":"A","lib":"MBC_servo6_Lib.py","libUrl":"/examples/servo6/pybricks/MBC_servo6_Lib.py","addr":"","ex1":"servo6_demo.py","ex1Url":"/examples/servo6/pybricks/servo6_demo.py","ex1Does":"Press Y the first time you run it. The servo on CN1 turns to 90°, then slowly to 0° and 180°."} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™): Official LEGO App (SPIKE 3, Robot Inventor)](/en/sensors/servo6/spike-official.md).

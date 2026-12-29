@@ -13,7 +13,7 @@
 |---|---|---|
 | 🟨 **樂高官方 SPIKE App**（積木） | 學校、第一次用 SPIKE 的人 | 下載 `.llsp3` → 打開 SPIKE App → 左上「檔案」→「開啟」→ 選檔案 |
 | 🟦 **MBC 積木網站**（中文積木） | 想用中文積木、要讀更多感應器資料的人 | 打開 [MBC SPIKE 積木網站](https://mbc-spike-blocks.mbcrobot.workers.dev) → 上方選單「檔案 → 開啟」（或按 Ctrl+O）→ 選下載的 `.abp` |
-| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_line8_obj_Lib.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
+| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_sensors.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
 
 > [!IMPORTANT]
 > - **MBC 積木網站與 Pybricks 要先把主機換成 Pybricks 韌體**（MBC 積木網站上方選單「SPIKE 主機 → 安裝／更新 Pybricks 韌體」就能燒，約 3 分鐘；之後也能用 SPIKE App 換回樂高原廠韌體）。樂高官方 App 不用換。
@@ -66,7 +66,7 @@
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex01_show_position.llsp3](/examples/line8/spike_beginner/official/ex01_show_position.llsp3) | [ex01_show_position.abp](/examples/line8/spike_beginner/mbcblocks/ex01_show_position.abp) | [ex01_show_position.py](/examples/line8/spike_beginner/pybricks/ex01_show_position.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex01_show_position.llsp3](/examples/line8/spike_beginner/official/ex01_show_position.llsp3) | [ex01_show_position.abp](/examples/line8/spike_beginner/mbcblocks/ex01_show_position.abp) | [ex01_show_position.py](/examples/line8/spike_beginner/pybricks/ex01_show_position.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -90,7 +90,7 @@
 # 接線：循行者 8 路 → C 埠
 from pybricks.hubs import PrimeHub
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)          # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）
@@ -134,7 +134,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex02_line_alarm.llsp3](/examples/line8/spike_beginner/official/ex02_line_alarm.llsp3) | [ex02_line_alarm.abp](/examples/line8/spike_beginner/mbcblocks/ex02_line_alarm.abp) | [ex02_line_alarm.py](/examples/line8/spike_beginner/pybricks/ex02_line_alarm.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex02_line_alarm.llsp3](/examples/line8/spike_beginner/official/ex02_line_alarm.llsp3) | [ex02_line_alarm.abp](/examples/line8/spike_beginner/mbcblocks/ex02_line_alarm.abp) | [ex02_line_alarm.py](/examples/line8/spike_beginner/pybricks/ex02_line_alarm.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -159,7 +159,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                  # 3 = C 埠
@@ -203,7 +203,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex03_which_side.llsp3](/examples/line8/spike_beginner/official/ex03_which_side.llsp3) | [ex03_which_side.abp](/examples/line8/spike_beginner/mbcblocks/ex03_which_side.abp) | [ex03_which_side.py](/examples/line8/spike_beginner/pybricks/ex03_which_side.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex03_which_side.llsp3](/examples/line8/spike_beginner/official/ex03_which_side.llsp3) | [ex03_which_side.abp](/examples/line8/spike_beginner/mbcblocks/ex03_which_side.abp) | [ex03_which_side.py](/examples/line8/spike_beginner/pybricks/ex03_which_side.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -228,7 +228,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                      # 3 = C 埠
@@ -280,7 +280,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex04_simple_follow.llsp3](/examples/line8/spike_beginner/official/ex04_simple_follow.llsp3) | [ex04_simple_follow.abp](/examples/line8/spike_beginner/mbcblocks/ex04_simple_follow.abp) | [ex04_simple_follow.py](/examples/line8/spike_beginner/pybricks/ex04_simple_follow.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex04_simple_follow.llsp3](/examples/line8/spike_beginner/official/ex04_simple_follow.llsp3) | [ex04_simple_follow.abp](/examples/line8/spike_beginner/mbcblocks/ex04_simple_follow.abp) | [ex04_simple_follow.py](/examples/line8/spike_beginner/pybricks/ex04_simple_follow.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -306,7 +306,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 line8 = MBC_LINE8(3)                                   # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
@@ -355,7 +355,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex05_smooth_follow_stop.llsp3](/examples/line8/spike_beginner/official/ex05_smooth_follow_stop.llsp3) | [ex05_smooth_follow_stop.abp](/examples/line8/spike_beginner/mbcblocks/ex05_smooth_follow_stop.abp) | [ex05_smooth_follow_stop.py](/examples/line8/spike_beginner/pybricks/ex05_smooth_follow_stop.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_line8_obj_Lib.py) |
+| [ex05_smooth_follow_stop.llsp3](/examples/line8/spike_beginner/official/ex05_smooth_follow_stop.llsp3) | [ex05_smooth_follow_stop.abp](/examples/line8/spike_beginner/mbcblocks/ex05_smooth_follow_stop.abp) | [ex05_smooth_follow_stop.py](/examples/line8/spike_beginner/pybricks/ex05_smooth_follow_stop.py)＋[函式庫](/examples/line8/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -382,7 +382,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
 hub = PrimeHub()
 line8 = MBC_LINE8(3)                                   # 3 = C 埠
@@ -421,4 +421,4 @@ while True:
 ## 下一步
 
 - 想更精準的循線：[SPIKE 循線 PID 教學](/articles/spike-pid-line-following.md)
-- 全部數值的完整說明：[官方 App 教育版](/sensors/line8/spike-education.md)、[Pybricks](/sensors/line8/spike-pybricks.md)
+- 全部數值的完整說明：[官方 App 教育版](/sensors/line8/spike-education.md)、[Pybricks](/sensors/line8/spike/pybricks.md)

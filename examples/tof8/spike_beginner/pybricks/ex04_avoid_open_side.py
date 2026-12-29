@@ -4,7 +4,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
 laser8 = MBC_LASER8(3)                                 # 3 = C 埠
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)

@@ -15,10 +15,10 @@ The SPIKE edition **passed hardware testing on Pybricks 4.1.2 (2026-11-02)**: re
 > [!TIP]
 > **Tested with SPIKE Pybricks (2026-11-02)**: every command E0 ~ E4 was checked on the hub: valid parameters return "done", out-of-range ones return "failed" and leave the setting unchanged, long-range mode reads up to 200 cm, and after a power cut the settings are back to factory.
 
-Use `cmd()` in the MBC library `MBC_laser2_obj_Lib.py` to send a command and `wait_done()` to wait until it is done (True = done, False = failed or no reply). **The official SPIKE App and the Pybricks built-in `ColorSensor` blocks cannot send commands**; the sensor firmware must be from 2026-11 or later.
+Use `cmd()` in the MBC library `MBC_sensors.py` to send a command and `wait_done()` to wait until it is done (True = done, False = failed or no reply). **The official SPIKE App and the Pybricks built-in `ColorSensor` blocks cannot send commands**; the sensor firmware must be from 2026-11 or later.
 
 ```python
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 laser2 = MBC_LASER2(3)          # 3 = port C
 laser2.cmd(0xE0, 1)             # switch to long-range mode (up to 200 cm)
@@ -44,27 +44,27 @@ if laser2.wait_done():          # True = done
 
 #### Command examples (5 programs)
 
-For each one: sensor on **port C**; import the example and `MBC_laser2_obj_Lib.py` into Pybricks Code together, then run it. Change the setting with the hub's left / right buttons; the screen shows the current setting and the computer prints the readings. [📥 Download all (5 examples + library)](/examples/tof2/pybricks_cmd_en/tof2_pybricks_cmd_examples_en.zip)
+For each one: sensor on **port C**; import the example and `MBC_sensors.py` into Pybricks Code together, then run it. Change the setting with the hub's left / right buttons; the screen shows the current setting and the computer prints the readings. [📥 Download all (5 examples + library)](/examples/tof2/pybricks_cmd_en/tof2_pybricks_cmd_examples_en.zip)
 
 **1. Ranging mode (E0)**
 
 Put a white wall or big whiteboard about 150 cm ahead. Normal mode reads 120 (beyond the limit = nothing); press the right button to switch to 1 long range and it reads about 150.
 
-[📄 Download cmd01_long_range.py](/examples/tof2/pybricks_cmd_en/cmd01_long_range.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_laser2_obj_Lib.py)
+[📄 Download cmd01_long_range.py](/examples/tof2/pybricks_cmd_en/cmd01_long_range.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_sensors.py)
 
 ```python
 # Ranger 2-Way command example 01 (Pybricks, SPIKE Prime / Robot Inventor hub): ranging mode: normal / long range / accurate / fast
 # Switch between the 4 ranging modes (command E0) with the left / right buttons on the hub; the screen shows the mode and the console prints the distances:
 #   0 normal (factory, up to 120 cm), 1 long range (up to 200 cm), 2 accurate (every 100 ms, steadiest), 3 fast (every 20 ms, fastest)
 # Setup: a white wall or big whiteboard about 150 cm in front of both lasers. Normal mode reads 120 (beyond the limit = nothing); mode 1 reads about 150
-# Wiring: Ranger 2-Way → port C; upload it together with MBC_laser2_obj_Lib.py (keep both files in Pybricks Code)
+# Wiring: Ranger 2-Way → port C; upload it together with MBC_sensors.py (keep both files in Pybricks Code)
 # Only the SPIKE edition takes commands (sensor firmware 2026-11 or later); settings stay in the sensor memory and go back to factory when unplugged
 #   cmd(code, parameter): send a command; wait_done(): wait until it is done, True = done, False = failed (parameter out of range) or no reply
 #   Commands: E0 ranging mode, E1 filter, E2 timing budget, E3 factory reset (parameter 0xA5), E4 max distance
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = port C (1=A, 2=B, 3=C, 4=D, 5=E, 6=F)
@@ -95,20 +95,20 @@ while True:
 
 Put a box or whiteboard about 50 cm ahead and keep it still. Every second it prints "max - min within 1 s" = how many mm it jumps; a bigger filter is steadier.
 
-[📄 Download cmd02_filter.py](/examples/tof2/pybricks_cmd_en/cmd02_filter.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_laser2_obj_Lib.py)
+[📄 Download cmd02_filter.py](/examples/tof2/pybricks_cmd_en/cmd02_filter.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_sensors.py)
 
 ```python
 # Ranger 2-Way command example 02 (Pybricks, SPIKE Prime / Robot Inventor hub): filter: steadier numbers
 # Switch the filter (command E1) with the left / right buttons: 0 off, 1 median of the last 3 (factory), 2 median of the last 5
 # Setup: a box or whiteboard about 50 cm in front of both lasers, kept still. Every second it prints "max - min within 1 s" = how many mm the number jumps; a bigger filter is steadier
-# Wiring: Ranger 2-Way → port C; upload it together with MBC_laser2_obj_Lib.py (keep both files in Pybricks Code)
+# Wiring: Ranger 2-Way → port C; upload it together with MBC_sensors.py (keep both files in Pybricks Code)
 # Only the SPIKE edition takes commands (sensor firmware 2026-11 or later); settings stay in the sensor memory and go back to factory when unplugged
 #   cmd(code, parameter): send a command; wait_done(): wait until it is done, True = done, False = failed (parameter out of range) or no reply
 #   Commands: E0 ranging mode, E1 filter, E2 timing budget, E3 factory reset (parameter 0xA5), E4 max distance
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = port C (1=A, 2=B, 3=C, 4=D, 5=E, 6=F)
@@ -145,20 +145,20 @@ while True:
 
 Put a box or whiteboard about 50 cm ahead and keep it still. Every second it prints how many times the value changed (≈ updates) and how many mm it jumps: 20 ms is fastest, 200 ms steadiest.
 
-[📄 Download cmd03_budget.py](/examples/tof2/pybricks_cmd_en/cmd03_budget.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_laser2_obj_Lib.py)
+[📄 Download cmd03_budget.py](/examples/tof2/pybricks_cmd_en/cmd03_budget.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_sensors.py)
 
 ```python
 # Ranger 2-Way command example 03 (Pybricks, SPIKE Prime / Robot Inventor hub): timing budget: faster or more accurate
 # Switch the timing budget (command E2) with the left / right buttons: 20, 33 (factory), 100, 200 ms
 # Setup: a box or whiteboard about 50 cm in front of both lasers, kept still. Every second it prints "how many times the value changed" (≈ updates) and "how many mm it jumps"
-# Wiring: Ranger 2-Way → port C; upload it together with MBC_laser2_obj_Lib.py (keep both files in Pybricks Code)
+# Wiring: Ranger 2-Way → port C; upload it together with MBC_sensors.py (keep both files in Pybricks Code)
 # Only the SPIKE edition takes commands (sensor firmware 2026-11 or later); settings stay in the sensor memory and go back to factory when unplugged
 #   cmd(code, parameter): send a command; wait_done(): wait until it is done, True = done, False = failed (parameter out of range) or no reply
 #   Commands: E0 ranging mode, E1 filter, E2 timing budget, E3 factory reset (parameter 0xA5), E4 max distance
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = port C (1=A, 2=B, 3=C, 4=D, 5=E, 6=F)
@@ -201,21 +201,21 @@ while True:
 
 Put a whiteboard about 60 cm ahead. The limit is set to 30 cm first, so the reading is "capped" at 30; press the center button to send E3, the limit goes back to 120 and the board at 60 cm shows up again. To stop the program: hold the center button.
 
-[📄 Download cmd04_factory_reset.py](/examples/tof2/pybricks_cmd_en/cmd04_factory_reset.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_laser2_obj_Lib.py)
+[📄 Download cmd04_factory_reset.py](/examples/tof2/pybricks_cmd_en/cmd04_factory_reset.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_sensors.py)
 
 ```python
 # Ranger 2-Way command example 04 (Pybricks, SPIKE Prime / Robot Inventor hub): factory reset
 # Factory reset (command E3, the parameter must be 0xA5): first set the max distance to 30 cm and see the reading "capped" at 30;
 # press the center button to send E3 → the limit is back to 120 cm and far objects show up again
 # Setup: a whiteboard about 60 cm in front of both lasers (farther than 30, nearer than 120)
-# Wiring: Ranger 2-Way → port C; upload it together with MBC_laser2_obj_Lib.py (keep both files in Pybricks Code)
+# Wiring: Ranger 2-Way → port C; upload it together with MBC_sensors.py (keep both files in Pybricks Code)
 # Only the SPIKE edition takes commands (sensor firmware 2026-11 or later); settings stay in the sensor memory and go back to factory when unplugged
 #   cmd(code, parameter): send a command; wait_done(): wait until it is done, True = done, False = failed (parameter out of range) or no reply
 #   Commands: E0 ranging mode, E1 filter, E2 timing budget, E3 factory reset (parameter 0xA5), E4 max distance
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = port C (1=A, 2=B, 3=C, 4=D, 5=E, 6=F)
@@ -246,20 +246,20 @@ while True:
 
 The left / right buttons change the limit to 10, 20 ... 120 cm. Closer than the limit: red light + beep, otherwise green; people walking around far away do not trigger it.
 
-[📄 Download cmd05_max_distance.py](/examples/tof2/pybricks_cmd_en/cmd05_max_distance.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_laser2_obj_Lib.py)
+[📄 Download cmd05_max_distance.py](/examples/tof2/pybricks_cmd_en/cmd05_max_distance.py) + [library](/examples/tof2/pybricks_cmd_en/MBC_sensors.py)
 
 ```python
 # Ranger 2-Way command example 05 (Pybricks, SPIKE Prime / Robot Inventor hub): max distance: only near things count
 # Max distance (command E4, cm): anything beyond the limit counts as "nothing" and reads as the limit → it only reacts to near things
 # Left / right buttons change the limit to 10, 20, 30 ... 120 cm (shown on the screen); if the nearer distance is closer than the limit: red light + beep, otherwise green
-# Wiring: Ranger 2-Way → port C; upload it together with MBC_laser2_obj_Lib.py (keep both files in Pybricks Code)
+# Wiring: Ranger 2-Way → port C; upload it together with MBC_sensors.py (keep both files in Pybricks Code)
 # Only the SPIKE edition takes commands (sensor firmware 2026-11 or later); settings stay in the sensor memory and go back to factory when unplugged
 #   cmd(code, parameter): send a command; wait_done(): wait until it is done, True = done, False = failed (parameter out of range) or no reply
 #   Commands: E0 ranging mode, E1 filter, E2 timing budget, E3 factory reset (parameter 0xA5), E4 max distance
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
 from pybricks.tools import wait, StopWatch
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                   # 3 = port C (1=A, 2=B, 3=C, 4=D, 5=E, 6=F)

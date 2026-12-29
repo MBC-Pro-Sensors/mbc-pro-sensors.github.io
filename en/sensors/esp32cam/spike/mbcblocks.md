@@ -7,7 +7,7 @@ This page covers **MBC SPIKE Blocks website** only: how to set it up for the Sha
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/esp32cam/spike-mbcblocks.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"SPIKE edition","port":"C","lib":"MBC_cam_school_Lib.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/esp32cam/spike-mbcblocks.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"The hub display keeps showing the \"hue\" number the SharpShot sees. Put bricks of different colors at the spot you chose in \"Setup 1\" and the number changes.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [SharpShot Vision (ESP32CAM): MBC SPIKE Blocks website](/en/sensors/esp32cam/spike-examples.md).
@@ -33,7 +33,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "hue" block; on t
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 hue = (w & 0xFF)   # hue（lo byte）
@@ -57,7 +57,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "saturation" bloc
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 saturation = ((w >> 8) & 0xFF)   # saturation（hi byte）
@@ -81,7 +81,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "brightness" bloc
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 value = (w & 0xFF)   # brightness（lo byte）
@@ -105,7 +105,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "motion" block; o
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 motion = ((w >> 8) & 0xFF)   # motion（hi byte）
@@ -129,7 +129,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "blob X" block; o
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[2]
 blobX = (w & 0xFF)   # blob X（lo byte）
@@ -153,7 +153,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "blob Y" block; o
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[2]
 blobY = ((w >> 8) & 0xFF)   # blob Y（hi byte）
@@ -177,7 +177,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "blob width" bloc
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[3]
 blobW = (w & 0xFF)   # blob width（lo byte）
@@ -201,7 +201,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "blob height" blo
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[3]
 blobH = ((w >> 8) & 0xFF)   # blob height（hi byte）
@@ -225,7 +225,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "blob area" block
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 blobArea = dev.read(9)[4]   # blob area
 ```

@@ -61,7 +61,7 @@ mode 0 (edu) byte 1 −8 🔒; mode 0 (toy) byte 0 −8 🔒; mode 1 byte 0 −8
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 linePos = (w & 0xFF) - 8   # line position（lo byte）
@@ -71,9 +71,9 @@ linePos = (w & 0xFF) - 8   # line position（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 linePos = line.pos8()
 ```
 
@@ -174,7 +174,7 @@ mode 0 (edu) byte 2 −100 🔒; mode 3 byte 0 −100; mode 4 v[0] −100; mode 
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 linePosFine = (w & 0xFF) - 100   # fine position（lo byte）
@@ -184,9 +184,9 @@ linePosFine = (w & 0xFF) - 100   # fine position（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 linePosFine = line.pos100()
 ```
 
@@ -287,7 +287,7 @@ mode 0 (edu) byte 0 🔒; mode 0 (toy) byte 1 🔒; mode 2 byte 0; mode 5 v[0] �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 lineWidth = ((w >> 8) & 0xFF)   # line width（hi byte）
@@ -297,9 +297,9 @@ lineWidth = ((w >> 8) & 0xFF)   # line width（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 lineWidth = line.width()
 ```
 
@@ -399,7 +399,7 @@ mode 9 v[5] hi 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 groupCount = ((w >> 8) & 0xFF)   # line segments（hi byte）
@@ -409,9 +409,9 @@ groupCount = ((w >> 8) & 0xFF)   # line segments（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 groupCount = line.junction()
 ```
 
@@ -504,7 +504,7 @@ mode 4 v[1]; mode 9 v[6] lo 🔒
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 bitmap = (w & 0xFF)   # line bitmap（lo byte）
@@ -514,9 +514,9 @@ bitmap = (w & 0xFF)   # line bitmap（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 bitmap = line.bin_raw()
 ```
 
@@ -834,7 +834,7 @@ mode 0 (edu) byte 4 🔒; mode 9 v[0] 🔒. Note: 4-bit (v×10)>>6; 每 int16 �
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 words = dev.read(9)[0:4]
 light = []
@@ -847,9 +847,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_line8_obj_Lib import MBC_LINE8
+from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 light = line.ir_calibration()   # list, channel 1 = [0]
 ```
 
@@ -954,7 +954,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE0)   # black line mode
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -1027,7 +1027,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE1)   # white line mode
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -1100,7 +1100,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE2)   # calibrate black
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -1174,7 +1174,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE3)   # calibrate white
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -1248,7 +1248,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE4, 50)   # set threshold（threshold 1~99）
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -1321,7 +1321,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE7)   # 5-second auto calibration
 ok = line.wait_done(8000)   # True = done; False = failed / rejected / timed out
 ```
@@ -1395,7 +1395,7 @@ Pybricks + the MBC library only (not the official app or built-in ColorSensor bl
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE8
 
-line = MBC_LINE8(Port.A)
+line = MBC_LINE8(Port.C)
 line.cmd(0xE9, 1)   # mirror left/right（mirrored 0~1）
 ok = line.wait_done()   # True = done; False = failed / rejected / timed out
 ```
@@ -1458,7 +1458,7 @@ SPIKE has no F3 flags; mode 8 returns ID / version. The official app cannot read
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 id_word, proto, fw, reply = dev.read(8)   # mode 8: [ID | hw0<<8, protocol 258 (0x0102), major×100+minor, command reply]
 addr = id_word & 0xFF   # 0x16

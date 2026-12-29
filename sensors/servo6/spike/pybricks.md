@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/servo6/spike-pybricks.zh.md {"product":"MBC Servo4 舵機擴充器（適用 SPIKE™）","edition":"SPIKE 版","port":"A","lib":"","libUrl":"","addr":""} -->
+<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/servo6/spike-pybricks.zh.md {"product":"MBC Servo4 舵機擴充器（適用 SPIKE™）","edition":"SPIKE 版","port":"A","lib":"MBC_servo6_Lib.py","libUrl":"/examples/servo6/pybricks/MBC_servo6_Lib.py","addr":"","ex1":"servo6_demo.py","ex1Url":"/examples/servo6/pybricks/servo6_demo.py","ex1Does":"第一次執行先按 Y。插在 CN1 的舵機先轉到 90°，再慢慢轉到 0° 和 180°。"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[MBC Servo4 舵機擴充器（適用 SPIKE™）：Pybricks（Python） 說明](/sensors/servo6/spike-pybricks.md)。

@@ -3,7 +3,7 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD
+from MBC_sensors import MBC_GAMEPAD
 
 hub = PrimeHub()
 pad = MBC_GAMEPAD(Port.C)       # 接收器插在 C 埠

@@ -7,7 +7,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Ranger 8-W
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/tof8/spike-pybricks.en.md {"product":"Ranger 8-Way (TOF8)","edition":"SPIKE edition","port":"C","lib":"MBC_laser8_obj_Lib.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_laser8_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/tof8/spike-pybricks.en.md {"product":"Ranger 8-Way (TOF8)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"the hub display shows **which direction the nearest thing is in** (-7 to 7). Hand on the left shows a negative number, straight ahead shows 0, on the right shows a positive number; nothing around shows ✕.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 8-Way (TOF8): Pybricks (Python)](/en/sensors/tof8/spike-examples.md).
@@ -15,7 +15,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the Ranger 8-W
 
 ## Reading values
 
-Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.
+All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@ Code assumes the sensor is on port A. For the MBC library form, import the libra
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 nearCm = ((w >> 8) & 0xFF)   # nearest distance (cm)（hi byte）
@@ -41,9 +41,9 @@ nearCm = ((w >> 8) & 0xFF)   # nearest distance (cm)（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearCm = laser.min_distance()
 ```
 
@@ -65,7 +65,7 @@ nearCm = laser.min_distance()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[4]
 nearDir = (w & 0xFF) - 8   # nearest direction（lo byte）
@@ -75,9 +75,9 @@ nearDir = (w & 0xFF) - 8   # nearest direction（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearDir = laser.min_direction()
 ```
 
@@ -99,7 +99,7 @@ nearDir = laser.min_direction()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 farCm = ((w >> 8) & 0xFF)   # farthest distance (cm)（hi byte）
@@ -109,9 +109,9 @@ farCm = ((w >> 8) & 0xFF)   # farthest distance (cm)（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farCm = laser.max_distance()
 ```
 
@@ -133,7 +133,7 @@ farCm = laser.max_distance()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[5]
 farDir = (w & 0xFF) - 8   # farthest direction（lo byte）
@@ -143,9 +143,9 @@ farDir = (w & 0xFF) - 8   # farthest direction（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 farDir = laser.max_direction()
 ```
 
@@ -167,7 +167,7 @@ farDir = laser.max_direction()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 nearMm = dev.read(6)[0]   # nearest distance (mm)
 ```
@@ -176,9 +176,9 @@ nearMm = dev.read(6)[0]   # nearest distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 nearMm = laser.nearest_mm()
 ```
 
@@ -200,7 +200,7 @@ nearMm = laser.nearest_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 initOk = (w & 0xFF)   # init bitmap（lo byte）
@@ -210,9 +210,9 @@ initOk = (w & 0xFF)   # init bitmap（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 initOk = laser.is_ok(1)
 ```
 
@@ -234,7 +234,7 @@ initOk = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
@@ -244,9 +244,9 @@ fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 fault = laser.is_ok(1)
 ```
 
@@ -268,7 +268,7 @@ fault = laser.is_ok(1)
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 frontMm = dev.read(6)[1]   # front distance (mm)
 ```
@@ -277,9 +277,9 @@ frontMm = dev.read(6)[1]   # front distance (mm)
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 frontMm = laser.front_mm()
 ```
 
@@ -301,7 +301,7 @@ frontMm = laser.front_mm()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 words = dev.read(9)[0:4]
 distCm = []
@@ -314,9 +314,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_laser8_obj_Lib import MBC_LASER8
+from MBC_sensors import MBC_LASER8
 
-laser = MBC_LASER8(Port.A)
+laser = MBC_LASER8(Port.C)
 distCm = laser.distances()   # list, channel 1 = [0]
 ```
 
@@ -339,8 +339,7 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 ## Downloads
 
-- [Pybricks library MBC_laser8_obj_Lib.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_laser8_obj_Lib.py)
-- [Shared library (for new projects, one file for every MBC sensor) MBC_sensors.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_sensors.py)
+- [Library (one file for every MBC sensor) MBC_sensors.py](/examples/tof8/pybricks/For%20firmware%204.x/MBC_sensors.py)
 - [tof8_pybricks_spike_v4.x.zip](/examples/tof8/tof8_pybricks_spike_v4.x.zip)
 - [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)

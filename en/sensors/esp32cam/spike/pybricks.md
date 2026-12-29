@@ -7,7 +7,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the SharpShot 
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/esp32cam/spike-pybricks.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"SPIKE edition","port":"C","lib":"MBC_cam_school_Lib.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/spike-pybricks.en.md + _build/guides/product/esp32cam/spike-pybricks.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"The hub display keeps showing the \"hue\" number the SharpShot sees. Put bricks of different colors at the spot you chose in \"Setup 1\" and the number changes.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [SharpShot Vision (ESP32CAM): Pybricks (Python)](/en/sensors/esp32cam/spike-examples.md).
@@ -15,7 +15,7 @@ This page covers **Pybricks (Python)** only: how to set it up for the SharpShot 
 
 ## Reading values (School edition)
 
-Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.
+All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@ Code assumes the sensor is on port A. For the MBC library form, import the libra
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 hue = (w & 0xFF)   # hue（lo byte）
@@ -41,9 +41,9 @@ hue = (w & 0xFF)   # hue（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 hue = cam.hue()
 ```
 
@@ -65,7 +65,7 @@ hue = cam.hue()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 saturation = ((w >> 8) & 0xFF)   # saturation（hi byte）
@@ -75,9 +75,9 @@ saturation = ((w >> 8) & 0xFF)   # saturation（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 saturation = cam.saturation()
 ```
 
@@ -99,7 +99,7 @@ saturation = cam.saturation()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 value = (w & 0xFF)   # brightness（lo byte）
@@ -109,9 +109,9 @@ value = (w & 0xFF)   # brightness（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 value = cam.brightness()
 ```
 
@@ -133,7 +133,7 @@ value = cam.brightness()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 motion = ((w >> 8) & 0xFF)   # motion（hi byte）
@@ -143,9 +143,9 @@ motion = ((w >> 8) & 0xFF)   # motion（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 motion = cam.motion()
 ```
 
@@ -167,7 +167,7 @@ motion = cam.motion()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[2]
 blobX = (w & 0xFF)   # blob X（lo byte）
@@ -177,9 +177,9 @@ blobX = (w & 0xFF)   # blob X（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobX = cam.blob_x()
 ```
 
@@ -201,7 +201,7 @@ blobX = cam.blob_x()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[2]
 blobY = ((w >> 8) & 0xFF)   # blob Y（hi byte）
@@ -211,9 +211,9 @@ blobY = ((w >> 8) & 0xFF)   # blob Y（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobY = cam.blob_y()
 ```
 
@@ -235,7 +235,7 @@ blobY = cam.blob_y()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[3]
 blobW = (w & 0xFF)   # blob width（lo byte）
@@ -245,9 +245,9 @@ blobW = (w & 0xFF)   # blob width（lo byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobW = cam.blob_w()
 ```
 
@@ -269,7 +269,7 @@ blobW = cam.blob_w()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[3]
 blobH = ((w >> 8) & 0xFF)   # blob height（hi byte）
@@ -279,9 +279,9 @@ blobH = ((w >> 8) & 0xFF)   # blob height（hi byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobH = cam.blob_h()
 ```
 
@@ -303,7 +303,7 @@ blobH = cam.blob_h()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 blobArea = dev.read(9)[4]   # blob area
 ```
@@ -312,9 +312,9 @@ blobArea = dev.read(9)[4]   # blob area
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobArea = cam.area()
 ```
 
@@ -326,7 +326,7 @@ blobArea = cam.area()
 
 ## Reading values (WRO edition)
 
-Code assumes the sensor is on port A. For the MBC library form, import the library .py into Pybricks too.
+All code here has the sensor on port C. For the MBC library form, import `MBC_sensors.py` into the same project first.
 
 <section id="w10" class="ref-item">
 
@@ -342,7 +342,7 @@ Code assumes the sensor is on port A. For the MBC library form, import the libra
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 spotColor = dev.read(0)[0]   # spot 1~12 colour code
 ```
@@ -351,9 +351,9 @@ spotColor = dev.read(0)[0]   # spot 1~12 colour code
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # refresh once per loop
 spotColor = cam.get_slot(1)[1]   # list, channel 1 = [0]
 ```
@@ -376,7 +376,7 @@ spotColor = cam.get_slot(1)[1]   # list, channel 1 = [0]
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 spotVivid = dev.read(0)[1]   # spot 1~12 vividness
 ```
@@ -385,9 +385,9 @@ spotVivid = dev.read(0)[1]   # spot 1~12 vividness
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # refresh once per loop
 spotVivid = cam.get_slot(1)[2]   # list, channel 1 = [0]
 ```
@@ -413,8 +413,6 @@ Still stuck? [Contact us](/en/contact.md) with your software and a screenshot of
 
 ## Downloads
 
-- [Pybricks library MBC_cam_school_Lib.py](/examples/esp32cam/pybricks/MBC_cam_school_Lib.py)
-- [Pybricks library MBC_hue12_Lib.py](/examples/esp32cam/pybricks/MBC_hue12_Lib.py)
-- [Shared library (for new projects, one file for every MBC sensor) MBC_sensors.py](/examples/esp32cam/pybricks/MBC_sensors.py)
+- [Library (one file for every MBC sensor) MBC_sensors.py](/examples/esp32cam/pybricks/MBC_sensors.py)
 - [Download centre (libraries, firmware, catalogue for every product)](/en/downloads.md)
 

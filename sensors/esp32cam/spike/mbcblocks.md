@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/esp32cam/spike-mbcblocks.zh.md {"product":"神攝手 ESP32CAM","edition":"SPIKE 版","port":"C","lib":"MBC_cam_school_Lib.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/esp32cam/spike-mbcblocks.zh.md {"product":"神攝手 ESP32CAM","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"主機螢幕一直顯示神攝手看到的「色相」數字。把不同顏色的積木放到「設定 1」的那個位置，數字就會變。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[神攝手 ESP32CAM：MBC SPIKE 積木網站 說明](/sensors/esp32cam/spike-examples.md)。
@@ -33,7 +33,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 hue = (w & 0xFF)   # 色相（低 byte）
@@ -57,7 +57,7 @@ hue = (w & 0xFF)   # 色相（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 saturation = ((w >> 8) & 0xFF)   # 飽和度（高 byte）
@@ -81,7 +81,7 @@ saturation = ((w >> 8) & 0xFF)   # 飽和度（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 value = (w & 0xFF)   # 明度（低 byte）
@@ -105,7 +105,7 @@ value = (w & 0xFF)   # 明度（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 motion = ((w >> 8) & 0xFF)   # 動態（高 byte）
@@ -129,7 +129,7 @@ motion = ((w >> 8) & 0xFF)   # 動態（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[2]
 blobX = (w & 0xFF)   # 色塊 X（低 byte）
@@ -153,7 +153,7 @@ blobX = (w & 0xFF)   # 色塊 X（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[2]
 blobY = ((w >> 8) & 0xFF)   # 色塊 Y（高 byte）
@@ -177,7 +177,7 @@ blobY = ((w >> 8) & 0xFF)   # 色塊 Y（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[3]
 blobW = (w & 0xFF)   # 色塊寬（低 byte）
@@ -201,7 +201,7 @@ blobW = (w & 0xFF)   # 色塊寬（低 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[3]
 blobH = ((w >> 8) & 0xFF)   # 色塊高（高 byte）
@@ -225,7 +225,7 @@ blobH = ((w >> 8) & 0xFF)   # 色塊高（高 byte）
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 blobArea = dev.read(9)[4]   # 色塊面積
 ```

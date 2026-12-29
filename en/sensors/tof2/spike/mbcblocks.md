@@ -7,7 +7,7 @@ This page covers **MBC SPIKE Blocks website** only: how to set it up for the Ran
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/tof2/spike-mbcblocks.en.md {"product":"Ranger 2-Way (TOF2)","edition":"SPIKE edition","port":"C","lib":"MBC_laser2_obj_Lib.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/tof2/spike-mbcblocks.en.md {"product":"Ranger 2-Way (TOF2)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"the hub display keeps scrolling two numbers, \"left distance right distance\" (in cm), for example \"40 80\".","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): MBC SPIKE Blocks website](/en/sensors/tof2/spike-examples.md).
@@ -33,7 +33,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "left distance (c
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 leftCm = (w & 0xFF)   # left distance (cm)（lo byte）
@@ -57,7 +57,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "right distance (
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 rightCm = ((w >> 8) & 0xFF)   # right distance (cm)（hi byte）
@@ -81,7 +81,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "init bitmap" blo
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 initOk = (w & 0xFF)   # init bitmap（lo byte）
@@ -105,7 +105,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "fault bitmap" bl
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 fault = ((w >> 8) & 0xFF)   # fault bitmap（hi byte）

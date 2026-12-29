@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = process.argv[2];
-const ALLOWED = new Set(['product', 'port', 'lib', 'libUrl', 'addr', 'edition']);
+const ALLOWED = new Set(['product', 'port', 'lib', 'libUrl', 'ex1', 'ex1Url', 'ex1Does', 'addr', 'edition']);
 const files = [];
 for (const sub of ['software', 'product']) {
   const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {

@@ -2,7 +2,7 @@
 # 接線：循行者 16 路 → C 埠
 from pybricks.hubs import PrimeHub
 from pybricks.tools import wait
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
 hub = PrimeHub()
 line16 = MBC_LINE16(3)        # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）

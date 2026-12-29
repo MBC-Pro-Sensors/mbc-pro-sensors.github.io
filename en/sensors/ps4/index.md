@@ -106,6 +106,6 @@ mbcWrite(0x42, 0xE6, red, 3);           // light bar red (exactly 3 bytes)
 | :--- | :--- |
 | SPIKE App | [ps4_demo_spike_prime_v3.4.3.llsp3](/examples/ps4/spike/ps4_demo_spike_prime_v3.4.3.llsp3) |
 | Robot Inventor | [ps4_demo_robot_inventor_v10.5.0.lms](/examples/ps4/spike/ps4_demo_robot_inventor_v10.5.0.lms) |
-| SPIKE (Pybricks 4.1) | [Download all (.zip)](/examples/ps4/ps4_pybricks_spike_v4.x.zip) · [Library MBC_gamepad_Lib.py](/examples/ps4/pybricks/MBC_gamepad_Lib.py) · [Shared library MBC_sensors.py (for new projects)](/examples/ps4/pybricks/MBC_sensors.py) · [Beginner examples](/en/sensors/ps4/spike-examples.md) |
+| SPIKE (Pybricks 4.1) | [Download all (.zip)](/examples/ps4/ps4_pybricks_spike_v4.x.zip) · [Library MBC_sensors.py](/examples/ps4/pybricks/MBC_sensors.py) · [Beginner examples](/en/sensors/ps4/spike-examples.md) |
 | SPIKE (Pybricks 3.6.1, no longer updated) | Old files are under "Legacy (no longer updated)" on the [Downloads page](/en/downloads.md) |
 | mBot etc. (MakeBlock) | [Block extension and controller example](/en/makeblock.md) |

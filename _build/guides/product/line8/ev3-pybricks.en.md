@@ -23,7 +23,7 @@ The Pathfinder has to "learn" the black and white of your mat before its numbers
 ### Library and example downloads
 
 - [📥 Download pack (examples + library)](/examples/line8/line8_pybricks_ev3.zip)
-- Library: [MBC_line8_EV3_Lib.py](/examples/line8/ev3/MBC_line8_EV3_Lib.py). Import it straight into your Pybricks project; **the file name must match exactly** for the `import` to load it.
+- **The beginner examples need no library**; this pack is for people who want to use one. Its two examples use [MBC_line8_EV3_Lib.py](/examples/line8/ev3/MBC_line8_EV3_Lib.py): import it into the same Pybricks project and do not rename it. Sensor on **port 1**.
 
 ![Importing the library into an EV3 Pybricks project](/images/sensors/line8/ev3-pybricks-upload-lib.webp)
 

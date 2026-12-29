@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/tof2/spike-official.zh.md {"product":"測距者 2 路 (TOF2)","edition":"SPIKE 版","port":"C","lib":"MBC_laser2_obj_Lib.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py","addr":"0x29"} -->
+<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/tof2/spike-official.zh.md {"product":"測距者 2 路 (TOF2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"主機螢幕一直捲動顯示「左距離 右距離」兩個數字（單位公分），例如「40 80」。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 2 路 (TOF2)：樂高官方 App（SPIKE 3、Robot Inventor） 說明](/sensors/tof2/spike-examples.md)。

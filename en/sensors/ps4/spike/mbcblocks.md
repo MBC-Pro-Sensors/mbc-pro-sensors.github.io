@@ -7,7 +7,7 @@ This page covers **MBC SPIKE Blocks website** only: how to set it up for the Con
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/ps4/spike-mbcblocks.en.md {"product":"Controller PS4/PS5","edition":"SPIKE edition","port":"C","lib":"MBC_gamepad_Lib.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py","addr":"0x42"} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/ps4/spike-mbcblocks.en.md {"product":"Controller PS4/PS5","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps4/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"the hub display keeps showing the \"button number\". Press different buttons and the number changes, so you can check that every button works.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller PS4/PS5: MBC SPIKE Blocks website](/en/sensors/ps4/spike-examples.md).
@@ -33,7 +33,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "16 buttons" bloc
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[6]
 buttons16 = w & 0xFFFF   # 16 buttons (int16 back to 0~65535; negative while ■ is held)
@@ -57,7 +57,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "D-pad" block; on
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 dpad = w & 0x0F   # D-pad (bits 0~3)
@@ -81,7 +81,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "shape buttons" b
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[0]
 shapeKeys = (w >> 4) & 0x0F   # shape buttons (bits 4~7)
@@ -105,7 +105,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "shoulder buttons
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 shoulderKeys = w & 0x0F   # shoulder buttons (bits 0~3)
@@ -129,7 +129,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "function buttons
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 w = dev.read(9)[1]
 funcKeys = (w >> 4) & 0x0F   # function buttons (bits 4~7)
@@ -153,7 +153,7 @@ Add this sensor's blocks on the MBC Blocks website and use the "stick axis 1~4" 
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # sensor on port A
+dev = PUPDevice(Port.C)   # sensor on port C
 
 stick = list(dev.read(9)[2:6])   # [LX, LY, RX, RY]
 ```

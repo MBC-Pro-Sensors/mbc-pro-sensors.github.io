@@ -16,7 +16,7 @@ This page is written for people who have **never written a program before**. The
 |---|---|---|
 | 🟨 **The official LEGO SPIKE App** (blocks) | Schools, first-time SPIKE users | Download the `.llsp3` → open the SPIKE App → top-left "File" → "Open" → pick the file |
 | 🟦 **The MBC Blocks website** (block-based, Chinese UI) | People who want Chinese blocks or need to read more sensor data | Open the [MBC SPIKE Blocks website](https://mbc-spike-blocks.mbcrobot.workers.dev) → top menu "File → Open" (or press Ctrl+O) → pick the downloaded `.abp` |
-| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_laser2_obj_Lib.py` → open the example → press ▶ to run |
+| 🐍 **Pybricks** (Python text code) | People who want to learn typed programming | Open [code.pybricks.com](https://code.pybricks.com) → "Import a file" in the file panel on the left → import **both** the example file and `MBC_sensors.py` → open the example → press ▶ to run |
 
 > [!IMPORTANT]
 > - **For the MBC Blocks website and Pybricks, you first need to flash the hub with the Pybricks firmware** (on the MBC Blocks website, use the top menu "SPIKE Hub → Install/Update Pybricks firmware"; it takes about 3 minutes, and you can switch back to the original LEGO firmware later with the SPIKE App). The official LEGO App does not need this.
@@ -70,7 +70,7 @@ The Ranger 2-Way has **two lasers side by side on the front, both pointing strai
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex01_show_distance.llsp3](/examples/tof2/spike_beginner/official/ex01_show_distance.llsp3) | [ex01_show_distance.abp](/examples/tof2/spike_beginner/mbcblocks/ex01_show_distance.abp) | [ex01_show_distance.py](/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex01_show_distance.llsp3](/examples/tof2/spike_beginner/official/ex01_show_distance.llsp3) | [ex01_show_distance.abp](/examples/tof2/spike_beginner/mbcblocks/ex01_show_distance.abp) | [ex01_show_distance.py](/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -94,7 +94,7 @@ The Ranger 2-Way has **two lasers side by side on the front, both pointing strai
 # 接線：測距者 2 路 → C 埠
 from pybricks.hubs import PrimeHub
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)              # 3 = C 埠（1=A、2=B、3=C、4=D、5=E、6=F）
@@ -143,7 +143,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex02_too_close_beep.llsp3](/examples/tof2/spike_beginner/official/ex02_too_close_beep.llsp3) | [ex02_too_close_beep.abp](/examples/tof2/spike_beginner/mbcblocks/ex02_too_close_beep.abp) | [ex02_too_close_beep.py](/examples/tof2/spike_beginner/pybricks/ex02_too_close_beep.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex02_too_close_beep.llsp3](/examples/tof2/spike_beginner/official/ex02_too_close_beep.llsp3) | [ex02_too_close_beep.abp](/examples/tof2/spike_beginner/mbcblocks/ex02_too_close_beep.abp) | [ex02_too_close_beep.py](/examples/tof2/spike_beginner/pybricks/ex02_too_close_beep.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -168,7 +168,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                  # 3 = C 埠
@@ -212,7 +212,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex03_which_closer.llsp3](/examples/tof2/spike_beginner/official/ex03_which_closer.llsp3) | [ex03_which_closer.abp](/examples/tof2/spike_beginner/mbcblocks/ex03_which_closer.abp) | [ex03_which_closer.py](/examples/tof2/spike_beginner/pybricks/ex03_which_closer.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex03_which_closer.llsp3](/examples/tof2/spike_beginner/official/ex03_which_closer.llsp3) | [ex03_which_closer.abp](/examples/tof2/spike_beginner/mbcblocks/ex03_which_closer.abp) | [ex03_which_closer.py](/examples/tof2/spike_beginner/pybricks/ex03_which_closer.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -237,7 +237,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                      # 3 = C 埠
@@ -290,7 +290,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex04_obstacle_back.llsp3](/examples/tof2/spike_beginner/official/ex04_obstacle_back.llsp3) | [ex04_obstacle_back.abp](/examples/tof2/spike_beginner/mbcblocks/ex04_obstacle_back.abp) | [ex04_obstacle_back.py](/examples/tof2/spike_beginner/pybricks/ex04_obstacle_back.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex04_obstacle_back.llsp3](/examples/tof2/spike_beginner/official/ex04_obstacle_back.llsp3) | [ex04_obstacle_back.abp](/examples/tof2/spike_beginner/mbcblocks/ex04_obstacle_back.abp) | [ex04_obstacle_back.py](/examples/tof2/spike_beginner/pybricks/ex04_obstacle_back.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -317,7 +317,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                                 # 3 = C 埠
@@ -367,7 +367,7 @@ while True:
 
 | Official LEGO App | MBC Blocks website | Pybricks |
 |---|---|---|
-| [ex05_square_up.llsp3](/examples/tof2/spike_beginner/official/ex05_square_up.llsp3) | [ex05_square_up.abp](/examples/tof2/spike_beginner/mbcblocks/ex05_square_up.abp) | [ex05_square_up.py](/examples/tof2/spike_beginner/pybricks/ex05_square_up.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex05_square_up.llsp3](/examples/tof2/spike_beginner/official/ex05_square_up.llsp3) | [ex05_square_up.abp](/examples/tof2/spike_beginner/mbcblocks/ex05_square_up.abp) | [ex05_square_up.py](/examples/tof2/spike_beginner/pybricks/ex05_square_up.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 Blocks in the official LEGO App</summary>
@@ -394,7 +394,7 @@ from pybricks.parameters import Direction, Icon, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                                 # 3 = C 埠
@@ -457,7 +457,7 @@ hub.display.icon(Icon.HAPPY)
 
 | Pybricks |
 |---|
-| [ex06_park_mm.py](/examples/tof2/spike_beginner/pybricks/ex06_park_mm.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_laser2_obj_Lib.py) |
+| [ex06_park_mm.py](/examples/tof2/spike_beginner/pybricks/ex06_park_mm.py) + [library](/examples/tof2/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks code</summary>
@@ -471,7 +471,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_laser2_obj_Lib import MBC_LASER2
+from MBC_sensors import MBC_LASER2
 
 hub = PrimeHub()
 laser2 = MBC_LASER2(3)                                 # 3 = C 埠
@@ -520,4 +520,4 @@ print('停在', mm, 'mm')
 
 - Product overview, specs and examples for other platforms: [Ranger 2-Way product page](/en/sensors/tof2/index.md)
 - Want to see 180 degrees from left to right, for sumo or all-around obstacle avoidance: [Ranger 8-Way](/en/sensors/tof8/index.md), [Ranger 8-Way SPIKE beginner examples](/en/sensors/tof8/spike-examples.md)
-- Everything the Pybricks library can do: open `MBC_laser2_obj_Lib.py`; the notes at the top are in Chinese (for example `laser2.is_ok(1)` checks whether the left laser is working).
+- Everything the Pybricks library can do: open `MBC_sensors.py`; the notes at the top are in Chinese (for example `laser2.is_ok(1)` checks whether the left laser is working).

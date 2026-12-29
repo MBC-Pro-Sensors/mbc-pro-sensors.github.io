@@ -61,7 +61,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 linePos = (w & 0xFF) - 16   # 線位置（低 byte）
@@ -71,9 +71,9 @@ linePos = (w & 0xFF) - 16   # 線位置（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 linePos = line.pos16()
 ```
 
@@ -172,7 +172,7 @@ let linePos = mbc.linePosition()   // 線位置：-16~+16
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 linePosFine = (w & 0xFF) - 100   # 細位置（低 byte）
@@ -182,9 +182,9 @@ linePosFine = (w & 0xFF) - 100   # 細位置（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 linePosFine = line.pos100()
 ```
 
@@ -286,7 +286,7 @@ let linePosFine = mbc.linePositionFine()   // 細位置：-100~+100
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[4]
 lineWidth = ((w >> 8) & 0xFF)   # 線寬（高 byte）
@@ -296,9 +296,9 @@ lineWidth = ((w >> 8) & 0xFF)   # 線寬（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 lineWidth = line.width()
 ```
 
@@ -399,7 +399,7 @@ let lineWidth = mbc.lineWidth()   // 線寬：0~16 路
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[5]
 groupCount = ((w >> 8) & 0xFF)   # 線段數（高 byte）
@@ -409,9 +409,9 @@ groupCount = ((w >> 8) & 0xFF)   # 線段數（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 groupCount = line.junction()
 ```
 
@@ -502,7 +502,7 @@ mbc.onLineEvent(MbcLineEvent.Lost, function () {
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 bitmap = dev.read(9)[6]   # 壓線位元圖
 ```
@@ -511,9 +511,9 @@ bitmap = dev.read(9)[6]   # 壓線位元圖
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 bitmap = line.bin_raw()
 ```
 
@@ -823,7 +823,7 @@ let lineCalibrating = mbc.lineCalibrating()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 words = dev.read(9)[0:4]
 light = []
@@ -836,9 +836,9 @@ for w in words:
 
 ```python
 from pybricks.parameters import Port
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 light = line.ir_calibration()   # list，第 1 路 = [0]
 ```
 
@@ -947,7 +947,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE0)   # 切黑線
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1020,7 +1020,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE1)   # 切白線
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1093,7 +1093,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE2)   # 黑色校準
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1167,7 +1167,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE3)   # 白色校準
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1241,7 +1241,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE4, 50)   # 設定門檻（門檻 1~99）
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1314,7 +1314,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE7)   # 5 秒動態校準
 ok = line.wait_done(8000)   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1388,7 +1388,7 @@ Pybricks＋MBC 函式庫才送得了（官方 App、內建 ColorSensor 積木不
 from pybricks.parameters import Port
 from MBC_sensors import MBC_LINE16
 
-line = MBC_LINE16(Port.A)
+line = MBC_LINE16(Port.C)
 line.cmd(0xE9, 1)   # 左右反向（反向 0~1）
 ok = line.wait_done()   # True＝做完；False＝失敗／拒絕／逾時
 ```
@@ -1451,7 +1451,7 @@ SPIKE 沒有 F3 旗標；模式 8 回裝置 ID／版本。官方 App 讀不到�
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 id_word, proto, fw, reply = dev.read(8)   # 模式 8：[ID | hw0<<8, 協議版 258（0x0102）, 主版×100+次版, 命令回覆字]
 addr = id_word & 0xFF   # 0x16

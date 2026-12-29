@@ -13,7 +13,7 @@
 |---|---|---|
 | 🟨 **樂高官方 SPIKE App**（積木） | 學校、第一次用 SPIKE 的人 | 下載 `.llsp3` → 打開 SPIKE App → 左上「檔案」→「開啟」→ 選檔案 |
 | 🟦 **MBC 積木網站**（中文積木） | 想用中文積木、要讀更多感應器資料的人 | 打開 [MBC SPIKE 積木網站](https://mbc-spike-blocks.mbcrobot.workers.dev) → 上方選單「檔案 → 開啟」（或按 Ctrl+O）→ 選下載的 `.abp` |
-| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_cam_school_Lib.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
+| 🐍 **Pybricks**（Python 文字程式） | 想學打字寫程式的人 | 打開 [code.pybricks.com](https://code.pybricks.com) → 左邊檔案區的「Import a file（匯入檔案）」→ 範例檔和 `MBC_sensors.py` **兩個都要匯入** → 點開範例 → 按 ▶ 執行 |
 
 > [!IMPORTANT]
 > - **MBC 積木網站與 Pybricks 要先把主機換成 Pybricks 韌體**（MBC 積木網站上方選單「SPIKE 主機 → 安裝／更新 Pybricks 韌體」就能燒，約 3 分鐘；之後也能用 SPIKE App 換回樂高原廠韌體）。樂高官方 App 不用換。
@@ -79,7 +79,7 @@
 > [!CAUTION]
 > 官方 App 裡**不要用「顏色是 [紅色]？」這種選顏色的積木**，它比對的是樂高自己的色號，不是神攝手的色相。一律把「顏色」放進變數，用數字比大小。
 
-MBC 積木網站和 Pybricks 讀的資料（積木網站的「神攝手學校版」積木、Pybricks 的 `MBC_cam_school_Lib.py`）比官方 App 多了**飽和度、明度、色塊寬、色塊高**，但**沒有面積**，所以改用「色塊寬 > 0」當作「有找到」。
+MBC 積木網站和 Pybricks 讀的資料（積木網站的「神攝手學校版」積木、Pybricks 的 `MBC_sensors.py`）比官方 App 多了**飽和度、明度、色塊寬、色塊高**，但**沒有面積**，所以改用「色塊寬 > 0」當作「有找到」。
 
 ---
 
@@ -98,7 +98,7 @@ MBC 積木網站和 Pybricks 讀的資料（積木網站的「神攝手學校版
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex01_show_hue.llsp3](/examples/esp32cam/spike_beginner/official/ex01_show_hue.llsp3) | [ex01_show_hue.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex01_show_hue.abp) | [ex01_show_hue.py](/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex01_show_hue.llsp3](/examples/esp32cam/spike_beginner/official/ex01_show_hue.llsp3) | [ex01_show_hue.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex01_show_hue.abp) | [ex01_show_hue.py](/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -123,7 +123,7 @@ MBC 積木網站和 Pybricks 讀的資料（積木網站的「神攝手學校版
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)      # 神攝手插在 C 孔
@@ -167,7 +167,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex02_red_beep.llsp3](/examples/esp32cam/spike_beginner/official/ex02_red_beep.llsp3) | [ex02_red_beep.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex02_red_beep.abp) | [ex02_red_beep.py](/examples/esp32cam/spike_beginner/pybricks/ex02_red_beep.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex02_red_beep.llsp3](/examples/esp32cam/spike_beginner/official/ex02_red_beep.llsp3) | [ex02_red_beep.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex02_red_beep.abp) | [ex02_red_beep.py](/examples/esp32cam/spike_beginner/pybricks/ex02_red_beep.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -192,7 +192,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)
@@ -237,7 +237,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex03_blob_arrow.llsp3](/examples/esp32cam/spike_beginner/official/ex03_blob_arrow.llsp3) | [ex03_blob_arrow.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex03_blob_arrow.abp) | [ex03_blob_arrow.py](/examples/esp32cam/spike_beginner/pybricks/ex03_blob_arrow.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex03_blob_arrow.llsp3](/examples/esp32cam/spike_beginner/official/ex03_blob_arrow.llsp3) | [ex03_blob_arrow.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex03_blob_arrow.abp) | [ex03_blob_arrow.py](/examples/esp32cam/spike_beginner/pybricks/ex03_blob_arrow.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -262,7 +262,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Icon, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)
@@ -315,7 +315,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex04_turn_to_blob.llsp3](/examples/esp32cam/spike_beginner/official/ex04_turn_to_blob.llsp3) | [ex04_turn_to_blob.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex04_turn_to_blob.abp) | [ex04_turn_to_blob.py](/examples/esp32cam/spike_beginner/pybricks/ex04_turn_to_blob.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex04_turn_to_blob.llsp3](/examples/esp32cam/spike_beginner/official/ex04_turn_to_blob.llsp3) | [ex04_turn_to_blob.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex04_turn_to_blob.abp) | [ex04_turn_to_blob.py](/examples/esp32cam/spike_beginner/pybricks/ex04_turn_to_blob.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -341,7 +341,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 cam = MBC_CAM_SCHOOL(Port.C)
 left = Motor(Port.E, Direction.COUNTERCLOCKWISE)       # 左輪：反過來裝，所以設成逆時針才是往前
@@ -392,7 +392,7 @@ while True:
 
 | 樂高官方 App | MBC 積木網站 | Pybricks |
 |---|---|---|
-| [ex05_motion_alarm.llsp3](/examples/esp32cam/spike_beginner/official/ex05_motion_alarm.llsp3) | [ex05_motion_alarm.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex05_motion_alarm.abp) | [ex05_motion_alarm.py](/examples/esp32cam/spike_beginner/pybricks/ex05_motion_alarm.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex05_motion_alarm.llsp3](/examples/esp32cam/spike_beginner/official/ex05_motion_alarm.llsp3) | [ex05_motion_alarm.abp](/examples/esp32cam/spike_beginner/mbcblocks/ex05_motion_alarm.abp) | [ex05_motion_alarm.py](/examples/esp32cam/spike_beginner/pybricks/ex05_motion_alarm.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🟨 樂高官方 App 的積木</summary>
@@ -417,7 +417,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
 hub = PrimeHub()
 cam = MBC_CAM_SCHOOL(Port.C)
@@ -469,7 +469,7 @@ while True:
 
 | Pybricks |
 |---|
-| [ex06_area_stop.py](/examples/esp32cam/spike_beginner/pybricks/ex06_area_stop.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py) |
+| [ex06_area_stop.py](/examples/esp32cam/spike_beginner/pybricks/ex06_area_stop.py)＋[函式庫](/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py) |
 
 <details>
 <summary>🐍 Pybricks 程式碼</summary>
@@ -481,7 +481,7 @@ while True:
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Color, Direction, Port
 from pybricks.tools import wait
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 

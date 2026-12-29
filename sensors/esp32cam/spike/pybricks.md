@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/esp32cam/spike-pybricks.zh.md {"product":"神攝手 ESP32CAM","edition":"SPIKE 版","port":"C","lib":"MBC_cam_school_Lib.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_cam_school_Lib.py","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/spike-pybricks.zh.md + _build/guides/product/esp32cam/spike-pybricks.zh.md {"product":"神攝手 ESP32CAM","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"主機螢幕一直顯示神攝手看到的「色相」數字。把不同顏色的積木放到「設定 1」的那個位置，數字就會變。","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[神攝手 ESP32CAM：Pybricks（Python） 說明](/sensors/esp32cam/spike-examples.md)。
@@ -15,7 +15,7 @@
 
 ## 讀值（學校版）
 
-程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。
+程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。
 
 <section id="v01" class="ref-item">
 
@@ -31,7 +31,7 @@
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 hue = (w & 0xFF)   # 色相（低 byte）
@@ -41,9 +41,9 @@ hue = (w & 0xFF)   # 色相（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 hue = cam.hue()
 ```
 
@@ -65,7 +65,7 @@ hue = cam.hue()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[0]
 saturation = ((w >> 8) & 0xFF)   # 飽和度（高 byte）
@@ -75,9 +75,9 @@ saturation = ((w >> 8) & 0xFF)   # 飽和度（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 saturation = cam.saturation()
 ```
 
@@ -99,7 +99,7 @@ saturation = cam.saturation()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 value = (w & 0xFF)   # 明度（低 byte）
@@ -109,9 +109,9 @@ value = (w & 0xFF)   # 明度（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 value = cam.brightness()
 ```
 
@@ -133,7 +133,7 @@ value = cam.brightness()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[1]
 motion = ((w >> 8) & 0xFF)   # 動態（高 byte）
@@ -143,9 +143,9 @@ motion = ((w >> 8) & 0xFF)   # 動態（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 motion = cam.motion()
 ```
 
@@ -167,7 +167,7 @@ motion = cam.motion()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[2]
 blobX = (w & 0xFF)   # 色塊 X（低 byte）
@@ -177,9 +177,9 @@ blobX = (w & 0xFF)   # 色塊 X（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobX = cam.blob_x()
 ```
 
@@ -201,7 +201,7 @@ blobX = cam.blob_x()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[2]
 blobY = ((w >> 8) & 0xFF)   # 色塊 Y（高 byte）
@@ -211,9 +211,9 @@ blobY = ((w >> 8) & 0xFF)   # 色塊 Y（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobY = cam.blob_y()
 ```
 
@@ -235,7 +235,7 @@ blobY = cam.blob_y()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[3]
 blobW = (w & 0xFF)   # 色塊寬（低 byte）
@@ -245,9 +245,9 @@ blobW = (w & 0xFF)   # 色塊寬（低 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobW = cam.blob_w()
 ```
 
@@ -269,7 +269,7 @@ blobW = cam.blob_w()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 w = dev.read(9)[3]
 blobH = ((w >> 8) & 0xFF)   # 色塊高（高 byte）
@@ -279,9 +279,9 @@ blobH = ((w >> 8) & 0xFF)   # 色塊高（高 byte）
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobH = cam.blob_h()
 ```
 
@@ -303,7 +303,7 @@ blobH = cam.blob_h()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 blobArea = dev.read(9)[4]   # 色塊面積
 ```
@@ -312,9 +312,9 @@ blobArea = dev.read(9)[4]   # 色塊面積
 
 ```python
 from pybricks.parameters import Port
-from MBC_cam_school_Lib import MBC_CAM_SCHOOL
+from MBC_sensors import MBC_CAM_SCHOOL
 
-cam = MBC_CAM_SCHOOL(Port.A)
+cam = MBC_CAM_SCHOOL(Port.C)
 blobArea = cam.area()
 ```
 
@@ -326,7 +326,7 @@ blobArea = cam.area()
 
 ## 讀值（WRO 版）
 
-程式假設感應器插 A 孔。「MBC 函式庫」寫法要先把函式庫 .py 一起匯入 Pybricks。
+程式都寫感應器插 C 孔。「MBC 函式庫」寫法要先把 `MBC_sensors.py` 匯入同一個專案。
 
 <section id="w10" class="ref-item">
 
@@ -342,7 +342,7 @@ blobArea = cam.area()
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 spotColor = dev.read(0)[0]   # 色點 1~12 顏色碼
 ```
@@ -351,9 +351,9 @@ spotColor = dev.read(0)[0]   # 色點 1~12 顏色碼
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # 每圈先更新一次
 spotColor = cam.get_slot(1)[1]   # list，第 1 路 = [0]
 ```
@@ -376,7 +376,7 @@ spotColor = cam.get_slot(1)[1]   # list，第 1 路 = [0]
 from pybricks.iodevices import PUPDevice
 from pybricks.parameters import Port
 
-dev = PUPDevice(Port.A)   # 感應器插 A 孔
+dev = PUPDevice(Port.C)   # 感應器插 C 孔
 
 spotVivid = dev.read(0)[1]   # 色點 1~12 鮮豔度
 ```
@@ -385,9 +385,9 @@ spotVivid = dev.read(0)[1]   # 色點 1~12 鮮豔度
 
 ```python
 from pybricks.parameters import Port
-from MBC_hue12_Lib import HUE12Sensor
+from MBC_sensors import MBC_HUE12
 
-cam = HUE12Sensor(Port.A)
+cam = MBC_HUE12(Port.C)
 cam.update()   # 每圈先更新一次
 spotVivid = cam.get_slot(1)[2]   # list，第 1 路 = [0]
 ```
@@ -413,8 +413,6 @@ spotVivid = cam.get_slot(1)[2]   # list，第 1 路 = [0]
 
 ## 下載
 
-- [Pybricks 函式庫 MBC_cam_school_Lib.py](/examples/esp32cam/pybricks/MBC_cam_school_Lib.py)
-- [Pybricks 函式庫 MBC_hue12_Lib.py](/examples/esp32cam/pybricks/MBC_hue12_Lib.py)
-- [共用函式庫（新專案用，一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/esp32cam/pybricks/MBC_sensors.py)
+- [函式庫（一個檔適用全部 MBC 感應器） MBC_sensors.py](/examples/esp32cam/pybricks/MBC_sensors.py)
 - [下載中心（全部產品的函式庫、韌體、型錄）](/downloads.md)
 

@@ -12,24 +12,17 @@ The Pathfinder has to "learn" the black and white of your mat before its numbers
 
 <iframe src="https://www.youtube.com/embed/TKi7b20x8UY" title="Pathfinder calibration" frameborder="0" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:none;border-radius:12px;"></iframe>
 
-### Library and example downloads
+### More examples to download
 
-The hub needs **Pybricks firmware v4.1** (tested on Pybricks 4.1.2 from 2026-10-29 to 11-01: the library, built-in ColorSensor, Pybricks Code blocks and the command examples all ran on a hub). The zip has `MBC_sensors.py`, `MBC_line8_obj_Lib.py` and 4 examples:
+The hub needs **Pybricks firmware v4.1** (tested on Pybricks 4.1.2 from 2026-10-29 to 11-01: the library, built-in ColorSensor, Pybricks Code blocks and the command examples all ran on a hub). The zip has `MBC_sensors.py` and 4 examples (2 in blocks, 2 in Python):
 
 - [📥 Download pack (Pybricks 4.1)](/examples/line8/line8_pybricks_spike_v4.x.zip)
-
-Library only: [MBC_sensors.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py) (use this for new projects: one file for every MBC sensor) · [MBC_line8.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_line8.py) (when only a Pathfinder 8-Way is connected: smaller file, faster upload: `from MBC_line8 import MBC_LINE8`) · [MBC_line8_obj_Lib.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_line8_obj_Lib.py) (for the examples on this page and older programs)
-
-> [!IMPORTANT]
-> The examples say `from MBC_line8_obj_Lib import MBC_LINE8`, so import `MBC_line8_obj_Lib.py` (no renaming needed). For a new program of your own, write `from MBC_sensors import MBC_LINE8` and import only `MBC_sensors.py`. The library must be in the **same project list** as the main program.
 
 > [!WARNING]
 > MBC libraries downloaded before 2026-10-29 stop with `NameError: name 'property' isn't defined` as soon as they are imported on Pybricks 4.1.2 (the 4.1.2 hub has no `property`). Download the files on this page again (fixed and tested on 4.1.2).
 
 > [!NOTE]
 > Pybricks 3.6.1 is no longer updated; the old files are under "Legacy (no longer updated)" on the [Downloads page](/en/downloads.md). The 3.6.1 built-in examples only fit sensor firmware before 2026-10-30 (with newer firmware the old split reads the width ×10).
-
-![Importing the library into a Pybricks project](/images/sensors/line8/pybricks-upload-lib.webp)
 
 ### Method 1: built-in sensor commands (no library)
 
@@ -55,27 +48,35 @@ Examples: blocks [line8_block_native.py](/examples/line8/pybricks/For%20firmware
 > - Direction: line on the left = negative, on the right = positive (seen from behind the robot). With the whole row on white paper (no line) the width is 0 and the position **stays on the side where the line was last seen** (e.g. +8) instead of going back to 0, so check the width to tell whether there is a line.
 > - Advanced (Python only): `line.hsv(surface=False).h` = (fine position + 100) × 100 + width, giving the full width.
 
-### Method 2: import the library
+### Method 2: use the library MBC_sensors.py
+
+Create the object first, then read values as shown below:
+
+```python
+from pybricks.parameters import Port
+from MBC_sensors import MBC_LINE8
+
+line = MBC_LINE8(Port.C)   # sensor on port C
+```
 
 | Function | Range | Meaning |
 | :--- | :--- | :--- |
-| `line_init_port_multitask(port, multitask)` | — | Initialise. `port` = 1~6 for A~F; `multitask` can be left out: normal or multitask mode is detected automatically (needs Pybricks 3.4 or later; the old way with `True` still works); use `await` in a multitask program |
-| `line_pos8()` | `-8 ~ +8` | Integer line position, less sensitive to calibration (without calibration every channel reads as black) |
-| `line_pos100()` | `-100 ~ +100` | High-resolution interpolated position, best for PID; calibrate properly |
-| `line_width()` | `0 ~ 8` | Line width, works with both position functions |
-| `line_ir_calibration()` | `list[8]` | 8 calibrated values (each `0 ~ 100`). Seen from behind the robot: index 0 = far left (ch1) |
-| `line_ir_ch(ch)` | `0 ~ 100` | One calibrated channel, `ch` = 1~8; fast to call repeatedly (shared cache) |
-| `line_junction()` | `0, 1, 2+` | Number of line groups: 0 none, 1 single line, 2+ junction |
-| `line_junction_name()` | `str` | `"none"`, `"line"`, `"junction"` |
-| `line_bin_raw()` | `0 ~ 255` | 8-bit trigger mask, bit0 = ch1, 1 = line seen |
-| `line_on_sensors()` | `list[int]` | Channels seeing the line, e.g. `[4, 5]` |
-| `line_read_all()` | `dict` | Everything at once: `ir_calibration`, `line_pos8`, `line_pos100`, `line_width`, `bin_raw`, `on_sensors`, `junction`, `junction_name` |
+| `line.pos8()` | `-8 ~ +8` | Integer line position, less sensitive to calibration (without calibration every channel reads as black) |
+| `line.pos100()` | `-100 ~ +100` | High-resolution interpolated position, best for PID; calibrate properly |
+| `line.width()` | `0 ~ 8` | Line width, works with both position functions |
+| `line.ir_calibration()` | `list[8]` | 8 calibrated values (each `0 ~ 100`). Seen from behind the robot: index 0 = far left (ch1) |
+| `line.ir_ch(ch)` | `0 ~ 100` | One calibrated channel, `ch` = 1~8; fast to call repeatedly (shared cache) |
+| `line.junction()` | `0, 1, 2+` | Number of line groups: 0 none, 1 single line, 2+ junction |
+| `line.junction_name()` | `str` | `"none"`, `"line"`, `"junction"` |
+| `line.bin_raw()` | `0 ~ 255` | 8-bit trigger mask, bit0 = ch1, 1 = line seen |
+| `line.on_sensors()` | `list[int]` | Channels seeing the line, e.g. `[4, 5]` |
+| `line.read_all()` | `dict` | Everything at once: `ir_calibration`, `line_pos8`, `line_pos100`, `line_width`, `bin_raw`, `on_sensors`, `junction`, `junction_name` |
 
 Examples: blocks [line8_block_with_lib.py](/examples/line8/pybricks/For%20firmware%204.x/line8_block_with_lib.py); Python [line8_python_with_lib.py](/examples/line8/pybricks/For%20firmware%204.x/line8_python_with_lib.py)
 
 ### Command examples (calibration, mirror)
 
-These send commands with the shared MBC library (see "Commands" further down this page for each command). First upload [MBC_sensors.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py) to Pybricks Code into the same project list; sensor on **port C**; follow the hints in the output pane and press the hub's **left button** to go on (the centre button still stops the program). Needs sensor firmware from 2026-10 or later. All 3 have been run on a hub.
+These send commands with the library `MBC_sensors.py` (each command is explained in the "Commands" tab). First upload [MBC_sensors.py](/examples/line8/pybricks/For%20firmware%204.x/MBC_sensors.py) to Pybricks Code into the same project list; sensor on **port C**; follow the hints in the output pane and press the hub's **left button** to go on (the centre button still stops the program). Needs sensor firmware from 2026-10 or later. All 3 have been run on a hub.
 
 | Example | What it does | How to tell it worked |
 | :--- | :--- | :--- |
@@ -88,20 +89,19 @@ These send commands with the shared MBC library (see "Commands" further down thi
 
 ### PD line-following demos (speed 50)
 
-One PD line-following logic in 4 reading methods, each as blocks and as Python: 8 programs. They stop at a crossing (the whole row on the line). All 8 have been run on a Pybricks hub.
+One PD line-following logic in 3 reading methods, each as blocks and as Python: 6 programs. They stop at a crossing (the whole row on the line). All 6 have been run on a Pybricks hub.
 
-- [📥 Download all (8 Pybricks programs + libraries + official app versions)](/examples/line8/line8_pd50_examples.zip)
+- [📥 Download all (6 Pybricks programs + library + official app versions)](/examples/line8/line8_pd50_examples.zip)
 
 | Method | Reads | Suggested KP / KD | Stops at crossing | Blocks | Python |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Built-in reflection (mode 5) | `ColorSensor.reflection()`: coarse position + width | 5 / 20 | width > 5 | [mode5_block](/examples/line8/pd50/pybricks/line8_pd50_mode5_block.py) | [mode5_python](/examples/line8/pd50/pybricks/line8_pd50_mode5_python.py) |
 | Built-in ambient (mode 7) | `ColorSensor.ambient()`: fine position + width (firmware 2026-10-30 or later) | 0.4 / 1.5 | width > 5 | [mode7_block](/examples/line8/pd50/pybricks/line8_pd50_mode7_block.py) | [mode7_python](/examples/line8/pd50/pybricks/line8_pd50_mode7_python.py) |
-| Product library | `MBC_line8_obj_Lib`: `pos100()` + `width()` (mode 9) | 0.4 / 1.5 | width > 5 | [lib_block](/examples/line8/pd50/pybricks/line8_pd50_lib_block.py) | [lib_python](/examples/line8/pd50/pybricks/line8_pd50_lib_python.py) |
-| Shared library | `MBC_sensors`: same | 0.4 / 1.5 | width > 5 | [sensors_block](/examples/line8/pd50/pybricks/line8_pd50_sensors_block.py) | [sensors_python](/examples/line8/pd50/pybricks/line8_pd50_sensors_python.py) |
+| Library | `MBC_sensors`: `pos100()` + `width()` (mode 9) | 0.4 / 1.5 | width > 5 | [sensors_block](/examples/line8/pd50/pybricks/line8_pd50_sensors_block.py) | [sensors_python](/examples/line8/pd50/pybricks/line8_pd50_sensors_python.py) |
 
 - **Wiring**: sensor on port C, left motor on E (set to COUNTERCLOCKWISE in the program), right motor on F.
 - Speed 50 (power %). KP and KD are starting values; tune them on your robot: lower KP if it wobbles, lower KD if turns are too slow.
-- For the two library methods, first upload `MBC_line8_obj_Lib.py` or `MBC_sensors.py` to Pybricks Code into the same project list as the program (included in the zip).
+- For the two library programs, first import `MBC_sensors.py` into Pybricks Code, in the same project list as the program (included in the zip).
 - The block files open as Pybricks blocks; the first line holds the block data, so import the whole file rather than copying only the Python part.
 
 ### Want to learn more advanced line following?

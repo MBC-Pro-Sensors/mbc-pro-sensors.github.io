@@ -3,7 +3,7 @@ from pybricks.parameters import Direction, Port
 from pybricks.pupdevices import Motor
 from pybricks.tools import multitask, run_task, wait
 
-from MBC_line16_obj_Lib import MBC_LINE16
+from MBC_sensors import MBC_LINE16
 
 # Set up.
 line16 = MBC_LINE16(3)

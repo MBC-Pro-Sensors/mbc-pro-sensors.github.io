@@ -12,8 +12,7 @@ The PS2 2.4G gamepad and its receiver are **paired at the factory**; no pairing 
 
 ### Library and example downloads (Pybricks 4.1)
 
-- [📥 Download all (.zip)](/examples/ps2/ps2_pybricks_spike_v4.x.zip): `MBC_sensors.py`, `MBC_gamepad_Lib.py` and the 6 beginner examples
-- Library only: [MBC_sensors.py](/examples/ps2/pybricks/MBC_sensors.py) (use this for new projects: one file for every MBC sensor, `from MBC_sensors import MBC_GAMEPAD`) · [MBC_gamepad_Lib.py](/examples/ps2/pybricks/MBC_gamepad_Lib.py) (for the examples on this page and older programs)
+- [📥 Download all (.zip)](/examples/ps2/ps2_pybricks_spike_v4.x.zip): `MBC_sensors.py` and the 6 beginner examples
 
 > [!NOTE]
 > The Pybricks 3.6.1 examples are no longer updated; the old files are under "Legacy (no longer updated)" on the [Downloads page](/en/downloads.md). In those old examples a key comes out as a decimal (for example `1.0`); it still works for checking whether the key is pressed, and you can wrap it in `int()` to print a whole number. For Pybricks 4.x use the [SPIKE beginner examples](/en/sensors/ps2/spike-examples.md) or the MBC library.
@@ -37,7 +36,7 @@ The library has two ways to pack the 16 buttons into one number. The buttons are
 ```python
 from pybricks.parameters import Port
 from pybricks.tools import wait
-from MBC_gamepad_Lib import MBC_GAMEPAD, PSX_CROSS
+from MBC_sensors import MBC_GAMEPAD, PSX_CROSS
 
 pad = MBC_GAMEPAD(Port.C)
 while True:

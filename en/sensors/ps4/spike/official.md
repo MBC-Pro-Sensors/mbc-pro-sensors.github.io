@@ -7,7 +7,7 @@ This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to se
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/ps4/spike-official.en.md {"product":"Controller PS4/PS5","edition":"SPIKE edition","port":"C","lib":"MBC_gamepad_Lib.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_gamepad_Lib.py","addr":"0x42"} -->
+<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/ps4/spike-official.en.md {"product":"Controller PS4/PS5","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps4/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps4/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"the hub display keeps showing the \"button number\". Press different buttons and the number changes, so you can check that every button works.","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller PS4/PS5: Official LEGO App (SPIKE 3, Robot Inventor)](/en/sensors/ps4/spike-examples.md).

@@ -10,7 +10,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/exp6/spike-mbcblocks.zh.md {"product":"MBC EXP6 六路馬達擴充器（適用 SPIKE™）","edition":"SPIKE 版","port":"A","lib":"MBC_exp6_obj_Lib.py","libUrl":"/examples/exp6/spike_beginner/pybricks/MBC_exp6_obj_Lib.py","addr":""} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/exp6/spike-mbcblocks.zh.md {"product":"MBC EXP6 六路馬達擴充器（適用 SPIKE™）","edition":"SPIKE 版","port":"A","lib":"MBC_exp6_obj_Lib.py","libUrl":"/examples/exp6/spike_beginner/pybricks/MBC_exp6_obj_Lib.py","addr":"","ex1":"ex01_one_turn.py","ex1Url":"/examples/exp6/spike_beginner/pybricks/ex01_one_turn.py","ex1Does":"擴充孔 1 的馬達轉一圈（360 度），螢幕顯示角度；再反方向轉一圈回到原位，螢幕顯示 0 左右。"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[MBC EXP6 六路馬達擴充器（適用 SPIKE™）：MBC SPIKE 積木網站 說明](/sensors/exp6/spike-examples.md)。
