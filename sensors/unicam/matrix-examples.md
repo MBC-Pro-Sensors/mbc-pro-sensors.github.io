@@ -4,8 +4,8 @@
 
 [🔙 回到神攝手產品頁](/sensors/unicam/index.md)　｜　[MATRIX mVision 讀值教學](/sensors/unicam/matrix/mvision.md)　｜　[📋 讀值參考（MATRIX）](/sensors/unicam/reference.md#host-mx)
 
-> [!WARNING]
-> **v1 尚未上機驗證**：數值排法已定案並通過電腦端測試，實機數值（fps、循線門檻、I2C 腳位）上機後可能調整。
+> [!NOTE]
+> 測試狀態：測試中
 
 神攝手（MATRIX 版韌體）對 MATRIX Mini R4 來說就是一台 **mVision 攝影機**：相機每 **20 ms** 送一包 10 格資料，走 **Serial1 115200**，MATRIXblock 的「mVision」積木就能讀，不用裝函式庫、不走 I2C。
 
@@ -16,7 +16,7 @@
 2. **三支 C++ 範例**（跟著色塊轉、循線小車、開到紅色三角形前面），用 **Arduino IDE** 上傳。
 
 > [!NOTE]
-> - MATRIXblock 的程式碼窗是**唯讀**的（只能看積木產生的程式，不能貼 C++），所以 C++ 範例要用 Arduino IDE：開發板管理員裝「Arduino UNO R4 Boards」、函式庫管理員裝「**MatrixMiniR4**」、開發板選 **Arduino UNO R4 WiFi**。範例在電腦上用 arduino-cli（UNO R4 WiFi＋MatrixMiniR4 1.2.2）編譯通過，**還沒上車跑過**。
+> - MATRIXblock 的程式碼窗是**唯讀**的（只能看積木產生的程式，不能貼 C++），所以 C++ 範例要用 Arduino IDE：開發板管理員裝「Arduino UNO R4 Boards」、函式庫管理員裝「**MatrixMiniR4**」、開發板選 **Arduino UNO R4 WiFi**。範例測試中。
 > - MATRIX 讀不到相機現在的模式，也沒有切模式的命令：**一定要在相機選單切模式**，程式裡的 `MODE` 要跟相機一樣。
 
 ## 這頁會用到的數值
@@ -126,7 +126,7 @@
  *   → 開發板選 Arduino UNO R4 WiFi → 上傳。（MATRIXblock 的程式碼窗是唯讀的，不能貼 C++ 程式）
  *   Arduino IDE → Boards Manager "Arduino UNO R4 Boards" → Library Manager "MatrixMiniR4" → board "Arduino UNO R4 WiFi" → Upload.
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：門檻、速度是建議值，請依你的車子調。
+ * 測試狀態：測試中 / Status: in testing。門檻、速度是建議值，請依你的車子調。
  */
 
 #include <MatrixMiniR4.h>
@@ -379,7 +379,7 @@ uint8_t ucColorCode(int h) {
  *
  * 怎麼上傳 / How to upload：Arduino IDE＋「Arduino UNO R4 Boards」＋函式庫「MatrixMiniR4」，開發板選 Arduino UNO R4 WiFi。
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：BASE、KP、KD 是建議值，請依你的車子調 / tune for your car.
+ * 測試狀態：測試中 / Status: in testing。BASE、KP、KD 是建議值，請依你的車子調 / tune for your car.
  */
 
 #include <MatrixMiniR4.h>
@@ -643,7 +643,7 @@ uint8_t ucColorCode(int h) {
  *   → 開發板選 Arduino UNO R4 WiFi → 上傳。（MATRIXblock 的程式碼窗是唯讀的，不能貼 C++ 程式）
  *   Arduino IDE → Boards Manager "Arduino UNO R4 Boards" → Library Manager "MatrixMiniR4" → board "Arduino UNO R4 WiFi" → Upload.
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：門檻、速度是建議值，請依你的車子調。
+ * 測試狀態：測試中 / Status: in testing。門檻、速度是建議值，請依你的車子調。
  */
 
 #include <MatrixMiniR4.h>

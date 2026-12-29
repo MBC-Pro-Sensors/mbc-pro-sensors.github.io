@@ -21,7 +21,7 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 - [MakeBlock（mBot）積木擴展 v2 (mBlock 5 extension)](https://mbc-pro-sensors.github.io/makeblock.html): mBot、mBot Ranger、Orion、Ultimate 2.0（MegaPi）、MegaPi Pro 用 mBlock 5 積木讀取循行者、測距者、掌控者、陀螺儀、神攝手（95 顆積木，值直接是使用者要的數字），含 .mext 下載、各主板可用連接埠與範例。
 - [Pybricks 積木擴充（非官方 Chrome 擴充）](https://mbc-pro-sensors.github.io/pybricks-blocks.html): Pybricks Code 積木模式多出 MBC EXP6、MBC Sensor 兩個分類，循行者、測距者、掌控者、神攝手、EXP6 拖積木寫程式；zip 下載、安裝步驟、函式庫一鍵加入、檔案清單資料夾、問題回報（寄給 MBC Robot，不是 Pybricks 團隊）。跟 Pybricks／LEGO 無關。
 - [選購指南・已經買好？找程式 (Find your program)](https://mbc-pro-sensors.github.io/guide.html#start): 產品 × 主機（SPIKE、EV3、Arduino、mBot）對照表，直接連到該主機的安裝步驟與範例下載。
-- [神攝手 (SharpShot Vision)](https://mbc-pro-sensors.github.io/sensors/unicam/): 攝影機感應器，同一台相機在選單切換 5 種相機模式：顏色追蹤（最多 16 色）、座標取色（色相／飽和／明度）、照順序給色號、循線（近中遠偏移、角度、路口類型）、物體偵測（物體代碼＝色號×10＋形狀，9 種形狀，最多 8 個物體）；SPIKE（Pybricks 函式庫模式 9／6、Pybricks 積木模式 5／7、官方 App 模式 0）、EV3（紅外線感應器模式 0／1／2）、MATRIX（mVision 10 格）、I2C 0x4C（Arduino、micro:bit）各給放得下的最多資料；mBlock 5（mBot／Ranger／Orion／MegaPi，RJ25 串口 38400，跟 I2C 同一張值表，MBC 感應器擴展 v2.2.0「神攝手」分類，[mBlock 教學](https://mbc-pro-sensors.github.io/sensors/unicam/mblock/)）；SPIKE（含 Robot Inventor）與 EV3 已上機驗證，MATRIX、Arduino、micro:bit、mBlock 版尚未上機驗證。逐格對照：[讀值參考](https://mbc-pro-sensors.github.io/sensors/unicam/reference.html)。
+- [神攝手 (SharpShot Vision)](https://mbc-pro-sensors.github.io/sensors/unicam/): 攝影機感應器，同一台相機在選單切換 5 種相機模式：顏色追蹤（最多 16 色）、座標取色（色相／飽和／明度）、照順序給色號、循線（近中遠偏移、角度、路口類型）、物體偵測（物體代碼＝色號×10＋形狀，9 種形狀，最多 8 個物體）；SPIKE（Pybricks 函式庫模式 9／6、Pybricks 積木模式 5／7、官方 App 模式 0）、EV3（紅外線感應器模式 0／1／2）、MATRIX（mVision 10 格）、I2C 0x4C（Arduino、micro:bit）各給放得下的最多資料；mBlock 5（mBot／Ranger／Orion／MegaPi，RJ25 串口 38400，跟 I2C 同一張值表，MBC 感應器擴展 v2.2.0「神攝手」分類，[mBlock 教學](https://mbc-pro-sensors.github.io/sensors/unicam/mblock/)）；SPIKE（含 Robot Inventor）與 EV3 已上機驗證，MATRIX 版測試中，Arduino、micro:bit、mBlock 版尚未上機驗證。逐格對照：[讀值參考](https://mbc-pro-sensors.github.io/sensors/unicam/reference.html)。
 - [神攝手舊版（停止支援）](https://mbc-pro-sensors.github.io/sensors/esp32cam/): 2026-10 以前出貨的神攝手 ESP32CAM（學校版、WRO 版 HUE12）已停止支援，說明與範例保留供參考；升級成目前的神攝手請聯繫原購買的經銷商寄回，韌體更新免費，來回運費由買家負擔。
 
 ## 支援平台與軟體 (Platforms & Software)
@@ -31,7 +31,8 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 - [LEGO MINDSTORMS EV3](https://mbc-pro-sensors.github.io/sensors/line8/ev3-hub.html): 支援 EV3-G 官方軟體、EV3 Classroom 與 clev3r (BASIC)。
 - [通用微控制器 (Arduino / ESP32 / R4 / micro:bit via I2C v2)](https://mbc-pro-sensors.github.io/sensors/line8/arduino-i2c.html): I2C 協議 v2（寫值編號、讀 int16 小端），供創客靈活整合。
 <!-- gen:llms-platforms -->
-- 訂購前請先問的版本，我們會確認能不能出貨、什麼時候出貨：測距者 2 路（mBlock、MATRIX）、測距者 8 路（SPIKE、EV3、mBlock、micro:bit）、掌控者 PS4／PS5（全部主機）、掌控者 PS2（全部主機）、陀螺儀 IMU 九軸（mBlock、micro:bit）。聯絡：LINE @692vcvuk、contactmbcrobot@gmail.com
+- 訂購前請先問的版本，我們會確認能不能出貨、什麼時候出貨：測距者 2 路（mBlock）、測距者 8 路（SPIKE、EV3、mBlock、micro:bit）、掌控者 PS4／PS5（SPIKE、EV3、Arduino、mBlock、micro:bit）、掌控者 PS2（SPIKE、EV3、Arduino、mBlock、micro:bit）、陀螺儀 IMU 九軸（mBlock、micro:bit）。聯絡：LINE @692vcvuk、contactmbcrobot@gmail.com
+- 測試中的版本：測距者 2 路（MATRIX）、掌控者 PS4／PS5（MATRIX）、掌控者 PS2（MATRIX）、神攝手（MATRIX）。
 - [產品 × 平台指令參考索引](https://mbc-pro-sensors.github.io/reference.html): 每款產品每個值在六個平台（SPIKE、EV3、Arduino I2C、mBlock、MATRIX、micro:bit）各怎麼讀。
 - [MBC 通用 I2C 協議 v2](https://mbc-pro-sensors.github.io/i2c-protocol.html): 寫編號讀 int16 小端；共用 F0~F5 版本／狀態、F8 換位址、EF 重開機。
 - [mBlock 5 擴展 v2](https://mbc-pro-sensors.github.io/makeblock.html): UART 38400，3 byte 回應帶檢查碼，整包 FD。

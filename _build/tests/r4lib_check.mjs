@@ -45,13 +45,22 @@ for (const [key, d] of Object.entries(PAGES)) for (const lang of ['zh', 'en']) {
   for (const m of (page + more).matchAll(/\bMBC_(?:MINIR4|CAM|PAD)_[A-Z0-9_]+\b/g)) if (!consts.has(m[0])) err(`${file}：沒有常數 ${m[0]}`);
   for (const m of page.matchAll(/^\| `([a-zA-Z][^`]* [^`]*)` \| /gm)) if (!/\(/.test(m[1].replace('begin() has', '')) && !all.includes(`"${m[1]}"`)) err(`${file}：沒有錯誤訊息 ${m[1]}`);
 }
-// 測試狀態只寫「測試中」（2026-12-29 使用者決定）；範例程式碼照 ZIP，不在這裡看
-const OLD = /對照過|都能編譯|編譯通過|還沒有?全部|接上 Mini R4 測試|放到車上跑|還沒有在 Mini R4|訂購前|everything compiles|not (?:been|yet|fully) (?:tested|run)|not been run|before you order/i;
+// 測試狀態只寫「測試中」（2026-12-29 使用者決定）；頁面、範例程式碼、ZIP 裡的檔都要看
+const OLD = /對照過|都能編譯|編譯通過|還沒有?全部|接上 Mini R4 測試|放到車上跑|還沒有在 Mini R4|訂購前|everything compiles|not (?:been|yet|fully) (?:tested|run)|not been run|before you order|還沒上車|only compiled|NOT tested/i;
+for (const [k, v] of Object.entries(z)) for (const x of v.split('\n')) if (OLD.test(x)) err(`ZIP ${k}：測試狀態只能寫「測試中」：${x.trim().slice(0, 60)}`);
 for (const l of ['', 'en/']) for (const f of [...Object.keys(PAGES).flatMap((k) => [`sensors/${k}/matrix/index.md`, `sensors/${k}/matrix/arduino.md`]), 'matrix.md', 'downloads.md', 'llms.txt']) {
-  const lines = fs.readFileSync(path.join(ROOT, l + f), 'utf8').replace(/```[\s\S]*?```/g, '').split('\n');
+  const lines = fs.readFileSync(path.join(ROOT, l + f), 'utf8').split('\n');
   const own = /^(?:matrix|downloads|llms)/.test(f) ? lines.filter((x) => /Arduino 函式庫|Arduino library|MBC_MiniR4_Sensors|測試狀態|Status:|status:/.test(x)) : lines;
   for (const x of own) if (OLD.test(x)) err(`${l}${f}：測試狀態只能寫「測試中」：${x.slice(0, 60)}`);
 }
+// 原本就有的 MATRIX 相關頁：舊句子也一起改成「測試中」（同一天的決定）
+const OLD2 = /v1 尚未上機|v1 not yet hardware|還沒上車|not been run on a robot|訂購前|before you order/i;
+for (const l of ['', 'en/']) for (const f of ['matrix.md', 'sensors/unicam/matrix/mvision.md', 'sensors/unicam/matrix-examples.md', 'learn/unicam/matrix.html', ...Object.keys(PAGES).filter((k) => k !== 'unicam').flatMap((k) => [`sensors/${k}/matrix.md`, `sensors/${k}/matrix/matrixblock.md`])]) {
+  const m = fs.readFileSync(path.join(ROOT, l + f), 'utf8').match(OLD2);
+  if (m) err(`${l}${f}：還有舊句子「${m[0]}」`);
+}
+const mxEx = path.join(ROOT, 'examples/unicam/matrix');
+for (const l of ['', 'en/']) { const md = fs.readFileSync(path.join(ROOT, `${l}sensors/unicam/matrix-examples.md`), 'utf8').replace(/\r\n/g, '\n'); for (const d of fs.readdirSync(mxEx)) if (!md.includes(fs.readFileSync(path.join(mxEx, d, `${d}.ino`), 'utf8').replace(/\r\n/g, '\n').trim())) err(`${l}sensors/unicam/matrix-examples.md：${d} 跟 .ino 不同`); }
 // 手寫頁面上的檔案大小
 const kb = Math.round(fs.statSync(ZIP.abs).size / 1024);
 for (const f of ['matrix.md', 'en/matrix.md', 'downloads.md', 'en/downloads.md']) {

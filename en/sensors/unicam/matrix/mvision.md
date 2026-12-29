@@ -1,8 +1,8 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # Reading it on MATRIX (mVision)
 
-> [!WARNING]
-> **v1 not yet hardware-verified**: the value layout is final and passes the computer-side tests, but real-hardware numbers (fps, line-following thresholds, I2C pins) may change after bench testing.
+> [!NOTE]
+> Status: in testing
 
 To a MATRIX Mini R4 the SharpShot Vision (MATRIX edition) is an **mVision camera**: read it with the built-in MATRIXblock mVision blocks, **no library to install**, no I2C. If you write C++ in the Arduino IDE, you can install the [Arduino library](/en/sensors/unicam/matrix/arduino.md) and skip the decoding. Every slot is in the [value reference: MATRIX](/en/sensors/unicam/reference.md#host-mx), full programs in the [MATRIX examples](/en/sensors/unicam/matrix-examples.md).
 

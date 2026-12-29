@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > **這包只給「MATRIX 版感應器＋MATRIX Mini R4」用。** 它跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，84 KB）</a></p>
 
 版本 1.0.0。8 款 MATRIX 版感應器共用這一包，附 12 支範例和中英文註解，MIT 授權。
 
@@ -119,20 +119,43 @@ void loop() {
 
 ```cpp
 /*
- * ToF8_Read - 測距者 8 路：8 個方向的距離、最近在哪邊 / 8-laser distance sensor: 8 distances and the closest direction
+ * ToF8_Read
+ * 測距者 8 路：讀 8 個方向的距離，以及最近的物體在哪邊。
+ * Distance sensor with 8 lasers: read 8 distances and the direction of the closest object.
  *
- * 接線 Wiring : 感應器（MATRIX 版）接 Mini R4 的 I2C1 / plug the sensor (MATRIX edition) into port I2C1
- * 板子 Board  : Arduino UNO R4 WiFi      看結果 See : Serial Monitor 115200
- * 第 1 顆正左、第 4 和 5 顆正前、第 8 顆正右 / laser 1 = left, 4 and 5 = front, 8 = right
+ * 做什麼：每 0.1 秒讀一次感應器，印出 8 個距離、最近的距離和方向、最空曠的距離和方向
+ * 需要：MATRIX Mini R4、測距者 8 路（MATRIX 版）、
+ *   原廠 MatrixMiniR4 函式庫和這一包函式庫
+ * 接線：感應器接 Mini R4 的 I2C1 埠
+ * 板子：在 Arduino IDE 選 Arduino UNO R4 WiFi
+ * 看結果：上傳後打開序列埠監控視窗，速度選 115200，
+ *   把手放在感應器周圍不同的位置看數字怎麼變。120 公分 = 前面沒東西
+ * 方向：第 1 顆朝正左，第 4、5 顆朝正前，第 8 顆朝正右
+ *
+ * What it does: reads the sensor every 0.1 seconds and prints the 8 distances, the closest distance with its direction
+ *   and the most open distance with its direction
+ * You need: a MATRIX Mini R4, a distance sensor with 8 lasers (MATRIX edition),
+ *   the original MatrixMiniR4 library and this library
+ * Wiring: sensor on port I2C1 of the Mini R4
+ * Board: select Arduino UNO R4 WiFi in the Arduino IDE
+ * See the result: after uploading, open the Serial Monitor at 115200 baud,
+ *   then move your hand around the sensor. 120 cm = nothing there
+ * Direction: laser 1 points left, 4 and 5 point to the front, 8 points right
  */
 #include <MatrixMiniR4.h>
 #include <MBC_MiniR4_Sensors.h>
 
-MBC_MiniR4_ToF8 tof(1);             // 1 = I2C1
+// 1 = 接在 I2C1；接別的埠就改成 2、3、4。
+// 1 = port I2C1; use 2, 3 or 4 for another port.
+MBC_MiniR4_ToF8 tof(1);
 
 void setup() {
+  // 開啟序列埠，用來在電腦上看數字；再啟動 Mini R4。
+  // Open the serial port to see the numbers on the PC, then start the Mini R4.
   Serial.begin(115200);
   MiniR4.begin();
+  // 找不到感應器就印出原因，每 0.5 秒再試一次。
+  // If the sensor is not found, print the reason and try again every 0.5 seconds.
   while (!tof.begin()) {
     Serial.print("Distance sensor: ");
     Serial.println(tof.errorText());
@@ -141,23 +164,32 @@ void setup() {
 }
 
 void loop() {
-  if (!tof.update()) {              // 失敗就不要用下面的數值 / do not use the values if it fails
+  // 讀一包新資料。失敗時印出原因並重來，不使用下面的數值。
+  // Read new data. If it fails, print the reason and start over; the values below are not used.
+  if (!tof.update()) {
     Serial.println(tof.errorText());
     delay(200);
     return;
   }
+  // 8 顆雷射的距離，由左到右，單位是公分，0~120。
+  // Distances of the 8 lasers from left to right in cm, 0..120.
   Serial.print("cm=");
   for (int i = 1; i <= 8; i++) {
-    Serial.print(tof.distance(i));  // 0 ~ 120, 120 = 沒東西 nothing there
+    Serial.print(tof.distance(i));
     Serial.print(i < 8 ? "," : "");
   }
+  // 最近的距離（公分）和方向：負 = 左邊，0 = 正前方，正 = 右邊，-8 或 +8 = 沒有目標。
+  // Closest distance in cm and its direction: negative = left, 0 = straight ahead, positive = right, -8 or +8 =
+  // nothing found.
   Serial.print("  nearest=");
-  Serial.print(tof.nearest());      // cm
-  Serial.print(" direction=");      // -8 ~ +8：負 = 左 left，0 = 正前 front，±8 = 沒目標 nothing found
+  Serial.print(tof.nearest());
+  Serial.print(" direction=");
   Serial.print(tof.nearestDirection());
+  // 最空曠的距離（公分）和方向，-7~+7，可以用來決定往哪邊走。
+  // Most open distance in cm and its direction, -7..+7; use it to decide where to drive.
   Serial.print("  open=");
-  Serial.print(tof.farthest());     // cm
-  Serial.print(" direction=");      // -7 ~ +7
+  Serial.print(tof.farthest());
+  Serial.print(" direction=");
   Serial.println(tof.farthestDirection());
   delay(100);
 }

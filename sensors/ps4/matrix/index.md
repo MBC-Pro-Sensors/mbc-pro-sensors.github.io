@@ -12,7 +12,7 @@
 
 <!-- sw-grid -->
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，84 KB）</a></p>
 
 這包只給「MATRIX 版感應器＋MATRIX Mini R4」用，跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 

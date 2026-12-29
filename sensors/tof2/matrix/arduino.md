@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > **這包只給「MATRIX 版感應器＋MATRIX Mini R4」用。** 它跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，84 KB）</a></p>
 
 版本 1.0.0。8 款 MATRIX 版感應器共用這一包，附 12 支範例和中英文註解，MIT 授權。
 
@@ -115,20 +115,40 @@ void loop() {
 
 ```cpp
 /*
- * ToF2_Read - 測距者 2 路：讀左右距離 / 2-laser distance sensor: left and right distance
+ * ToF2_Read
+ * 測距者 2 路：讀左右兩邊的距離。
+ * Distance sensor with 2 lasers: read the left and right distance.
  *
- * 接線 Wiring : 感應器（MATRIX 版）接 Mini R4 的 I2C1 / plug the sensor (MATRIX edition) into port I2C1
- * 板子 Board  : Arduino UNO R4 WiFi      看結果 See : Serial Monitor 115200
- * 120 cm = 前面沒東西 / 120 cm = nothing there
+ * 做什麼：每 0.1 秒讀一次感應器，把左邊、右邊和比較近的距離印到電腦上
+ * 需要：MATRIX Mini R4、測距者 2 路（MATRIX 版）、
+ *   原廠 MatrixMiniR4 函式庫和這一包函式庫
+ * 接線：感應器接 Mini R4 的 I2C1 埠
+ * 板子：在 Arduino IDE 選 Arduino UNO R4 WiFi
+ * 看結果：上傳後打開序列埠監控視窗，速度選 115200，
+ *   把手放在感應器前面看數字怎麼變。120 公分 = 前面沒東西
+ *
+ * What it does: reads the sensor every 0.1 seconds and prints the left, right and smaller distance to the PC
+ * You need: a MATRIX Mini R4, a distance sensor with 2 lasers (MATRIX edition),
+ *   the original MatrixMiniR4 library and this library
+ * Wiring: sensor on port I2C1 of the Mini R4
+ * Board: select Arduino UNO R4 WiFi in the Arduino IDE
+ * See the result: after uploading, open the Serial Monitor at 115200 baud,
+ *   then hold your hand in front of the sensor. 120 cm = nothing there
  */
 #include <MatrixMiniR4.h>
 #include <MBC_MiniR4_Sensors.h>
 
-MBC_MiniR4_ToF2 tof(1);             // 1 = I2C1
+// 1 = 接在 I2C1；接別的埠就改成 2、3、4。
+// 1 = port I2C1; use 2, 3 or 4 for another port.
+MBC_MiniR4_ToF2 tof(1);
 
 void setup() {
+  // 開啟序列埠，用來在電腦上看數字；再啟動 Mini R4。
+  // Open the serial port to see the numbers on the PC, then start the Mini R4.
   Serial.begin(115200);
   MiniR4.begin();
+  // 找不到感應器就印出原因，每 0.5 秒再試一次。
+  // If the sensor is not found, print the reason and try again every 0.5 seconds.
   while (!tof.begin()) {
     Serial.print("Distance sensor: ");
     Serial.println(tof.errorText());
@@ -137,23 +157,29 @@ void setup() {
 }
 
 void loop() {
-  if (!tof.update()) {              // 失敗就不要用下面的數值 / do not use the values if it fails
+  // 讀一包新資料。失敗時印出原因並重來，不使用下面的數值。
+  // Read new data. If it fails, print the reason and start over; the values below are not used.
+  if (!tof.update()) {
     Serial.println(tof.errorText());
     delay(200);
     return;
   }
+  // 左邊、右邊、比較近的那邊，單位是公分，0~120。
+  // Left, right and the smaller of the two in cm, 0..120.
   Serial.print("left=");
-  Serial.print(tof.left());         // cm, 0 ~ 120
+  Serial.print(tof.left());
   Serial.print(" right=");
-  Serial.print(tof.right());        // cm, 0 ~ 120
+  Serial.print(tof.right());
   Serial.print(" nearest=");
-  Serial.print(tof.nearest());      // cm, 0 ~ 120
+  Serial.print(tof.nearest());
 
-  if (!tof.isOldFirmware()) {       // 舊韌體沒有 mm / no mm values on old firmware
+  // 更細的毫米值，0~1200。感應器是舊韌體時沒有，所以先檢查。
+  // Finer values in mm, 0..1200. Old sensor firmware does not have them, so check first.
+  if (!tof.isOldFirmware()) {
     Serial.print("   left_mm=");
-    Serial.print(tof.leftMm());     // mm, 0 ~ 1200
+    Serial.print(tof.leftMm());
     Serial.print(" right_mm=");
-    Serial.print(tof.rightMm());    // mm, 0 ~ 1200
+    Serial.print(tof.rightMm());
   }
   Serial.println();
   delay(100);

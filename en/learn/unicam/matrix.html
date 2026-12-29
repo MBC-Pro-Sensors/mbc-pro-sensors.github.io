@@ -250,7 +250,7 @@ input[type="text"] { font: inherit; font-family: var(--font-code); padding: 7px 
     <span class="eyebrow">MBC SharpShot Vision × MATRIX Mini R4 (Arduino IDE)</span>
     <h1>Read SharpShot Vision with MATRIX Mini R4 in three steps</h1>
     <p class="lead">To the MATRIX Mini R4 this camera is an <b>mVision camera</b>: each packet has <b>10 cells</b> (<code>CamData[0]</code>–<code>CamData[9]</code>), and the "decode helper" turns them into blob positions, hues and line values. This page writes text code in the <b>Arduino IDE</b>. In order: <b>wire it, paste the helper and pick the camera mode</b>; then start mVision in <b>setup()</b>; then read and decode a packet in <b>loop()</b>.</p>
-    <p class="v1warn" role="note"><b>v1 not yet hardware-verified</b><span>The value layout is final and passed computer tests; real-hardware numbers (fps, line thresholds, I2C pins) may change after hardware testing.</span></p>
+    <p class="v1warn" role="note"><b>Status: in testing</b></p>
   </header>
 
   <section class="main" aria-label="Tutorial">

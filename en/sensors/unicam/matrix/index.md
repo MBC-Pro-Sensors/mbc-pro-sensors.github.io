@@ -11,7 +11,7 @@ Get the **MATRIX edition** of the SharpShot Vision and plug it into the Mini R4.
 
 <!-- tiles: matrix [["camera","/en/sensors/unicam/matrix/mvision.md","MATRIXblock blocks","Read it with the built-in mVision camera blocks"],["code","/en/sensors/unicam/matrix/arduino.md","Arduino library","Write C++ in the Arduino IDE, one function per value"]] -->
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>Download the Arduino library (ZIP, 47 KB)</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>Download the Arduino library (ZIP, 84 KB)</a></p>
 
 The library is only for MATRIX-edition sensors on the MATRIX Mini R4. It is not the library for the "Arduino edition" (Universal I2C edition), and the two cannot be mixed.
 

@@ -152,6 +152,7 @@ const PICKED = `(() => { const v = (s, k) => { const e = document.querySelector(
 const listed = (m, k, h) => (UI[m][k] || []).includes(h);
 const onHost = (h) => UI.order.filter((k) => (k === 'unicam' ? h in UNICAM : !!hostsOf(k)[h]) && !listed('unverified', k, h) && !listed('coming', k, h));
 const askOn = (h) => onHost(h).filter((k) => listed('ask', k, h));
+const testOn = (h) => onHost(h).filter((k) => listed('testing', k, h)); // 標「測試中」
 const TAGGED = `(() => ({ tags: [...document.querySelectorAll('.finder-prods .opt')].filter((b) => { const t = b.querySelector('.tag'); return t && t.getClientRects().length; }).map((b) => b.dataset.key), text: document.querySelector('.finder .cnt span').textContent, note: document.querySelector('.finder-result .mute').textContent }))()`;
 const nums = (s) => (s.match(/\d+(?= 款)/g) || []).map(Number).join();
 for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('mobile') && ['手機 390', mobile]].filter(Boolean)) {
@@ -190,8 +191,13 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
   // 首頁「我的主機能不能用」連過來：網址帶主機，只列能用的；按「看全部」還原
   for (const h of GI.hosts.map((x) => x.id)) {
     await tab.eval('localStorage.clear(), 1'); await tab.goto(`${BASE}/learn/?${h}#${h}`); // 第一次來的人；?h 只是讓瀏覽器重新載入
-    const f = await tab.eval(PICKED), g = await tab.eval(TAGGED), on = onHost(h), asks = askOn(h);
-    ok(`${label}：#${h} 列出 ${on.length} 款，${asks.length} 款標「先詢問」`, f.shown === on.length && f.h === h && f.cnt && !asks.includes(f.p) && g.tags.join() === asks.join() && nums(g.text) === [on.length - asks.length, ...(asks.length ? [asks.length] : [])].join(), JSON.stringify({ ...f, ...g }));
+    const f = await tab.eval(PICKED), g = await tab.eval(TAGGED), on = onHost(h), asks = askOn(h), tst = testOn(h), marked = on.filter((k) => asks.includes(k) || tst.includes(k));
+    ok(`${label}：#${h} 列出 ${on.length} 款，${asks.length} 款標「先詢問」、${tst.length} 款標「測試中」`, f.shown === on.length && f.h === h && f.cnt && !marked.includes(f.p) && g.tags.join() === marked.join() && nums(g.text) === [on.length - marked.length, ...(asks.length ? [asks.length] : []), ...(tst.length ? [tst.length] : [])].join(), JSON.stringify({ ...f, ...g }));
+    if (tst.length) {
+      await tab.click(`.finder-prods button[data-key="${tst[0]}"]`); await sleep(120);
+      const b = await tab.eval(TAGGED);
+      ok(`${label}：#${h} 選到測試中的 ${tst[0]}，結果旁邊寫測試中`, /測試中/.test(b.note) && !/先問/.test(b.note), b.note);
+    }
     if (!asks.length) continue;
     await tab.click(`.finder-prods button[data-key="${asks[0]}"]`); await sleep(120);
     const a = await tab.eval(TAGGED);
@@ -203,17 +209,17 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
   // 首頁主機方塊的數量跟資料一致（只寫能用的款數；要先問的在教學頁和產品頁標）
   await tab.goto(BASE + '/');
   const tiles = await tab.eval(`[...document.querySelectorAll('.hosts .host')].map((a) => a.getAttribute('href').split('#')[1] + ':' + [...a.querySelectorAll('.small')].map((s) => s.textContent.match(/\\d+/)[0]).join('+')).join(' ')`);
-  const wantTiles = GI.hosts.map(({ id: h }) => `${h}:${onHost(h).length - askOn(h).length}`).join(' ');
+  const wantTiles = GI.hosts.map(({ id: h }) => `${h}:${onHost(h).length - askOn(h).length - testOn(h).length}`).join(' ');
   ok(`${label}：首頁主機方塊的數量對`, tiles === wantTiles, tiles);
   // 產品頁：要先問的主機有標籤，選到才出現提醒
-  for (const [en, k] of [[false, 'tof8'], [true, 'tof8'], [false, 'ps4'], [false, 'line8']]) {
+  for (const [en, k] of [[false, 'tof8'], [true, 'tof8'], [false, 'ps4'], [false, 'tof2'], [false, 'line8']]) {
     await tab.goto(`${BASE}${pre(en)}/sensors/${k}/`);
     const got = [];
     for (const h of Object.keys(hostsOf(k))) {
       await tab.eval(`[...document.querySelectorAll('.pd .seg .opt:not(:disabled)')].find((b) => b.querySelector('.hn').getAttribute('style').includes('--h-${h})')).click(), 1`);
       got.push(await tab.eval(`(() => { const b = document.querySelector('.pd .seg .opt[aria-pressed="true"]'), a = document.querySelector('.pd .hint .ask'); return '${h}:' + (b.querySelector('.tag') ? 1 : 0) + (a && a.getClientRects().length ? 1 : 0); })()`));
     }
-    const want = Object.keys(hostsOf(k)).map((h) => `${h}:${listed('ask', k, h) ? '11' : '00'}`);
+    const want = Object.keys(hostsOf(k)).map((h) => `${h}:${listed('ask', k, h) ? '11' : ['testing', 'unverified', 'coming'].some((s) => listed(s, k, h)) ? '10' : '00'}`);
     ok(`${label}：${pre(en)}/sensors/${k}/ 要先問的主機有標籤和提醒，其他沒有`, got.join() === want.join(), got.join(' '));
   }
 }

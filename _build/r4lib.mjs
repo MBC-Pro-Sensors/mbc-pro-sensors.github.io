@@ -66,8 +66,8 @@ const LINE = (n) => ({
     ...(n === 8 ? [
       ['whiteLineMode()', ['是／否', 'yes / no'], '現在是循白線模式', 'White-line mode is on'],
       ['calibrating()', ['是／否', 'yes / no'], '正在校準', 'Calibration is running'],
-      ['blackCalibrations()', ['次數', 'count'], '開機後完成幾次黑色校準', 'Black calibrations completed since power-on'],
-      ['whiteCalibrations()', ['次數', 'count'], '開機後完成幾次白色校準', 'White calibrations completed since power-on'],
+      ['blackCalibrations()', ['次數', 'count'], '開機後，黑色校準命令完成幾次（不含 5 秒動態校準）', 'Black calibration commands finished since power-on, not counting the 5-second calibration'],
+      ['whiteCalibrations()', ['次數', 'count'], '開機後，白色校準命令完成幾次（不含 5 秒動態校準）', 'White calibration commands finished since power-on, not counting the 5-second calibration'],
     ] : []),
   ],
   old: n === 8 ? [
@@ -176,7 +176,7 @@ export const R4 = {
       ['headingMagnetic()', ['-32767 ~ +32767 度', '-32767 ~ +32767 deg'], '只看磁力計，馬達和鐵會影響', 'Compass only; motors and iron disturb it'],
       ['yawRate()', ['度／秒，小數一位', 'deg/s, one decimal'], '轉動速度，順時針 = 正', 'Turning speed, clockwise = positive'],
       ['pitch()', ['-90 ~ +90 度', '-90 ~ +90 deg'], '俯仰角，感應器的 X 軸朝上 = 正', 'Pitch, X arrow on the sensor pointing up = positive'],
-      ['pitchRate()', ['度／秒，小數一位', 'deg/s, one decimal'], '俯仰的速度', 'Pitch speed'],
+      ['pitchRate()', ['度／秒，小數一位', 'deg/s, one decimal'], '俯仰速度：繞感應器 X 軸轉動的速度，不是 `pitch()` 變化的速度', 'Pitch speed: how fast the sensor turns around its X axis, not how fast `pitch()` changes'],
     ],
     old: [
       ['四個航向和歸零都正常。', '`yawRate()`、`pitch()`、`pitchRate()` 會一直是 0，程式分辨不出來。'],
@@ -243,7 +243,7 @@ export function shortest(key, lang) {
     '#include <MatrixMiniR4.h>', '#include <MBC_MiniR4_Sensors.h>', '',
     cam ? `${d.cls} cam;` : `${pad(`${d.cls} ${d.obj}(1);`, 36)}// ${T(lang, '1 = I2C1，可以改 2、3、4', '1 = I2C1, or use 2, 3, 4')}`, '',
     'void setup() {', '  Serial.begin(115200);', '  MiniR4.begin();',
-    cam ? `  while (!cam.begin(MBC_CAM_TRACK_5COLORS_AREA)) {   // ${T(lang, '跟相機上選的模式一樣：顏色追蹤 ③ 標準', 'same mode as on the camera: colour tracking ③')}`
+    cam ? `  while (!cam.begin(MBC_CAM_TRACK_5COLORS_AREA)) {   // ${T(lang, '跟相機上選的一樣：1-3 Standard（標準）', 'same mode as on the camera: 1-3 Standard')}`
       : `${pad(`  while (!${d.obj}.begin()) {`, 36)}// ${T(lang, '找到感應器才往下走', 'wait until the sensor is found')}`,
     `    Serial.println(${d.obj}.errorText());`, '    delay(500);', '  }', '}', '',
     'void loop() {',
@@ -327,29 +327,29 @@ export const blockPageNote = (key, lang) => T(lang,
 
 // ---------------------------------------------------------------- 神攝手（不在三層導覽裡，兩頁都由這裡產生）
 const CAM_MODES = [
-  ['MBC_CAM_TRACK_16COLORS', '顏色追蹤 ① 最多色', 'Colour tracking ①', 'foundColors()` `colorFound(c)` `colorGridX(c)` `colorGridY(c)', '16 色；畫面分成 8×6 格，X 1～8、Y 1～6', '16 colours on an 8×6 grid, X 1–8, Y 1–6'],
-  ['MBC_CAM_TRACK_10COLORS', '顏色追蹤 ② 多色', 'Colour tracking ②', 'colorFound(c)` `colorX(c)` `colorY(c)', '10 色的位置', 'Position of 10 colours'],
-  ['MBC_CAM_TRACK_5COLORS_AREA', '顏色追蹤 ③ 標準', 'Colour tracking ③', 'colorFound(c)` `colorX(c)` `colorY(c)` `colorArea(c)` `colorCount(c)', '5 色，多了面積 % 和塊數', '5 colours, plus area % and number of blobs'],
-  ['MBC_CAM_TRACK_3COLORS_SIZE', '顏色追蹤 ④ 精細', 'Colour tracking ④', 'foundColors()` `colorFound(c)` `colorX(c)` `colorY(c)` `colorArea(c)` `colorCount(c)` `colorWidth(c)` `colorHeight(c)', '3 色，多了寬和高', '3 colours, plus width and height'],
-  ['MBC_CAM_SAMPLE_20HUE', '座標取色 ① 色相', 'Colour at points ①', 'sampleHue(p)', '20 個點的色相碼 0～255', 'Hue code 0–255 of 20 points'],
-  ['MBC_CAM_SAMPLE_10HS', '座標取色 ② 色相＋飽和', 'Colour at points ②', 'sampleHue(p)` `sampleSaturation(p)', '10 個點，飽和 0～100', '10 points, saturation 0–100'],
-  ['MBC_CAM_SAMPLE_6HSV', '座標取色 ③ 再加明度', 'Colour at points ③', 'sampleHue(p)` `sampleSaturation(p)` `sampleValue(p)', '6 個點，明度 0～100', '6 points, value 0–100'],
-  ['MBC_CAM_COLOR_ORDER', '照順序給色號', 'Colour order', 'blockCount()` `blockHue(n)', '總塊數 0～32；由左到右，前 18 塊有色相碼', 'Number of blocks 0–32; hue code of the first 18 from left to right'],
-  ['MBC_CAM_LINE', '循線', 'Line following', 'lineNear()` `lineMiddle()` `lineFar()` `lineAngle()` `lineJunction()` `lineSeen()` `lineWidth()` `lineFarWidth()` `junctionDistance()` `lineLeftEdge()` `lineRightEdge()` `markerColor()` `markerCount()` `lineLostSide()', '偏移 -100～+100（線在左 = 負）、角度 -90～+90；路口、線寬、標記看下面', 'Offset -100 to +100 (line on the left = negative), angle -90 to +90; junctions, width and markers below'],
-  ['MBC_CAM_OBJECT_LIST', '物體偵測 ① 物體清單', 'Objects ①', 'objectCount()` `objectCode(n)` `objectColor(n)` `objectShape(n)` `objectArea(n)` `objectX(n)` `objectY(n)', '4 個物體，第 1 個最大', '4 objects, number 1 is the largest'],
-  ['MBC_CAM_OBJECT_DETAIL', '物體偵測 ② 物體詳細', 'Objects ②', 'objectCount()` `objectCode(n)` `objectColor(n)` `objectShape(n)` `objectArea(n)` `objectX(n)` `objectY(n)` `objectWidth(n)` `objectHeight(n)', '3 個物體，多了寬和高', '3 objects, plus width and height'],
+  ['MBC_CAM_TRACK_16COLORS', '顏色追蹤 Track：1-1 Most colors（最多色）', 'Colour tracking, Track: 1-1 Most colors', 'foundColors()` `colorFound(c)` `colorGridX(c)` `colorGridY(c)', '16 色；畫面分成 8×6 格，X 1～8、Y 1～6', '16 colours on an 8×6 grid, X 1–8, Y 1–6'],
+  ['MBC_CAM_TRACK_10COLORS', '顏色追蹤 Track：1-2 More colors（多色）', 'Colour tracking, Track: 1-2 More colors', 'colorFound(c)` `colorX(c)` `colorY(c)', '10 色的位置', 'Position of 10 colours'],
+  ['MBC_CAM_TRACK_5COLORS_AREA', '顏色追蹤 Track：1-3 Standard（標準）', 'Colour tracking, Track: 1-3 Standard', 'colorFound(c)` `colorX(c)` `colorY(c)` `colorArea(c)` `colorCount(c)', '5 色，多了面積 % 和塊數', '5 colours, plus area % and number of blobs'],
+  ['MBC_CAM_TRACK_3COLORS_SIZE', '顏色追蹤 Track：1-4 Detail（精細）', 'Colour tracking, Track: 1-4 Detail', 'foundColors()` `colorFound(c)` `colorX(c)` `colorY(c)` `colorArea(c)` `colorCount(c)` `colorWidth(c)` `colorHeight(c)', '3 色，多了寬和高', '3 colours, plus width and height'],
+  ['MBC_CAM_SAMPLE_20HUE', '座標取色 Spot：2-1 Hue（色相）', 'Colour at points, Spot: 2-1 Hue', 'sampleHue(p)', '20 個點的色相碼 0～255', 'Hue code 0–255 of 20 points'],
+  ['MBC_CAM_SAMPLE_10HS', '座標取色 Spot：2-2 Hue+Sat（色相＋飽和）', 'Colour at points, Spot: 2-2 Hue+Sat', 'sampleHue(p)` `sampleSaturation(p)', '10 個點，飽和 0～100', '10 points, saturation 0–100'],
+  ['MBC_CAM_SAMPLE_6HSV', '座標取色 Spot：2-3 Hue+Sat+Val（再加明度）', 'Colour at points, Spot: 2-3 Hue+Sat+Val', 'sampleHue(p)` `sampleSaturation(p)` `sampleValue(p)', '6 個點，明度 0～100', '6 points, value 0–100'],
+  ['MBC_CAM_COLOR_ORDER', '照順序給色號 Order', 'Colour order, Order', 'blockCount()` `blockHue(n)', '總塊數 0～32；由左到右，前 18 塊有色相碼', 'Number of blocks 0–32; hue code of the first 18 from left to right'],
+  ['MBC_CAM_LINE', '循線 Line：4-1 黑線、4-2 白線、4-3 色線', 'Line following, Line: 4-1 black, 4-2 white, 4-3 colour line', 'lineNear()` `lineMiddle()` `lineFar()` `lineAngle()` `lineJunction()` `lineSeen()` `lineWidth()` `lineFarWidth()` `junctionDistance()` `lineLeftEdge()` `lineRightEdge()` `markerColor()` `markerCount()` `lineLostSide()', '偏移 -100～+100（線在左 = 負）、角度 -90～+90；路口、線寬、標記看下面', 'Offset -100 to +100 (line on the left = negative), angle -90 to +90; junctions, width and markers below'],
+  ['MBC_CAM_OBJECT_LIST', '物體偵測 Object：5-1 Object list（物體清單）', 'Object detection, Object: 5-1 Object list', 'objectCount()` `objectCode(n)` `objectColor(n)` `objectShape(n)` `objectArea(n)` `objectX(n)` `objectY(n)', '4 個物體，第 1 個最大', '4 objects, number 1 is the largest'],
+  ['MBC_CAM_OBJECT_DETAIL', '物體偵測 Object：5-2 Object detail（物體詳細）', 'Object detection, Object: 5-2 Object detail', 'objectCount()` `objectCode(n)` `objectColor(n)` `objectShape(n)` `objectArea(n)` `objectX(n)` `objectY(n)` `objectWidth(n)` `objectHeight(n)', '3 個物體，多了寬和高', '3 objects, plus width and height'],
 ];
 const CAM_LINE = [
   ['lineNear()` `lineMiddle()` `lineFar()', '-100 ~ +100', '近、中、遠三段的偏移，線在左 = 負', 'Offset near, middle and far; line on the left = negative'],
   ['lineAngle()', ['-90 ~ +90 度', '-90 ~ +90 deg'], '線的角度，往右前方斜 = 正', 'Angle of the line, leaning right = positive'],
-  ['lineJunction()', '0 ~ 5', '0 沒有、1 十字、2 T 字、3 左、4 右、5 盡頭', '0 none, 1 cross, 2 T, 3 left, 4 right, 5 end'],
+  ['lineJunction()', '0 ~ 5', '0 沒有、1 十字、2 T 字、3 左邊有路、4 右邊有路、5 線的盡頭', '0 none, 1 cross, 2 T, 3 branch left, 4 branch right, 5 end of the line'],
   ['junctionDistance()', '0 ~ 100 %', '路口多遠，0 最近、100 最遠', 'Distance to the junction, 0 near, 100 far'],
-  ['lineSeen()', '0 ~ 7', '哪裡看得到線：近 1、中 2、遠 4，加起來', 'Where the line is visible: near 1, middle 2, far 4, added up'],
+  ['lineSeen()', '0 ~ 7', '哪裡看得到線：近 1、中 2、遠 4，加起來；0 = 沒看到線。沒看到線時偏移也是 0，請先看這個', 'Where the line is visible: near 1, middle 2, far 4, added up; 0 = no line. Without a line the offsets are 0 as well, so check this first'],
   ['lineWidth()` `lineFarWidth()', '%', '近處、遠處的線寬', 'Line width near and far'],
   ['lineLeftEdge()` `lineRightEdge()', '-100 ~ +100', '近處線的左緣、右緣', 'Left and right edge of the line, near'],
   ['markerColor()', '0 ~ 16', '最近穿過的彩色標記線是哪個色號，0 = 還沒有', 'Colour of the last coloured marker crossed, 0 = none yet'],
   ['markerCount()', '0 ~ 99', '穿過幾條標記線', 'Number of markers crossed'],
-  ['lineLostSide()', '0 ~ 2', '線從哪邊不見：0 還看得到、1 左、2 右', 'Side where the line disappeared: 0 still visible, 1 left, 2 right'],
+  ['lineLostSide()', '0 ~ 2', '0 近處有線、1 線從左邊離開、2 從右邊離開', '0 line visible near the robot, 1 the line left on the left, 2 on the right'],
 ];
 const CAM_COMMON = [
   ['begin(MBC_CAM_LINE)', '開始收資料，最多等 5 秒；括號裡填相機現在的模式', 'Start receiving, waits up to 5 seconds; put the current camera mode in the brackets'],
@@ -373,7 +373,7 @@ const installSteps = (lang) => {
   return s.slice(s.search(/^### (?:安裝|Install)/m), s.search(/^### (?:接線|Wiring)/m)).trim();
 };
 const CAM_EX = [
-  ['SmartCam_TrackColor', ['顏色追蹤', 'Colour tracking'], ['相機先選「顏色追蹤 ③ 標準」。序列埠監控視窗會印出 5 個顏色的位置和面積。', 'Choose colour tracking ③ on the camera first. Prints the position and area of 5 colours.']],
+  ['SmartCam_TrackColor', ['顏色追蹤', 'Colour tracking'], ['相機先選「1-3 Standard（標準）」，並教好要找的顏色。序列埠監控視窗會印出 5 個顏色的位置和面積。', 'Choose 1-3 Standard on the camera and teach the colours first. Prints the position and area of 5 colours.']],
   ['SmartCam_AllModes', ['其他模式', 'The other modes'], ['把程式裡的 `MODE` 改成相機上選的模式，就會印出那個模式的數值。', 'Change `MODE` in the sketch to the mode chosen on the camera and it prints the values of that mode.']],
 ];
 export function unicamPages(lang, head) {
@@ -394,10 +394,10 @@ export function unicamPages(lang, head) {
   a.push(`## ${T(lang, '每個模式能用的函式', 'Functions for each mode')}`, '', T(lang,
     '先叫 `update()`，回 `true` 之後再用。編號都從 1 開始。座標是 160×120 像素：X 由左到右 0～159，Y 由上到下 0～119，0 = 沒看到。',
     'Call `update()` first and use these when it returns `true`. All numbers in brackets start at 1. Coordinates are 160×120 pixels: X 0–159 from left to right, Y 0–119 from top to bottom, 0 = not seen.'), '');
-  a.push(table([T(lang, '相機選單', 'Camera menu'), T(lang, '`begin()` 裡填', 'Put in `begin()`'), T(lang, '函式', 'Functions'), T(lang, '說明', 'Meaning')], CAM_MODES.map(([m, zh, en, f, dz, de]) => [T(lang, zh, en), code1(m), code1(f), T(lang, dz, de)])), '');
+  a.push(table([T(lang, '相機螢幕上的選項', 'Text on the camera screen'), T(lang, '`begin()` 裡填', 'Put in `begin()`'), T(lang, '函式', 'Functions'), T(lang, '說明', 'Meaning')], CAM_MODES.map(([m, zh, en, f, dz, de]) => [T(lang, zh, en), code1(m), code1(f), T(lang, dz, de)])), '');
   a.push(T(lang,
-    '- **色相碼**：0～240 是色相（紅 0、黃 40、綠 80、青 120、藍 160、紫 200），241～248 白到灰，249～255 黑。\n- **物體形狀** `objectShape(n)`：0 其他、1 圓、2 橢圓、3 三角、4 正方、5 長方、6 五邊、7 六邊、8 星、9 梯形。\n- **物體代碼** `objectCode(n)`：色號 × 10 ＋ 形狀，0 = 沒有。\n- 現在的模式沒有的數值，會回 `MBC_MINIR4_NO_DATA`。',
-    '- **Hue code**: 0–240 is the hue (red 0, yellow 40, green 80, cyan 120, blue 160, purple 200), 241–248 white to grey, 249–255 black.\n- **Object shape** `objectShape(n)`: 0 other, 1 circle, 2 ellipse, 3 triangle, 4 square, 5 rectangle, 6 pentagon, 7 hexagon, 8 star, 9 trapezoid.\n- **Object code** `objectCode(n)`: colour × 10 + shape, 0 = none.\n- Values the current mode does not send return `MBC_MINIR4_NO_DATA`.'), '');
+    '- **色相碼**：0～240 是色相（紅 0、黃 40、綠 80、青 120、藍 160、紫 200），241～248 灰到白（越大越白），249～255 黑（越大越黑）。\n- **物體形狀** `objectShape(n)`：0 其他、1 圓、2 橢圓、3 三角、4 正方、5 長方、6 五邊、7 六邊、8 星、9 梯形。\n- **物體代碼** `objectCode(n)`：色號 × 10 ＋ 形狀，0 = 沒有。\n- 現在的模式沒有的數值，會回 `MBC_MINIR4_NO_DATA`。',
+    '- **Hue code**: 0–240 is the hue (red 0, yellow 40, green 80, cyan 120, blue 160, purple 200), 241–248 grey to white (larger = whiter), 249–255 black (larger = darker).\n- **Object shape** `objectShape(n)`: 0 other, 1 circle, 2 ellipse, 3 triangle, 4 square, 5 rectangle, 6 pentagon, 7 hexagon, 8 star, 9 trapezoid.\n- **Object code** `objectCode(n)`: colour × 10 + shape, 0 = none.\n- Values the current mode does not send return `MBC_MINIR4_NO_DATA`.'), '');
   a.push(`### ${T(lang, '循線模式的函式', 'Line-following functions')}`, '', fnTable(CAM_LINE, lang), '');
   a.push(`### ${T(lang, '每個模式都能用的函式', 'Functions for every mode')}`, '', table([T(lang, '函式', 'Function'), T(lang, '說明', 'Meaning')], CAM_COMMON.map(([f, zh, en]) => [nowrap(f), T(lang, zh, en)])), '');
   a.push(`## ${T(lang, '讀不到資料怎麼辦', 'When reading fails')}`, '', failText(lang), '', errTable(CAM_ERRORS, lang), '');

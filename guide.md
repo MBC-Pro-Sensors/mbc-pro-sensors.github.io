@@ -94,7 +94,7 @@
 | [循行者 8 路](/sensors/line8/index.md) | 循線 |
 | [循行者 16 路](/sensors/line16/index.md) | 高速循線、十字路口 |
 | [測距者 8 路](/sensors/tof8/index.md) | 180° 避障 |
-| [神攝手](/sensors/unicam/matrix/mvision.md)（MATRIX 版尚未上機驗證） | 多色追蹤、座標取色、照順序給色號、循線 |
+| [神攝手](/sensors/unicam/matrix/mvision.md)（MATRIX 版測試中） | 多色追蹤、座標取色、照順序給色號、循線 |
 | [陀螺儀 IMU](/sensors/imu/index.md) | 航向、轉角度 |
 
 <h3 id="makeblock">🤖 MakeBlock</h3>
@@ -124,7 +124,7 @@ mBot、mBot Ranger、Orion、Ultimate 2.0（MegaPi）都能用。感應器選 Ma
 | 想在 SPIKE 上用舵機 | [MBC Servo4 舵機擴充器（適用 SPIKE™）](/sensors/servo6/index.md) | 一個孔接 4 顆舵機，主機供電（開發中） |
 | 比賽用遙控，現場隊伍多 | [掌控者 PS4/PS5](/sensors/ps4/index.md) | 只綁定自己的手把，斷訊自動停車 |
 | 教學或專題用遙控，預算有限 | [掌控者 PS2](/sensors/ps2/index.md) | 2.4G 手把，最划算 |
-| 追顏色、找物體位置、取色點、排順序、循線 | [神攝手](/sensors/unicam/index.md) | 相機選單切換 5 種模式（含物體偵測：顏色＋形狀），SPIKE、EV3 已上機驗證（Arduino、mBlock、MATRIX、micro:bit 版尚未上機驗證） |
+| 追顏色、找物體位置、取色點、排順序、循線 | [神攝手](/sensors/unicam/index.md) | 相機選單切換 5 種模式（含物體偵測：顏色＋形狀），SPIKE、EV3 已上機驗證（MATRIX 版測試中；Arduino、mBlock、micro:bit 版尚未上機驗證） |
 | 走直線、轉精準角度 | [陀螺儀 IMU](/sensors/imu/index.md) | 任意角度安裝，磁力計融合不飄移 |
 
 ## 還是不確定？

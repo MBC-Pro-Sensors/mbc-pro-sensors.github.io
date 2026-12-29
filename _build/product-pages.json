@@ -110,10 +110,10 @@
         "hints": {
           "arduino": "通用 I2C 版還沒上機驗證，要買請先用 LINE 問",
           "mblock": "mBlock 版還沒上機驗證，要買請先用 LINE 問",
-          "matrix": "MATRIX 版還沒上機驗證，要買請先用 LINE 問",
+          "matrix": "MATRIX 版測試中",
           "microbit": "通用 I2C 版還沒上機驗證，要買請先用 LINE 問"
         },
-        "facts": ["SPIKE 和 EV3 已上機驗證，其他主機還沒", "接 SPIKE、EV3 由主機供電，不需電池", "fit", "ship"],
+        "facts": ["SPIKE 和 EV3 已上機驗證，MATRIX 測試中，其他主機還沒", "接 SPIKE、EV3 由主機供電，不需電池", "fit", "ship"],
         "why": "顏色感應器|一次只看一個點",
         "a": ["顏色感應器只看正前方一個點", "東西不在那個點上就看不到，也不知道它在哪一邊"],
         "b": ["神攝手看整個畫面", "每個顏色在哪裡、有多大都告訴你，也認得出形狀"],
@@ -123,10 +123,10 @@
         "hints": {
           "arduino": "The Universal I2C edition has not been tested on hardware yet. Ask us before you order",
           "mblock": "The mBlock edition has not been tested on hardware yet. Ask us before you order",
-          "matrix": "The MATRIX edition has not been tested on hardware yet. Ask us before you order",
+          "matrix": "The MATRIX edition is in testing",
           "microbit": "The Universal I2C edition has not been tested on hardware yet. Ask us before you order"
         },
-        "facts": ["Hardware-verified on SPIKE and EV3, other hosts not yet", "Powered by the SPIKE or EV3 hub, no battery needed", "fit", "ship"],
+        "facts": ["Hardware-verified on SPIKE and EV3, MATRIX in testing, other hosts not yet", "Powered by the SPIKE or EV3 hub, no battery needed", "fit", "ship"],
         "why": "A color sensor sees only one point at a time",
         "a": ["A color sensor reads the one point in front of it", "Anything outside that point is invisible, and you cannot tell which side it is on"],
         "b": ["The SharpShot Vision sees the whole picture", "It tells you where each color is and how big it is, and it recognizes shapes too"],

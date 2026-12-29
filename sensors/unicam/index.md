@@ -7,7 +7,8 @@
 |---|---|
 | SPIKE Prime、Robot Inventor（51515） | 2026-11-01 實機測試通過 |
 | EV3 | 2026-11-03 實機測試通過。只能讀數值，不能從程式切換相機模式 |
-| MATRIX Mini R4、Arduino、micro:bit、mBlock | 還沒接實機測試。數值排法已經定案，電腦端測試通過，實機測過之後可能調整 |
+| MATRIX Mini R4 | 測試中 |
+| Arduino、micro:bit、mBlock | 還沒接實機測試。數值排法已經定案，電腦端測試通過，實機測過之後可能調整 |
 
 ## 版本和支援的軟體
 

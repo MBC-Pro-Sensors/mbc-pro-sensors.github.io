@@ -265,7 +265,7 @@ MATRIXblock 的攝影機積木只有 mVision（Serial1 115200）和 HuskyLens，
 
 不想用積木、要寫 C++，就用這一包：每個數值都有函式，不用自己換算。8 款 MATRIX 版感應器共用同一個 ZIP，附 12 支範例和中英文註解，MIT 授權。
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，84 KB）</a></p>
 
 - **只給「MATRIX 版感應器＋MATRIX Mini R4」用**，跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 - 開發板選 **Arduino UNO R4 WiFi**，另外要裝原廠函式庫 **MatrixMiniR4**；這包不會改到原廠的檔案。

@@ -4,8 +4,8 @@
 
 [🔙 Back to SharpShot Vision](/en/sensors/unicam/index.md)　｜　[MATRIX mVision reading guide](/en/sensors/unicam/matrix/mvision.md)　｜　[📋 Value reference (MATRIX)](/en/sensors/unicam/reference.md#host-mx)
 
-> [!WARNING]
-> **v1 not yet hardware-verified**: the value layout is final and passed computer tests; real-hardware numbers (fps, line thresholds, I2C pins) may change after bench testing.
+> [!NOTE]
+> Status: in testing
 
 To a MATRIX Mini R4, SharpShot Vision (MATRIX firmware) is an **mVision camera**: every **20 ms** it sends a packet of 10 cells over **Serial1 at 115200**. The MATRIXblock "mVision" blocks read it — no library to install, no I2C.
 
@@ -16,7 +16,7 @@ This page has two parts:
 2. **Three C++ examples** (follow a colour blob, line-following car, drive to the red triangle), uploaded with the **Arduino IDE**.
 
 > [!NOTE]
-> - The MATRIXblock code window is **read-only** (you can see the code made from blocks but cannot paste C++), so the C++ examples use the Arduino IDE: Boards Manager "Arduino UNO R4 Boards", Library Manager "**MatrixMiniR4**", board **Arduino UNO R4 WiFi**. The examples compile on a computer with arduino-cli (UNO R4 WiFi + MatrixMiniR4 1.2.2) but **have not been run on a robot yet**.
+> - The MATRIXblock code window is **read-only** (you can see the code made from blocks but cannot paste C++), so the C++ examples use the Arduino IDE: Boards Manager "Arduino UNO R4 Boards", Library Manager "**MatrixMiniR4**", board **Arduino UNO R4 WiFi**. The examples are in testing.
 > - MATRIX cannot read the camera's current mode and has no mode command: **always choose the mode in the camera menu** and make `MODE` in the program match it.
 
 ## Values used on this page
@@ -126,7 +126,7 @@ Split the code: colour = code ÷ 10 (whole number), shape = remainder of code ÷
  *   → 開發板選 Arduino UNO R4 WiFi → 上傳。（MATRIXblock 的程式碼窗是唯讀的，不能貼 C++ 程式）
  *   Arduino IDE → Boards Manager "Arduino UNO R4 Boards" → Library Manager "MatrixMiniR4" → board "Arduino UNO R4 WiFi" → Upload.
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：門檻、速度是建議值，請依你的車子調。
+ * 測試狀態：測試中 / Status: in testing。門檻、速度是建議值，請依你的車子調。
  */
 
 #include <MatrixMiniR4.h>
@@ -379,7 +379,7 @@ uint8_t ucColorCode(int h) {
  *
  * 怎麼上傳 / How to upload：Arduino IDE＋「Arduino UNO R4 Boards」＋函式庫「MatrixMiniR4」，開發板選 Arduino UNO R4 WiFi。
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：BASE、KP、KD 是建議值，請依你的車子調 / tune for your car.
+ * 測試狀態：測試中 / Status: in testing。BASE、KP、KD 是建議值，請依你的車子調 / tune for your car.
  */
 
 #include <MatrixMiniR4.h>
@@ -643,7 +643,7 @@ uint8_t ucColorCode(int h) {
  *   → 開發板選 Arduino UNO R4 WiFi → 上傳。（MATRIXblock 的程式碼窗是唯讀的，不能貼 C++ 程式）
  *   Arduino IDE → Boards Manager "Arduino UNO R4 Boards" → Library Manager "MatrixMiniR4" → board "Arduino UNO R4 WiFi" → Upload.
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：門檻、速度是建議值，請依你的車子調。
+ * 測試狀態：測試中 / Status: in testing。門檻、速度是建議值，請依你的車子調。
  */
 
 #include <MatrixMiniR4.h>

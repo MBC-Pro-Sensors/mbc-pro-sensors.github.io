@@ -171,25 +171,26 @@
     var goDoc = result.querySelector('.go-doc'), goPlay = result.querySelector('.go-play');
     var has = function (m, k, h) { return (m[k] || []).indexOf(h) > -1; };
     var asks = function (k, h) { return has(F.ak, k, h); }; // 訂購前要先問：照樣列出來，加「先詢問」
-    var tested = function (k, h) { return !!F.products[k].h[h] && !has(F.un, k, h) && !has(F.cm, k, h) && !asks(k, h); };
+    var tests = function (k, h) { return has(F.ts, k, h); }; // 測試中：照樣列出來，加「測試中」
+    var tested = function (k, h) { return !!F.products[k].h[h] && !has(F.un, k, h) && !has(F.cm, k, h) && !asks(k, h) && !tests(k, h); };
     var press = function (btns, attr, v) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === v ? 'true' : 'false'); }); };
     var save = function () { try { localStorage.setItem('mbc.product', S.p); localStorage.setItem('mbc.host', S.h); localStorage.setItem('mbc.sw', S.s); } catch (e) {} };
     var draw = function () {
       // 選到的產品沒有這個主機、這個主機沒有這個軟體 → 換成第一個有的
       var keys = Object.keys(F.products);
-      if (!F.products[S.p] || (only && !tested(S.p, S.h) && !asks(S.p, S.h))) S.p = keys.filter(function (k) { return !only || tested(k, S.h); })[0] || keys.filter(function (k) { return asks(k, S.h); })[0];
+      if (!F.products[S.p] || (only && !tested(S.p, S.h) && !asks(S.p, S.h) && !tests(S.p, S.h))) S.p = keys.filter(function (k) { return !only || tested(k, S.h); })[0] || keys.filter(function (k) { return asks(k, S.h) || tests(k, S.h); })[0];
       var p = F.products[S.p];
       if (!p.h[S.h]) S.h = Object.keys(p.h)[0];
-      var sws = p.h[S.h], cur = sws.filter(function (x) { return x[0] === S.s; })[0] || sws[0], n = 0, m = 0;
+      var sws = p.h[S.h], cur = sws.filter(function (x) { return x[0] === S.s; })[0] || sws[0], n = 0, m = 0, q = 0;
       S.s = cur[0];
       pBtns.forEach(function (b) {
-        var a = only && asks(b.dataset.key, S.h), tag = b.querySelector('.tag');
-        b.hidden = only && !a && !tested(b.dataset.key, S.h);
-        if (tag) tag.hidden = !a;
-        if (a) m++; else if (!b.hidden) n++;
+        var a = only && asks(b.dataset.key, S.h), t = only && tests(b.dataset.key, S.h), tag = b.querySelector('.tag');
+        b.hidden = only && !a && !t && !tested(b.dataset.key, S.h);
+        if (tag) { tag.hidden = !a && !t; tag.textContent = F.tg[t ? 1 : 0]; }
+        if (a) m++; else if (t) q++; else if (!b.hidden) n++;
       });
       cnt.hidden = !only;
-      cnt.firstElementChild.textContent = F.can.replace('{h}', F.hosts[S.h]).replace('{n}', n) + (m ? F.canAsk.replace('{m}', m) : '');
+      cnt.firstElementChild.textContent = F.can.replace('{h}', F.hosts[S.h]).replace('{n}', n) + (m ? F.canAsk.replace('{m}', m) : '') + (q ? F.canTest.replace('{m}', q) : '');
       hBtns.forEach(function (b) { b.disabled = !p.h[b.dataset.host]; b.title = b.disabled ? F.no : ''; });
       if (drawn !== S.p + S.h) { // 軟體清單有變才重畫，按鍵盤操作時焦點才不會不見
         drawn = S.p + S.h;
@@ -203,7 +204,7 @@
       }
       press(pBtns, 'key', S.p); press(hBtns, 'host', S.h); press(swBox.querySelectorAll('.opt'), 'sw', S.s);
       result.querySelector('b').textContent = [p.n, F.hosts[S.h], cur[1]].join(' × ');
-      result.querySelector('.mute').textContent = has(F.cm, S.p, S.h) ? F.soon : has(F.un, S.p, S.h) ? F.warn : asks(S.p, S.h) ? F.ask : F.hint;
+      result.querySelector('.mute').textContent = has(F.cm, S.p, S.h) ? F.soon : has(F.un, S.p, S.h) ? F.warn : asks(S.p, S.h) ? F.ask : tests(S.p, S.h) ? F.test : F.hint;
       goDoc.href = cur[2];
       goPlay.hidden = !cur[3];
       if (cur[3]) goPlay.href = cur[3];

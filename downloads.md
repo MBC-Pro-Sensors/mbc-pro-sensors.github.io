@@ -35,7 +35,7 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 | [MBC_Servo6_Official_App_Lib.zip](/downloads/MBC_Servo6_Official_App_Lib.zip) <span class="old-tag">舊版</span> | MBC Servo4 舵機擴充器（適用 SPIKE™）：官方 SPIKE App 函式庫 — 搭配 2026-10 以前韌體 | 1.0 | Servo4 | 5.3 KB | 2026-10-21 |
 | [line8_pybricks_spike_v4.x.zip](/examples/line8/line8_pybricks_spike_v4.x.zip) | 循行者 8 路：SPIKE Pybricks 函式庫與範例（`MBC_sensors.py`、`MBC_line8_obj_Lib.py`＋積木／Python 各 2 支） | 4.x | Pybricks 4.1 | 31 KB | 2026-10-25 |
 | [MBC_TOF8_Pybricks_Lib.zip](/downloads/MBC_TOF8_Pybricks_Lib.zip) | 測距者 8 路 TOF8：SPIKE Pybricks 函式庫（`MBC_sensors.py`、`MBC_laser8_obj_Lib.py`） | 1.0 | Pybricks 4.1 | 21 KB | 2026-10-25 |
-| [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | MATRIX Mini R4 的 Arduino 函式庫：8 款 MATRIX 版感應器共用，12 支範例，[安裝說明](/matrix.md) | 1.0.0 | MATRIX 版感應器 | 47 KB | 2026-12-29 |
+| [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | MATRIX Mini R4 的 Arduino 函式庫：8 款 MATRIX 版感應器共用，12 支範例，[安裝說明](/matrix.md) | 1.0.0 | MATRIX 版感應器 | 84 KB | 2026-12-29 |
 | [MBC_Pro_Sensors_mBlock5_v1.0.0.mext](/downloads/MBC_Pro_Sensors_mBlock5_v1.0.0.mext) <span class="old-tag">舊版</span> | mBlock 5 擴展 v1.0.0（舊版，15 顆積木）— 搭配 2026-10 以前韌體 | 1.0.0 | mBlock v1（2026-10 前） | 1.9 MB | 2026-10-21 |
 <!-- /gen -->
 

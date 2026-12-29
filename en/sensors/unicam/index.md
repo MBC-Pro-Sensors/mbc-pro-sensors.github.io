@@ -7,7 +7,8 @@
 |---|---|
 | SPIKE Prime and Robot Inventor (51515) | Passed on real hardware on 2026-11-01 |
 | EV3 | Passed on real hardware on 2026-11-03. It can read values but cannot switch the camera mode from a program |
-| MATRIX Mini R4, Arduino, micro:bit and mBlock | Not tested on real hardware yet. The data layout is final and passed tests on a computer, but details may change after hardware testing |
+| MATRIX Mini R4 | In testing |
+| Arduino, micro:bit and mBlock | Not tested on real hardware yet. The data layout is final and passed tests on a computer, but details may change after hardware testing |
 
 ## Editions and software
 

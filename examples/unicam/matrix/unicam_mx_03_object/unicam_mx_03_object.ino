@@ -24,7 +24,7 @@
  *   → 開發板選 Arduino UNO R4 WiFi → 上傳。（MATRIXblock 的程式碼窗是唯讀的，不能貼 C++ 程式）
  *   Arduino IDE → Boards Manager "Arduino UNO R4 Boards" → Library Manager "MatrixMiniR4" → board "Arduino UNO R4 WiFi" → Upload.
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：門檻、速度是建議值，請依你的車子調。
+ * 測試狀態：測試中 / Status: in testing。門檻、速度是建議值，請依你的車子調。
  */
 
 #include <MatrixMiniR4.h>

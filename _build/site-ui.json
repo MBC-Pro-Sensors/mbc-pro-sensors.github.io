@@ -69,13 +69,15 @@
     "microbit": ["micro:bit", "micro:bit"]
   },
   "coming": { "tof2": ["arduino", "microbit"] },
-  "unverified": { "unicam": ["arduino", "mblock", "matrix", "microbit"] },
+  "unverified": { "unicam": ["arduino", "mblock", "microbit"] },
+  "_testing": "有版本、還在測試，網站只寫「測試中」（2026-12-29 使用者決定）。測好就把那個主機刪掉",
+  "testing": { "tof2": ["matrix"], "ps4": ["matrix"], "ps2": ["matrix"], "unicam": ["matrix"] },
   "_ask": "有版本，訂購前要請客人先問。測好一款就把那個主機刪掉，網站會自己改，型錄要重印",
   "ask": {
-    "tof2": ["mblock", "matrix"],
+    "tof2": ["mblock"],
     "tof8": ["spike", "ev3", "mblock", "microbit"],
-    "ps4": ["spike", "ev3", "arduino", "mblock", "matrix", "microbit"],
-    "ps2": ["spike", "ev3", "arduino", "mblock", "matrix", "microbit"],
+    "ps4": ["spike", "ev3", "arduino", "mblock", "microbit"],
+    "ps2": ["spike", "ev3", "arduino", "mblock", "microbit"],
     "imu": ["mblock", "microbit"]
   },
   "results": [

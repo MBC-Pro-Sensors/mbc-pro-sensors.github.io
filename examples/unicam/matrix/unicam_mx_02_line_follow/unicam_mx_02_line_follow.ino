@@ -17,7 +17,7 @@
  *
  * 怎麼上傳 / How to upload：Arduino IDE＋「Arduino UNO R4 Boards」＋函式庫「MatrixMiniR4」，開發板選 Arduino UNO R4 WiFi。
  *
- * ⚠ v1 尚未上機驗證 / v1 not yet hardware-verified：BASE、KP、KD 是建議值，請依你的車子調 / tune for your car.
+ * 測試狀態：測試中 / Status: in testing。BASE、KP、KD 是建議值，請依你的車子調 / tune for your car.
  */
 
 #include <MatrixMiniR4.h>

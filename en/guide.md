@@ -94,7 +94,7 @@ The whole family shares one [Universal I2C Protocol](/en/i2c-protocol.md) — le
 | [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following |
 | [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections |
 | [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance |
-| [SharpShot Vision](/en/sensors/unicam/matrix/mvision.md) (MATRIX edition not yet hardware-verified) | Multi-color tracking, color at points, color order, line following |
+| [SharpShot Vision](/en/sensors/unicam/matrix/mvision.md) (MATRIX edition in testing) | Multi-color tracking, color at points, color order, line following |
 | [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning |
 
 <h3 id="makeblock">🤖 MakeBlock</h3>
@@ -124,7 +124,7 @@ Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBl
 | Use servos with SPIKE | [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)](/en/sensors/servo6/index.md) | Four servos from one port, hub-powered (in development) |
 | Remote control at crowded events | [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bonds to your gamepad only, stops on signal loss |
 | Remote control for classes on a budget | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad, best value |
-| Track colors, find objects, sample points, sequences and lines | [SharpShot Vision](/en/sensors/unicam/index.md) | 5 camera modes switched in its menu (including object detection: color + shape), hardware-verified on SPIKE and EV3 (Arduino, mBlock, MATRIX and micro:bit editions not yet hardware-verified) |
+| Track colors, find objects, sample points, sequences and lines | [SharpShot Vision](/en/sensors/unicam/index.md) | 5 camera modes switched in its menu (including object detection: color + shape), hardware-verified on SPIKE and EV3 (MATRIX edition in testing; Arduino, mBlock and micro:bit editions not yet hardware-verified) |
 | Drive straight, turn precisely | [IMU Gyro](/en/sensors/imu/index.md) | Any mounting angle, compass fusion without drift |
 
 ## Still not sure?

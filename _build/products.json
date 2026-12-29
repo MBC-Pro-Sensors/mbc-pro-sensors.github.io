@@ -897,7 +897,7 @@
           ],
           [
             "狀態",
-            "SPIKE（官方 App、Pybricks、Robot Inventor）與 EV3（原廠韌體、Pybricks）已上機驗證；MATRIX、Arduino、micro:bit、mBlock 版尚未上機驗證"
+            "SPIKE（官方 App、Pybricks、Robot Inventor）與 EV3（原廠韌體、Pybricks）已上機驗證；MATRIX 版測試中，Arduino、micro:bit、mBlock 版尚未上機驗證"
           ]
         ]
       },
@@ -914,7 +914,7 @@
           ],
           [
             "Status",
-            "Hardware-verified on SPIKE (official App, Pybricks, Robot Inventor) and EV3 (stock firmware, Pybricks); MATRIX, Arduino, micro:bit and mBlock editions not yet hardware-verified"
+            "Hardware-verified on SPIKE (official App, Pybricks, Robot Inventor) and EV3 (stock firmware, Pybricks); MATRIX edition in testing; Arduino, micro:bit and mBlock editions not yet hardware-verified"
           ]
         ]
       }
@@ -927,7 +927,7 @@
     "image": "/images/sensors/unicam/unicam-product.webp",
     "zh": {
       "badge": "CAM-VIS · 視覺",
-      "pitch": "一台相機五種用法：顏色追蹤（最多 16 色）、座標取色、照順序給色號、循線、物體偵測（顏色＋形狀），在相機選單切換；SPIKE（含 Robot Inventor）與 EV3 已上機驗證，MATRIX、Arduino、micro:bit、mBlock 版尚未上機驗證。",
+      "pitch": "一台相機五種用法：顏色追蹤（最多 16 色）、座標取色、照順序給色號、循線、物體偵測（顏色＋形狀），在相機選單切換；SPIKE（含 Robot Inventor）與 EV3 已上機驗證，MATRIX 版測試中，Arduino、micro:bit、mBlock 版尚未上機驗證。",
       "stats": [
         [
           "5 種",
@@ -967,7 +967,7 @@
     },
     "en": {
       "badge": "CAM-VIS · VISION",
-      "pitch": "One camera, five jobs: color tracking (up to 16 colors), color at points, color order, line following and object detection (color + shape), switched in the camera menu; hardware-verified on SPIKE (incl. Robot Inventor) and EV3; MATRIX, Arduino, micro:bit and mBlock editions not yet hardware-verified.",
+      "pitch": "One camera, five jobs: color tracking (up to 16 colors), color at points, color order, line following and object detection (color + shape), switched in the camera menu; hardware-verified on SPIKE (incl. Robot Inventor) and EV3; MATRIX edition in testing; Arduino, micro:bit and mBlock editions not yet hardware-verified.",
       "stats": [
         [
           "5",

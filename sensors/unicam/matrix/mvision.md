@@ -1,8 +1,8 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # MATRIX mVision 讀值教學
 
-> [!WARNING]
-> **v1 尚未上機驗證**：數值排法已定案並通過電腦端測試，實機數值（fps、循線門檻、I2C 腳位）上機後可能調整。
+> [!NOTE]
+> 測試狀態：測試中
 
 神攝手（MATRIX 版）對 MATRIX Mini R4 來說就是一台 **mVision 攝影機**：用 MATRIXblock 內建的 mVision 積木讀，**不用裝函式庫**，也不走 I2C。用 Arduino IDE 寫 C++ 的話，可以裝 [Arduino 函式庫](/sensors/unicam/matrix/arduino.md)，不用自己拆資料。每一格的完整對照在 [讀值參考：MATRIX](/sensors/unicam/reference.md#host-mx)，整支範例在 [MATRIX 範例](/sensors/unicam/matrix-examples.md)。
 

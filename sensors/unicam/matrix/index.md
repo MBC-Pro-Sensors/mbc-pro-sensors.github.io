@@ -11,7 +11,7 @@
 
 <!-- tiles: matrix [["camera","/sensors/unicam/matrix/mvision.md","MATRIXblock 積木","用內建的 mVision 攝影機積木讀"],["code","/sensors/unicam/matrix/arduino.md","Arduino 函式庫","用 Arduino IDE 寫 C++，每個數值都有函式"]] -->
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，84 KB）</a></p>
 
 這包只給「MATRIX 版感應器＋MATRIX Mini R4」用，跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 

@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > **這包只給「MATRIX 版感應器＋MATRIX Mini R4」用。** 它跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，47 KB）</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>下載 Arduino 函式庫（ZIP，84 KB）</a></p>
 
 版本 1.0.0。8 款 MATRIX 版感應器共用這一包，附 12 支範例和中英文註解，MIT 授權。
 
@@ -117,19 +117,41 @@ void loop() {
 
 ```cpp
 /*
- * PS2_Read - 掌控者 PS2：讀按鍵和搖桿 / PS2 gamepad receiver: buttons and sticks
+ * PS2_Read
+ * 掌控者 PS2：讀手把的按鍵和搖桿。
+ * PS2 gamepad receiver: read the buttons and sticks.
  *
- * 接線 Wiring : 接收器（MATRIX 版）接 Mini R4 的 I2C1 / plug the receiver (MATRIX edition) into port I2C1
- * 板子 Board  : Arduino UNO R4 WiFi      看結果 See : Serial Monitor 115200
+ * 做什麼：每 0.05 秒讀一次接收器，把搖桿的位置和按著的鍵印到電腦上
+ * 需要：MATRIX Mini R4、掌控者 PS2 接收器（MATRIX 版）、PS2 手把、
+ *   原廠 MatrixMiniR4 函式庫和這一包函式庫
+ * 接線：接收器接 Mini R4 的 I2C1 埠
+ * 板子：在 Arduino IDE 選 Arduino UNO R4 WiFi
+ * 看結果：上傳後打開序列埠監控視窗，速度選 115200，
+ *   推搖桿、按按鍵，看數字和文字怎麼變
+ *
+ * What it does: reads the receiver every 0.05 seconds and prints the stick positions and the pressed
+ *   buttons to the PC
+ * You need: a MATRIX Mini R4, a PS2 gamepad receiver (MATRIX edition), a PS2 gamepad,
+ *   the original MatrixMiniR4 library and this library
+ * Wiring: receiver on port I2C1 of the Mini R4
+ * Board: select Arduino UNO R4 WiFi in the Arduino IDE
+ * See the result: after uploading, open the Serial Monitor at 115200 baud,
+ *   then move the sticks and press buttons and watch the output
  */
 #include <MatrixMiniR4.h>
 #include <MBC_MiniR4_Sensors.h>
 
-MBC_MiniR4_PS2 pad(1);               // 1 = I2C1
+// 1 = 接在 I2C1；接別的埠就改成 2、3、4。
+// 1 = port I2C1; use 2, 3 or 4 for another port.
+MBC_MiniR4_PS2 pad(1);
 
 void setup() {
+  // 開啟序列埠，用來在電腦上看數字；再啟動 Mini R4。
+  // Open the serial port to see the numbers on the PC, then start the Mini R4.
   Serial.begin(115200);
   MiniR4.begin();
+  // 找不到接收器就印出原因，每 0.5 秒再試一次。
+  // If the receiver is not found, print the reason and try again every 0.5 seconds.
   while (!pad.begin()) {
     Serial.print("Receiver: ");
     Serial.println(pad.errorText());
@@ -138,18 +160,24 @@ void setup() {
 }
 
 void loop() {
-  if (!pad.update()) {              // 接收器讀不到：機器人要停下來 / cannot read the receiver: a robot must stop here
+  // 讀不到接收器：印出原因並重來。用在機器人上時，這裡要停車。
+  // The receiver cannot be read: print the reason and start over. On a robot, stop the motors here.
+  if (!pad.update()) {
     Serial.println(pad.errorText());
     delay(200);
     return;
   }
-  if (!pad.padConnected()) {        // 手把沒連上：機器人也要停下來 / gamepad not connected: a robot must stop here too
+  // 接收器正常，但手把沒連上。用在機器人上時，這裡也要停車。
+  // The receiver works, but the gamepad is not linked. On a robot, stop the motors here too.
+  if (!pad.padConnected()) {
     Serial.println("Gamepad not connected");
     delay(200);
     return;
   }
 
-  Serial.print("LX=");              // 搖桿 sticks -100 ~ +100，右、上 = 正 right and up = positive
+  // 左右搖桿，-100~+100，放開 = 0；往右、往上 = 正。
+  // Both sticks, -100..+100, released = 0; right and up = positive.
+  Serial.print("LX=");
   Serial.print(pad.leftX());
   Serial.print(" LY=");
   Serial.print(pad.leftY());
@@ -157,6 +185,8 @@ void loop() {
   Serial.print(pad.rightX());
   Serial.print(" RY=");
   Serial.print(pad.rightY());
+  // 印出現在按著的每一個鍵：方向鍵、形狀鍵、肩鍵、搖桿往下按、功能鍵。
+  // Print every button that is pressed now: direction, shape, shoulder, stick-press and function buttons.
   if (pad.up()) Serial.print(" UP");
   if (pad.down()) Serial.print(" DOWN");
   if (pad.left()) Serial.print(" LEFT");

@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > **Only for MATRIX-edition sensors on the MATRIX Mini R4.** This is not the library for the "Arduino edition" (Universal I2C edition), and the two cannot be mixed.
 
-<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>Download the Arduino library (ZIP, 47 KB)</a></p>
+<p><a class="btn-download" href="/downloads/MBC_MiniR4_Sensors-1.0.0.zip" download>Download the Arduino library (ZIP, 84 KB)</a></p>
 
 Version 1.0.0. One package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English. MIT licence.
 
@@ -83,7 +83,7 @@ Headings are in degrees, clockwise seen from above = positive, and keep counting
 | `headingMagnetic()` | -32767 ~ +32767 deg | Compass only; motors and iron disturb it |
 | `yawRate()` | deg/s, one decimal | Turning speed, clockwise = positive |
 | `pitch()` | -90 ~ +90 deg | Pitch, X arrow on the sensor pointing up = positive |
-| `pitchRate()` | deg/s, one decimal | Pitch speed |
+| `pitchRate()` | deg/s, one decimal | Pitch speed: how fast the sensor turns around its X axis, not how fast `pitch()` changes |
 
 ### Functions every sensor has
 
@@ -130,21 +130,45 @@ Turn the sensor and watch the numbers in the Serial Monitor; press UP to reset.
 
 ```cpp
 /*
- * IMU_Read - 陀螺儀：讀航向、轉動速度、俯仰角 / gyro sensor: heading, turning speed, pitch
+ * IMU_Read
+ * 陀螺儀 IMU：讀航向、轉動速度、俯仰角。
+ * IMU (gyro sensor): read heading, turning speed and pitch.
  *
- * 接線 Wiring : 感應器（MATRIX 版）接 Mini R4 的 I2C1 / plug the sensor (MATRIX edition) into port I2C1
- * 板子 Board  : Arduino UNO R4 WiFi      看結果 See : Serial Monitor 115200
- * 操作 Use    : 開機時不要動；按 UP 把航向歸零 / keep still at power-on; press UP to reset the heading
+ * 做什麼：每 0.1 秒讀一次感應器，把全部數值印到電腦上；按 Mini R4 的 UP 鍵把航向歸零
+ * 需要：MATRIX Mini R4、MBC 陀螺儀 IMU（MATRIX 版）、
+ *   原廠 MatrixMiniR4 函式庫和這一包函式庫
+ * 接線：感應器接 Mini R4 的 I2C1 埠
+ * 板子：在 Arduino IDE 選 Arduino UNO R4 WiFi
+ * 操作：開機時感應器不要動
+ * 看結果：上傳後打開序列埠監控視窗，速度選 115200。
+ *   heading 是航向，順時針轉會變大；yaw_rate 是轉動速度；pitch 是俯仰角
+ *
+ * What it does: reads the sensor every 0.1 seconds and prints all values to the PC; the UP button of the
+ *   Mini R4 resets the heading to 0
+ * You need: a MATRIX Mini R4, an MBC IMU (MATRIX edition),
+ *   the original MatrixMiniR4 library and this library
+ * Wiring: sensor on port I2C1 of the Mini R4
+ * Board: select Arduino UNO R4 WiFi in the Arduino IDE
+ * Use: keep the sensor still while the power is switched on
+ * See the result: after uploading, open the Serial Monitor at 115200 baud.
+ *   heading grows when you turn clockwise; yaw_rate is the turning speed; pitch is the pitch angle
  */
 #include <MatrixMiniR4.h>
 #include <MBC_MiniR4_Sensors.h>
 
-MBC_MiniR4_IMU imu(1);              // 1 = I2C1
+// 1 = 接在 I2C1；接別的埠就改成 2、3、4。
+// 1 = port I2C1; use 2, 3 or 4 for another port.
+MBC_MiniR4_IMU imu(1);
 
 void setup() {
+  // 開啟序列埠，用來在電腦上看數字；再啟動 Mini R4。
+  // Open the serial port to see the numbers on the PC, then start the Mini R4.
   Serial.begin(115200);
   MiniR4.begin();
-  while (!imu.begin()) {            // begin() 會把航向歸零 / begin() resets the heading
+  // 找感應器，找到時會把航向歸零。找不到就印出原因，每 0.5 秒再試一次。
+  // Find the sensor; this also resets the heading to 0. If it is not found, print the reason and try again
+  // every 0.5 seconds.
+  while (!imu.begin()) {
     Serial.print("IMU: ");
     Serial.println(imu.errorText());
     delay(500);
@@ -152,14 +176,21 @@ void setup() {
 }
 
 void loop() {
+  // 按下 UP 鍵：把目前的方向當成 0 度。
+  // UP button pressed: make the current direction 0 degrees.
   if (MiniR4.BTN_UP.getState()) imu.resetHeading();
 
-  if (!imu.update()) {              // 失敗就不要用下面的數值 / do not use the values if it fails
+  // 讀一包新資料。失敗時印出原因並重來，不使用下面的數值。
+  // Read new data. If it fails, print the reason and start over; the values below are not used.
+  if (!imu.update()) {
     Serial.println(imu.errorText());
     delay(200);
     return;
   }
-  Serial.print("heading=");         // 度 degrees，順時針 = 正 clockwise = positive
+
+  // 四種航向，單位是度，順時針 = 正：1D（平地用）、3D（會傾斜時用）、融合、磁力計。
+  // Four headings in degrees, clockwise = positive: 1D (flat field), 3D (when tilting), fused, compass.
+  Serial.print("heading=");
   Serial.print(imu.heading());
   Serial.print(" 3D=");
   Serial.print(imu.heading3D());
@@ -167,11 +198,18 @@ void loop() {
   Serial.print(imu.headingFused());
   Serial.print(" compass=");
   Serial.print(imu.headingMagnetic());
-  Serial.print("  yaw_rate=");      // 度/秒 deg/s
+
+  // 轉動速度，單位是度/秒，印一位小數。
+  // Turning speed in degrees per second, printed with one decimal.
+  Serial.print("  yaw_rate=");
   Serial.print(imu.yawRate(), 1);
-  Serial.print(" pitch=");          // 度 degrees
+  // 俯仰角，單位是度，-90~+90。
+  // Pitch angle in degrees, -90..+90.
+  Serial.print(" pitch=");
   Serial.print(imu.pitch());
-  Serial.print(" pitch_rate=");     // 度/秒 deg/s
+  // 俯仰速度，單位是度/秒。
+  // Pitch speed in degrees per second.
+  Serial.print(" pitch_rate=");
   Serial.println(imu.pitchRate(), 1);
   delay(100);
 }
