@@ -32,7 +32,7 @@ The Chinese master file is https://mbc-pro-sensors.github.io/llms.txt ; the full
 - [micro:bit MakeCode](https://mbc-pro-sensors.github.io/microbit.html): pxt-mbc-sensors extension v2.
 - [Protocol plain text](https://mbc-pro-sensors.github.io/llms-protocol.txt): value tables, commands and status flags of every product.
 <!-- /gen -->
-- [Arduino library for the MATRIX Mini R4, MBC_MiniR4_Sensors 1.0.0](https://mbc-pro-sensors.github.io/downloads/MBC_MiniR4_Sensors-1.0.0.zip): only for MATRIX-edition sensors on the MATRIX Mini R4 (Arduino UNO R4 WiFi), not the library for the "Arduino edition" (Universal I2C edition); data format checked and compiles, not yet tested with every sensor on a real Mini R4. Guides at /en/sensors/<product>/matrix/arduino.html, e.g. https://mbc-pro-sensors.github.io/en/sensors/line16/matrix/arduino.html.
+- [Arduino library for the MATRIX Mini R4, MBC_MiniR4_Sensors 1.0.0](https://mbc-pro-sensors.github.io/downloads/MBC_MiniR4_Sensors-1.0.0.zip): only for MATRIX-edition sensors on the MATRIX Mini R4 (Arduino UNO R4 WiFi), not the library for the "Arduino edition" (Universal I2C edition); status: in testing. Guides at /en/sensors/<product>/matrix/arduino.html, e.g. https://mbc-pro-sensors.github.io/en/sensors/line16/matrix/arduino.html.
 
 ## Downloads
 

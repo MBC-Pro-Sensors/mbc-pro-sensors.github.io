@@ -269,7 +269,7 @@ MATRIXblock 的攝影機積木只有 mVision（Serial1 115200）和 HuskyLens，
 
 - **只給「MATRIX 版感應器＋MATRIX Mini R4」用**，跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。
 - 開發板選 **Arduino UNO R4 WiFi**，另外要裝原廠函式庫 **MatrixMiniR4**；這包不會改到原廠的檔案。
-- 每一款的資料格式都對照過，也都能編譯；還沒有全部接上 Mini R4 測試，循線範例也還沒放到車上跑過。
+- 測試狀態：測試中
 
 安裝步驟、函式和範例，看你那一款的說明：
 

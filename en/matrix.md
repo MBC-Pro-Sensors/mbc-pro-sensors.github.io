@@ -269,7 +269,7 @@ If you prefer C++ to blocks, use this package: every value has its own function 
 
 - **Only for MATRIX-edition sensors on the MATRIX Mini R4.** It is not the library for the "Arduino edition" (Universal I2C edition), and the two cannot be mixed.
 - Select the board **Arduino UNO R4 WiFi** and also install the original **MatrixMiniR4** library; this package does not change its files.
-- The data format of every sensor was checked and everything compiles. The library has not been tested with every sensor on a real Mini R4 yet, and the line-following examples have not been run on a robot.
+- Status: in testing
 
 For installation, functions and examples, open the guide of your sensor:
 

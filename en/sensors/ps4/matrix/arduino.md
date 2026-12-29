@@ -11,14 +11,11 @@
 Version 1.0.0. One package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English. MIT licence.
 
 > [!NOTE]
-> Test status: the data format of every sensor was checked and everything compiles. The library has not been tested with every sensor on a real Mini R4 yet, and the line-following examples have not been run on a robot. If something goes wrong, please [tell us](/en/contact.md).
+> Status: in testing
 
 ## Which edition and how to connect
 
 Get the **MATRIX edition** of the Controller PS4/PS5 and connect it to any of the ports **I2C1 to I2C4** of the Mini R4 with the stock MATRIX 4-pin cable.
-
-> [!NOTE]
-> The MATRIX edition of this product has not been tested on a Mini R4 yet. Please [ask us](/en/contact.md) before you order.
 
 <figure class="ref-fig"><img src="/images/figures/ps4/wiring-matrix.svg" alt="Controller PS4/PS5 × MATRIX Mini R4" loading="lazy"></figure>
 

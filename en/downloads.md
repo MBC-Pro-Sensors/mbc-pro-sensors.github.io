@@ -72,7 +72,7 @@ Method A (stock 0x22 blocks) needs no download. Both methods and every product's
 | :--- | :--- |
 | [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | Arduino library 1.0.0 for the MATRIX Mini R4: C++ in the Arduino IDE, one package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English, MIT licence. Only for MATRIX-edition sensors on the Mini R4; it is not the library for "Arduino edition" sensors |
 
-The data format of every sensor was checked and everything compiles; it has not been tested with every sensor on a real Mini R4 yet. Installation and a guide for each sensor: [MATRIX overview](/en/matrix.md).
+Status: in testing. Installation and a guide for each sensor: [MATRIX overview](/en/matrix.md).
 
 With MATRIXblock the stock colour-sensor blocks (0x22) read the sensors, nothing to download.
 <!-- /show -->

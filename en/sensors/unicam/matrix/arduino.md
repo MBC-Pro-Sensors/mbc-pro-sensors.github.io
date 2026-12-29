@@ -12,7 +12,7 @@ Write C++ in the Arduino IDE and call a function to get the position of a colour
 Version 1.0.0. One package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English. MIT licence.
 
 > [!NOTE]
-> Test status: the data format of every sensor was checked and everything compiles. The library has not been tested with every sensor on a real Mini R4 yet, and the line-following examples have not been run on a robot. If something goes wrong, please [tell us](/en/contact.md).
+> Status: in testing
 
 ## Which edition and how to connect
 
@@ -20,9 +20,6 @@ Version 1.0.0. One package for all eight MATRIX-edition sensors, with 12 example
 2. Connect it to the **UART port** of the Mini R4 (the mVision camera port), **not I2C**.
 3. The host name in the top-left corner of the camera screen turns green when it is connected.
 4. Choose the mode in the **MODE** menu on the camera. The camera does not report its mode, so your program must name the same one.
-
-> [!NOTE]
-> The MATRIX edition of this product has not been tested on a Mini R4 yet. Please [ask us](/en/contact.md) before you order.
 
 ## Install
 

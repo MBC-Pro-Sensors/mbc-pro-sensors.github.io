@@ -37,12 +37,12 @@ const exampleCode = (dir) => {
 const kb = () => Math.round(fs.statSync(ZIP.abs).size / 1024);
 
 // ---------------------------------------------------------------- 每一款的資料
-// blocks／lib：入口頁比較表「拿到的數字」；tested：積木用法在 Mini R4 上的測試日期（null＝還沒測）
+// blocks／lib：入口頁比較表「拿到的數字」；tested：積木用法在 Mini R4 上的測試日期（null＝測試中）
 // fns：[函式, 範圍, 說明]；old：較早出貨的感應器；cmds：[函式, 名稱, 說明, 程式]；ex：[範例資料夾, 名稱, 說明]
 const LINE_EX = (n) => [
   [`Line${n}_Read`, ['讀全部數值', 'Read every value'], ['序列埠監控視窗會印出線位置、細位置、線寬、線段數和每一路光值。第一次先跑這支。', 'Prints the line position, fine position, width, segments and the light of every channel. Run this one first.']],
   ['Line_Calibrate', ['用 Mini R4 的按鈕校準', 'Calibrate with the Mini R4 buttons'], [n === 8 ? '按 UP 開始 5 秒校準。這支寫的是 16 路，8 路請照註解把類別改成 `MBC_MiniR4_Line8`。' : '按 UP 開始 5 秒校準，換場地、換高度之後做一次。', n === 8 ? 'Press UP to start the 5-second calibration. The sketch is written for 16 channels; change the class to `MBC_MiniR4_Line8` as the comment says.' : 'Press UP to start the 5-second calibration. Do it after changing the field or the sensor height.']],
-  [`Line${n}_FollowLine`, ['循線小車', 'Follow a line'], ['左馬達接 M1、右馬達接 M2，按 UP 開始、按 DOWN 停止。這支還沒放到車上跑過：先把車輪架空，確認方向對了再放到地上。', 'Left motor on M1, right motor on M2; press UP to start and DOWN to stop. It has not been run on a robot yet: lift the wheels first and check the directions.']],
+  [`Line${n}_FollowLine`, ['循線小車', 'Follow a line'], ['左馬達接 M1、右馬達接 M2，按 UP 開始、按 DOWN 停止。測試中：先把車輪架空，確認方向對了再放到地上。', 'Left motor on M1, right motor on M2; press UP to start and DOWN to stop. In testing: lift the wheels first and check the directions.']],
 ];
 const LINE = (n) => ({
   cls: `MBC_MiniR4_Line${n}`, obj: 'line', test: `Line${n}_Read`, okText: ['Line sensor OK', 'Line sensor OK'],
@@ -224,14 +224,8 @@ const dlButton = (lang) => `<p><a class="btn-download" href="${ZIP.href}" downlo
 const onlyFor = (lang) => T(lang,
   '> [!IMPORTANT]\n> **這包只給「MATRIX 版感應器＋MATRIX Mini R4」用。** 它跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。',
   '> [!IMPORTANT]\n> **Only for MATRIX-edition sensors on the MATRIX Mini R4.** This is not the library for the "Arduino edition" (Universal I2C edition), and the two cannot be mixed.');
-// 開頭不能用粗體：建置時會把「粗體開頭＋很長」的提示收起來，測試狀態要直接看得到
-const status = (lang) => T(lang,
-  '> [!NOTE]\n> 測試狀態：每一款的資料格式都對照過，也都能編譯；這包還沒有全部接上 Mini R4 測試，循線範例也還沒放到車上跑過。用起來有問題，請 [告訴我們](/contact.md)。',
-  '> [!NOTE]\n> Test status: the data format of every sensor was checked and everything compiles. The library has not been tested with every sensor on a real Mini R4 yet, and the line-following examples have not been run on a robot. If something goes wrong, please [tell us](/en/contact.md).');
-// 積木用法也還沒在 Mini R4 上測過的產品（tested: null）：訂購前先問
-const askFirst = (lang) => T(lang,
-  '> [!NOTE]\n> 這款的 MATRIX 版還沒有在 Mini R4 上測試，訂購前請先 [問我們](/contact.md)。',
-  '> [!NOTE]\n> The MATRIX edition of this product has not been tested on a Mini R4 yet. Please [ask us](/en/contact.md) before you order.');
+// 測試狀態（2026-12-29 使用者決定：網頁上只寫「測試中」）。上機測完改這裡，還有 ways() 的比較表、LINE_EX 的循線範例說明
+const status = (lang) => T(lang, '> [!NOTE]\n> 測試狀態：測試中', '> [!NOTE]\n> Status: in testing');
 const dlNote = (lang) => T(lang, `版本 ${ZIP.version}。8 款 MATRIX 版感應器共用這一包，附 12 支範例和中英文註解，MIT 授權。`, `Version ${ZIP.version}. One package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English. MIT licence.`);
 const downloadList = (lang) => `- [${T(lang, 'Mini R4 的 Arduino 函式庫', 'Arduino library for the Mini R4')} ${ZIP.name}](${ZIP.href})\n- [${T(lang, '下載中心（全部產品的函式庫、韌體、型錄）', 'Download centre (libraries, firmware, catalogue for every product)')}](${pre(lang)}/downloads.md)`;
 const fnTable = (rows, lang) => table([T(lang, '函式', 'Function'), T(lang, '範圍', 'Range'), T(lang, '說明', 'Meaning')], rows.map(([f, r, zh, en]) => [code1(f), pick(r, lang), T(lang, zh, en)]));
@@ -280,7 +274,6 @@ export function swBody({ key, lang, name, wiring, setup }) {
   out.push(onlyFor(lang), '', dlButton(lang), '', dlNote(lang), '', status(lang), '');
   out.push(`## ${T(lang, '要買哪個版本、怎麼接', 'Which edition and how to connect')}`, '');
   out.push(T(lang, `買 **MATRIX 版**的${name}，用 MATRIX 原廠 4 pin 感應器線，接 Mini R4 的 **I2C1～I2C4** 任一個埠。`, `Get the **MATRIX edition** of the ${name} and connect it to any of the ports **I2C1 to I2C4** of the Mini R4 with the stock MATRIX 4-pin cable.`), '');
-  if (!d.tested) out.push(askFirst(lang), '');
   if (wiring) out.push(wiring, '');
   out.push(`## ${T(lang, '安裝與設定', 'Setup')}`, '', setup, '');
   out.push(`## ${T(lang, '最短的程式', 'Shortest program')}`, '', fence(shortest(key, lang), 'cpp'), '', three(lang), '');
@@ -304,8 +297,8 @@ const ways = (lang, d) => table(['', T(lang, 'MATRIXblock 積木', 'MATRIXblock 
   [T(lang, '適合', 'Best for'), T(lang, '用積木寫程式', 'Programming with blocks'), T(lang, '用 Arduino IDE 寫 C++', 'Writing C++ in the Arduino IDE')],
   [T(lang, '要裝什麼', 'What to install'), T(lang, '只要 MATRIXblock', 'MATRIXblock only'), T(lang, 'Arduino IDE、原廠 MatrixMiniR4 函式庫、這包 ZIP', 'Arduino IDE, the original MatrixMiniR4 library and this ZIP')],
   [T(lang, '拿到的數字', 'What you get'), T(lang, ...d.blocks), T(lang, ...d.lib)],
-  [T(lang, '在 Mini R4 上測過嗎', 'Tested on a Mini R4'), d.tested ? T(lang, `實測通過（${d.tested}）`, `Yes, passed (${d.tested})`) : T(lang, '還沒有', 'Not yet'),
-    T(lang, '資料格式對照過、編譯通過，還沒全部測完', 'Data format checked and compiles; not fully tested yet')],
+  [T(lang, '在 Mini R4 上測過嗎', 'Tested on a Mini R4'), d.tested ? T(lang, `實測通過（${d.tested}）`, `Yes, passed (${d.tested})`) : T(lang, '測試中', 'In testing'),
+    T(lang, '測試中', 'In testing')],
 ]);
 export function entryBody({ key, lang, name, wiring, tiles, learn }) {
   const cam = key === 'unicam';
@@ -315,7 +308,7 @@ export function entryBody({ key, lang, name, wiring, tiles, learn }) {
   } : R4[key];
   const out = [];
   out.push(T(lang, `買 **MATRIX 版**的${name}，接到 Mini R4 上。寫程式有兩種方法，選一種就好；感應器和接線都一樣。`, `Get the **MATRIX edition** of the ${name} and plug it into the Mini R4. There are two ways to program it, pick one. The sensor and the wiring are the same.`), '');
-  if (!d.tested) out.push(askFirst(lang), '');
+  if (!d.tested) out.push(status(lang), '');
   out.push(`## ${T(lang, '選你用的軟體', 'Pick your software')}`, '', tiles, '', dlButton(lang), '');
   out.push(T(lang, '這包只給「MATRIX 版感應器＋MATRIX Mini R4」用，跟「Arduino 版」（通用 I2C 版）感應器的函式庫不同，不能混用。', 'The library is only for MATRIX-edition sensors on the MATRIX Mini R4. It is not the library for the "Arduino edition" (Universal I2C edition), and the two cannot be mixed.')
     + '\n\n' + T(lang, `[Arduino 函式庫怎麼安裝、怎麼用](/sensors/${key}/matrix/arduino.md)`, `[How to install and use the Arduino library](/en/sensors/${key}/matrix/arduino.md)`), '');
@@ -395,7 +388,7 @@ export function unicamPages(lang, head) {
   a.push(onlyFor(lang), '', dlButton(lang), '', dlNote(lang), '', status(lang), '');
   a.push(`## ${T(lang, '要買哪個版本、怎麼接', 'Which edition and how to connect')}`, '', T(lang,
     '1. 買 **MATRIX 版**的神攝手。\n2. 接 Mini R4 的 **UART 埠**（接 mVision 攝影機的那一個），**不是 I2C**。\n3. 相機螢幕左上角的主機名稱變綠色，就是連上了。\n4. 在相機的 **MODE** 選單選模式。相機不會告訴程式現在是哪個模式，所以程式裡要填一樣的。',
-    '1. Get the **MATRIX edition** of the SharpShot Vision.\n2. Connect it to the **UART port** of the Mini R4 (the mVision camera port), **not I2C**.\n3. The host name in the top-left corner of the camera screen turns green when it is connected.\n4. Choose the mode in the **MODE** menu on the camera. The camera does not report its mode, so your program must name the same one.'), '', askFirst(lang), '');
+    '1. Get the **MATRIX edition** of the SharpShot Vision.\n2. Connect it to the **UART port** of the Mini R4 (the mVision camera port), **not I2C**.\n3. The host name in the top-left corner of the camera screen turns green when it is connected.\n4. Choose the mode in the **MODE** menu on the camera. The camera does not report its mode, so your program must name the same one.'), '');
   a.push(`## ${T(lang, '安裝', 'Install')}`, '', installSteps(lang), '');
   a.push(`## ${T(lang, '最短的程式', 'Shortest program')}`, '', fence(shortest('unicam', lang), 'cpp'), '', three(lang), '');
   a.push(`## ${T(lang, '每個模式能用的函式', 'Functions for each mode')}`, '', T(lang,

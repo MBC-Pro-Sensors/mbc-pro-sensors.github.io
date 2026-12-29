@@ -6,7 +6,7 @@
 Get the **MATRIX edition** of the Controller PS4/PS5 and plug it into the Mini R4. There are two ways to program it, pick one. The sensor and the wiring are the same.
 
 > [!NOTE]
-> The MATRIX edition of this product has not been tested on a Mini R4 yet. Please [ask us](/en/contact.md) before you order.
+> Status: in testing
 
 ## Pick your software
 
@@ -27,7 +27,7 @@ The library is only for MATRIX-edition sensors on the MATRIX Mini R4. It is not 
 | Best for | Programming with blocks | Writing C++ in the Arduino IDE |
 | What to install | MATRIXblock only | Arduino IDE, the original MatrixMiniR4 library and this ZIP |
 | What you get | Buttons packed into two numbers you split yourself; sticks 0–99 | One function per button, true while pressed; sticks -100 to +100; gamepad battery |
-| Tested on a Mini R4 | Not yet | Data format checked and compiles; not fully tested yet |
+| Tested on a Mini R4 | In testing | In testing |
 
 ## Wiring
 

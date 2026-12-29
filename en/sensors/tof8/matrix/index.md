@@ -24,7 +24,7 @@ The library is only for MATRIX-edition sensors on the MATRIX Mini R4. It is not 
 | Best for | Programming with blocks | Writing C++ in the Arduino IDE |
 | What to install | MATRIXblock only | Arduino IDE, the original MatrixMiniR4 library and this ZIP |
 | What you get | Distance in 7 directions (cm); the two front lasers give the closer one | All 8 distances, closest and most open direction, front (cm and mm); whether each laser works |
-| Tested on a Mini R4 | Yes, passed (2026-11-02) | Data format checked and compiles; not fully tested yet |
+| Tested on a Mini R4 | Yes, passed (2026-11-02) | In testing |
 
 ## Wiring
 

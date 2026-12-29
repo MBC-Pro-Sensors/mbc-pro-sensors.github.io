@@ -72,7 +72,7 @@ MBC 全系列的函式庫、積木擴充、範例程式與型錄，集中在這�
 | :--- | :--- |
 | [MBC_MiniR4_Sensors-1.0.0.zip](/downloads/MBC_MiniR4_Sensors-1.0.0.zip) | MATRIX Mini R4 的 Arduino 函式庫 1.0.0：用 Arduino IDE 寫 C++，8 款 MATRIX 版感應器共用，附 12 支範例和中英文註解，MIT 授權。只給「MATRIX 版感應器＋Mini R4」用，跟「Arduino 版」感應器的函式庫不同 |
 
-這包的資料格式都對照過、也都能編譯，還沒有全部接上 Mini R4 測試。安裝步驟與每一款的說明：[MATRIX 總覽](/matrix.md)。
+測試狀態：測試中。安裝步驟與每一款的說明：[MATRIX 總覽](/matrix.md)。
 
 用 MATRIXblock 積木的話，原廠顏色感應器積木（0x22）就能讀，不用下載任何東西。
 <!-- /show -->

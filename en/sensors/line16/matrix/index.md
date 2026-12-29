@@ -24,7 +24,7 @@ The library is only for MATRIX-edition sensors on the MATRIX Mini R4. It is not 
 | Best for | Programming with blocks | Writing C++ in the Arduino IDE |
 | What to install | MATRIXblock only | Arduino IDE, the original MatrixMiniR4 library and this ZIP |
 | What you get | Line position, fine position, width; light values four channels per number, 0–3 each | Line position, fine position, width, light of every channel 0–100, which channels see the line, forks; calibration from your program |
-| Tested on a Mini R4 | Yes, passed (2026-11-06) | Data format checked and compiles; not fully tested yet |
+| Tested on a Mini R4 | Yes, passed (2026-11-06) | In testing |
 
 ## Wiring
 

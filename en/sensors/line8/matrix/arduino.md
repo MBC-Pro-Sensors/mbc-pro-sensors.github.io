@@ -11,7 +11,7 @@
 Version 1.0.0. One package for all eight MATRIX-edition sensors, with 12 examples and comments in Chinese and English. MIT licence.
 
 > [!NOTE]
-> Test status: the data format of every sensor was checked and everything compiles. The library has not been tested with every sensor on a real Mini R4 yet, and the line-following examples have not been run on a robot. If something goes wrong, please [tell us](/en/contact.md).
+> Status: in testing
 
 ## Which edition and how to connect
 
@@ -265,7 +265,7 @@ void loop() {
 
 ### Follow a line <small>Line8_FollowLine</small>
 
-Left motor on M1, right motor on M2; press UP to start and DOWN to stop. It has not been run on a robot yet: lift the wheels first and check the directions.
+Left motor on M1, right motor on M2; press UP to start and DOWN to stop. In testing: lift the wheels first and check the directions.
 
 ```cpp
 /*
