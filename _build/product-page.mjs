@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ico } from './site-ui.mjs';
-import { ART } from './product-art.mjs';
+import { ART, MODES } from './product-art.mjs';
 
 const T = {
   zh: {
@@ -26,9 +26,16 @@ const SPEC = {
 
 export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAttr }) {
   const D = JSON.parse(fs.readFileSync(path.join(BUILD, 'product-pages.json'), 'utf8'));
-  const both = (s) => (s.includes('｜') ? s.split('｜').map((x, i) => `<span class="${i ? 'mb' : 'dk'}">${x}</span>`).join('') : s);
   const img = (id) => `/images/home/p-${id}.webp`;
   const L = (o, lang) => (o && (o[lang] || o.zh)) || '';
+
+  // 神攝手：這台主機一次最多給幾色，數字讀逐格對照表（說明區「各主機給幾色」也是同一份），回傳 [大數字, 說明]
+  const CAM = JSON.parse(fs.readFileSync(path.join(BUILD, 'protocol/unicam/cam_universal_layout.json'), 'utf8')).entries.filter((e) => e.mode === 1 && e.sub === 1);
+  function colors(C, h, lang) {
+    const { n } = CAM.find((e) => e.host === ({ spike: 'pyb', ev3: 'ev3', matrix: 'mx' }[h] || 'i2c'));
+    return [C.n, C[h] || C.any].map((s) => s.replace('{n}', n).replace('{host}', ui.D.hosts[h][lang === 'en' ? 1 : 0]));
+  }
+  const firstHost = (key, lang) => { const own = ui.hostsOf(key, lang).map((h) => h.id); return ui.HOSTS.find((h) => own.includes(h)); };
 
   // <!-- specs -->：products.json 的供電、尺寸、保固等，後面緊接著表格就併成同一張
   function specs(key, lang, more = '') {
@@ -62,15 +69,16 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const q = (h) => quote(lang, name, h ? D.editions[lang][h] : '');
     const ext = lang === 'en' ? '' : ' target="_blank" rel="noopener"';
     // 只有一種主機就不用選，直接寫清楚插哪裡
-    const list = ui.HOSTS.filter((h) => own.includes(h) || (P.none || x.none || []).includes(h)), first = list.find((h) => own.includes(h));
+    const list = ui.HOSTS.filter((h) => own.includes(h) || (P.none || x.none || []).includes(h)), first = firstHost(key, lang);
+    const num = (h) => { if (!x.colors) return ''; const [n, s] = colors(x.colors, h, lang); return ` data-n="${escAttr(n)}" data-n-text="${escAttr(s)}"`; };
     const pick = own.length > 1
       ? `<fieldset><legend>${t.pick}</legend><div class="seg">${list.map((h) => (own.includes(h)
-        ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}"${P.photos ? ` data-img="${img((P.photoOf || {})[h] || P.photos[0])}"` : ''}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
+        ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}"${P.photos ? ` data-img="${img((P.photoOf || {})[h] || P.photos[0])}"` : ''}${num(h)}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
         : `<button type="button" class="opt" disabled aria-label="${escAttr(t.none(ui.D.hosts[h][lang === 'en' ? 1 : 0]))}">${ui.hn(h, lang)}</button>`)).join('')}</div></fieldset>`
       : '';
     const facts = (x.facts || ['power', 'fit', 'ship']).map((f) => D.facts[lang][f] || f);
     const msrp = PRODUCTS[key].msrp;
-    return `<div class="buy"><h1>${name}</h1><p class="lead">${lead}</p>` +
+    return `<div class="buy"><h1>${name}</h1><p class="lead">${lead}</p>` + (COMPARE.includes(key) ? `<p class="which"><a class="link" href="#compare">${D.cmp[lang].title}${ico('chev')}</a></p>` : '') +
       (soon ? `<p class="pr dev">${t.dev}</p>` : lang === 'zh' && msrp ? `<p class="pr">NT$${ui.money(msrp.twd)}<small>${t.msrp}</small></p><p class="small mute">${t.only}</p>` : '') +
       pick + (own.length ? `<div class="hint" aria-live="polite"><p>${hint(first)}</p>${ui.hostsIn(key, 'ask').length ? `<p class="ask"${ui.state(key, first) === 'ask' ? '' : ' hidden'}>${t.askFirst}</p>` : ''}</div>` : '') +
       `<div class="cta"><a class="ubtn lg quote" href="${escAttr(q(own.length > 1 ? first : ''))}"${ext}>${soon ? t.devAsk : t.line}</a>` +
@@ -82,19 +90,32 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const x = D.pages[key][lang], art = ART[key];
     if (!x.why) return '';
     const half = (i, [h, p]) => `<div><div class="field">${art[i]}</div><h3>${h}</h3><p>${p}</p></div>`;
-    return `<section class="wrap block"><h2>${ui.nb(lang, ...x.why.split('|'))}</h2><div class="two">${half(0, x.a)}${half(1, x.b)}</div>${compare(key, lang)}</section>`;
+    return `<section class="wrap block"><h2>${ui.nb(lang, ...x.why.split('|'))}</h2><div class="two">${half(0, x.a)}${half(1, x.b)}</div></section>`;
   }
-  // 循行者：原廠、8 路、16 路比較，另一款的欄名連過去
+  // 循行者：先比 8 路和 16 路的差別（另一款的欄名連過去），兩款相同的再跟原廠比
+  const COMPARE = ['line8', 'line16'];
   function compare(key, lang) {
-    const cols = ['', 'line8', 'line16'], me = cols.indexOf(key), C = D.cmp[lang];
-    if (me < 1) return '';
-    const cls = (i) => (i === me ? ' class="me"' : '');
-    return `<div class="cmp"><table data-tidy="no"><thead><tr><td></td>${C.head.map((h, i) => `<th scope="col"${cls(i)}>${i && i !== me ? `<a class="link" href="${ui.pre(lang)}/sensors/${cols[i]}/">${h}</a>` : h}</th>`).join('')}</tr></thead><tbody>${C.rows.map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((c, i) => `<td${cls(i)}>${both(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const me = COMPARE.indexOf(key), C = D.cmp[lang];
+    if (me < 0) return '';
+    const table = (head, rows, on) => {
+      const cls = (i) => (i === on ? ' class="me"' : '');
+      return `<div class="cmp"><table data-tidy="no"><thead><tr><td></td>${head.map((h, i) => `<th scope="col"${cls(i)}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((c, i) => `<td${cls(i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    };
+    const head = C.head.map((h, i) => (i === me ? h : `<a class="link" href="${ui.pre(lang)}/sensors/${COMPARE[i]}/">${h}</a>`));
+    const price = C.price ? [[C.price, ...COMPARE.map((k) => `NT$${ui.money(PRODUCTS[k].msrp.twd)}`)]] : [];
+    return `<section class="wrap block"><h2 id="compare">${C.title}</h2>${table(head, [...C.diff, ...price], me)}<p class="small mute">${C.note}</p>` +
+      `<h3>${C.both}</h3>${table(C.sameHead, C.same, 1)}</section>`;
   }
 
   function numbers(key, lang) {
     const P = D.pages[key], x = P[lang];
     if (!x.stats) return '';
+    if (x.modes) {
+      const M = x.modes, C = x.colors, [n, s] = colors(C, firstHost(key, lang), lang), go = ([text, to]) => `<a class="link" href="${to}">${text}</a>`;
+      return `<section class="wrap block"><div class="bh"><h2>${ui.nb(lang, ...M.title.split('|'))}</h2>${go(M.more)}</div>` +
+        `<ul class="modes">${M.list.map(([h, p], i) => `<li>${MODES[i]}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ul>` +
+        `<ul class="stats row"><li class="by-host"><big>${n}</big><span>${s}</span>${go(C.more)}</li>${x.stats.slice(2).map(([b, t]) => `<li><big>${b}</big><span>${t}</span></li>`).join('')}</ul></section>`;
+    }
     const stats = `<ul class="stats">${x.stats.map(([n, s]) => `<li><big>${n}</big><span>${s}</span></li>`).join('')}</ul>`;
     return P.video
       ? `<section class="wrap block vs"><a class="yt-lite" href="https://www.youtube.com/watch?v=${P.video}" target="_blank" rel="noopener" data-yt="${P.video}" data-title="${escAttr(x.videoAlt)}">${ui.vid(P.video, x.videoAlt)}</a>${stats}</section>`
@@ -121,7 +142,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const thumbs = photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" data-src="${img(p)}" aria-pressed="${!i}" aria-label="${escAttr(x.photoAlt[i])}"><img src="${img(p)}" alt="" width="800" height="600" loading="lazy"></button>`).join('')}</div>` : '';
     return `<nav class="wrap crumb" aria-label="${t.crumb}"><a href="${ui.pre(lang)}/#products">${t.all}</a><span>${name}</span></nav>` +
       `<section class="wrap pd"><div>${tile}${thumbs}</div>${buy(key, lang, soon)}</section>` +
-      why(key, lang) + numbers(key, lang) + tutorials(key, lang, soon) +
+      why(key, lang) + compare(key, lang) + numbers(key, lang) + tutorials(key, lang, soon) +
       `<section class="wrap block"><h2>${x.more || t.more}</h2>${accordions(mergeSpecs(body, key, lang), file)}</section>`;
   }
   return { render, has: (k) => !!D.pages[k] };

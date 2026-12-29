@@ -2,7 +2,7 @@
 // 圖裡不放文字（中英文共用一張），顏色照比賽桌：白墊子、黑線、純色方塊；蒂芬妮綠只標我們的產品。
 const INK = '#14181b', GREY = '#cfd6d8', TEAL = '#0abab5', BODY = '#e6eaea', WHEEL = '#414b50';
 const Y = '#f2c200', B = '#1e6fe8', R = '#d62828', G = '#2e9e4f';
-const svg = (s) => `<svg viewBox="0 0 588 310" aria-hidden="true" focusable="false">${s}</svg>`;
+const svg = (s, size = '588 310') => `<svg viewBox="0 0 ${size}" aria-hidden="true" focusable="false">${s}</svg>`;
 const box = (x, y, s, c) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}"/>`;
 const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const line = (d, c = INK, w = 4, more = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${more}/>`;
@@ -40,6 +40,16 @@ const blocks = [[86, 70, 74, R], [238, 150, 62, Y], [360, 54, 84, B], [470, 176,
 const spot = svg(blocks.map(([x, y, s, c]) => `<g opacity=".28">${box(x, y, s, c)}</g>`).join('') + `<circle cx="269" cy="181" r="22" fill="${Y}" stroke="${INK}" stroke-width="4"/>${line('M269 310V250', INK, 26)}${line('M269 244V212', INK, 4, dash)}`);
 const view = svg(blocks.map(([x, y, s, c]) => box(x, y, s, c) + `<rect x="${x - 10}" y="${y - 10}" width="${s + 20}" height="${s + 20}" fill="none" stroke="${TEAL}" stroke-width="5"/>`).join('') +
   [[34, 30, 0], [554, 30, 90], [554, 280, 180], [34, 280, 270]].map(([x, y, d]) => at(x, y, line('M0 34V0H34', INK, 5), d)).join(''));
+
+// 神攝手五種模式的小圖，順序跟相機選單一樣：顏色追蹤、座標取色、照順序給色號、循線、物體偵測
+const small = (s) => svg(s, '200 140');
+export const MODES = [
+  small(box(22, 24, 30, Y) + box(146, 88, 34, B) + box(76, 40, 52, R) + `<rect x="67" y="31" width="70" height="70" fill="none" stroke="${TEAL}" stroke-width="5"/>${line('M102 6V24M102 108V134M6 66H60M144 66H194', TEAL, 3, dash)}`),
+  small([[R, 0, 0], [Y, 1, 0], [B, 2, 0], [G, 0, 1], [R, 1, 1], [Y, 2, 1]].map(([c, x, y]) => box(25 + x * 54, 19 + y * 54, 42, c) + dot(46 + x * 54, 40 + y * 54, 11, '#fff') + dot(46 + x * 54, 40 + y * 54, 6, TEAL)).join('')),
+  small([Y, R, G, B].map((c, i) => box(17 + i * 44, 34, 34, c)).join('') + line('M20 104H176', TEAL, 6) + arrow(180, 104, 0, TEAL)),
+  small(line('M70 160C70 100 130 90 130 40V-20', INK, 20) + [[116, 81], [76, 117], [36, 130]].map(([y, x]) => line(`M24 ${y}H176`, TEAL, 3, dash) + dot(x, y, 9, '#fff') + dot(x, y, 6, TEAL)).join('')),
+  small(`<circle cx="42" cy="46" r="24" fill="${G}" stroke="${TEAL}" stroke-width="5"/><path d="M104 60L132 108H76Z" fill="${Y}" stroke="${TEAL}" stroke-width="5" stroke-linejoin="round"/><rect x="138" y="22" width="44" height="44" fill="${R}" stroke="${TEAL}" stroke-width="5"/>`),
+];
 
 // 手把；原點在中心
 const pad = (n, c) => `<path d="M-74 -40Q-96 -40 -102 -16L-116 40Q-120 62 -100 62Q-86 62 -74 44L-58 22H58L74 44Q86 62 100 62Q120 62 116 40L102 -16Q96 -40 74 -40Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` +
