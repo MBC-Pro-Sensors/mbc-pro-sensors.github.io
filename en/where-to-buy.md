@@ -41,6 +41,7 @@
 <h2>In your country</h2>
 <ul class="lst geo">
 <li id="brazil"><big>Brazil</big><p>AstroGenius is our promotion partner in Brazil. Their site has product information and support in Portuguese, and an interest list for the first import. To order now, email us and we ship to Brazil</p><span class="bt"><a class="ubtn ghost" href="https://www.astrogenius.com.br/sensores" target="_blank" rel="noopener" hreflang="pt-BR">Go to AstroGenius (Portuguese)</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Brazil">Email us</a></span></li>
+<li id="panama"><big>Panama</big><p>TEKBOT LAB is our authorized distributor in Panama. Their site has a product catalog, tutorials and technical support in Spanish. They are also on <a class="link" href="https://www.instagram.com/tekbot_lab/" target="_blank" rel="noopener">Instagram</a>. To order from us, email us and we ship to Panama</p><span class="bt"><a class="ubtn ghost" href="https://tekbotlab.com/mbc/" target="_blank" rel="noopener" hreflang="es-PA">Go to TEKBOT LAB (Spanish)</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Panama">Email us</a></span></li>
 <li id="taiwan"><big>Taiwan</big><p>Order from us on LINE. Prices in Taiwan dollars are on the Chinese page</p><a class="ubtn ghost" href="/where-to-buy.md" hreflang="zh-TW">Chinese page</a></li>
 </ul>
 </section>
@@ -51,7 +52,7 @@
 </section>
 <section class="wrap block" id="distributors">
 <div class="go-box">
-<div><b>Local distributors</b><p class="mute">We are appointing the first ones now. If your country has a distributor, we suggest asking them first: local stock, local currency and invoices, faster delivery. You can still order from us</p></div>
+<div><b>Local distributors</b><p class="mute">We are appointing more. If your country has a distributor, we suggest asking them first: questions and support in your own language. You can still order from us</p></div>
 <div class="bt"><a class="ubtn ghost" href="/en/distributors.md">Become a distributor</a></div>
 </div>
 </section>
