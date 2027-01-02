@@ -1,5 +1,42 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: Ranger 2-Way Laser Distance Sensor for SPIKE and EV3 | MBC-Pro Sensors -->
+<!-- description: The Ranger 2-Way is a laser distance sensor. Two beams measure left and right separately, up to 120 cm, so you also know which side an object left from. -->
 # Ranger 2-Way Laser Ranging (TOF2)
+
+## Specifications
+
+<!-- specs -->
+
+| Item | Spec |
+| :--- | :--- |
+| Sensing elements | 2 laser time-of-flight (ToF) ranging units (one left, one right) |
+| Range | 0 to 1200 mm (a reading of 120 cm = no target on that side) |
+| Fault detection | Detects init failures, bus errors and timeouts per sensor |
+
+## Questions
+
+### It reads 120 cm
+
+Nothing is within range on that side. This is normal. EV3 reads 100.
+
+### Left and right differ slightly against a flat wall
+
+The two beams have a tiny difference in angle, which is normal. If you only need the distance, use the average. EV3 mode 0 already does this.
+
+### One side never reports
+
+Try another cable and another port. If it still does not report, [contact us](/en/support.md) for service.
+
+### 2-Way or 8-Way
+
+For simple collision avoidance, distance and left/right detection, choose the 2-Way. For sumo and for a full 180° view, choose the [8-Way](/en/sensors/tof8/).
+
+## In the box
+
+- 1 Ranger 2-Way laser distance sensor, with the connector for the edition you choose
+- 1 connection cable, 25 cm
+
+A case is not included.
 
 ## Editions and software
 
@@ -39,16 +76,6 @@ When the target disappears, your robot knows which way to turn.
 | EV3 mode 0 | Average of left and right (0 to 100: 1 unit = 1.2 cm, 100 = no target) |
 | EV3 mode 1 | Left distance, right distance (0 to 100 each, same scale; EV3 blocks: Beacon channel 1 Heading = left, Proximity = right) |
 
-## Specifications
-
-<!-- specs -->
-
-| Item | Spec |
-| :--- | :--- |
-| Sensing elements | 2 laser time-of-flight (ToF) ranging units (one left, one right) |
-| Range | 0 to 1200 mm (a reading of 120 cm = no target on that side) |
-| Fault detection | Detects init failures, bus errors and timeouts per sensor |
-
 ## Example files
 
 | Hub | Files |
@@ -61,20 +88,8 @@ When the target disappears, your robot knows which way to turn.
 
 > Import the library file into the same Pybricks project without renaming it.
 
-## Questions
+## Shipping, payment and warranty
 
-### It reads 120 cm
-
-Nothing is within range on that side. This is normal. EV3 reads 100.
-
-### Left and right differ slightly against a flat wall
-
-The two beams have a tiny difference in angle, which is normal. If you only need the distance, use the average. EV3 mode 0 already does this.
-
-### One side never reports
-
-Try another cable and another port. If it still does not report, [contact us](/en/support.md) for service.
-
-### 2-Way or 8-Way
-
-For simple collision avoidance, distance and left/right detection, choose the 2-Way. For sumo and for a full 180° view, choose the [8-Way](/en/sensors/tof8/).
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)

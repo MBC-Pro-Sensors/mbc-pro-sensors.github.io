@@ -131,21 +131,31 @@
       }
     },
     "tof2": {
+      "big": {
+        "photos": {"_": "tof2-spike"}, "of": {"ev3": "spike", "arduino": "spike", "mblock": "spike", "matrix": "spike", "microbit": "spike"},
+        "widths": [640, 1300], "ratio": [1300, 1143], "which": "tof"
+      },
       "zh": {
         "hints": { "arduino": "通用 I2C 版即將推出，要買請先用 LINE 問", "microbit": "通用 I2C 版即將推出，要買請先用 LINE 問" },
-        "facts": ["power", "Class 1 護眼雷射（IEC 60825-1:2014），可以跟我們要安全聲明", "fit", "ship"],
         "why": "超音波反應慢，|還會有鬼影",
         "a": ["超音波一次送出一大片聲波", "旁邊的東西也會反射回來，讀到其實不存在的障礙物"],
         "b": ["測距者 2 路用兩道雷射量", "左右各量一個距離，物體從哪一邊離開也知道"],
-        "stats": [["2 點", "左右雷射，各自量距離"], ["120 cm", "最遠量測距離"], ["左／右", "知道物體從哪一邊離開"]]
+        "stats": [["2 點", "左右雷射，各自量距離"], ["120 cm", "最遠量測距離"], ["左／右", "知道物體從哪一邊離開"]],
+        "big": {
+          "how": {"title": "裝在車頭，|雷射朝前", "steps": ["裝在車頭，兩顆雷射朝前", "用連接線插上主機，指示燈亮起來就是接好了", "物體離開時，左邊先讀不到，就是往右邊走了"]},
+          "faqSub": {"常見問題": "讀到 120、左右差一點、選 2 路還是 8 路"}
+        }
       },
       "en": {
         "hints": { "arduino": "The Universal I2C edition is coming soon. Ask us before you order", "microbit": "The Universal I2C edition is coming soon. Ask us before you order" },
-        "facts": ["power", "Class 1 eye-safe laser (IEC 60825-1:2014), safety statement on request", "fit", "ship"],
         "why": "Ultrasonic sensors are slow and pick up ghosts",
         "a": ["Ultrasonic sends out one wide cone of sound", "Things off to the side echo back too, so you read obstacles that are not there"],
         "b": ["The Ranger 2-Way measures with two laser beams", "One distance on each side, so you also know which side an object left from"],
-        "stats": [["2", "laser points, each with its own distance"], ["120 cm", "maximum range"], ["L / R", "which side the object left from"]]
+        "stats": [["2", "laser points, each with its own distance"], ["120 cm", "maximum range"], ["L / R", "which side the object left from"]],
+        "big": {
+          "how": {"title": "Mount it at the front,|lasers forward", "steps": ["Mount it at the front of the robot with both lasers facing forward", "Plug it into the hub. When the indicator LED lights up, it is ready", "If the left laser loses the object first, the object left to the right"]},
+          "faqSub": {"Questions": "It reads 120, left and right differ, 2-Way or 8-Way"}
+        }
       }
     },
     "tof8": {
