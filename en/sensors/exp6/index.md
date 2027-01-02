@@ -1,6 +1,16 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
 # MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)
 
+## Specifications
+
+<!-- specs -->
+
+| Item | Spec |
+|---|---|
+| Motor power | Separated from the SPIKE hub's signal lines by an isolation chip, so motor current is never drawn from the hub |
+| Motor control | PID angle control and synchronization for all 6 motors run on the expander. The hub only sends commands |
+| Sensor reading | The hub reads all 6 ports at once, 32 bits per port |
+
 ## Before you buy: bring your own battery
 
 EXP6 needs its own LiPo battery. The motors and the LEGO sensors on it all run from that battery. With only the host cable and no battery, nothing on EXP6 will work.
@@ -11,6 +21,24 @@ EXP6 needs its own LiPo battery. The motors and the LEGO sensors on it all run f
 | 3S | Works and gives the motors more punch. Above 9 V, EXP6 cuts power to the LEGO color and ultrasonic sensors |
 
 The battery connector is XT30. Most RC packs use XT60, so an XT60-to-XT30 adapter cable is in the box. Do not use a wall adapter.
+
+## Questions
+
+### Can I use SPIKE blocks
+
+Not in the official app, which works with Python only. If you want blocks, use the MBC blocks site with SPIKE Prime.
+
+### The motors do not move at all
+
+Check three things in order: the battery is connected and charged, the motor is in the port number your program uses, and the "Host" cable is in the hub port your program uses.
+
+## In the box
+
+- 1 EXP6 6-Port Motor Expander
+- 1 connection cable, 25 cm
+- 1 XT60-to-XT30 adapter cable
+
+The battery is not included. Bring your own LiPo battery. The case is not included. Its files are a free download for your own 3D printer, see [3D-printable enclosure](#_3d-printable-enclosure).
 
 ## Supported hosts and software
 
@@ -63,16 +91,6 @@ The battery connector is XT30. Most RC packs use XT60, so an XT60-to-XT30 adapte
 | Steady on | Connected |
 | Slow blink | The motor on this port is running a move |
 
-## Specifications
-
-<!-- specs -->
-
-| Item | Spec |
-|---|---|
-| Motor power | Separated from the SPIKE hub's signal lines by an isolation chip, so motor current is never drawn from the hub |
-| Motor control | PID angle control and synchronization for all 6 motors run on the expander. The hub only sends commands |
-| Sensor reading | The hub reads all 6 ports at once, 32 bits per port |
-
 ## 3D-printable enclosure
 
 Want to protect the circuit board? The LEGO-compatible enclosure for the EXP6 6-Port Motor Expander is a free download: print it on your own 3D printer. Top and bottom shells together are 1.5 LEGO units thick (11.7 mm); the outline is 7 × 11 LEGO units.
@@ -97,12 +115,8 @@ Enclosure version: 2026-12-23 (total thickness reduced from 2 to 1.5 LEGO units;
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 
-## Questions
+## Shipping, payment and warranty
 
-### Can I use SPIKE blocks
-
-Not in the official app, which works with Python only. If you want blocks, use the MBC blocks site with SPIKE Prime.
-
-### The motors do not move at all
-
-Check three things in order: the battery is connected and charged, the motor is in the port number your program uses, and the "Host" cable is in the hub port your program uses.
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)

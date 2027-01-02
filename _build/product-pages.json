@@ -299,21 +299,37 @@
       }
     },
     "exp6": {
+      "big": {
+        "photos": {"_": "exp6-spike"},
+        "widths": [640, 1060], "ratio": [1060, 883]
+      },
       "zh": {
         "hints": { "spike": "插 SPIKE Prime 的任一孔；Robot Inventor（51515）只能用 Robot Inventor App 的 Python。不支援 EV3" },
-        "facts": ["需要自己準備鋰電池，建議 2S 7.4 V、XT30 接頭", "附一條 XT60 轉 XT30 轉接線", "官方 SPIKE App 只能用 Python，不能用積木", "ship"],
         "why": "6 個孔，|裝到一半就滿了",
         "a": ["SPIKE Prime 只有 6 個孔", "馬達和感應器一起搶，機構多一點就不夠用"],
         "b": ["EXP6 把一個孔變成六個孔", "馬達和感應器都能接，電從自己的電池來，不吃主機的電"],
-        "stats": [["1 → 6", "一個孔接六個馬達或感應器"], ["PID", "馬達角度和轉速在板子上自己控制"], ["隔離", "馬達電源跟主機分開，保護主機"]]
+        "stats": [["1 → 6", "一個孔接六個馬達或感應器"], ["PID", "馬達角度和轉速在板子上自己控制"], ["隔離", "馬達電源跟主機分開，保護主機"]],
+        "big": {
+          "kind": "SPIKE 專用擴充器",
+          "how": {"title": "接電池，|接主機，|接馬達", "steps": ["把「Host 通訊線」插進 SPIKE 主機的任一孔", "接上自己的鋰電池，建議 2S 7.4 V", "馬達和樂高感應器插進 1～6 號孔，哪一孔都可以"]},
+          "notes": ["不含電池，請自備鋰電池：建議 2S 7.4 V、XT30 接頭", "官方 SPIKE App 只能用 Python，不能用積木"],
+          "faqSub": {"常見問題": "能不能用積木、馬達不動"},
+          "caseTo": "_3d-列印外殼下載"
+        }
       },
       "en": {
         "hints": { "spike": "Plugs into any port of SPIKE Prime. Robot Inventor (51515) works with Python in the Robot Inventor App only. EV3 is not supported" },
-        "facts": ["Bring your own LiPo battery, 2S 7.4 V with an XT30 plug recommended", "An XT60-to-XT30 adapter cable is in the box", "In the official SPIKE App it works with Python, not with blocks", "ship"],
         "why": "6 ports fill up halfway through the build",
         "a": ["SPIKE Prime has only 6 ports", "Motors and sensors compete for them, and one more mechanism is one too many"],
         "b": ["EXP6 turns one port into six", "It takes motors and sensors, and runs them from its own battery instead of the hub"],
-        "stats": [["1 → 6", "one port runs six motors or sensors"], ["PID", "motor angle and speed handled on the board"], ["Isolated", "motor power is separate and protects the hub"]]
+        "stats": [["1 → 6", "one port runs six motors or sensors"], ["PID", "motor angle and speed handled on the board"], ["Isolated", "motor power is separate and protects the hub"]],
+        "big": {
+          "kind": "Port expander for SPIKE",
+          "how": {"title": "Battery, hub, motors", "steps": ["Plug the \"Host\" cable into any port on the SPIKE hub", "Connect your own LiPo battery, 2S 7.4 V recommended", "Plug motors and LEGO sensors into ports 1 to 6, in any order"]},
+          "notes": ["Battery not included: bring a LiPo, 2S 7.4 V with an XT30 plug recommended", "In the official SPIKE App it works with Python, not with blocks"],
+          "faqSub": {"Questions": "Blocks, motors not moving"},
+          "caseTo": "_3d-printable-enclosure"
+        }
       }
     },
     "imu": {

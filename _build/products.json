@@ -1060,6 +1060,7 @@
     "specs": {
       "zh": {
         "power": "馬達由外接鋰電池供電，建議 2S；3S 可用，馬達爆發力較大，但會限制感應器啟動（不含電池，附一條 XT60 轉 XT30 轉接線（航模電池多為 XT60 接頭））",
+        "box": "擴充器、25 公分連接線、XT60 轉 XT30 轉接線",
         "extra": [
           [
             "適用主機",
@@ -1069,6 +1070,7 @@
       },
       "en": {
         "power": "Motors powered by an external LiPo battery, 2S recommended; 3S works and gives the motors more punch, but limits sensor start-up (battery not included; an XT60-to-XT30 adapter cable comes in the box, since most RC/LiPo packs use XT60)",
+        "box": "the expander, a 25 cm cable and an XT60-to-XT30 adapter cable",
         "extra": [
           [
             "Controller",
