@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/tof8/spike-official.zh.md {"product":"測距者 8 路 (TOF8)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"主機螢幕顯示**最近的東西在哪個方向**（-7 ～ 7）。手放左邊顯示負的、放正前方顯示 0、放右邊顯示正的；四周都沒東西顯示 ✕。","all":true} -->
+<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/tof8/spike-official.zh.md {"product":"測距者 8 路 (TOF8)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_nearest_direction.py","ex1Url":"/examples/tof8/spike_beginner/pybricks/ex01_nearest_direction.py","ex1Does":"主機螢幕顯示**最近的東西在哪個方向**（-7 ～ 7）。手放左邊顯示負的、放正前方顯示 0、放右邊顯示正的；四周都沒東西顯示 ✕。","move":"把手從感應器的左前方慢慢移到右前方","see":"數字從負的變成正的","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 8 路 (TOF8)：樂高官方 App（SPIKE 3、Robot Inventor） 說明](/sensors/tof8/spike-examples.md)。

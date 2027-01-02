@@ -13,7 +13,7 @@ Get the **MakeBlock edition** (RJ25 plug) and plug it into an RJ25 port of mBot 
 
 ## Setup
 
-<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/esp32cam/mblock-mblock5.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/esp32cam/mblock-mblock5.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x4C","move":"Move something in front of the sensor"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [SharpShot Vision (ESP32CAM): mBlock 5 (MBC Pro Sensors extension)](/en/sensors/esp32cam/mblock.md).

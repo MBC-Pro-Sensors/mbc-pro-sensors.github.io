@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/microbit-makecode.zh.md + _build/guides/product/ps4/microbit-makecode.zh.md {"product":"掌控者 PS4/PS5","edition":"通用 I2C 版","port":"I2C","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/microbit-makecode.zh.md + _build/guides/product/ps4/microbit-makecode.zh.md {"product":"掌控者 PS4/PS5","edition":"通用 I2C 版","port":"I2C","lib":"","libUrl":"","addr":"0x42","move":"推手把的左搖桿"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS4/PS5：MakeCode（積木／JavaScript） 說明](/sensors/ps4/microbit.md)。

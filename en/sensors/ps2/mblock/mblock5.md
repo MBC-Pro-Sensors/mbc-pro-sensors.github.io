@@ -13,7 +13,7 @@ Get the **MakeBlock edition** (RJ25 plug) and plug it into an RJ25 port of mBot 
 
 ## Setup
 
-<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/ps2/mblock-mblock5.en.md {"product":"Controller 2.4G (PS2)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/ps2/mblock-mblock5.en.md {"product":"Controller 2.4G (PS2)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x42","move":"Push the left stick of the gamepad"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller 2.4G (PS2): mBlock 5 (MBC Pro Sensors extension)](/en/sensors/ps2/mblock.md).

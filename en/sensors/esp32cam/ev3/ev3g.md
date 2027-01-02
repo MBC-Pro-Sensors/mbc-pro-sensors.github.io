@@ -7,7 +7,7 @@ This page covers **EV3-G official software (EV3 Lab)** only: how to set it up fo
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-ev3g.en.md + _build/guides/product/esp32cam/ev3-ev3g.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/ev3-ev3g.en.md + _build/guides/product/esp32cam/ev3-ev3g.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x4C","move":"Move something in front of the sensor"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [SharpShot Vision (ESP32CAM): EV3-G official software (EV3 Lab)](/en/sensors/esp32cam/ev3-examples.md).

@@ -4,6 +4,7 @@
 <section class="wrap ph">
 <h1>聯絡我們</h1>
 <p>工程師 3 個工作天內回覆</p>
+<p class="co"><b>少伯創意機器人有限公司（MBC Robot）</b>，在台灣台中。MBC-Pro Sensors 是我們的產品：給 SPIKE、EV3、Arduino 等機器人主機用的感應器和擴充器</p>
 </section>
 <section class="wrap">
 <div class="two">
@@ -22,7 +23,7 @@
 <section class="wrap block">
 <h2>這些事也可以找我們</h2>
 <ul class="lst geo">
-<li><big>學校採購</big><p>整班採購、校內工作坊、教育優惠</p><a class="ubtn ghost" href="/where-to-buy.md">看怎麼買</a></li>
+<li><big>學校採購</big><p>整班採購、校內工作坊、教育優惠</p><a class="ubtn ghost" href="/where-to-buy.md#school">要報價單</a></li>
 <li><big>經銷代理</big><p>想在你的地區或國家賣我們的產品</p><a class="ubtn ghost" href="/distributors.md">看經銷條件</a></li>
 <li><big>客製開發</big><p>現有規格不合用，把需要的規格告訴我們</p></li>
 <li><big>活動贊助</big><p>辦機器人比賽或科技展，談設備贊助和一起宣傳</p></li>

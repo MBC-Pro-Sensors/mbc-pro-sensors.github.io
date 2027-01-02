@@ -7,7 +7,7 @@ This page covers **Pybricks v4 / EV3 MicroPython v2** only: how to set it up for
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/imu/ev3-pybricks.en.md {"product":"IMU 9-Axis Gyro","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/imu/ev3-pybricks.en.md {"product":"IMU 9-Axis Gyro","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x6A","move":"Turn the sensor by hand"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [IMU 9-Axis Gyro: Pybricks v4 / EV3 MicroPython v2](/en/sensors/imu/ev3-examples.md).

@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/line16/mblock-mblock5.zh.md {"product":"循行者 16 路 (Line16)","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/line16/mblock-mblock5.zh.md {"product":"循行者 16 路 (Line16)","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x16","move":"把黑線從感應器左邊慢慢移到右邊"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 16 路 (Line16)：mBlock 5（MBC Pro Sensors 擴展） 說明](/sensors/line16/mblock.md)。

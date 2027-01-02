@@ -40,7 +40,7 @@ The beginner examples **need no library**; they read the sensor data directly:
 ### First test
 
 1. Open example 1 on this page and run it (F5 for the MicroPython version).
-2. If the number on the EV3 screen changes with what is in front of the sensor, everything is connected.
+2. {{move}}. If the number on the EV3 screen changes, everything is connected.
 
 ### FAQ
 

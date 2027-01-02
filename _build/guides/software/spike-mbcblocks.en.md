@@ -28,7 +28,7 @@ No library needed: the MBC sensor blocks are built into the website, one block p
 
 1. Connect the website to the hub (the hub must be running Pybricks firmware).
 2. Open the `.abp` of example 1 on this page and press Run.
-3. If the number changes with what is in front of the sensor, everything is connected.
+3. {{move}}. If **{{see}}**, everything is connected.
 
 ### FAQ
 

@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/tof2/spike-mbcblocks.zh.md {"product":"測距者 2 路 (TOF2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"主機螢幕一直捲動顯示「左距離 右距離」兩個數字（單位公分），例如「40 80」。","all":true} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.zh.md + _build/guides/product/tof2/spike-mbcblocks.zh.md {"product":"測距者 2 路 (TOF2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"主機螢幕一直捲動顯示「左距離 右距離」兩個數字（單位公分），例如「40 80」。","move":"把手放在感應器前面，慢慢靠近再拿開","see":"數字跟著變","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 2 路 (TOF2)：MBC SPIKE 積木網站 說明](/sensors/tof2/spike-examples.md)。

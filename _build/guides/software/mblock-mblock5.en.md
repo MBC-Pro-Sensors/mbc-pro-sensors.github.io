@@ -41,7 +41,7 @@ The examples on this page use mBot **port {{port}}**; to use another port, chang
 
 1. Start the program with "**wait 1 second**" so the sensor can boot; reading too early returns `-32768`.
 2. Check the wiring with the "**MBC common → connection OK?**" block, then look at the values.
-3. Upload example 1 on this page. If the number changes with the sensor, everything is connected.
+3. Upload example 1 on this page. {{move}}. If the pitch of the buzzer changes, everything is connected.
 
 ### FAQ
 

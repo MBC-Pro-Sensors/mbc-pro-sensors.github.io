@@ -13,7 +13,7 @@ Get the **MakeBlock edition** (RJ25 plug) and plug it into an RJ25 port of mBot 
 
 ## Setup
 
-<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/tof2/mblock-mblock5.en.md {"product":"Ranger 2-Way (TOF2)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/tof2/mblock-mblock5.en.md {"product":"Ranger 2-Way (TOF2)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x29","move":"Hold your hand in front of the sensor, then move it closer and away"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): mBlock 5 (MBC Pro Sensors extension)](/en/sensors/tof2/mblock.md).

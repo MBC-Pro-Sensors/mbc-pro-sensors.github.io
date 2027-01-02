@@ -13,7 +13,7 @@ Get the **Universal I2C edition** and connect it to the I2C header of a micro:bi
 
 ## Setup
 
-<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/imu/microbit-makecode.en.md {"product":"IMU 9-Axis Gyro","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/imu/microbit-makecode.en.md {"product":"IMU 9-Axis Gyro","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x6A","move":"Turn the sensor by hand"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [IMU 9-Axis Gyro: MakeCode (blocks / JavaScript)](/en/sensors/imu/microbit.md).

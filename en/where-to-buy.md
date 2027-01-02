@@ -21,11 +21,12 @@
 </div>
 <div class="panel" id="quote">
 <h2>Get a quote</h2>
-<p>For all other products, and for school, club and team orders. The quote includes shipping. Tell us:</p>
+<p>For all other products. The quote includes shipping. Tell us:</p>
 <ul><li>Your hub or board, such as SPIKE Prime or EV3</li><li>The products and quantities</li><li>Your country</li></ul>
 <a class="ubtn lg first" href="mailto:contactmbcrobot@gmail.com?subject=MBC-Pro%20Sensors%20quote%20request">Email us</a>
 <!-- ui: mail-row -->
 <a class="ubtn ghost lg" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE @692vcvuk</a>
+<!-- ui: school -->
 <p class="note">Each host needs its own edition and they are not interchangeable. The <a class="link" href="/en/guide.md">buying guide</a> helps you choose</p>
 <p class="note">Whether a sensor is allowed in a competition is up to the organizer. Please check before you buy</p>
 </div>

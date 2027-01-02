@@ -7,7 +7,7 @@ This page covers **MBC SPIKE Blocks website** only: how to set it up for the Sha
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/esp32cam/spike-mbcblocks.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"The hub display keeps showing the \"hue\" number the SharpShot sees. Put bricks of different colors at the spot you chose in \"Setup 1\" and the number changes.","all":true} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/esp32cam/spike-mbcblocks.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"The hub display keeps showing the \"hue\" number the SharpShot sees. Put bricks of different colors at the spot you chose in \"Setup 1\" and the number changes.","move":"Move something in front of the sensor","see":"the number changes","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [SharpShot Vision (ESP32CAM): MBC SPIKE Blocks website](/en/sensors/esp32cam/spike-examples.md).

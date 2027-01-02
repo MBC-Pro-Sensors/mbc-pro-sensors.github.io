@@ -13,7 +13,7 @@ Get the **Universal I2C edition** and connect it to the I2C header of a micro:bi
 
 ## Setup
 
-<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/line8/microbit-makecode.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/line8/microbit-makecode.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x16","move":"Move the black line slowly from the left of the sensor to the right"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 8-Way (Line8): MakeCode (blocks / JavaScript)](/en/sensors/line8/microbit.md).

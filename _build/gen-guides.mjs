@@ -346,9 +346,32 @@ function setupVars(key, host, sw, lang, sp, protos) {
   }
   const v = { product: L(sp.name, lang), edition, port, lib, libUrl, addr: p0 ? p0.addr : '' };
   if (ex1) Object.assign(v, { ex1, ex1Url, ex1Does });
+  const setup = `_build/guides/software/${host}-${sw}.${lang}.md`, src = exists(setup) ? fs.readFileSync(path.join(ROOT, setup), 'utf8') : '', t = firstTest(key, host, lang);
+  for (const k of Object.keys(t)) if (src.includes(`{{${k}}}`)) v[k] = t[k];
   if (lib === 'MBC_sensors.py') v.all = true;   // 說明裡 {{#all}} 開頭的行只給用共用函式庫的產品
   if (key === 'exp6' && host === 'arduino') { v.skipWiring = true; v.edition = T(lang, '序列埠（UART）連接', 'serial (UART) connection'); }
   return v;
+}
+
+// 「第一次測試」最後一步：{{move}}＝手要做什麼，{{see}}＝SPIKE 主機上會看到什麼（照各產品範例 1 的內容）
+const MOVE = {
+  line: ['把黑線從感應器左邊慢慢移到右邊', 'Move the black line slowly from the left of the sensor to the right'],
+  tof2: ['把手放在感應器前面，慢慢靠近再拿開', 'Hold your hand in front of the sensor, then move it closer and away'],
+  tof8: ['把手從感應器的左前方慢慢移到右前方', 'Move your hand slowly from the front left of the sensor to the front right'],
+  tof8Near: ['把手放在感應器正前方，慢慢靠近再拿開', 'Hold your hand straight in front of the sensor, then move it closer and away'],
+  pad: ['按手把的鍵、推搖桿', 'Press the gamepad buttons and push the sticks'],
+  stick: ['推手把的左搖桿', 'Push the left stick of the gamepad'],
+  imu: ['用手轉動感應器', 'Turn the sensor by hand'],
+  tilt: ['把感應器的前端抬高再放低', 'Tilt the front of the sensor up, then down'],
+  exp6: ['先在擴充孔 1 接一顆馬達', 'Connect a motor to expansion port 1 first'],
+  servo6: ['先在 CN1 接一顆舵機', 'Connect a servo to CN1 first'],
+  any: ['用手移動感應器前方的東西', 'Move something in front of the sensor'],
+};
+const SEE = { sign: ['數字從負的變成正的', 'the number goes from negative to positive'], exp6: ['馬達轉一圈再轉回來', 'the motor makes one turn and comes back'], servo6: ['舵機慢慢轉到兩邊', 'the servo turns slowly to both ends'], any: ['數字跟著變', 'the number changes'] };
+function firstTest(key, host, lang) {
+  const i = lang === 'en' ? 1 : 0, stick = host === 'mblock' || host === 'microbit';
+  const m = { line8: 'line', line16: 'line', tof2: 'tof2', tof8: host === 'spike' || host === 'microbit' ? 'tof8' : 'tof8Near', ps2: stick ? 'stick' : 'pad', ps4: stick ? 'stick' : 'pad', imu: host === 'mblock' ? 'tilt' : 'imu', exp6: 'exp6', servo6: 'servo6' }[key] || 'any';
+  return { move: MOVE[m][i], see: (SEE[/^(line8|line16|tof8)$/.test(key) ? 'sign' : key] || SEE.any)[i] };
 }
 
 function swPage(key, host, sw, lang, sp, protos, avail) {

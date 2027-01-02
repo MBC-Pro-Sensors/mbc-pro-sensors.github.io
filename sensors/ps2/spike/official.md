@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/ps2/spike-official.zh.md {"product":"掌控者 PS2 (PS2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps2/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"主機螢幕一直顯示「按鍵的數字」。按不同的鍵，數字就不一樣，可以用來確認每一個鍵都正常。","all":true} -->
+<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/ps2/spike-official.zh.md {"product":"掌控者 PS2 (PS2)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/ps2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x42","ex1":"ex01_button_number.py","ex1Url":"/examples/ps2/spike_beginner/pybricks/ex01_button_number.py","ex1Does":"主機螢幕一直顯示「按鍵的數字」。按不同的鍵，數字就不一樣，可以用來確認每一個鍵都正常。","move":"按手把的鍵、推搖桿","see":"數字跟著變","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS2 (PS2)：樂高官方 App（SPIKE 3、Robot Inventor） 說明](/sensors/ps2/spike-examples.md)。

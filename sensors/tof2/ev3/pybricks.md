@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/ev3-pybricks.zh.md + _build/guides/product/tof2/ev3-pybricks.zh.md {"product":"測距者 2 路 (TOF2)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/ev3-pybricks.zh.md + _build/guides/product/tof2/ev3-pybricks.zh.md {"product":"測距者 2 路 (TOF2)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x29","move":"把手放在感應器前面，慢慢靠近再拿開"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 2 路 (TOF2)：Pybricks v4／EV3 MicroPython v2 說明](/sensors/tof2/ev3-examples.md)。

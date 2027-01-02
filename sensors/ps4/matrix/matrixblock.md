@@ -16,7 +16,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/ps4/matrix-matrixblock.zh.md {"product":"掌控者 PS4/PS5","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/ps4/matrix-matrixblock.zh.md {"product":"掌控者 PS4/PS5","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x42","move":"按手把的鍵、推搖桿"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS4/PS5：MATRIXblock 原廠顏色感應器積木（0x22） 說明](/sensors/ps4/matrix.md)。

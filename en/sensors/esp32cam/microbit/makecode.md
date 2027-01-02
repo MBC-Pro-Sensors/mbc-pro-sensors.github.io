@@ -13,7 +13,7 @@ Get the **Universal I2C edition** and connect it to the I2C header of a micro:bi
 
 ## Setup
 
-<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/esp32cam/microbit-makecode.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/esp32cam/microbit-makecode.en.md {"product":"SharpShot Vision (ESP32CAM)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x4C","move":"Move something in front of the sensor"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [SharpShot Vision (ESP32CAM): MakeCode (blocks / JavaScript)](/en/sensors/esp32cam/microbit.md).

@@ -84,6 +84,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
       `<div class="cta"><a class="ubtn lg quote" href="${escAttr(q(own.length > 1 ? first : ''))}"${ext}>${soon ? t.devAsk : t.line}</a>` +
       (soon ? '' : `<a class="ubtn ghost lg" href="${lang === 'en' ? '/en/where-to-buy.html' : `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('詢價：' + name)}`}">${t.mail}</a>`) + '</div>' +
       (lang === 'en' ? ui.mailRow(lang, q(own.length > 1 ? first : '')) : '') +
+      (soon ? '' : `<p class="small"><a class="link" href="${ui.pre(lang)}/where-to-buy.html#school">${ui.T[lang].school[0]}</a></p>`) +
       `<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul></div>`;
   }
 

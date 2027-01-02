@@ -16,6 +16,7 @@
 <ul><li>主機型號，例如 SPIKE Prime、EV3</li><li>要買的產品和數量</li><li>寄送地點</li></ul>
 <a class="ubtn lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE 詢價</a>
 <a class="ubtn ghost lg" href="mailto:contactmbcrobot@gmail.com?subject=%E8%A9%A2%E5%83%B9">Email 詢價</a>
+<!-- ui: school -->
 <p class="note">每種主機的版本不同，不能互換，不確定就看<a class="link" href="/guide.md">選購指南</a></p>
 <p class="note">能不能在比賽使用由主辦單位決定，購買前請先確認</p>
 </div>
@@ -33,7 +34,6 @@
 <section class="wrap block" id="where">
 <!-- ui: where -->
 <ul class="lst geo more">
-<li><big>學校、社團</big><p>整班採購可以提供報價單和採購資料</p><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%A0%B1%E5%83%B9%E5%96%AE">索取報價單</a></li>
 <li><big>線上商店</big><p>循行者也能在授權線上商店 AXIONE 直接下單，全球出貨，售價和運費以他們的網站為準</p><a class="ubtn ghost" href="https://www.axione.shop/" target="_blank" rel="noopener">到 AXIONE</a></li>
 <li id="distributors"><big>各國經銷商</big><p>持續招募中。當地有經銷商的話建議先找他們，可以用當地語言詢問和得到支援；要直接向我們訂也可以</p><a class="ubtn ghost" href="/distributors.md">成為經銷商</a></li>
 </ul>

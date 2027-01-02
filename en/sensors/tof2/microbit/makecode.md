@@ -13,7 +13,7 @@ Get the **Universal I2C edition** and connect it to the I2C header of a micro:bi
 
 ## Setup
 
-<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/tof2/microbit-makecode.en.md {"product":"Ranger 2-Way (TOF2)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/tof2/microbit-makecode.en.md {"product":"Ranger 2-Way (TOF2)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x29","move":"Hold your hand in front of the sensor, then move it closer and away"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): MakeCode (blocks / JavaScript)](/en/sensors/tof2/microbit.md).

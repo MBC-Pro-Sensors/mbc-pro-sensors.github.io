@@ -7,7 +7,7 @@ This page covers **clev3r (EV3 BASIC)** only: how to set it up for the Ranger 2-
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-clev3r.en.md + _build/guides/product/tof2/ev3-clev3r.en.md {"product":"Ranger 2-Way (TOF2)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/ev3-clev3r.en.md + _build/guides/product/tof2/ev3-clev3r.en.md {"product":"Ranger 2-Way (TOF2)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x29","move":"Hold your hand in front of the sensor, then move it closer and away"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): clev3r (EV3 BASIC)](/en/sensors/tof2/ev3-examples.md).

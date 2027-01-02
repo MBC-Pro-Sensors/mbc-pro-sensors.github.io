@@ -13,7 +13,7 @@ Get the **MakeBlock edition** (RJ25 plug) and plug it into an RJ25 port of mBot 
 
 ## Setup
 
-<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/line16/mblock-mblock5.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.en.md + _build/guides/product/line16/mblock-mblock5.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"MakeBlock edition","port":"1","lib":"","libUrl":"","addr":"0x16","move":"Move the black line slowly from the left of the sensor to the right"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 16-Way (Line16): mBlock 5 (MBC Pro Sensors extension)](/en/sensors/line16/mblock.md).

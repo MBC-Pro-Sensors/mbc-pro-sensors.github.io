@@ -31,7 +31,7 @@ The Mini R4 sees the sensor as a stock **colour sensor** (I2C address `0x22`); r
 ### First test
 
 1. Show the number from the "colour sensor → R" block.
-2. If the number changes with what is in front of the sensor, everything is connected.
+2. {{move}}. If the number changes, everything is connected.
 
 ### FAQ
 

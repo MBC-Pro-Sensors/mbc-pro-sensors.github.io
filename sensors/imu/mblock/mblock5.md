@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/imu/mblock-mblock5.zh.md {"product":"陀螺儀 IMU 九軸","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/imu/mblock-mblock5.zh.md {"product":"陀螺儀 IMU 九軸","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x6A","move":"把感應器的前端抬高再放低"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[陀螺儀 IMU 九軸：mBlock 5（MBC Pro Sensors 擴展） 說明](/sensors/imu/mblock.md)。

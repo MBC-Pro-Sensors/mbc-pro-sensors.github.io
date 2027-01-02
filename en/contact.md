@@ -4,6 +4,7 @@
 <section class="wrap ph">
 <h1>Contact us</h1>
 <p>Our engineers reply within 3 business days</p>
+<p class="co"><b>Shaobo Creative Robotics Company Limited (MBC Robot)</b>, Taichung, Taiwan. MBC-Pro Sensors is our product line: sensors and expanders for SPIKE, EV3, Arduino and other robot hubs</p>
 </section>
 <section class="wrap">
 <div class="two">
@@ -24,7 +25,7 @@
 <section class="wrap block">
 <h2>You can also ask us about</h2>
 <ul class="lst geo">
-<li><big>School orders</big><p>Whole-class orders, workshops at your school and education pricing</p><a class="ubtn ghost" href="/en/where-to-buy.md">Where to buy</a></li>
+<li><big>School orders</big><p>Whole-class orders, workshops at your school and education pricing</p><a class="ubtn ghost" href="/en/where-to-buy.md#school">Ask for a quote</a></li>
 <li><big>Distribution</big><p>Selling our products in your country or region</p><a class="ubtn ghost" href="/en/distributors.md">Distributor terms</a></li>
 <li><big>Custom development</big><p>Our specs do not fit? Tell us what you need</p></li>
 <li><big>Sponsorship</big><p>Equipment or co-promotion for a robotics event or tech expo</p></li>

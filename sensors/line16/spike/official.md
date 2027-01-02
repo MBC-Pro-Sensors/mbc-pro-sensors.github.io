@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/line16/spike-official.zh.md {"product":"循行者 16 路 (Line16)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line16/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"主機螢幕一直顯示線的位置（-16 ～ 16）。把黑線從左邊慢慢移到右邊，數字會從負的變成正的。","all":true} -->
+<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/line16/spike-official.zh.md {"product":"循行者 16 路 (Line16)","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line16/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"主機螢幕一直顯示線的位置（-16 ～ 16）。把黑線從左邊慢慢移到右邊，數字會從負的變成正的。","move":"把黑線從感應器左邊慢慢移到右邊","see":"數字從負的變成正的","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 16 路 (Line16)：樂高官方 App（SPIKE 3、Robot Inventor） 說明](/sensors/line16/spike-education.md)。

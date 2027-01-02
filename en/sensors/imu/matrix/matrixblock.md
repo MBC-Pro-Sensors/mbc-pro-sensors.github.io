@@ -16,7 +16,7 @@ Get the **MATRIX edition** and connect it with the stock MATRIX 4-pin cable to I
 
 ## Setup
 
-<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/imu/matrix-matrixblock.en.md {"product":"IMU 9-Axis Gyro","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/imu/matrix-matrixblock.en.md {"product":"IMU 9-Axis Gyro","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x6A","move":"Turn the sensor by hand"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [IMU 9-Axis Gyro: MATRIXblock stock colour-sensor blocks (0x22)](/en/sensors/imu/matrix.md).

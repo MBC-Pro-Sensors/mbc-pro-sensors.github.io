@@ -13,7 +13,7 @@ Get the **Universal I2C edition** and connect it to the I2C header of a micro:bi
 
 ## Setup
 
-<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/ps2/microbit-makecode.en.md {"product":"Controller 2.4G (PS2)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/microbit-makecode.en.md + _build/guides/product/ps2/microbit-makecode.en.md {"product":"Controller 2.4G (PS2)","edition":"Universal I2C edition","port":"I2C","lib":"","libUrl":"","addr":"0x42","move":"Push the left stick of the gamepad"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller 2.4G (PS2): MakeCode (blocks / JavaScript)](/en/sensors/ps2/microbit.md).

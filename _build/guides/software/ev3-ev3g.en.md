@@ -29,7 +29,7 @@ No extension and no driver needed. On the EV3 the sensor **emulates an original 
 ### First test
 
 1. Download the `.ev3` of example 1 on this page, open it and press "Download and Run".
-2. If the number on the EV3 screen changes with what is in front of the sensor, everything is connected.
+2. {{move}}. If the number on the EV3 screen changes, everything is connected.
 
 ### FAQ
 

@@ -16,7 +16,7 @@ Get the **MATRIX edition** and connect it with the stock MATRIX 4-pin cable to I
 
 ## Setup
 
-<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/tof2/matrix-matrixblock.en.md {"product":"Ranger 2-Way (TOF2)","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/tof2/matrix-matrixblock.en.md {"product":"Ranger 2-Way (TOF2)","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x29","move":"Hold your hand in front of the sensor, then move it closer and away"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): MATRIXblock stock colour-sensor blocks (0x22)](/en/sensors/tof2/matrix.md).

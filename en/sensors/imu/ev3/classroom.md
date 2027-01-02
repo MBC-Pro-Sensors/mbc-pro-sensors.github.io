@@ -7,7 +7,7 @@ This page covers **EV3 Classroom (Scratch blocks)** only: how to set it up for t
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-classroom.en.md + _build/guides/product/imu/ev3-classroom.en.md {"product":"IMU 9-Axis Gyro","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/ev3-classroom.en.md + _build/guides/product/imu/ev3-classroom.en.md {"product":"IMU 9-Axis Gyro","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x6A","move":"Turn the sensor by hand"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [IMU 9-Axis Gyro: EV3 Classroom (Scratch blocks)](/en/sensors/imu/ev3-examples.md).

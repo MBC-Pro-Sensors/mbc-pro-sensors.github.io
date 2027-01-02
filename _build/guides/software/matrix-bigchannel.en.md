@@ -46,7 +46,7 @@ Order: **ColorID → (Blue reads byte 0) → Red → (Blue reads byte 1) → Red
 ### First test
 
 1. Read byte 0 with "ColorID → Blue" and show the number.
-2. If the number changes with what is in front of the sensor, the library is replaced and the sensor connected.
+2. {{move}}. If the number changes, the library is replaced and the sensor connected.
 
 ### FAQ
 

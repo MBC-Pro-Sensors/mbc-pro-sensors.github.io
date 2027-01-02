@@ -19,7 +19,7 @@ Get the **MATRIX edition** and connect it with the stock MATRIX 4-pin cable to I
 
 ## Setup
 
-<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/line8/matrix-matrixblock.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/line8/matrix-matrixblock.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x16","move":"Move the black line slowly from the left of the sensor to the right"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 8-Way (Line8): MATRIXblock stock colour-sensor blocks (0x22)](/en/sensors/line8/matrix.md).

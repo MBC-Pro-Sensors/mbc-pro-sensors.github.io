@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/microbit-makecode.zh.md + _build/guides/product/esp32cam/microbit-makecode.zh.md {"product":"神攝手 ESP32CAM","edition":"通用 I2C 版","port":"I2C","lib":"","libUrl":"","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/microbit-makecode.zh.md + _build/guides/product/esp32cam/microbit-makecode.zh.md {"product":"神攝手 ESP32CAM","edition":"通用 I2C 版","port":"I2C","lib":"","libUrl":"","addr":"0x4C","move":"用手移動感應器前方的東西"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[神攝手 ESP32CAM：MakeCode（積木／JavaScript） 說明](/sensors/esp32cam/microbit.md)。

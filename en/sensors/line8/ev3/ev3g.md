@@ -7,7 +7,7 @@ This page covers **EV3-G official software (EV3 Lab)** only: how to set it up fo
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-ev3g.en.md + _build/guides/product/line8/ev3-ev3g.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/ev3-ev3g.en.md + _build/guides/product/line8/ev3-ev3g.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x16","move":"Move the black line slowly from the left of the sensor to the right"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 8-Way (Line8): EV3-G official software (EV3 Lab)](/en/sensors/line8/ev3-official.md).

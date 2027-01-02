@@ -7,7 +7,7 @@ This page covers **EV3 Classroom (Scratch blocks)** only: how to set it up for t
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-classroom.en.md + _build/guides/product/ps4/ev3-classroom.en.md {"product":"Controller PS4/PS5","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/ev3-classroom.en.md + _build/guides/product/ps4/ev3-classroom.en.md {"product":"Controller PS4/PS5","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x42","move":"Press the gamepad buttons and push the sticks"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller PS4/PS5: EV3 Classroom (Scratch blocks)](/en/sensors/ps4/ev3-examples.md).

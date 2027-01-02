@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/ev3-ev3g.zh.md + _build/guides/product/line16/ev3-ev3g.zh.md {"product":"循行者 16 路 (Line16)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/ev3-ev3g.zh.md + _build/guides/product/line16/ev3-ev3g.zh.md {"product":"循行者 16 路 (Line16)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x16","move":"把黑線從感應器左邊慢慢移到右邊"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 16 路 (Line16)：EV3-G 官方軟體（EV3 Lab） 說明](/sensors/line16/ev3-official.md)。

@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/ev3-clev3r.zh.md + _build/guides/product/esp32cam/ev3-clev3r.zh.md {"product":"神攝手 ESP32CAM","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/ev3-clev3r.zh.md + _build/guides/product/esp32cam/ev3-clev3r.zh.md {"product":"神攝手 ESP32CAM","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x4C","move":"用手移動感應器前方的東西"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[神攝手 ESP32CAM：clev3r（EV3 BASIC） 說明](/sensors/esp32cam/ev3-examples.md)。

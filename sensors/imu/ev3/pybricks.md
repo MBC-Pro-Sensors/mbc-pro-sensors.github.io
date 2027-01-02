@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/ev3-pybricks.zh.md + _build/guides/product/imu/ev3-pybricks.zh.md {"product":"陀螺儀 IMU 九軸","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/ev3-pybricks.zh.md + _build/guides/product/imu/ev3-pybricks.zh.md {"product":"陀螺儀 IMU 九軸","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x6A","move":"用手轉動感應器"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[陀螺儀 IMU 九軸：Pybricks v4／EV3 MicroPython v2 說明](/sensors/imu/ev3-examples.md)。

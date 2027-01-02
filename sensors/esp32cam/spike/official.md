@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/esp32cam/spike-official.zh.md {"product":"神攝手 ESP32CAM","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"主機螢幕一直顯示神攝手看到的「色相」數字。把不同顏色的積木放到「設定 1」的那個位置，數字就會變。","all":true} -->
+<!-- setup: _build/guides/software/spike-official.zh.md + _build/guides/product/esp32cam/spike-official.zh.md {"product":"神攝手 ESP32CAM","edition":"SPIKE 版","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/esp32cam/spike_beginner/pybricks/MBC_sensors.py","addr":"0x4C","ex1":"ex01_show_hue.py","ex1Url":"/examples/esp32cam/spike_beginner/pybricks/ex01_show_hue.py","ex1Does":"主機螢幕一直顯示神攝手看到的「色相」數字。把不同顏色的積木放到「設定 1」的那個位置，數字就會變。","move":"用手移動感應器前方的東西","see":"數字跟著變","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[神攝手 ESP32CAM：樂高官方 App（SPIKE 3、Robot Inventor） 說明](/sensors/esp32cam/spike-examples.md)。

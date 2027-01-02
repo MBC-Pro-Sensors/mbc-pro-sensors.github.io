@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/ps2/mblock-mblock5.zh.md {"product":"掌控者 PS2 (PS2)","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/ps2/mblock-mblock5.zh.md {"product":"掌控者 PS2 (PS2)","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x42","move":"推手把的左搖桿"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[掌控者 PS2 (PS2)：mBlock 5（MBC Pro Sensors 擴展） 說明](/sensors/ps2/mblock.md)。

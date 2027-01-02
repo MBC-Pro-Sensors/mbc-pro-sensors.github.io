@@ -48,6 +48,9 @@ const T = {
     allPlay: '全部互動教學',
     tags: ['請先問', '測試中', '即將推出'],
     tag: { ask: '先詢問', testing: '測試中', unverified: '還沒驗證', coming: '即將推出' }, askTitle: '訂購前請先問',
+    used: (a) => `他們用的是${a.length > 1 ? `循行者，看 ${a.join('或 ')}` : a[0]}`, usedShort: { line8: '8 路', line16: '16 路' },
+    school: ['學校要報價單？', '傳這些資料給我們：學校全名、統編、產品、數量、主機、希望日期和聯絡人。3 個工作天內回覆', '用 LINE', '用 Email'],
+    devAsk: '用 LINE 問上市時間', own: '還沒有這款？', ownMany: '還沒有掌控者？', ownDev: '這款還在開發中', ownOld: '現在賣的是新版神攝手', only: '台灣建議售價，只含產品，不含到校安裝、教學和保養', see: '看產品',
     soon: '開發中', play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
   },
   en: {
@@ -61,6 +64,9 @@ const T = {
     allPlay: 'All interactive tutorials',
     tags: ['Ask first', 'In testing', 'Coming soon'],
     tag: { ask: 'Ask first', testing: 'In testing', unverified: 'Not tested yet', coming: 'Coming soon' }, askTitle: 'Ask before you order',
+    used: (a) => (a.length > 1 ? `They used the Pathfinder. See the ${a.join(' or the ')}` : `They used the ${a[0]}`), usedShort: { line8: '8-Way', line16: '16-Way' },
+    school: ['School, club or team order?', 'For a written quote, send us your school or club name, country, products, quantities, hub, the date you need them and a contact name. We reply within 3 business days', 'LINE', 'Email us'],
+    devAsk: 'Ask about the release', own: "Don't have one yet?", ownMany: "Don't have a Controller yet?", ownDev: 'This product is still in development', ownOld: 'The current model is the SharpShot Vision', only: '', see: 'See the product',
     soon: 'In development', play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
   },
 };
@@ -149,10 +155,10 @@ export function createUi(ctx) {
   // ---------------------------------------------------------------- 影片頁（competitions.md）
   const vid = (id, alt, attrs = '') => `<span class="vid"${attrs}><img src="/images/yt/${id}.webp" alt="${alt}" width="640" height="360" loading="lazy"><span class="pl">${ico('play')}</span></span>`;
   const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
-  const resultsBig = (lang) => `<div class="two">${D.results.filter((r) => r.thumb).map((r) => `<a class="rc" id="${r.video}" href="${yt(r.video)}" target="_blank" rel="noopener">${vid(r.video, T[lang].video(r[lang].title))}<b class="rt">${r[lang].cap}</b></a>`).join('')}</div>`;
-  // 內文裡的產品名稱連到產品頁
-  const linkProduct = (text, k, lang) => text.replace(card(k, lang)[0], (n) => `<a class="link" href="${pre(lang)}/sensors/${k}/">${n}</a>`);
-  const resultsList = (lang) => `<ul class="lst">${D.results.filter((r) => !r.thumb).map((r) => `<li id="${r.video}"><big>${r[lang].rank}</big><div><h3>${r[lang].title}</h3><p>${linkProduct(r[lang].text, r.product, lang)}</p></div><a class="ubtn ghost" href="${yt(r.video)}" target="_blank" rel="noopener">${ico('play')}${T[lang].play}</a></li>`).join('')}</ul>`;
+  // 「他們用的是 X」：只寫成績文字裡有的產品；只說循行者、沒說幾路的，兩款都連
+  const used = (r, lang) => `<p class="used">${T[lang].used(r.used.map((k) => `<a class="link" href="${pre(lang)}/sensors/${k}/">${r.used.length > 1 ? T[lang].usedShort[k] : card(k, lang)[0]}</a>`))}</p>`;
+  const resultsBig = (lang) => `<div class="two">${D.results.filter((r) => r.thumb).map((r) => `<div><a class="rc" id="${r.video}" href="${yt(r.video)}" target="_blank" rel="noopener">${vid(r.video, T[lang].video(r[lang].title))}<b class="rt">${r[lang].cap}</b></a>${used(r, lang)}</div>`).join('')}</div>`;
+  const resultsList = (lang) => `<ul class="lst">${D.results.filter((r) => !r.thumb).map((r) => `<li id="${r.video}"><big>${r[lang].rank}</big><div><h3>${r[lang].title}</h3><p>${r[lang].text}</p>${used(r, lang)}</div><a class="ubtn ghost" href="${yt(r.video)}" target="_blank" rel="noopener">${ico('play')}${T[lang].play}</a></li>`).join('')}</ul>`;
 
   // ---------------------------------------------------------------- 教學頁：先點主機、再點產品（互動在 site.js），點完就到「產品 × 主機」頁
   const HN = (id, lang) => D.hosts[id][lang === 'en' ? 1 : 0];
@@ -259,12 +265,39 @@ export function createUi(ctx) {
       : `接 ${HN(h, lang)} 的這幾款，訂購前請先${ask(lang, 'link', '用 LINE 問我們')}，我們會確認能不能出貨、什麼時候出貨：${list}。`));
   };
 
+  // 學校報價單：訊息先寫好要填的欄位。LINE 的官方說明沒寫能不能換行，所以寫成一行
+  const SCHOOL = {
+    zh: ['學校報價單', '您好，我們想要一份報價單。', ['學校全名', '統編', '產品', '數量', '主機（例如 SPIKE Prime、EV3）', '希望日期', '聯絡人'], '：'],
+    en: ['School, club or team quote request', 'Hello, we would like a written quote.', ['School or club name', 'Country', 'Tax ID (only if the quote needs it)', 'Products', 'Quantities', 'Hub or board (such as SPIKE Prime or EV3)', 'Date needed', 'Contact name'], ': '],
+  };
+  const school = (lang) => {
+    const t = T[lang].school, [subject, hi, f, c] = SCHOOL[lang];
+    const mail = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${hi}\r\n\r\n${f.map((x) => x + c).join('\r\n')}\r\n`)}`;
+    const line = ctx.lineMessage(lang === 'en' ? `${hi} ${f.map((x) => x + c).join('; ')}` : hi + f.map((x) => x + c).join(' '));
+    const a = [`<a class="ubtn ghost" href="${line.replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${t[2]}</a>`, `<a class="ubtn ghost" href="${mail.replace(/&/g, '&amp;')}">${t[3]}</a>`];
+    return `<div class="school" id="school"><h3>${t[0]}</h3><p>${t[1]}</p><div class="bt">${(lang === 'en' ? a.reverse() : a).join('')}</div>${lang === 'en' ? mailRow(lang, mail) : ''}</div>`;
+  };
+  // 選購指南表格裡的價格（中文）
+  const twd = (lang, k) => `NT$${money(PRODUCTS[k].msrp.twd)}`;
+  // 互動教學頁最下面：這頁教的產品，看產品或詢價。h＝這頁的主機；中文附價格，英文不放
+  const learnBuy = (lang, ks, h, { legacy = false } = {}) => {
+    const t = T[lang], dev = ks.every((k) => D.soon.includes(k)), list = [...ks].sort((a, b) => D.order.indexOf(a) - D.order.indexOf(b)).filter((k) => dev || lang === 'zh' || PRODUCTS[k].msrp.usd);
+    const one = (k) => {
+      const [name, lead] = dev ? [D.soonNames[k][lang], ''] : card(k, lang), m = !dev && lang === 'zh' ? PRODUCTS[k].msrp : null, st = h && !dev && !legacy ? stateOf(k, h) : '';
+      const q = lang === 'en' ? `href="${dev ? '/en/contact.html' : '/en/where-to-buy.html#quote'}"` : `href="${ctx.quote(lang, name, st ? ctx.edition(lang, h) : '')}" target="_blank" rel="noopener"`;
+      const img = dev ? '' : `<img src="/images/home/s/p-${k}-320.webp" alt="" width="320" height="240" loading="lazy">`;
+      return `<li>${img}<div><b>${name}</b>${lead ? `<span>${lead}</span>` : ''}${m ? `<strong>NT$${money(m.twd)}</strong>` : ''}${st ? `<small>${ctx.orderLine(lang, k, h)}</small>` : ''}</div>` +
+        `<p class="bt"><a class="pri" ${q}>${dev ? t.devAsk : t.cta}</a><a href="${pre(lang)}/sensors/${k}/">${t.see}</a></p></li>`;
+    };
+    return `<aside class="learn-buy" aria-labelledby="learn-buy-t"><h2 id="learn-buy-t">${legacy ? t.ownOld : dev ? t.ownDev : ks.length > 1 ? t.ownMany : t.own}</h2><ul>${list.map(one).join('')}</ul>${t.only && !dev ? `<p>${t.only}</p>` : ''}</aside>`;
+  };
+
   const where = createWhere({ BUILD, MAIL, pre, version: ctx.version });
   const home = createHome({ D, HOSTS, HN, pre, card, price, ico, kind: (k, lang) => (D.kinds[k] || {})[lang] || '', version: ctx.version });
-  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
+  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, school, twd, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
-    if (!blocks[n] || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
+    if (!blocks[n] || (n === 'twd' && !(PRODUCTS[arg] || {}).msrp) || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
     return blocks[n](lang, arg);
   });
   // 首頁給搜尋引擎的產品清單，跟產品卡同一份資料
@@ -274,5 +307,5 @@ export function createUi(ctx) {
   });
   // 「產品 × 主機」頁（host-page.mjs）用的：首頁產品卡上的產品才有狀態
   const stateOf = (k, h) => (D.order.includes(k) && HOSTS.includes(h) ? state(k, h) : '');
-  return { nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
+  return { learnBuy, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

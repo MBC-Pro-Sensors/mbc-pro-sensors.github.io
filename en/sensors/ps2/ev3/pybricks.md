@@ -7,7 +7,7 @@ This page covers **Pybricks v4 / EV3 MicroPython v2** only: how to set it up for
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/ps2/ev3-pybricks.en.md {"product":"Controller 2.4G (PS2)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/ps2/ev3-pybricks.en.md {"product":"Controller 2.4G (PS2)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x42","move":"Press the gamepad buttons and push the sticks"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller 2.4G (PS2): Pybricks v4 / EV3 MicroPython v2](/en/sensors/ps2/ev3-examples.md).

@@ -37,7 +37,10 @@ Pick your product and controller to go straight to setup steps, blocks and examp
 <a class="guide-host" href="#arduino">∿ Arduino<small>ESP32 / Raspberry Pi</small></a>
 <a class="guide-host" href="#matrix">🤖 MATRIX<small>Mini R4</small></a>
 <a class="guide-host" href="#makeblock">🤖 MakeBlock<small>mBot / Ranger</small></a>
+<a class="guide-host" href="#microbit">∿ micro:bit<small>V1 / V2</small></a>
 </div>
+
+Prices in US dollars, shipping and how to order are on [Where to buy](/en/where-to-buy.md#prices).
 
 <h3 id="spike">🧱 LEGO SPIKE Prime / Robot Inventor</h3>
 
@@ -111,6 +114,22 @@ Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBl
 | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control |
 
 <!-- ui: ask-host mblock -->
+
+<h3 id="microbit">∿ BBC micro:bit</h3>
+
+Works with micro:bit V1 and V2. Choose the Universal I2C edition and read it with MakeCode blocks; the extension and wiring are on the [micro:bit guide](/en/microbit.md).
+
+| Product | Use |
+| :--- | :--- |
+| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following |
+| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance |
+| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control |
+| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control |
+| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning |
+| [SharpShot Vision](/en/sensors/unicam/microbit/index.md) (micro:bit edition not yet hardware-verified) | Multi-color tracking, color at points, line following |
+
+<!-- ui: ask-host microbit -->
 
 ## Choose by Need
 

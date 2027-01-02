@@ -7,7 +7,7 @@ This page covers **MBC SPIKE Blocks website** only: how to set it up for the Pat
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/line8/spike-mbcblocks.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line8/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"the hub display keeps showing the line position (-8 to 8). Slowly move the black line from left to right and the number goes from negative to positive.","all":true} -->
+<!-- setup: _build/guides/software/spike-mbcblocks.en.md + _build/guides/product/line8/spike-mbcblocks.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line8/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line8/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"the hub display keeps showing the line position (-8 to 8). Slowly move the black line from left to right and the number goes from negative to positive.","move":"Move the black line slowly from the left of the sensor to the right","see":"the number goes from negative to positive","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 8-Way (Line8): MBC SPIKE Blocks website](/en/sensors/line8/spike-examples.md).

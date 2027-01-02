@@ -16,7 +16,7 @@ Get the **MATRIX edition** and connect it with the stock MATRIX 4-pin cable to I
 
 ## Setup
 
-<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/ps4/matrix-matrixblock.en.md {"product":"Controller PS4/PS5","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x42"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.en.md + _build/guides/product/ps4/matrix-matrixblock.en.md {"product":"Controller PS4/PS5","edition":"MATRIX edition","port":"I2C1","lib":"","libUrl":"","addr":"0x42","move":"Press the gamepad buttons and push the sticks"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Controller PS4/PS5: MATRIXblock stock colour-sensor blocks (0x22)](/en/sensors/ps4/matrix.md).

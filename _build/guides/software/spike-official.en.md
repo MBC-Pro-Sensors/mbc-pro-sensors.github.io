@@ -32,7 +32,7 @@ No extension and no driver needed. Plug the sensor into the hub and the official
 
 1. Connect the hub to the App over USB or Bluetooth.
 2. Open example 1 on this page and press Run.
-3. Move your hand or the mat in front of the sensor: if **the number changes**, everything is connected.
+3. {{move}}. If **{{see}}**, everything is connected.
 
 ### FAQ
 

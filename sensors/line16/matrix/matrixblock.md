@@ -19,7 +19,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/line16/matrix-matrixblock.zh.md {"product":"循行者 16 路 (Line16)","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/line16/matrix-matrixblock.zh.md {"product":"循行者 16 路 (Line16)","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x16","move":"把黑線從感應器左邊慢慢移到右邊"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 16 路 (Line16)：MATRIXblock 原廠顏色感應器積木（0x22） 說明](/sensors/line16/matrix.md)。

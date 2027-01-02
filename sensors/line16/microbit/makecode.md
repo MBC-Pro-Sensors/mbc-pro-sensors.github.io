@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/microbit-makecode.zh.md + _build/guides/product/line16/microbit-makecode.zh.md {"product":"循行者 16 路 (Line16)","edition":"通用 I2C 版","port":"I2C","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/microbit-makecode.zh.md + _build/guides/product/line16/microbit-makecode.zh.md {"product":"循行者 16 路 (Line16)","edition":"通用 I2C 版","port":"I2C","lib":"","libUrl":"","addr":"0x16","move":"把黑線從感應器左邊慢慢移到右邊"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 16 路 (Line16)：MakeCode（積木／JavaScript） 說明](/sensors/line16/microbit.md)。

@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { stripHidden } from './site-flags.mjs';
 import { createUi } from './site-ui.mjs';
-import { createHostPage } from './host-page.mjs';
+import { createHostPage, EDITION } from './host-page.mjs';
 import { createProductPage } from './product-page.mjs';
 import { tables, files, codes, refItems, foldBy, foldPage, foldExamples, testedNotes, longNotes, plain, splitParts, dropFirstH2, tidyValues, PARTS, PART_NAME, plainText, levels } from './tidy.mjs';
 import { learnPage } from './learn.mjs';
@@ -348,12 +348,13 @@ const SOCIAL = [
 
 // 詢價連結：LINE 開對話、訊息先打好；英文是 Email，主旨和內文先寫好。edition 是整句，例如「通用 I2C 版，接 micro:bit」
 const LINE_ID = '%40692vcvuk';
+const lineMessage = (text) => `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(text)}`;
 function prefilledQuote(lang, name, edition) {
   if (lang === 'en') {
     const what = edition ? `${name} (${edition})` : name;
     return `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('Quote request: ' + what)}&body=${encodeURIComponent(`Hello,\n\nI'd like a quote for ${what}.\nQuantity:\nCountry:\n`)}`;
   }
-  return `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(`您好，我想詢價：${name}${edition ? `（${edition}）` : ''}，數量：`)}`;
+  return lineMessage(`您好，我想詢價：${name}${edition ? `（${edition}）` : ''}，數量：`);
 }
 
 // 價格、規格、版本、下載：_build/products.json
@@ -896,7 +897,7 @@ ${ui.footer(lang, { credit })}`}${/class="[^"]*\bblocks\b/.test(body) ? `
 }
 
 // 新版外觀（site-ui.mjs）
-const ui = createUi({ BUILD, ROOT, GI, PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, version: () => BUILD_ID, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
+const ui = createUi({ BUILD, ROOT, GI, lineMessage, quote: prefilledQuote, edition: (lang, h) => EDITION[lang][h], orderLine: (...a) => hostPage.orderLine(...a), PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, version: () => BUILD_ID, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
 // 「產品 × 主機」頁：首頁產品卡上的 9 款才有（sensors/<產品>/<主機>/index.md）；舊版和開發中的產品照原來的平台頁
 const raw = new Map(); // 原稿檔名 → 建好的內文（html）和分頁（parts），產品 × 主機頁從這裡抽內容
 const hostPage = createHostPage({ ui, GI, raw, swHref: gSwUrl, escAttr, quoteButton: (lang, label) => ui.askLink(lang, 'ubtn', label), plainWords: ui.plain,
@@ -908,6 +909,14 @@ const productPage = createProductPage({ BUILD, GI, PRODUCTS: PRODUCT_DATA, ui, e
 const BUILD_ID = Date.now().toString(36);
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
+
+// 互動教學頁最下面的「還沒有這款？」：教學代號 → 產品，寫法 → 主機。舊版神攝手介紹現在賣的神攝手
+function learnBuy(file, lang) {
+  const [, t, kind] = file.match(/learn\/([^/]+)\/([^/]+)\.html$/), legacy = LEARN_LEGACY.test(file);
+  const ks = legacy ? ['unicam'] : Object.keys(LEARN).filter((k) => LEARN[k].includes(t)), h = Object.keys(LEARN_KINDS).find((x) => Object.values(LEARN_KINDS[x]).flat().includes(kind));
+  if (!ks.length || !h) throw new Error(`${file}: 不知道是哪個產品或主機，LEARN、LEARN_KINDS 要補`);
+  return ui.learnBuy(lang, ks, h, { legacy });
+}
 
 // 1. copy static assets (everything tracked except sources / tooling)
 const SKIP = [/\.md$/, /^_build\//, /^\.github\//, /^\.agents\//, /^\.gitignore$/, /^index\.html$/, /^sitemap\.xml$/];
@@ -929,7 +938,7 @@ for (const f of tracked) {
     // 商標聲明：插在 </body> 前（頁面自己的 <script> 都在前面，不影響）
     const j = t.lastIndexOf('</body>');
     if (j < 0) throw new Error(`${f}: 找不到 </body>，沒辦法加商標聲明`);
-    fs.writeFileSync(dst, learnPage(t.slice(0, j) + learnFooter(lang) + '\n' + t.slice(j), { lang, file: f, v: BUILD_ID }));
+    fs.writeFileSync(dst, learnPage(t.slice(0, j) + learnBuy(f, lang) + learnFooter(lang) + '\n' + t.slice(j), { lang, file: f, v: BUILD_ID }));
     continue;
   }
   fs.copyFileSync(src, dst);

@@ -7,7 +7,7 @@ This page covers **clev3r (EV3 BASIC)** only: how to set it up for the Pathfinde
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-clev3r.en.md + _build/guides/product/line16/ev3-clev3r.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/ev3-clev3r.en.md + _build/guides/product/line16/ev3-clev3r.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x16","move":"Move the black line slowly from the left of the sensor to the right"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 16-Way (Line16): clev3r (EV3 BASIC)](/en/sensors/line16/ev3-clev3r.md).

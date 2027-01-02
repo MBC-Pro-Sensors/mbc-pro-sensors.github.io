@@ -42,7 +42,7 @@ The micro:bit I2C pins are fixed: **P19 = SCL, P20 = SDA** (on the edge connecto
 
 1. Check the wiring first with the "**Device → wait for device at {{addr}} ready**" or "**device at {{addr}} is ready**" block.
 2. Download the `.hex` of example 1 on this page to the micro:bit.
-3. If the number on the LEDs changes with what is in front of the sensor, everything is connected.
+3. {{move}}. If the LED display changes, everything is connected.
 
 ### FAQ
 

@@ -118,31 +118,42 @@
       }
     }
   },
+  "_mount": "「產品 × 主機」頁的「裝到車上」。只寫說明頁已經有的資料，沒有資料的產品不列；hosts＝只有這幾台主機才寫；case＝外殼檔下載那一行，trial＝外殼還在測試，先印一組試裝",
+  "mount": {
+    "line8,line16": [{"zh": "感應器離地 3～12 mm，太高會讀不準", "en": "Keep the sensor 3–12 mm above the mat. Any higher and the readings are off"}, {"zh": "板上的十字孔穿樂高十字軸，固定在機器人上", "en": "Put LEGO axles through the cross holes in the board to fix it to your robot"}, {"case": true, "trial": true}],
+    "tof2": [{"zh": "裝在車頭，雷射朝前", "en": "Mount it at the front of the robot with the lasers facing forward"}, {"zh": "左右是從感應器背後往前看：左邊是 J5，右邊是 J3", "en": "Left and right are seen from behind the sensor: J5 is left, J3 is right"}],
+    "tof8": [{"zh": "裝在車頭，第 4、5 路朝正前方，離地至少 5 公分", "en": "Mount it at the front of the robot with channels 4 and 5 facing straight ahead, at least 5 cm above the floor"}, {"zh": "板上的十字孔穿樂高十字軸，固定在機器人上", "en": "Put LEGO axles through the cross holes in the board to fix it to your robot", "hosts": ["spike"]}, {"case": true, "trial": true, "hosts": ["spike"]}],
+    "unicam": [{"zh": "要循線的話，裝在車頭，斜斜往前下方看", "en": "To follow a line, mount it at the front of the robot, looking down and forward"}, {"zh": "外殼的十字孔穿樂高十字軸，固定在機器人上", "en": "Put LEGO axles through the cross holes in the enclosure to fix it to your robot", "hosts": ["spike"]}, {"case": true, "hosts": ["spike"]}],
+    "exp6": [{"zh": "四角的十字孔穿樂高十字軸，固定在機器人上", "en": "Put LEGO axles through the cross holes in the four corners to fix it to your robot"}, {"case": true, "trial": true}],
+    "imu": [{"zh": "直放、側放、倒放都可以，讀立體補償航向（Gyro3D）就不受方向影響", "en": "Upright, sideways or upside down all work when you read the 3D-compensated heading (Gyro3D)"}, {"zh": "開機和歸零時，車子要完全靜止", "en": "Keep the robot completely still when you switch it on and when you reset the heading"}]
+  },
+  "_firmware": "SPIKE 頁軟體按鈕下面的小字：yes＝主機要換成 Pybricks 韌體，no＝用樂高原廠韌體",
+  "firmware": {"official": "no", "ri": "no", "mbcblocks": "yes", "pybricks": "yes", "pyblk": "yes"},
   "results": [
     {
-      "video": "eqOu4tsxHf0", "thumb": true, "product": "line8",
+      "video": "eqOu4tsxHf0", "thumb": true, "product": "line8", "used": ["line8", "line16"],
       "zh": { "cap": "RoboMission Junior，Team Aurum+", "rank": "國際決賽", "title": "WRO 2026 國際決賽 RoboMission Junior", "text": "馬來西亞 ZYRIX Robotics 的 Team Aurum+，把循行者裝上 SPIKE Prime，程式用 Pybricks 寫" },
       "en": { "cap": "RoboMission Junior, Team Aurum+", "rank": "World final", "title": "WRO 2026 International Final, RoboMission Junior", "text": "Team Aurum+ from ZYRIX Robotics, Malaysia, with the Pathfinder on a SPIKE Prime robot programmed in Pybricks" }
     },
     {
-      "video": "D29Fl1JDr8M", "thumb": true, "product": "line8",
+      "video": "D29Fl1JDr8M", "thumb": true, "product": "line8", "used": ["line8", "line16"],
       "zh": { "cap": "RoboMission Senior，Team Aurum", "rank": "國際決賽", "title": "WRO 2026 國際決賽 RoboMission Senior", "text": "馬來西亞 ZYRIX Robotics 的 Team Aurum，把循行者裝上 SPIKE Prime，程式用 Pybricks 寫" },
       "en": { "cap": "RoboMission Senior, Team Aurum", "rank": "World final", "title": "WRO 2026 International Final, RoboMission Senior", "text": "Team Aurum from ZYRIX Robotics, Malaysia, with the Pathfinder on a SPIKE Prime robot programmed in Pybricks" }
     },
     {
-      "video": "9btTbyE_giI", "product": "line8",
-      "zh": { "rank": "第二名", "title": "WRO 2026 台灣北區賽 高中組", "text": "LauXiao 教練的隊伍，用循行者 8 路" },
-      "en": { "rank": "2nd place", "title": "WRO 2026 Taiwan Northern Regional, Senior", "text": "Coach LauXiao's team, using the Pathfinder 8-Way" }
+      "video": "9btTbyE_giI", "product": "line8", "used": ["line8"],
+      "zh": { "rank": "第二名", "title": "WRO 2026 台灣北區賽 高中組", "text": "LauXiao 教練的隊伍" },
+      "en": { "rank": "2nd place", "title": "WRO 2026 Taiwan Northern Regional, Senior", "text": "Coach LauXiao's team" }
     },
     {
-      "video": "Qv9WA4wzMXc", "product": "line8",
-      "zh": { "rank": "冠軍", "title": "WRO 2025 線上賽 國小組", "text": "Laumo 教練的隊伍，用循行者第二代八路（MATRIX R4 版）" },
-      "en": { "rank": "1st place", "title": "WRO 2025 Taiwan Online Competition, Elementary", "text": "Coach Laumo's team, using the Pathfinder 8-Way (MATRIX R4 edition)" }
+      "video": "Qv9WA4wzMXc", "product": "line8", "used": ["line8"],
+      "zh": { "rank": "冠軍", "title": "WRO 2025 線上賽 國小組", "text": "Laumo 教練的隊伍，用第二代的 MATRIX R4 版" },
+      "en": { "rank": "1st place", "title": "WRO 2025 Taiwan Online Competition, Elementary", "text": "Coach Laumo's team, using the MATRIX R4 edition" }
     },
     {
-      "video": "ofr9Lymlc8I", "product": "line8",
-      "zh": { "rank": "參賽", "title": "WRO 2025 新加坡世界賽 國小組", "text": "Laumo 教練的隊伍，用循行者" },
-      "en": { "rank": "Competed", "title": "WRO 2025 International Final, Singapore, Elementary", "text": "Coach Laumo's team, using the Pathfinder" }
+      "video": "ofr9Lymlc8I", "product": "line8", "used": ["line8", "line16"],
+      "zh": { "rank": "參賽", "title": "WRO 2025 新加坡世界賽 國小組", "text": "Laumo 教練的隊伍" },
+      "en": { "rank": "Competed", "title": "WRO 2025 International Final, Singapore, Elementary", "text": "Coach Laumo's team" }
     }
   ],
   "_resultsHome": "首頁三行：ref 是上面 results 的第幾筆（名次、影片從那裡拿），後面兩段是標題和說明",

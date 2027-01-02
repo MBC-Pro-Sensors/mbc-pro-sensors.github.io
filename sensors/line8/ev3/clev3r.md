@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/ev3-clev3r.zh.md + _build/guides/product/line8/ev3-clev3r.zh.md {"product":"循行者 8 路 (Line8)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/ev3-clev3r.zh.md + _build/guides/product/line8/ev3-clev3r.zh.md {"product":"循行者 8 路 (Line8)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x16","move":"把黑線從感應器左邊慢慢移到右邊"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[循行者 8 路 (Line8)：clev3r（EV3 BASIC） 說明](/sensors/line8/ev3-clev3r.md)。

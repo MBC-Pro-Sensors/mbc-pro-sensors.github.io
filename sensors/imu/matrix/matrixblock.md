@@ -16,7 +16,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/imu/matrix-matrixblock.zh.md {"product":"陀螺儀 IMU 九軸","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x6A"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/imu/matrix-matrixblock.zh.md {"product":"陀螺儀 IMU 九軸","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x6A","move":"用手轉動感應器"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[陀螺儀 IMU 九軸：MATRIXblock 原廠顏色感應器積木（0x22） 說明](/sensors/imu/matrix.md)。

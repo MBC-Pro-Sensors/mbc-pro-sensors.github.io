@@ -13,7 +13,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/esp32cam/mblock-mblock5.zh.md {"product":"神攝手 ESP32CAM","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x4C"} -->
+<!-- setup: _build/guides/software/mblock-mblock5.zh.md + _build/guides/product/esp32cam/mblock-mblock5.zh.md {"product":"神攝手 ESP32CAM","edition":"MakeBlock 版","port":"1","lib":"","libUrl":"","addr":"0x4C","move":"用手移動感應器前方的東西"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[神攝手 ESP32CAM：mBlock 5（MBC Pro Sensors 擴展） 說明](/sensors/esp32cam/mblock.md)。

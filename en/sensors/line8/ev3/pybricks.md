@@ -7,7 +7,7 @@ This page covers **Pybricks v4 / EV3 MicroPython v2** only: how to set it up for
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/line8/ev3-pybricks.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x16"} -->
+<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/line8/ev3-pybricks.en.md {"product":"Pathfinder 8-Way (Line8)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x16","move":"Move the black line slowly from the left of the sensor to the right"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 8-Way (Line8): Pybricks v4 / EV3 MicroPython v2](/en/sensors/line8/ev3-pybricks.md).

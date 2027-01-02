@@ -172,3 +172,15 @@ pre.code:not(:has(.ln)) { padding: 16px; white-space: pre; overflow-x: auto; }
   table.tb.tb.tb.conv td:is(*, body *) code { white-space: normal; }
   table.tb.tb.tb.conv td:last-child:is(*, body *) { min-width: 6em; white-space: normal; }
 }
+/* 最下面的「還沒有這款？」：產品、價格、詢價（HTML 在 site-ui.mjs 的 learnBuy） */
+.learn-buy { max-width: 1200px; margin: 72px auto 0; padding: 28px 32px; border-radius: var(--r); background: var(--mat-2); }
+.learn-buy h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.4; }
+.learn-buy ul { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.learn-buy li { display: flex; align-items: center; gap: 20px; margin: 0; }
+.learn-buy img { flex: none; width: 120px; height: auto; border-radius: var(--r-s); background: #fff; }
+.learn-buy li > div { display: grid; flex: 1; gap: 2px; } .learn-buy b { font-size: 19px; } .learn-buy span, .learn-buy small { color: var(--ink-2); font-size: 16px; line-height: 1.55; } .learn-buy small { font-size: 15px; } .learn-buy strong { font-size: 19px; }
+.learn-buy .bt { display: flex; flex: none; gap: 10px; margin: 0; } .learn-buy .bt a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; border-radius: var(--r-s); box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+.learn-buy .bt .pri { box-shadow: none; background: var(--teal); } .learn-buy .bt a:hover { background: var(--mat-3); } .learn-buy .bt .pri:hover { background: #18c9c4; }
+.learn-buy > p { margin: 16px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.learn-buy + .learn-legal { margin-top: 32px !important; }
+@media (max-width: 860px) { .learn-buy { margin-top: 40px; padding: 18px; } .learn-buy h2 { font-size: 20px; } .learn-buy li { flex-wrap: wrap; gap: 12px 14px; } .learn-buy img { width: 84px; align-self: flex-start; } .learn-buy li > div { flex-basis: 180px; } .learn-buy .bt { flex-basis: 100%; } .learn-buy .bt a { flex: 1; padding-inline: 10px; } }

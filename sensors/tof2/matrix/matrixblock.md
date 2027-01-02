@@ -16,7 +16,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/tof2/matrix-matrixblock.zh.md {"product":"測距者 2 路 (TOF2)","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/matrix-matrixblock.zh.md + _build/guides/product/tof2/matrix-matrixblock.zh.md {"product":"測距者 2 路 (TOF2)","edition":"MATRIX 版","port":"I2C1","lib":"","libUrl":"","addr":"0x29","move":"把手放在感應器前面，慢慢靠近再拿開"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 2 路 (TOF2)：MATRIXblock 原廠顏色感應器積木（0x22） 說明](/sensors/tof2/matrix.md)。

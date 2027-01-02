@@ -7,7 +7,7 @@
 
 ## 安裝與設定
 
-<!-- setup: _build/guides/software/ev3-ev3g.zh.md + _build/guides/product/tof8/ev3-ev3g.zh.md {"product":"測距者 8 路 (TOF8)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/ev3-ev3g.zh.md + _build/guides/product/tof8/ev3-ev3g.zh.md {"product":"測距者 8 路 (TOF8)","edition":"EV3 版","port":"1","lib":"","libUrl":"","addr":"0x29","move":"把手放在感應器正前方，慢慢靠近再拿開"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > 這個軟體的安裝步驟正在搬到這一頁。先看原本的說明：[測距者 8 路 (TOF8)：EV3-G 官方軟體（EV3 Lab） 說明](/sensors/tof8/ev3-examples.md)。

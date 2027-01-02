@@ -7,7 +7,7 @@ This page covers **Pybricks v4 / EV3 MicroPython v2** only: how to set it up for
 
 ## Setup
 
-<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/tof8/ev3-pybricks.en.md {"product":"Ranger 8-Way (TOF8)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x29"} -->
+<!-- setup: _build/guides/software/ev3-pybricks.en.md + _build/guides/product/tof8/ev3-pybricks.en.md {"product":"Ranger 8-Way (TOF8)","edition":"EV3 edition","port":"1","lib":"","libUrl":"","addr":"0x29","move":"Hold your hand straight in front of the sensor, then move it closer and away"} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 8-Way (TOF8): Pybricks v4 / EV3 MicroPython v2](/en/sensors/tof8/ev3-examples.md).

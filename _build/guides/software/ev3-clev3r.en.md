@@ -30,7 +30,7 @@ No extension needed. On the EV3 the sensor **emulates an original LEGO sensor** 
 
 1. Open the `.bp` of example 1 on this page and press "Compile and download".
 2. Run it from the folder starting with `MBC_` in the EV3 file browser.
-3. If the number on the EV3 screen changes with what is in front of the sensor, everything is connected.
+3. {{move}}. If the number on the EV3 screen changes, everything is connected.
 
 ### FAQ
 

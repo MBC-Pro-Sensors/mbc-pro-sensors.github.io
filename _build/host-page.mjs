@@ -10,6 +10,7 @@ const T = {
   zh: {
     on: (p, h) => `${p}<br>接 ${h}`, desc: (p, h, s) => `${p}接 ${h}：接線、第一次用、範例和函式庫下載、讀值、命令都在這一頁${s ? `。軟體可以選${s}` : ''}。`,
     host: '主機', product: '產品', sw: '軟體', change: '換', pickSw: '選軟體', bar: '現在看的組合', jump: '這一頁有什麼',
+    mount: '裝到車上', caseText: (t) => `外殼不附，<a href="${t}">檔案免費下載</a>，用 3D 印表機自己印`, trial: '。先印一組試裝，這一版還在測試', fw: { yes: '要換韌體', no: '不用換韌體' }, fwCam: { yes: '主機要換韌體', no: '主機不用換' }, edu: '教育版（黃色主機）', home: '家用版（藍綠色主機）',
     wire: '接線', first: '第一次用', ex: '範例和函式庫', exNav: '範例', val: '讀值', cmd: '命令', more: '完整說明', other: '其他說明',
     play: '不用接線，先在網頁上玩', full: '看完整用法', fullOf: (s) => `看 ${s} 的完整用法`, dl: '下載', open: '打開', see: '看程式',
     exAll: '看全部範例和程式碼', valAll: '看每個讀值的程式寫法', cmdAll: '看命令的完整用法', moreEx: (n) => `另外 ${n} 個範例和說明`, moreVal: (n) => `另外 ${n} 個讀值`, moreCmd: (n) => `另外 ${n} 個命令`, files: (n) => `其他檔案，共 ${n} 個`,
@@ -21,6 +22,7 @@ const T = {
   en: {
     on: (p, h) => `${p}<br>on ${h}`, desc: (p, h, s) => `${p} on ${h}: wiring, first run, example and library downloads, every value and command on one page${s ? `. Pick your software: ${s}` : ''}.`,
     host: 'Hub', product: 'Product', sw: 'Software', change: 'Change', pickSw: 'Pick your software', bar: 'Your setup', jump: 'On this page',
+    mount: 'Mount it on the robot', caseText: (t) => `The enclosure is not included. <a href="${t}">Download the files for free</a> and print it on a 3D printer`, trial: '. This version is still in testing, so print one set as a trial fit first', fw: { yes: 'Pybricks firmware', no: 'LEGO firmware' }, edu: 'Education version (yellow hub)', home: 'Home version (teal hub)',
     wire: 'Wiring', first: 'First run', ex: 'Examples and library', exNav: 'Examples', val: 'Values', cmd: 'Commands', more: 'Full guide', other: 'More details',
     play: 'Try it in the browser, no wiring needed', full: 'See the full guide', fullOf: (s) => `See the full ${s} guide`, dl: 'Download', open: 'Open', see: 'View code',
     exAll: 'See every example with its code', valAll: 'See how to read each value in code', cmdAll: 'See how to send each command', moreEx: (n) => `${n} more examples and notes`, moreVal: (n) => `${n} more values`, moreCmd: (n) => `${n} more commands`, files: (n) => `${n} other files`,
@@ -30,7 +32,7 @@ const T = {
     quote: 'Get a quote', intro: 'Product page and specs', center: 'Download centre', zip: 'Everything in one ZIP', lib: 'Library', colon: ': ', sep: ', ',
   },
 };
-const EDITION = {
+export const EDITION = {
   zh: { spike: 'SPIKE 版', ev3: 'EV3 版', arduino: '通用 I2C 版', mblock: 'MakeBlock 版', matrix: 'MATRIX 版', microbit: '通用 I2C 版' },
   en: { spike: 'SPIKE edition', ev3: 'EV3 edition', arduino: 'Universal I2C edition', mblock: 'MakeBlock edition', matrix: 'MATRIX edition', microbit: 'Universal I2C edition' },
 };
@@ -229,9 +231,9 @@ export function createHostPage({ ui, GI, raw, swHref, learnLinks, plainWords, es
       `<p class="hp-l">${d.url ? go(d.url, name ? L.fullOf(name) : L.full) : d.full ? go('#more', L.full) : ''}</p>`;
     // 函式庫先下載；其他檔案（打包、積木檔）收成一列
     const main = d.files.filter((a) => !/_block\.py$/i.test(a.href)), pin = main.slice(0, 2), others = d.files.filter((a) => !pin.includes(a));
-    const label = (a) => { if (!isFile(a.href)) return [a.t, '']; const f = fileName(a.href), t = a.t.replace(f, '').trim().replace(/\s*[（(][^）)]*$/, '').replace(/^[（(]([\s\S]*)[)）]$/, '$1').replace(/^(?:下載|Download)$/i, '') || (/\.zip$/i.test(f) ? L.zip : isLib(a.href) || /\/MBC_UniCam[^/]*\.py$/.test(a.href) ? L.lib : ''); return t ? [t, f] : /\.zip$/i.test(f) ? [L.zip, f] : [f, '']; };
+    const label = (a) => { if (!isFile(a.href)) return [a.t, '']; const f = fileName(a.href); if (/\.(?:llsp3|lms)$/i.test(f)) return [/\.lms$/i.test(f) ? L.home : L.edu, f]; const t = a.t.replace(f, '').trim().replace(/\s*[（(][^）)]*$/, '').replace(/^[（(]([\s\S]*)[)）]$/, '$1').replace(/^(?:下載|Download)$/i, '') || (/\.zip$/i.test(f) ? L.zip : isLib(a.href) || /\/MBC_UniCam[^/]*\.py$/.test(a.href) ? L.lib : ''); return t ? [t, f] : /\.zip$/i.test(f) ? [L.zip, f] : [f, '']; };
     const file = (a) => { const [t, s] = label(a); return `<li><div><h3>${t}</h3>${s ? `<p>${s}</p>` : ''}</div>${dlBtn({ ...a, label: t }, L)}</li>`; };
-    const exRow = (e) => `<li><span class="n">${e.no}</span><div><h3><a href="${e.url}">${e.title}</a></h3>${e.d ? `<p>${e.d}</p>` : ''}${e.dl.length > 1 ? `<p class="alt">${e.dl.slice(1).map((a) => `<a class="link" href="${a.href}" download>${a.t}</a>`).join('')}</p>` : ''}</div>${e.dl.length ? dlBtn({ ...e.dl[0], label: e.title }, L) : `<a class="ubtn ghost" href="${e.url}" aria-label="${escAttr(`${L.see} ${e.title}`)}">${ui.ico('right')}<span>${L.see}</span></a>`}</li>`;
+    const exRow = (e) => `<li><span class="n">${e.no}</span><div><h3><a href="${e.url}">${e.title}</a></h3>${e.d ? `<p>${e.d}</p>` : ''}${e.dl.length > 1 ? `<p class="alt">${e.dl.slice(1).map((a) => `<a class="link" href="${a.href}" download>${/\.lms$/i.test(a.href) ? `${L.home} ` : ''}${a.t}</a>`).join('')}</p>` : ''}</div>${e.dl.length ? dlBtn({ ...e.dl[0], label: e.title }, L) : `<a class="ubtn ghost" href="${e.url}" aria-label="${escAttr(`${L.see} ${e.title}`)}">${ui.ico('right')}<span>${L.see}</span></a>`}</li>`;
     const exs = d.ex.list.length ? d.ex.list : d.ex.rest, show = exs.slice(0, 6), hide = exs.slice(6).concat(d.ex.list.length ? d.ex.rest : []);
     const ex = (pin.length ? `<ul class="hp-ex pin">${pin.map(file).join('')}</ul>` : '') +
       (show.length ? `<ul class="hp-ex">${show.map(exRow).join('')}</ul>` : `<p class="hp-none">${L.noEx}</p>`) +
@@ -277,18 +279,32 @@ export function createHostPage({ ui, GI, raw, swHref, learnLinks, plainWords, es
     const sec = (id, cls, title, html, right = '') => `<section class="hp-s${cls}" id="${id}"><div class="wrap"><div class="hp-h"><h2>${title}</h2>${right}</div>${html}</div></section>`;
     // 教學頁的人最常卡在這裡：連到這款產品的常見問題和報修表單
     const help = `<div class="hp-fix" id="fix"><div><h3>${L.fix}</h3><p>${L.fixText(name)}</p></div><p class="bt"><a class="ubtn ghost" href="${ui.fixHref(k, lang)}">${L.faq(ui.fixTitle(k, lang))}</a><a class="ubtn ghost" href="${P}/support.html#repair">${L.repair}</a></p></div>`;
+    // 裝到車上：site-ui.json 的 mount，外殼連到產品頁的下載段落
+    const mount = () => {
+      const li = (ui.mount[k] || []).filter((m) => !m.hosts || m.hosts.includes(h)).map((m) => {
+        if (!m.case) return m[lang];
+        const c = sections(md(lang, `${k}/index.md`).html).find((s) => /3D.*(?:外殼|enclosure)/i.test(s.title));
+        if (!c) throw new Error(`${k}/index.md 找不到 3D 外殼那一段，site-ui.json 的 mount 不能寫 case`);
+        return L.caseText(`${P}/sensors/${k}/#${c.id}`) + (m.trial ? L.trial : '');
+      });
+      return li.length ? `<div class="hp-mount" id="mount"><h3>${L.mount}</h3><ul>${li.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '';
+    };
+    // 神攝手的說明寫「相機不用換韌體」，小字要講清楚是主機
+    const fw = (id) => (h === 'spike' && ui.D.firmware[id] ? `<span class="fw">${((k === 'unicam' && L.fwCam) || L.fw)[ui.D.firmware[id]]}</span>` : '');
     const full = sws[0].full ? body.replace(/<!-- [\s\S]*? -->/g, '') : '';
     return `<div class="hp" id="hp" data-p="${k}" data-h="${h}" data-def="${def}">${ids.map((x) => `<span class="at" id="${x}"></span>`).join('')}` +
       `<nav class="hp-bar" aria-label="${L.bar}"><div class="wrap"><a class="hp-re" href="${P}/learn/#${k}"><small>${L.host}</small><b>${hn}</b><span>${L.change}</span></a><i></i><a class="hp-re" href="${P}/learn/#${h}"><small>${L.product}</small><b>${ui.nb(lang, name)}</b><span>${L.change}</span></a>` +
-      (many ? `<i></i><div class="hp-sw"><small>${L.sw}</small><div role="group" aria-label="${L.pickSw}">${sws.map((s) => `<a href="${s.url || `?sw=${s.id}`}" data-sw="${s.id}"${s.id === def ? ' aria-current="true"' : ''}>${s.name}</a>`).join('')}</div></div>` : '') + `</div></nav>` +
+      (many ? `<i></i><div class="hp-sw"><small>${L.sw}</small><div role="group" aria-label="${L.pickSw}">${sws.map((s) => `<a href="${s.url || `?sw=${s.id}`}" data-sw="${s.id}"${s.id === def ? ' aria-current="true"' : ''}>${s.name}${fw(s.id)}</a>`).join('')}</div></div>` : '') + `</div></nav>` +
       `<div class="wrap hp-top"><div><h1>${L.on(ui.nb(lang, name), hn)}</h1>${ui.stateTag(st, lang)}<div class="hp-lead">${lead}</div><nav class="hp-nav" aria-label="${L.jump}"><a href="#wire">${L.wire}</a><a href="#ex">${L.exNav}</a><a href="#val">${L.val}</a><a href="#cmd">${L.cmd}</a></nav></div><div class="hp-pic"><img src="/images/home/p-${k}.webp" alt="${escAttr(name)}" width="800" height="600" fetchpriority="high"></div></div>` +
       (notice ? `<div class="wrap hp-note dt">${notice}</div>` : '') +
-      sec('wire', ' g', L.wire, fig ? `<div class="hp-wr">${fig}<div>${block('wire')}</div></div>` : block('wire')) +
+      sec('wire', ' g', L.wire, (fig ? `<div class="hp-wr">${fig}<div>${block('wire')}</div></div>` : block('wire')) + mount()) +
       sec('first', '', L.first, (play ? `<div class="hp-plays">${play}</div>` : '') + block('first') + help) +
       sec('ex', ' g', L.ex, block('ex')) + sec('val', '', L.val, block('val')) + sec('cmd', ' g', L.cmd, block('cmd')) +
       (full ? sec('more', '', L.more, `<div class="hp-full dt">${full}</div>`) : extra ? sec('more', '', L.other, `<div class="hp-full dt">${extra}</div>`) : '') +
       `<div class="wrap"><div class="hp-buy"><p><b>${L.buy}</b> ${L.order(name, EDITION[lang][h])}${L.state[st]}</p>${quoteButton(lang, L.quote)}</div><p class="hp-links"><a class="link" href="${P}/sensors/${k}/">${name}${lang === 'en' ? ': ' : ''}${L.intro}</a><a class="link" href="${P}/downloads.html">${L.center}</a></p></div>` +
       `<script>(function(d){if(matchMedia('(max-width:860px)').matches)d.querySelectorAll('.hp-steps').forEach(function(g){[].slice.call(g.children,1).forEach(function(x){x.open=false})})})(document)</script></div>`;
   }
-  return { render, description, data };
+  // 互動教學頁的「還沒有這款」用：這台主機要訂哪個版本
+  const orderLine = (lang, k, h) => `${lang === 'en' ? `For ${ui.hostName(h, lang)}, order the ${EDITION.en[h]}` : `接 ${ui.hostName(h, lang)} 要訂${EDITION.zh[h].replace(/^(?=[A-Z])/, ' ')}`}${T[lang].state[ui.stateOf(k, h)] || ''}`;
+  return { render, description, data, orderLine };
 }

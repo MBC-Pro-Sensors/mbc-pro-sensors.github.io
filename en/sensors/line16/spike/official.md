@@ -7,7 +7,7 @@ This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to se
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/line16/spike-official.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line16/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"the hub display keeps showing the line position (-16 to 16). Slowly move the black line from left to right and the number goes from negative to positive.","all":true} -->
+<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/line16/spike-official.en.md {"product":"Pathfinder 16-Way (Line16)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/line16/spike_beginner/pybricks/MBC_sensors.py","addr":"0x16","ex1":"ex01_show_position.py","ex1Url":"/examples/line16/spike_beginner/pybricks/ex01_show_position.py","ex1Does":"the hub display keeps showing the line position (-16 to 16). Slowly move the black line from left to right and the number goes from negative to positive.","move":"Move the black line slowly from the left of the sensor to the right","see":"the number goes from negative to positive","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Pathfinder 16-Way (Line16): Official LEGO App (SPIKE 3, Robot Inventor)](/en/sensors/line16/spike-education.md).

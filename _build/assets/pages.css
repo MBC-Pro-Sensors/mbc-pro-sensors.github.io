@@ -640,3 +640,12 @@ html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display
   .hp-none { font-size: 16px; } .hp-none .hp-go { display: flex; margin: 0; }
   .hp-buy { display: block; margin: 28px 0 12px; padding: 16px; } .hp-buy .ubtn { width: 100%; margin-top: 12px; } .hp-s.g + .wrap .hp-buy { margin-top: 28px; }
 }
+/* ---------- 導購補充：學校報價單、影片頁的產品、聯絡頁公司、教學頁的安裝和韌體小字 ---------- */
+.panel .school { margin-top: 24px; padding: 18px; border-radius: var(--r-s); background: #fff; scroll-margin-top: 16px; } .panel .school h3 { font-size: 20px; } .panel .school p { margin-top: 4px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.school .bt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .panel .school .ubtn { margin: 0; padding-inline: 10px; } .panel .school .mailrow { margin-top: 8px; font-size: 15px; }
+.used { margin-top: 4px; color: var(--ink-2); line-height: 1.6; } .used .link { display: inline-flex; align-items: center; min-height: 44px; }
+.ph .co { max-width: 760px; margin-top: 16px; font-size: 18px; line-height: 1.7; } .ph .co b { color: var(--ink); font-weight: 600; }
+.hp-mount { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); } .hp-mount h3 { font-size: 22px; } .hp-mount ul { display: grid; gap: 6px; margin-top: 10px; }
+.hp-mount li { position: relative; padding-left: 18px; font-size: 18px; line-height: 1.65; color: var(--ink-2); } .hp-mount li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 1px; background: var(--ink); } .hp-mount a { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; }
+.hp-sw a:has(.fw) { flex-direction: column; } .hp-sw .fw { font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--ink-2); } .hp-sw a[aria-current] .fw { color: var(--ink); }
+@media (max-width: 860px) { .hp-mount { margin-top: 20px; padding-top: 18px; } .hp-mount h3 { font-size: 19px; } .hp-mount li { font-size: 16px; } .ph .co { font-size: 16px; } .hp-sw .fw { font-size: 12px; } }

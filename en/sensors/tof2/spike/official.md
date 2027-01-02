@@ -7,7 +7,7 @@ This page covers **Official LEGO App (SPIKE 3, Robot Inventor)** only: how to se
 
 ## Setup
 
-<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/tof2/spike-official.en.md {"product":"Ranger 2-Way (TOF2)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"the hub display keeps scrolling two numbers, \"left distance right distance\" (in cm), for example \"40 80\".","all":true} -->
+<!-- setup: _build/guides/software/spike-official.en.md + _build/guides/product/tof2/spike-official.en.md {"product":"Ranger 2-Way (TOF2)","edition":"SPIKE edition","port":"C","lib":"MBC_sensors.py","libUrl":"/examples/tof2/spike_beginner/pybricks/MBC_sensors.py","addr":"0x29","ex1":"ex01_show_distance.py","ex1Url":"/examples/tof2/spike_beginner/pybricks/ex01_show_distance.py","ex1Does":"the hub display keeps scrolling two numbers, \"left distance right distance\" (in cm), for example \"40 80\".","move":"Hold your hand in front of the sensor, then move it closer and away","see":"the number changes","all":true} -->
 <!-- include-fallback -->
 > [!NOTE]
 > Setup steps for this software are being moved onto this page. Meanwhile see the previous guide: [Ranger 2-Way (TOF2): Official LEGO App (SPIKE 3, Robot Inventor)](/en/sensors/tof2/spike-examples.md).
