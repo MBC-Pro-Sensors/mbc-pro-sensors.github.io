@@ -1169,10 +1169,12 @@
   "imu": {
     "specs": {
       "zh": {
-        "power": "由主機供電，不需電池"
+        "power": "由主機供電，不需電池",
+        "box": "感應器、25 公分連接線"
       },
       "en": {
-        "power": "Powered by the controller, no battery needed"
+        "power": "Powered by the controller, no battery needed",
+        "box": "the sensor and a 25 cm cable"
       }
     },
     "color": "#a371f7",

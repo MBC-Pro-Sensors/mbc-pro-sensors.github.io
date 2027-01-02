@@ -1,5 +1,16 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: IMU 9-Axis Gyro Sensor for EV3, Arduino and MATRIX | MBC-Pro Sensors -->
+<!-- description: The IMU 9-Axis Gyro tells you how far the robot has turned and uses a compass to correct the accumulated error. Mount it upright, sideways or upside down. Editions for EV3, Arduino, MATRIX and more, no SPIKE edition. -->
 # IMU 9-Axis Gyro Sensor
+
+## Specifications
+
+<!-- specs -->
+
+| Item | Spec |
+|---|---|
+| Measures | Gyroscope, accelerometer and magnetometer, 3 axes each |
+| Outputs | 4 headings (1° units), plus raw angular rate, acceleration and magnetic field |
 
 ## Before you buy: which heading to use
 
@@ -11,6 +22,23 @@
 | Magnetometer heading | Heading computed from the magnetometer alone |
 
 All four are relative. They read 0 at power-on or after a reset, and they are not north-referenced. If you need a north-referenced bearing, order the compass edition.
+
+## Questions
+
+### The robot is still, but the angle keeps creeping
+
+The robot must be completely still at power-on and during a reset. Put it down, unplug the sensor, plug it back in and try again.
+
+### Why do two turns read 720
+
+The angle keeps adding up, and turning right makes it bigger. To get 0 to 359, use `((h % 360) + 360) % 360` in your program.
+
+## In the box
+
+- 1 IMU 9-Axis Gyro, with the connector for the edition you choose
+- 1 connection cable, 25 cm
+
+A case is not included.
 
 ## Editions and software
 
@@ -104,21 +132,8 @@ iicWrite(0x6A, 0x10, 0x01);                          // reset heading
 delay(30);                                           // wait for the reset to take effect before reading
 ```
 
-## Specifications
+## Shipping, payment and warranty
 
-<!-- specs -->
-
-| Item | Spec |
-|---|---|
-| Measures | Gyroscope, accelerometer and magnetometer, 3 axes each |
-| Outputs | 4 headings (1° units), plus raw angular rate, acceleration and magnetic field |
-
-## Questions
-
-### The robot is still, but the angle keeps creeping
-
-The robot must be completely still at power-on and during a reset. Put it down, unplug the sensor, plug it back in and try again.
-
-### Why do two turns read 720
-
-The angle keeps adding up, and turning right makes it bigger. To get 0 to 359, use `((h % 360) + 360) % 360` in your program.
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)

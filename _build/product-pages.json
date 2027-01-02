@@ -333,21 +333,35 @@
       }
     },
     "imu": {
+      "big": {
+        "photos": {"_": "imu-ev3"}, "of": {"arduino": "ev3", "mblock": "ev3", "matrix": "ev3", "microbit": "ev3"},
+        "widths": [640, 1200, 1800], "ratio": [1800, 1811]
+      },
       "zh": {
         "none": ["spike"],
-        "facts": ["power", "沒有 SPIKE 版，SPIKE 主機本身就有陀螺儀", "fit", "ship"],
         "why": "一般陀螺儀要裝平，|時間一久還會飄",
         "a": ["單靠陀螺儀，角度會越走越偏", "每次一點點誤差加在一起，走完一圈就對不準"],
         "b": ["陀螺儀 IMU 九軸用磁力計修正", "直放、側放、倒放都能裝，跑長距離航向也不會飄"],
-        "stats": [["9 軸", "陀螺儀、加速度計、磁力計"], ["任意", "角度都能安裝"], ["3 種", "航向算法，依場地挑著用"]]
+        "stats": [["9 軸", "陀螺儀、加速度計、磁力計"], ["任意", "角度都能安裝"], ["3 種", "航向算法，依場地挑著用"]],
+        "big": {
+          "kind": "陀螺儀感應器",
+          "how": {"title": "歸零的時候，|車子不要動", "steps": ["固定在車身上，不要晃動。直放、側放、倒放都可以", "開機和歸零時，車子要完全靜止", "先讀立體補償航向（Gyro3D），右轉變大，左轉變小"]},
+          "notes": ["沒有 SPIKE 版，SPIKE 主機本身就有陀螺儀"],
+          "faqSub": {"常見問題": "角度慢慢變、轉兩圈是 720"}
+        }
       },
       "en": {
         "none": ["spike"],
-        "facts": ["power", "No SPIKE edition, because the SPIKE hub already has a gyro inside", "fit", "ship"],
         "why": "A plain gyro must sit level, and it still drifts",
         "a": ["With a gyro alone the angle slowly drifts off", "Small errors add up, and after one lap the robot no longer lines up"],
         "b": ["The IMU 9-Axis Gyro corrects itself with a compass", "Mount it upright, sideways or upside down, and the heading holds over long runs"],
-        "stats": [["9", "axes: gyro, accelerometer and compass"], ["Any", "mounting angle"], ["3", "heading methods to match the field"]]
+        "stats": [["9", "axes: gyro, accelerometer and compass"], ["Any", "mounting angle"], ["3", "heading methods to match the field"]],
+        "big": {
+          "kind": "Gyro sensor",
+          "how": {"title": "Keep the robot still|when you reset it", "steps": ["Fix it to the robot so that it cannot wobble. Upright, sideways or upside down all work", "Keep the robot completely still at power-on and during a reset", "Start with the 3D-compensated heading (Gyro3D). Right turns add, left turns subtract"]},
+          "notes": ["No SPIKE edition, because the SPIKE hub already has a gyro inside"],
+          "faqSub": {"Questions": "The angle creeps, two turns read 720"}
+        }
       }
     },
     "servo6": {
