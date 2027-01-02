@@ -15,7 +15,7 @@
 <!-- ui: line-demo -->
 </div></section>
 <section class="sec" id="products"><div class="wrap pick">
-<div class="pick-h"><h2>What should your robot do?</h2><p class="small mute">Nine products, grouped by what you want to do. <a class="link" href="/en/where-to-buy.md">See prices</a></p></div>
+<div class="pick-h"><h2>What should your robot do?</h2><p class="small mute">Suggested retail prices. Shipping, import duty and local tax not included</p></div>
 <!-- ui: pick -->
 <!-- ui: soon -->
 </div></section>

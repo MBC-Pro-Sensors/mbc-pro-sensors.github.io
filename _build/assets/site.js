@@ -59,7 +59,7 @@
     input.addEventListener('input', function () { loadIndex().then(search); });
   }
 
-  // --- 產品頁：選主機 → 換版本說明、照片、詢價連結；點小圖 → 換大圖 ---
+  // --- 產品頁：選主機 → 換版本說明、照片、訂購連結；點小圖 → 換大圖 ---
   var pd = document.querySelector('.pd, .pb');
   if (pd) {
     var big = pd.querySelector('.tile img, .pb-pic img'), thumbs = pd.querySelectorAll('.thumbs button');
@@ -84,10 +84,10 @@
     });
   }
 
-  // --- 產品頁大圖版：手機下方的詢價固定列，畫面上已經有詢價按鈕時先收起來 ---
+  // --- 產品頁大圖版：手機下方的訂購固定列，畫面上已經有訂購按鈕時先收起來 ---
   var bar = document.querySelector('.pb-bar'), cta = document.querySelector('.pb .cta');
   if (bar && cta && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { bar.classList.toggle('off', e[e.length - 1].isIntersecting); }, { rootMargin: '-64px 0px 0px' }).observe(cta); // 64px＝固定在上面的頁內選單，被它蓋住就不算看得到
-  // 電腦版：頁內選單右邊的詢價，等最上面的選單和商品區的詢價按鈕都捲出畫面才出現（第一個畫面不要三顆一樣的按鈕）
+  // 電腦版：頁內選單右邊的訂購，等最上面的選單和商品區的訂購按鈕都捲出畫面才出現（第一個畫面不要三顆一樣的按鈕）
   var buy = document.querySelector('.pb-buy'), top = document.querySelector('.hd'), seen = {};
   if (buy && cta && top && 'IntersectionObserver' in window) [top, cta].forEach(function (el, n) { new IntersectionObserver(function (e) { seen[n] = e[e.length - 1].isIntersecting; buy.classList.toggle('off', !!(seen[0] || seen[1])); }, { rootMargin: n ? '-64px 0px 0px' : '0px' }).observe(el); });
 
@@ -111,7 +111,7 @@
     if (a && a.hash === location.hash) openTarget();
   });
 
-  // --- 詢價／下載點擊追蹤（有安裝 Google Analytics 時才送出）---
+  // --- 訂購／下載點擊追蹤（有安裝 Google Analytics 時才送出）---
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a || typeof window.gtag !== 'function') return;

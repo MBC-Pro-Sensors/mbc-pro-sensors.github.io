@@ -68,7 +68,18 @@ SharpShot Vision units shipped before 2026-10 (School and WRO editions) are no l
 
 ### How much do MBC sensors cost?
 
-See the [price list in US dollars](/en/where-to-buy.md#prices). Shipping, import duty and local tax are not included.
+Suggested retail prices in US dollars. Shipping, import duty and local tax are not included.
+
+| Product | Suggested retail price |
+| :--- | :---: |
+| Pathfinder 8-Way (Line8) | <!-- ui: usd line8 --> |
+| Pathfinder 16-Way (Line16) | <!-- ui: usd line16 --> |
+| Ranger 2-Way (TOF2) | <!-- ui: usd tof2 --> |
+| Ranger 8-Way (TOF8) | <!-- ui: usd tof8 --> |
+| SharpShot Vision | <!-- ui: usd unicam --> |
+| MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™) | <!-- ui: usd exp6 --> |
+| Controller PS4/PS5 | <!-- ui: usd ps4 --> |
+| IMU 9-Axis Gyro | <!-- ui: usd imu --> |
 
 Controller 2.4G (PS2) is sold in Taiwan only.
 

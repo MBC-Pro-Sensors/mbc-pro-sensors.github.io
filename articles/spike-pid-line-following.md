@@ -108,4 +108,4 @@ while True:
 - [循行者 8 路產品介紹](/sensors/line8/index.md)
 - [循行者 16 路產品介紹](/sensors/line16/index.md)：16 通道，更適合高速過彎與十字路口多的地圖
 
-有問題或想詢價，歡迎 [LINE 問我們](https://line.me/R/ti/p/@692vcvuk)。
+有問題或想訂購，歡迎 [LINE 問我們](https://line.me/R/ti/p/@692vcvuk)。

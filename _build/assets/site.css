@@ -113,7 +113,7 @@ body { background: #050a10; font-family: 'Nunito', 'Segoe UI', Tahoma, sans-seri
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
-/* --- 產品頁詢價 CTA --- */
+/* --- 產品頁訂購 CTA --- */
 @media (max-width: 767px) {
   .responsive-grid-2 {
     grid-template-columns: 1fr;
@@ -153,7 +153,7 @@ body { background: #050a10; font-family: 'Nunito', 'Segoe UI', Tahoma, sans-seri
 .markdown-section tr:nth-child(2n) { background-color: rgba(255,255,255,0.04); }
 
 /* =========================================================
-   LINE 詢價固定按鈕（桌機：右下浮動；手機：底部列）
+   LINE 訂購固定按鈕（桌機：右下浮動；手機：底部列）
    ========================================================= */
 @media (max-width: 767px) {
   body { padding-bottom: 56px; }
@@ -224,7 +224,7 @@ body.docs .markdown-section tr:nth-child(2n) { background-color: #f6f8fa; }
 body.docs .markdown-section .breadcrumbs { color: #5b6b78; }
 body.docs .markdown-section .breadcrumbs a { color: #0a7c78; }
 
-/* 詢價區、環境導覽卡 */
+/* 訂購區、環境導覽卡 */
 body.docs .env-card { background: #fff; border-color: #e3e8ee; box-shadow: 0 4px 14px rgba(16,33,43,0.06); }
 body.docs .env-card h3 { color: #10212b; }
 body.docs .env-card.spike h3 { color: #8a6d00; }

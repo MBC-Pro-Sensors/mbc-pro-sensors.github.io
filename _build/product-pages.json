@@ -404,6 +404,7 @@
       "title": "8-Way or 16-Way?",
       "head": ["<span class=\"dk\">Pathfinder </span>8-Way", "<span class=\"dk\">Pathfinder </span>16-Way"],
       "diff": [["Best for", "Typical maps, the most common choice in competitions", "Maps with fast turns and many intersections"], ["Points", "8", "16, a wider view"], ["Width", "5.4 cm, compact", "10.2 cm"]],
+      "price": "Suggested retail price",
       "note": "Width is measured with the LEGO-compatible case on. The case is a free download for your own 3D printer.",
       "both": "What both have, next to the stock sensor",
       "sameHead": ["Stock color sensor", "Pathfinder 8-Way and 16-Way"],

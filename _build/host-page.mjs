@@ -17,7 +17,7 @@ const T = {
     fix: '插上去沒反應？', fixText: (n) => `先照${n}的檢查方法試一次，還是不行再填表報修，3 個工作天內回覆`, faq: (t) => `看${t || '常見問題'}`, repair: '填表報修',
     noWire: '接線方式寫在完整說明裡', noFirst: '安裝步驟寫在完整說明裡', noEx: '這個軟體還沒有整支的範例', noVal: '讀值寫在完整說明裡', noCmd: '這個組合目前沒有可以下的命令', waysCmd: '命令寫在完整說明裡', camSpike: '這種讀法不能下命令，要改設定請用 Pybricks 函式庫，或在相機的 MODE 選單選', camCmd: '這個主機不能下命令。相機模式在相機的 MODE 選單選',
     ev3: 'EV3 讀到的是換算值，算法看程式寫法', buy: '還沒買？', order: (n, e) => `這個組合要訂「${n}，${e}」`, state: { ok: '', ask: '，訂購前請先問我們', unverified: '，還沒上機驗證，訂購前請先問我們', testing: '，這個版本測試中', coming: '，這個版本即將推出' },
-    quote: 'LINE 詢價', intro: '產品介紹和規格', center: '下載中心', zip: '打包下載', lib: '函式庫', colon: '：', sep: '、',
+    quote: 'LINE 訂購', intro: '產品介紹和規格', center: '下載中心', zip: '打包下載', lib: '函式庫', colon: '：', sep: '、',
   },
   en: {
     on: (p, h) => `${p}<br>on ${h}`, desc: (p, h, s) => `${p} on ${h}: wiring, first run, example and library downloads, every value and command on one page${s ? `. Pick your software: ${s}` : ''}.`,
@@ -29,7 +29,7 @@ const T = {
     fix: 'No response after plugging in?', fixText: (n) => `Go through the ${n} checks first. Still stuck? Send the report form and we reply within 3 business days`, faq: (t) => (t ? `See “${t}”` : 'See the checks'), repair: 'Report a problem',
     noWire: 'The wiring is in the full guide', noFirst: 'The setup steps are in the full guide', noEx: 'There is no full example program for this software yet', noVal: 'The values are in the full guide', noCmd: 'There are no commands for this combination at the moment', waysCmd: 'The commands are in the full guide', camSpike: 'This way of reading cannot send commands. Use the Pybricks library, or pick the mode in the MODE menu on the camera', camCmd: 'This hub cannot send commands. Pick the camera mode in the MODE menu on the camera',
     ev3: 'The EV3 gives a scaled value, see the code for the formula', buy: 'Haven’t bought it yet?', order: (n, e) => `Order “${n}, ${e}” for this setup`, state: { ok: '', ask: '. Please ask us before you order', unverified: '. Not tested on hardware yet, please ask us before you order', testing: '. This edition is in testing', coming: '. This edition is coming soon' },
-    quote: 'Get a quote', intro: 'Product page and specs', center: 'Download centre', zip: 'Everything in one ZIP', lib: 'Library', colon: ': ', sep: ', ',
+    quote: 'Order or ask', intro: 'Product page and specs', center: 'Download centre', zip: 'Everything in one ZIP', lib: 'Library', colon: ': ', sep: ', ',
   },
 };
 export const EDITION = {

@@ -172,7 +172,7 @@ pre.code:not(:has(.ln)) { padding: 16px; white-space: pre; overflow-x: auto; }
   table.tb.tb.tb.conv td:is(*, body *) code { white-space: normal; }
   table.tb.tb.tb.conv td:last-child:is(*, body *) { min-width: 6em; white-space: normal; }
 }
-/* 最下面的「還沒有這款？」：產品、價格、詢價（HTML 在 site-ui.mjs 的 learnBuy） */
+/* 最下面的「還沒有這款？」：產品、價格、訂購（HTML 在 site-ui.mjs 的 learnBuy） */
 .learn-buy { max-width: 1200px; margin: 72px auto 0; padding: 28px 32px; border-radius: var(--r); background: var(--mat-2); }
 .learn-buy h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.4; }
 .learn-buy ul { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }

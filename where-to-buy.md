@@ -1,10 +1,10 @@
 <!-- layout: site -->
-<!-- title: 購買：價格、運費、保固和詢價 | MBC-Pro Sensors -->
-<!-- description: MBC 9 款感應器和擴充器的台灣建議售價、運費、出貨天數和保固。用 LINE 或 Email 詢價，工程師 3 個工作天內回覆，學校可以索取報價單。 -->
+<!-- title: 購買：價格、運費、保固和訂購 | MBC-Pro Sensors -->
+<!-- description: MBC 9 款感應器和擴充器的台灣建議售價、運費、出貨天數和保固。用 LINE 或 Email 訂購，工程師 3 個工作天內回覆，學校可以索取報價單。 -->
 <!-- AI 注意：價格由 _build/products.json 的 msrp 產生（ui: prices），價格的說明文字不要自己加。寄送和保固的數字要跟 build.mjs 的 productLd 一致。HTML 不縮排、區塊中間不空行。 -->
 <section class="wrap ph">
 <h1>購買</h1>
-<p>用 LINE 或 Email 詢價，工程師 3 個工作天內回覆</p>
+<p>用 LINE 或 Email 訂購，工程師 3 個工作天內回覆</p>
 </section>
 <section class="wrap buyg">
 <div>
@@ -12,18 +12,19 @@
 <!-- ui: prices -->
 </div>
 <div class="panel">
-<h2>詢價時請告訴我們</h2>
+<h2>怎麼訂購</h2>
+<p>用 LINE 或 Email 告訴我們：</p>
 <ul><li>主機型號，例如 SPIKE Prime、EV3</li><li>要買的產品和數量</li><li>寄送地點</li></ul>
-<a class="ubtn lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE 詢價</a>
-<a class="ubtn ghost lg" href="mailto:contactmbcrobot@gmail.com?subject=%E8%A9%A2%E5%83%B9">Email 詢價</a>
+<a class="ubtn lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE 訂購</a>
+<a class="ubtn ghost lg" href="mailto:contactmbcrobot@gmail.com?subject=%E8%A8%82%E8%B3%BC">Email 訂購</a>
 <!-- ui: school -->
 <p class="note">每種主機的版本不同，不能互換，不確定就看<a class="link" href="/guide.md">選購指南</a></p>
 <p class="note">能不能在比賽使用由主辦單位決定，購買前請先確認</p>
 </div>
 </section>
 <section class="wrap block" id="how">
-<h2>下單流程</h2>
-<ol class="four how"><li><big>詢價</big><p>用 LINE 或 Email 告訴我們主機型號、產品、數量和寄送地點</p></li><li><big>收到報價</big><p>3 個工作天內回覆。台灣運費 NT$150，離島另計</p></li><li><big>付款</big><p>付款方式請來信詢問 <a class="link" href="mailto:contactmbcrobot@gmail.com?subject=%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F">contactmbcrobot<wbr>@gmail.com</a></p></li><li><big>出貨</big><p>確認訂單後 3～5 個工作天出貨，本島再 1～3 天送達</p></li></ol>
+<h2>訂購流程</h2>
+<ol class="four how"><li><big>訂購</big><p>用 LINE 或 Email 告訴我們主機型號、產品、數量和寄送地點</p></li><li><big>確認訂單</big><p>3 個工作天內回覆能不能出貨和總金額。台灣運費 NT$150，離島另計</p></li><li><big>付款</big><p>付款方式請來信詢問 <a class="link" href="mailto:contactmbcrobot@gmail.com?subject=%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F">contactmbcrobot<wbr>@gmail.com</a></p></li><li><big>出貨</big><p>確認訂單後 3～5 個工作天出貨，本島再 1～3 天送達</p></li></ol>
 </section>
 <section class="wrap block" id="shipping">
 <h2>寄送與保固</h2>

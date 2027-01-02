@@ -44,20 +44,20 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 
 ## 建議售價 (MSRP)
 
-台灣建議售價（新台幣），只含產品，不含到校安裝、教學和保養。International price list (US$, shipping, import duty and local tax not included): https://mbc-pro-sensors.github.io/en/where-to-buy.html#prices
+NT$ 是台灣建議售價，只含產品，不含到校安裝、教學和保養。US$ is the suggested retail price outside Taiwan; shipping, import duty and local tax not included: https://mbc-pro-sensors.github.io/en/where-to-buy.html#prices
 
-| 產品 | NT$ |
-| :--- | ---: |
-| 循行者 8 路 Line8 | 2,500 |
-| 循行者 16 路 Line16 | 3,000 |
-| 測距者 2 路 TOF2 | 1,500 |
-| 測距者 8 路 TOF8 | 3,000 |
-| 神攝手 | 3,000 |
-| EXP6 6 路擴充器 | 3,600 |
-| 掌控者 PS2（僅限台灣販售，Taiwan only） | 2,000 |
-| 掌控者 PS4/PS5 | 2,500 |
-| 陀螺儀 IMU 九軸 | 2,500 |
-| MBC Servo4 舵機擴充器（適用 SPIKE™）（開發中） | 洽詢 |
+| 產品 | NT$ | US$ |
+| :--- | ---: | ---: |
+| 循行者 8 路 Line8 | 2,500 | 100 |
+| 循行者 16 路 Line16 | 3,000 | 120 |
+| 測距者 2 路 TOF2 | 1,500 | 60 |
+| 測距者 8 路 TOF8 | 3,000 | 120 |
+| 神攝手 | 3,000 | 120 |
+| EXP6 6 路擴充器 | 3,600 | 145 |
+| 掌控者 PS2（僅限台灣販售，Taiwan only） | 2,000 | — |
+| 掌控者 PS4/PS5 | 2,500 | 100 |
+| 陀螺儀 IMU 九軸 | 2,500 | 100 |
+| MBC Servo4 舵機擴充器（適用 SPIKE™）（開發中） | 洽詢 | — |
 
 ## 比賽影片和成績 (Competition Videos)
 

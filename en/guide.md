@@ -40,37 +40,37 @@ Pick your product and controller to go straight to setup steps, blocks and examp
 <a class="guide-host" href="#microbit">∿ micro:bit<small>V1 / V2</small></a>
 </div>
 
-Prices in US dollars, shipping and how to order are on [Where to buy](/en/where-to-buy.md#prices).
+Prices in the tables are suggested retail prices in US dollars. Shipping, import duty and local tax are not included. See [Where to buy](/en/where-to-buy.md#prices) for how to order.
 
 <h3 id="spike">🧱 LEGO SPIKE Prime / Robot Inventor</h3>
 
-| Product | Use | Notes |
-| :--- | :--- | :--- |
-| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | Official app blocks, Pybricks |
-| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | Official app blocks, Pybricks |
-| [Ranger 2-Way](/en/sensors/tof2/index.md) | Left/right ranging | |
-| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance, sumo | |
-| [MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)](/en/sensors/exp6/index.md) | More ports | Works with **SPIKE Prime**; Robot Inventor (51515) through Python in the Robot Inventor App only; not EV3; official app requires Python text mode |
-| [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)](/en/sensors/servo6/index.md) (in development) | Servos on your robot (gripper, turntable, arm) | **SPIKE Prime only**; servos powered by the hub, no battery |
-| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | Best for big events |
-| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | Classes, projects |
-| [SharpShot Vision](/en/sensors/unicam/index.md) | Multi-color tracking, color at points, color order, line following | Official app, Pybricks |
-| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | No SPIKE edition |
+| Product | Use | Price | Notes |
+| :--- | :--- | ---: | :--- |
+| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | <!-- ui: usd line8 --> | Official app blocks, Pybricks |
+| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | <!-- ui: usd line16 --> | Official app blocks, Pybricks |
+| [Ranger 2-Way](/en/sensors/tof2/index.md) | Left/right ranging | <!-- ui: usd tof2 --> | |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance, sumo | <!-- ui: usd tof8 --> | |
+| [MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)](/en/sensors/exp6/index.md) | More ports | <!-- ui: usd exp6 --> | Works with **SPIKE Prime**; Robot Inventor (51515) through Python in the Robot Inventor App only; not EV3; official app requires Python text mode |
+| [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)](/en/sensors/servo6/index.md) (in development) | Servos on your robot (gripper, turntable, arm) | In development | **SPIKE Prime only**; servos powered by the hub, no battery |
+| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | <!-- ui: usd ps4 --> | Best for big events |
+| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | — | Classes, projects |
+| [SharpShot Vision](/en/sensors/unicam/index.md) | Multi-color tracking, color at points, color order, line following | <!-- ui: usd unicam --> | Official app, Pybricks |
+| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | <!-- ui: usd imu --> | No SPIKE edition |
 
 <!-- ui: ask-host spike -->
 
 <h3 id="ev3">🧱 LEGO MINDSTORMS EV3</h3>
 
-| Product | Use | Notes |
-| :--- | :--- | :--- |
-| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | EV3 software, EV3 Classroom, clev3r, Pybricks |
-| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | Same as above |
-| [Ranger 2-Way](/en/sensors/tof2/index.md) | Left/right ranging | |
-| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance, sumo | |
-| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | |
-| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | |
-| [SharpShot Vision](/en/sensors/unicam/index.md) | Multi-color tracking, color at points, color order, line following | EV3-G, EV3 Classroom, Pybricks |
-| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | Works with the standard gyro blocks |
+| Product | Use | Price | Notes |
+| :--- | :--- | ---: | :--- |
+| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | <!-- ui: usd line8 --> | EV3 software, EV3 Classroom, clev3r, Pybricks |
+| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | <!-- ui: usd line16 --> | Same as above |
+| [Ranger 2-Way](/en/sensors/tof2/index.md) | Left/right ranging | <!-- ui: usd tof2 --> | |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance, sumo | <!-- ui: usd tof8 --> | |
+| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | <!-- ui: usd ps4 --> | |
+| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | — | |
+| [SharpShot Vision](/en/sensors/unicam/index.md) | Multi-color tracking, color at points, color order, line following | <!-- ui: usd unicam --> | EV3-G, EV3 Classroom, Pybricks |
+| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | <!-- ui: usd imu --> | Works with the standard gyro blocks |
 
 <!-- ui: ask-host ev3 -->
 
@@ -78,40 +78,40 @@ Prices in US dollars, shipping and how to order are on [Where to buy](/en/where-
 
 The whole family shares one [Universal I2C Protocol](/en/i2c-protocol.md) — learn one, use them all. Every product has beginner examples you can copy and upload right away. Never written code before? Start with [🔰 First time with Arduino](/en/sensors/arduino-start.md).
 
-| Product | Use | I2C address |
-| :--- | :--- | :---: |
-| [Pathfinder 8-Way](/en/sensors/line8/arduino-i2c.md) | Line following | `0x16` |
-| [Pathfinder 16-Way](/en/sensors/line16/arduino-i2c.md) | Fast lines, intersections | `0x16` |
-| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance | `0x29` |
-| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | `0x42` |
-| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | `0x42` |
-| [IMU Gyro](/en/sensors/imu/index.md) | Heading, 9-axis data | `0x6A` |
-| [SharpShot Vision](/en/sensors/unicam/arduino/index.md) (Arduino edition not yet hardware-verified) | Multi-color tracking, color at points, line following (micro:bit too) | `0x4C` |
+| Product | Use | Price | I2C address |
+| :--- | :--- | ---: | :---: |
+| [Pathfinder 8-Way](/en/sensors/line8/arduino-i2c.md) | Line following | <!-- ui: usd line8 --> | `0x16` |
+| [Pathfinder 16-Way](/en/sensors/line16/arduino-i2c.md) | Fast lines, intersections | <!-- ui: usd line16 --> | `0x16` |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance | <!-- ui: usd tof8 --> | `0x29` |
+| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | <!-- ui: usd ps4 --> | `0x42` |
+| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | — | `0x42` |
+| [IMU Gyro](/en/sensors/imu/index.md) | Heading, 9-axis data | <!-- ui: usd imu --> | `0x6A` |
+| [SharpShot Vision](/en/sensors/unicam/arduino/index.md) (Arduino edition not yet hardware-verified) | Multi-color tracking, color at points, line following (micro:bit too) | <!-- ui: usd unicam --> | `0x4C` |
 
 <!-- ui: ask-host arduino -->
 
 <h3 id="matrix">🤖 MATRIX Mini R4</h3>
 
-| Product | Use |
-| :--- | :--- |
-| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following |
-| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections |
-| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance |
-| [SharpShot Vision](/en/sensors/unicam/matrix/mvision.md) (MATRIX edition in testing) | Multi-color tracking, color at points, color order, line following |
-| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning |
+| Product | Use | Price |
+| :--- | :--- | ---: |
+| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | <!-- ui: usd line8 --> |
+| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | <!-- ui: usd line16 --> |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance | <!-- ui: usd tof8 --> |
+| [SharpShot Vision](/en/sensors/unicam/matrix/mvision.md) (MATRIX edition in testing) | Multi-color tracking, color at points, color order, line following | <!-- ui: usd unicam --> |
+| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | <!-- ui: usd imu --> |
 
 <h3 id="makeblock">🤖 MakeBlock</h3>
 
 Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBlock edition with the mBot socket board; block download and usable ports per board are on the [MakeBlock block extension](/en/makeblock.md) page.
 
-| Product | Use |
-| :--- | :--- |
-| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following |
-| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections |
-| [Ranger 2-Way](/en/sensors/tof2/index.md) | Left/right ranging |
-| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance |
-| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control |
-| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control |
+| Product | Use | Price |
+| :--- | :--- | ---: |
+| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | <!-- ui: usd line8 --> |
+| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | <!-- ui: usd line16 --> |
+| [Ranger 2-Way](/en/sensors/tof2/index.md) | Left/right ranging | <!-- ui: usd tof2 --> |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance | <!-- ui: usd tof8 --> |
+| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | <!-- ui: usd ps4 --> |
+| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | — |
 
 <!-- ui: ask-host mblock -->
 
@@ -119,32 +119,32 @@ Works with mBot, mBot Ranger, Orion and Ultimate 2.0 (MegaPi). Choose the MakeBl
 
 Works with micro:bit V1 and V2. Choose the Universal I2C edition and read it with MakeCode blocks; the extension and wiring are on the [micro:bit guide](/en/microbit.md).
 
-| Product | Use |
-| :--- | :--- |
-| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following |
-| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections |
-| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance |
-| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control |
-| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control |
-| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning |
-| [SharpShot Vision](/en/sensors/unicam/microbit/index.md) (micro:bit edition not yet hardware-verified) | Multi-color tracking, color at points, line following |
+| Product | Use | Price |
+| :--- | :--- | ---: |
+| [Pathfinder 8-Way](/en/sensors/line8/index.md) | Line following | <!-- ui: usd line8 --> |
+| [Pathfinder 16-Way](/en/sensors/line16/index.md) | Fast lines, intersections | <!-- ui: usd line16 --> |
+| [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° avoidance | <!-- ui: usd tof8 --> |
+| [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bluetooth gamepad control | <!-- ui: usd ps4 --> |
+| [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad control | — |
+| [IMU Gyro](/en/sensors/imu/index.md) | Heading, turning | <!-- ui: usd imu --> |
+| [SharpShot Vision](/en/sensors/unicam/microbit/index.md) (micro:bit edition not yet hardware-verified) | Multi-color tracking, color at points, line following | <!-- ui: usd unicam --> |
 
 <!-- ui: ask-host microbit -->
 
 ## Choose by Need
 
-| You want to… | Recommended | Why |
-| :--- | :--- | :--- |
-| Follow lines reliably on typical maps | [Pathfinder 8-Way](/en/sensors/line8/index.md) | 8 channels, compact — the most common competition choice |
-| Take fast turns and many intersections | [Pathfinder 16-Way](/en/sensors/line16/index.md) | 16-channel wide view reads turns and junctions at once |
-| Detect obstacles left and right | [Ranger 2-Way](/en/sensors/tof2/index.md) | Two laser points, small and fast |
-| Sumo, all-round avoidance | [Ranger 8-Way](/en/sensors/tof8/index.md) | 180° in one read, reports the nearest target's direction |
-| Get more ports on SPIKE | [MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)](/en/sensors/exp6/index.md) | Six channels from one port, own power |
-| Use servos with SPIKE | [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)](/en/sensors/servo6/index.md) | Four servos from one port, hub-powered (in development) |
-| Remote control at crowded events | [Controller PS4/PS5](/en/sensors/ps4/index.md) | Bonds to your gamepad only, stops on signal loss |
-| Remote control for classes on a budget | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | 2.4G gamepad, best value |
-| Track colors, find objects, sample points, sequences and lines | [SharpShot Vision](/en/sensors/unicam/index.md) | 5 camera modes switched in its menu (including object detection: color + shape), hardware-verified on SPIKE and EV3 (MATRIX edition in testing; Arduino, mBlock and micro:bit editions not yet hardware-verified) |
-| Drive straight, turn precisely | [IMU Gyro](/en/sensors/imu/index.md) | Any mounting angle, compass fusion without drift |
+| You want to… | Recommended | Price | Why |
+| :--- | :--- | ---: | :--- |
+| Follow lines reliably on typical maps | [Pathfinder 8-Way](/en/sensors/line8/index.md) | <!-- ui: usd line8 --> | 8 channels, compact — the most common competition choice |
+| Take fast turns and many intersections | [Pathfinder 16-Way](/en/sensors/line16/index.md) | <!-- ui: usd line16 --> | 16-channel wide view reads turns and junctions at once |
+| Detect obstacles left and right | [Ranger 2-Way](/en/sensors/tof2/index.md) | <!-- ui: usd tof2 --> | Two laser points, small and fast |
+| Sumo, all-round avoidance | [Ranger 8-Way](/en/sensors/tof8/index.md) | <!-- ui: usd tof8 --> | 180° in one read, reports the nearest target's direction |
+| Get more ports on SPIKE | [MBC EXP6 6-Port Motor Expander (for LEGO® SPIKE™)](/en/sensors/exp6/index.md) | <!-- ui: usd exp6 --> | Six channels from one port, own power |
+| Use servos with SPIKE | [MBC Servo4 4-Port Servo Expander (for LEGO® SPIKE™)](/en/sensors/servo6/index.md) | In development | Four servos from one port, hub-powered (in development) |
+| Remote control at crowded events | [Controller PS4/PS5](/en/sensors/ps4/index.md) | <!-- ui: usd ps4 --> | Bonds to your gamepad only, stops on signal loss |
+| Remote control for classes on a budget | [Controller PS2](/en/sensors/ps2/index.md) (Taiwan only) | — | 2.4G gamepad, best value |
+| Track colors, find objects, sample points, sequences and lines | [SharpShot Vision](/en/sensors/unicam/index.md) | <!-- ui: usd unicam --> | 5 camera modes switched in its menu (including object detection: color + shape), hardware-verified on SPIKE and EV3 (MATRIX edition in testing; Arduino, mBlock and micro:bit editions not yet hardware-verified) |
+| Drive straight, turn precisely | [IMU Gyro](/en/sensors/imu/index.md) | <!-- ui: usd imu --> | Any mounting angle, compass fusion without drift |
 
 ## Still not sure?
 

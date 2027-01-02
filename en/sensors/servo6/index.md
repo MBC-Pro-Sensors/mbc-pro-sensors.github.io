@@ -3,7 +3,7 @@
 
 ## Before you buy
 
-The hardware is still being made and is not on sale yet. Pinout, examples and specifications may change before release. For early access or a quote, [contact us](/en/support.md).
+The hardware is still being made and is not on sale yet. Pinout, examples and specifications may change before release. For early access or the release date, [contact us](/en/support.md).
 
 - Works with SPIKE Prime only. Robot Inventor (51515) and EV3 are not supported
 - The official app works in Python text mode only, with no blocks

@@ -35,6 +35,21 @@ The Chinese master file is https://mbc-pro-sensors.github.io/llms.txt ; the full
 <!-- /gen -->
 - [Arduino library for the MATRIX Mini R4, MBC_MiniR4_Sensors 1.0.0](https://mbc-pro-sensors.github.io/downloads/MBC_MiniR4_Sensors-1.0.0.zip): only for MATRIX-edition sensors on the MATRIX Mini R4 (Arduino UNO R4 WiFi), not the library for the "Arduino edition" (Universal I2C edition); status: in testing. Guides at /en/sensors/<product>/matrix/arduino.html, e.g. https://mbc-pro-sensors.github.io/en/sensors/line16/matrix/arduino.html.
 
+## Suggested retail prices
+
+US dollars. Shipping, import duty and local tax not included. How to order: https://mbc-pro-sensors.github.io/en/where-to-buy.html
+
+| Product | US$ |
+| :--- | ---: |
+| Line Follower 8-ch (Line8) | 100 |
+| Line Follower 16-ch (Line16) | 120 |
+| ToF Ranger 2-ch (TOF2) | 60 |
+| ToF Ranger 8-ch (TOF8) | 120 |
+| SharpShot Vision | 120 |
+| MBC EXP6 6-Port Motor Expander | 145 |
+| Gamepad Receiver PS4/PS5 | 100 |
+| IMU 9-Axis Gyro | 100 |
+
 ## Downloads
 
 - [Download center](https://mbc-pro-sensors.github.io/en/downloads.html): libraries, example packs, mBlock extension, catalog.

@@ -9,13 +9,13 @@ import { createBigPage } from './product-big.mjs';
 
 const T = {
   zh: {
-    all: '產品', crumb: '目前位置', msrp: '台灣建議售價', only: '只含產品，不含到校安裝、教學和保養', pick: '選你的主機', none: (h) => `沒有 ${h} 版`, line: 'LINE 詢價', mail: 'Email 詢價',
+    all: '產品', crumb: '目前位置', pick: '選你的主機', none: (h) => `沒有 ${h} 版`, line: 'LINE 訂購', mail: 'Email 訂購',
     dev: '開發中', devAsk: '用 LINE 問上市時間', noPhoto: '開發中，照片之後補上',
     owned: (n) => [`已經有${/^[A-Za-z]/.test(n) ? ' ' : ''}${n}，`, '選主機看教學'], demo: (n) => [`${n}，`, '選主機看範例'], play: '先在網頁上玩，不用接線', more: '接線、設定和常見問題', cont: '繼續用',
     askFirst: '訂購這個版本前請先問我們，我們會確認能不能出貨、什麼時候出貨',
   },
   en: {
-    all: 'Products', crumb: 'You are here', msrp: '', only: '', pick: 'Pick your hub or board', none: (h) => `no ${h} edition`, line: 'Get a quote', mail: 'Where to buy',
+    all: 'Products', crumb: 'You are here', pick: 'Pick your hub or board', none: (h) => `no ${h} edition`, line: 'Order or ask', mail: 'Where to buy',
     dev: 'In development', devAsk: 'Ask about the release', noPhoto: 'In development, photo to follow',
     owned: (n) => [`Already have the ${n}?`, 'Pick your host'], demo: (n) => [`${n}:`, 'pick your host for examples'], play: 'Try it in the browser, no wiring', more: 'Wiring, setup and questions', cont: 'Continue with',
     askFirst: 'Check with us before you order this edition. We confirm whether it is ready and when it ships',
@@ -76,7 +76,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
 
   function buy(key, lang, soon) {
     const t = T[lang], P = D.pages[key], x = P[lang], [name, lead] = soon ? [x.name, x.lead] : ui.card(key, lang);
-    const q = (h) => quote(lang, name, h ? D.editions[lang][h] : '');
+    const q = (h) => quote(lang, name, h ? D.editions[lang][h] : '', soon ? 'dev' : ui.orderState(key, h));
     const ext = lang === 'en' ? '' : ' target="_blank" rel="noopener"';
     // 只有一種主機就不用選，直接寫清楚插哪裡
     const { own, list, first, hint } = hosts(key, lang);
@@ -86,12 +86,12 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
         : `<button type="button" class="opt" disabled aria-label="${escAttr(t.none(ui.D.hosts[h][lang === 'en' ? 1 : 0]))}">${ui.hn(h, lang)}</button>`)).join('')}</div></fieldset>`
       : '';
     const facts = (x.facts || ['power', 'fit', 'ship']).map((f) => D.facts[lang][f] || f);
-    const msrp = PRODUCTS[key].msrp;
+    const msrp = soon ? '' : ui.msrp(key, lang);
     return `<div class="buy"><h1>${name}</h1><p class="lead">${lead}</p>` + (COMPARE.includes(key) ? `<p class="which"><a class="link" href="#compare">${D.cmp[lang].title}${ico('chev')}</a></p>` : '') +
-      (soon ? `<p class="pr dev">${t.dev}</p>` : lang === 'zh' && msrp ? `<p class="pr">NT$${ui.money(msrp.twd)}<small>${t.msrp}</small></p><p class="small mute">${t.only}</p>` : '') +
+      (soon ? `<p class="pr dev">${t.dev}</p>` : msrp ? `<p class="pr">${msrp}</p><p class="small mute">${ui.T[lang].only}</p>` : '') +
       pick + (own.length ? `<div class="hint" aria-live="polite"><p>${hint(first)}</p>${askLine(key, lang, first)}</div>` : '') +
       `<div class="cta"><a class="ubtn lg quote" href="${escAttr(q(own.length > 1 ? first : ''))}"${ext}>${soon ? t.devAsk : t.line}</a>` +
-      (soon ? '' : `<a class="ubtn ghost lg" href="${lang === 'en' ? '/en/where-to-buy.html' : `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('詢價：' + name)}`}">${t.mail}</a>`) + '</div>' +
+      (soon ? '' : `<a class="ubtn ghost lg" href="${lang === 'en' ? '/en/where-to-buy.html' : `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('訂購：' + name)}`}">${t.mail}</a>`) + '</div>' +
       (lang === 'en' ? ui.mailRow(lang, q(own.length > 1 ? first : '')) : '') +
       (soon ? '' : `<p class="small"><a class="link" href="${ui.pre(lang)}/where-to-buy.html#school">${ui.T[lang].school[0]}</a></p>`) +
       `<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul></div>`;
@@ -113,7 +113,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const me = COMPARE.indexOf(key), C = D.cmp[lang];
     if (me < 0) return '';
     const head = C.head.map((h, i) => (i === me ? h : `<a class="link" href="${ui.pre(lang)}/sensors/${COMPARE[i]}/">${h}</a>`));
-    const price = C.price ? [[C.price, ...COMPARE.map((k) => `NT$${ui.money(PRODUCTS[k].msrp.twd)}`)]] : [];
+    const price = C.price ? [[C.price, ...COMPARE.map((k) => ui.msrp(k, lang))]] : [];
     return `<section class="wrap block"><h2 id="compare">${C.title}</h2>${table(head, [...C.diff, ...price], me)}<p class="small mute">${C.note}</p>` +
       `<h3>${C.both}</h3>${table(C.sameHead, C.same, 1)}</section>`;
   }

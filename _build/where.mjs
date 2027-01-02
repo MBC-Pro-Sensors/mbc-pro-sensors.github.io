@@ -6,16 +6,16 @@ import path from 'node:path';
 
 const T = {
   zh: {
-    title: '哪裡買得到', pick: '你在哪個國家或地區？', near: '有當地夥伴', others: '其他國家和地區', tag: (c, t) => `${c}的${t}`, mail: 'Email 詢價',
+    title: '哪裡買得到', pick: '你在哪個國家或地區？', near: '有當地夥伴', others: '其他國家和地區', tag: (c, t) => `${c}的${t}`, mail: 'Email 訂購',
     wait: '想談代理？可以<a class="link" href="{href}">來信登記候補</a>', waitSubject: '代理候補：',
-    rest: '其他國家', restTag: '{n}還沒有當地夥伴', restName: '直接向我們買', restText: '寄信告訴我們國家、產品和數量，我們回覆含運費的報價。循行者也能在 <a class="link" href="https://www.axione.shop/" target="_blank" rel="noopener">AXIONE</a> 直接下單，全球出貨',
-    restSubject: '海外詢價', sell: '想在{n}賣我們的產品？', you: '你的國家', sellBtn: '看經銷條件', legend: '直接向我們買', map: '世界地圖，點國家看找誰買',
+    rest: '其他國家', restTag: '{n}還沒有當地夥伴', restName: '直接向我們買', restText: '寄信告訴我們國家、產品和數量，我們回覆含運費的總金額。循行者也能在 <a class="link" href="https://www.axione.shop/" target="_blank" rel="noopener">AXIONE</a> 直接下單，全球出貨',
+    restSubject: '海外訂購', sell: '想在{n}賣我們的產品？', you: '你的國家', sellBtn: '看經銷條件', legend: '直接向我們買', map: '世界地圖，點國家看找誰買',
   },
   en: {
     title: 'Buy in your country', pick: 'Where are you?', choose: 'Choose your country', near: 'With a local partner', others: 'Other countries and regions', tag: (c, t) => `${t}, ${c}`, mail: 'Email us',
     wait: 'Want to be a distributor? <a class="link" href="{href}">Email us to join the waiting list</a>', waitSubject: 'Distributor waiting list: ',
-    rest: 'Other countries', restTag: '{n}: no local partner yet', restName: 'Order directly from us', restText: 'Email us your country, the products and the quantities. We reply with a quote that includes shipping. The Pathfinder is also sold at <a class="link" href="https://www.axione.shop/" target="_blank" rel="noopener">AXIONE</a>, with worldwide shipping',
-    restSubject: 'MBC-Pro Sensors quote request', sell: 'Want to sell our products in your country?', you: '', sellBtn: 'Become a distributor', legend: 'Order from us', map: 'World map. Pick a country to see who to ask',
+    rest: 'Other countries', restTag: '{n}: no local partner yet', restName: 'Order directly from us', restText: 'Email us your country, the products and the quantities. We reply with the total, shipping included. The Pathfinder is also sold at <a class="link" href="https://www.axione.shop/" target="_blank" rel="noopener">AXIONE</a>, with worldwide shipping',
+    restSubject: 'MBC-Pro Sensors order', sell: 'Want to sell our products in your country?', you: '', sellBtn: 'Become a distributor', legend: 'Order from us', map: 'World map. Pick a country to see who to ask',
   },
 };
 const ORDER = ['excl', 'dist', 'promo'];

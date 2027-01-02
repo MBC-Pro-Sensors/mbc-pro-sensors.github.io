@@ -9,7 +9,7 @@
 <section class="wrap">
 <div class="two">
 <div class="panel"><h2>LINE @692vcvuk</h2><p>問問題、傳短影片或截圖，最快</p><a class="ubtn lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">加 LINE 問我們</a></div>
-<div class="panel"><h2>Email</h2><p>附檔案、詢價、談合作</p><a class="ubtn ghost lg first" href="mailto:contactmbcrobot@gmail.com">contactmbcrobot@gmail.com</a></div>
+<div class="panel"><h2>Email</h2><p>附檔案、訂購、談合作</p><a class="ubtn ghost lg first" href="mailto:contactmbcrobot@gmail.com">contactmbcrobot@gmail.com</a></div>
 </div>
 </section>
 <section class="wrap block">

@@ -38,7 +38,7 @@ function navKey(url) {
 
 const T = {
   zh: {
-    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 詢價', copy: '複製', gmail: '用 Gmail 開啟',
+    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 訂購', copy: '複製', gmail: '用 Gmail 開啟',
     ask: '有問題，直接問工程師', askSub: '告訴我們你的主機型號，3 個工作天內回覆', more: '更多', social: '影片和貼文',
     moreLinks: [['支援與報修', '/support.html'], ['常見問題', '/faq.html'], ['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
     owner: '少伯創意機器人有限公司（MBC Robot）',
@@ -54,7 +54,7 @@ const T = {
     soon: '開發中', play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
   },
   en: {
-    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Get a quote', copy: 'Copy', gmail: 'Open in Gmail',
+    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Order or ask', copy: 'Copy', gmail: 'Open in Gmail',
     ask: 'Questions? Ask our engineers', askSub: 'Tell us your hub or board. We reply within 3 business days', more: 'More', social: 'Follow us',
     moreLinks: [['Support and repairs', '/en/support.html'], ['FAQ', '/en/faq.html'], ['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
     owner: 'Shaobo Creative Robotics Company Limited (MBC Robot)',
@@ -66,7 +66,7 @@ const T = {
     tag: { ask: 'Ask first', testing: 'In testing', unverified: 'Not tested yet', coming: 'Coming soon' }, askTitle: 'Ask before you order',
     used: (a) => (a.length > 1 ? `They used the Pathfinder. See the ${a.join(' or the ')}` : `They used the ${a[0]}`), usedShort: { line8: '8-Way', line16: '16-Way' },
     school: ['School, club or team order?', 'For a written quote, send us your school or club name, country, products, quantities, hub, the date you need them and a contact name. We reply within 3 business days', 'LINE', 'Email us'],
-    devAsk: 'Ask about the release', own: "Don't have one yet?", ownMany: "Don't have a Controller yet?", ownDev: 'This product is still in development', ownOld: 'The current model is the SharpShot Vision', only: '', see: 'See the product',
+    devAsk: 'Ask about the release', own: "Don't have one yet?", ownMany: "Don't have a Controller yet?", ownDev: 'This product is still in development', ownOld: 'The current model is the SharpShot Vision', only: 'Suggested retail price. Shipping, import duty and local tax not included', see: 'See the product',
     soon: 'In development', play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
   },
 };
@@ -117,13 +117,17 @@ export function createUi(ctx) {
   };
   const tag = (s, lang) => (T[lang].tag[s] ? `<span class="tag">${T[lang].tag[s]}</span>` : '');
   const money = (n) => n.toLocaleString('en-US');
+  // 建議售價：中文台幣、英文美金。沒有這個幣別的價格就是空字串（PS2 只在台灣販售，英文不標價）
+  const msrp = (k, lang) => { const v = (PRODUCTS[k].msrp || {})[lang === 'en' ? 'usd' : 'twd']; return v ? T[lang].nt + money(v) : ''; };
+  // 訂購訊息要不要多一句「請先確認能不能出貨」：有選主機看那個版本，沒選就看這款有沒有任何一個版本可以直接訂
+  const orderState = (k, h) => (h ? state(k, h) : hostsIn(k, 'ok').length ? 'ok' : 'ask');
 
   function header(lang, url, langHref) {
     const t = T[lang], cur = navKey(url).replace('support', 'learn');
     return `<header class="hd"><div class="hd-in"><a class="hd-logo" href="${t.home}"><img src="/images/brand/logo-nav.webp" alt="" width="58" height="40">MBC-Pro Sensors</a>` +
       `<nav class="hd-nav" id="hd-nav" aria-label="${t.nav}">${NAV[lang].map(([k, l, u]) => `<a href="${u}"${k === cur ? ` aria-current="${u === url ? 'page' : 'true'}"` : ''}>${l}</a>`).join('')}` +
       `<a class="hd-lang tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}" lang="${lang === 'en' ? 'zh-TW' : 'en'}">${t.lang}</a></nav>` +
-      // 英文帶到購買頁的詢價區：直接開 mailto 的話，電腦沒設郵件程式就沒反應
+      // 英文帶到購買頁的「怎麼訂購」：直接開 mailto 的話，電腦沒設郵件程式就沒反應
       (lang === 'en' ? `<a class="ubtn hd-cta" href="/en/where-to-buy.html#quote">${t.cta}</a>` : ask(lang, 'ubtn hd-cta', t.cta)) +
       `<button class="hd-menu" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="hd-nav">${ico('menu')}</button></div></header>`;
   }
@@ -142,14 +146,13 @@ export function createUi(ctx) {
   }
 
   // ---------------------------------------------------------------- 首頁
-  // 英文卡片不放價格（價目表在 en/where-to-buy.md）
-  const price = (k, lang) => (lang === 'zh' && PRODUCTS[k].msrp ? `<span class="price">NT$${money(PRODUCTS[k].msrp.twd)}</span>` : '');
+  const price = (k, lang) => (msrp(k, lang) ? `<span class="price">${msrp(k, lang)}</span>` : '');
   const soon = (lang) => `<p class="soon">${T[lang].soon}${D.soon.map((k) => `<a href="${pre(lang)}/sensors/${k}/">${D.soonNames[k][lang]}</a>`).join('')}</p>`;
 
   // 購買頁價格表：中文台幣、英文美金（沒有美金價的 PS2 只在台灣賣，英文不列）。有限制的產品寫限制，其他寫賣點
-  const prices = (lang) => `<table class="pt"><tbody>${D.order.filter((k) => PRODUCTS[k].msrp[lang === 'zh' ? 'twd' : 'usd']).map((k) => {
-    const [n, s, h] = card(k, lang), m = PRODUCTS[k].msrp;
-    return `<tr><td class="im"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"></td><td><a href="${pre(lang)}/sensors/${k}/"><b>${n}</b><span class="small mute">${/只|需|沒有|先問| only|not included|No SPIKE|Ask us/i.test(h) ? h : s}</span></a></td><td><span class="price">${T[lang].nt}${money(lang === 'zh' ? m.twd : m.usd)}</span></td></tr>`;
+  const prices = (lang) => `<table class="pt"><tbody>${D.order.filter((k) => msrp(k, lang)).map((k) => {
+    const [n, s, h] = card(k, lang);
+    return `<tr><td class="im"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"></td><td><a href="${pre(lang)}/sensors/${k}/"><b>${n}</b><span class="small mute">${/只|需|沒有|先問| only|not included|No SPIKE|Ask us/i.test(h) ? h : s}</span></a></td><td>${price(k, lang)}</td></tr>`;
   }).join('')}</tbody></table>`;
 
   // ---------------------------------------------------------------- 影片頁（competitions.md）
@@ -257,7 +260,7 @@ export function createUi(ctx) {
   };
   // PS2 只在台灣賣，英文不列
   const askHost = (lang, h) => {
-    const of = (s) => productsIn(h, s).filter((k) => PRODUCTS[k].msrp[lang === 'zh' ? 'twd' : 'usd']).map((k) => `<a href="${pre(lang)}/sensors/${k}/">${card(k, lang)[0]}</a>`).join(lang === 'en' ? ', ' : '、');
+    const of = (s) => productsIn(h, s).filter((k) => msrp(k, lang)).map((k) => `<a href="${pre(lang)}/sensors/${k}/">${card(k, lang)[0]}</a>`).join(lang === 'en' ? ', ' : '、');
     const list = of('ask'), ts = of('testing');
     const testing = !ts ? '' : askBox(lang, lang === 'en' ? `These products for ${HN(h, lang)} are in testing: ${ts}.` : `接 ${HN(h, lang)} 的這幾款測試中：${ts}。`, T[lang].tag.testing);
     return testing + (!list ? '' : askBox(lang, lang === 'en'
@@ -277,16 +280,16 @@ export function createUi(ctx) {
     const a = [`<a class="ubtn ghost" href="${line.replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${t[2]}</a>`, `<a class="ubtn ghost" href="${mail.replace(/&/g, '&amp;')}">${t[3]}</a>`];
     return `<div class="school" id="school"><h3>${t[0]}</h3><p>${t[1]}</p><div class="bt">${(lang === 'en' ? a.reverse() : a).join('')}</div>${lang === 'en' ? mailRow(lang, mail) : ''}</div>`;
   };
-  // 選購指南表格裡的價格（中文）
-  const twd = (lang, k) => `NT$${money(PRODUCTS[k].msrp.twd)}`;
-  // 互動教學頁最下面：這頁教的產品，看產品或詢價。h＝這頁的主機；中文附價格，英文不放
+  // 說明頁表格裡的價格：中文寫 <!-- ui: twd line8 -->，英文寫 <!-- ui: usd line8 -->
+  const twd = (_, k) => msrp(k, 'zh'), usd = (_, k) => msrp(k, 'en');
+  // 互動教學頁最下面：這頁教的產品和價格，看產品或訂購。h＝這頁的主機
   const learnBuy = (lang, ks, h, { legacy = false } = {}) => {
-    const t = T[lang], dev = ks.every((k) => D.soon.includes(k)), list = [...ks].sort((a, b) => D.order.indexOf(a) - D.order.indexOf(b)).filter((k) => dev || lang === 'zh' || PRODUCTS[k].msrp.usd);
+    const t = T[lang], dev = ks.every((k) => D.soon.includes(k)), list = [...ks].sort((a, b) => D.order.indexOf(a) - D.order.indexOf(b)).filter((k) => dev || msrp(k, lang));
     const one = (k) => {
-      const [name, lead] = dev ? [D.soonNames[k][lang], ''] : card(k, lang), m = !dev && lang === 'zh' ? PRODUCTS[k].msrp : null, st = h && !dev && !legacy ? stateOf(k, h) : '';
-      const q = lang === 'en' ? `href="${dev ? '/en/contact.html' : '/en/where-to-buy.html#quote'}"` : `href="${ctx.quote(lang, name, st ? ctx.edition(lang, h) : '')}" target="_blank" rel="noopener"`;
+      const [name, lead] = dev ? [D.soonNames[k][lang], ''] : card(k, lang), m = dev ? '' : msrp(k, lang), st = h && !dev && !legacy ? stateOf(k, h) : '';
+      const q = lang === 'en' ? `href="${dev ? '/en/contact.html' : '/en/where-to-buy.html#quote'}"` : `href="${ctx.quote(lang, name, st ? ctx.edition(lang, h) : '', dev ? 'dev' : orderState(k, st && h))}" target="_blank" rel="noopener"`;
       const img = dev ? '' : `<img src="/images/home/s/p-${k}-320.webp" alt="" width="320" height="240" loading="lazy">`;
-      return `<li>${img}<div><b>${name}</b>${lead ? `<span>${lead}</span>` : ''}${m ? `<strong>NT$${money(m.twd)}</strong>` : ''}${st ? `<small>${ctx.orderLine(lang, k, h)}</small>` : ''}</div>` +
+      return `<li>${img}<div><b>${name}</b>${lead ? `<span>${lead}</span>` : ''}${m ? `<strong>${m}</strong>` : ''}${st ? `<small>${ctx.orderLine(lang, k, h)}</small>` : ''}</div>` +
         `<p class="bt"><a class="pri" ${q}>${dev ? t.devAsk : t.cta}</a><a href="${pre(lang)}/sensors/${k}/">${t.see}</a></p></li>`;
     };
     return `<aside class="learn-buy" aria-labelledby="learn-buy-t"><h2 id="learn-buy-t">${legacy ? t.ownOld : dev ? t.ownDev : ks.length > 1 ? t.ownMany : t.own}</h2><ul>${list.map(one).join('')}</ul>${t.only && !dev ? `<p>${t.only}</p>` : ''}</aside>`;
@@ -294,10 +297,10 @@ export function createUi(ctx) {
 
   const where = createWhere({ BUILD, MAIL, pre, version: ctx.version });
   const home = createHome({ D, HOSTS, HN, pre, card, price, ico, kind: (k, lang) => (D.kinds[k] || {})[lang] || '', version: ctx.version });
-  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, school, twd, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
+  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, school, twd, usd, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
-    if (!blocks[n] || (n === 'twd' && !(PRODUCTS[arg] || {}).msrp) || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
+    if (!blocks[n] || (/^(twd|usd)$/.test(n) && !((PRODUCTS[arg] || {}).msrp || {})[n]) || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
     return blocks[n](lang, arg);
   });
   // 首頁給搜尋引擎的產品清單，跟產品卡同一份資料
@@ -307,5 +310,5 @@ export function createUi(ctx) {
   });
   // 「產品 × 主機」頁（host-page.mjs）用的：首頁產品卡上的產品才有狀態
   const stateOf = (k, h) => (D.order.includes(k) && HOSTS.includes(h) ? state(k, h) : '');
-  return { learnBuy, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, version: ctx.version, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
+  return { learnBuy, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, msrp, orderState, price, vid, mailRow, version: ctx.version, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

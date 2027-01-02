@@ -329,8 +329,8 @@ const langScript = (enUrl) => `(function(){var k='mbc.lang';document.addEventLis
   (enUrl ? `var s=null;try{s=localStorage.getItem(k);}catch(x){}if(s==='zh'||location.hash.indexOf('#/')===0||/bot|crawl|spider|slurp|lighthouse|inspectiontool|headless|preview/i.test(navigator.userAgent))return;if(s!=='en'){var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++)if(/^zh/i.test(l[i]))return;}location.replace('${enUrl}'+location.search+location.hash);` : '') + '})();';
 
 const LINE_URL = 'https://line.me/R/ti/p/@692vcvuk';
-// Overseas buyers rarely use LINE: English pages ask for a quote by email instead
-const QUOTE_MAIL = 'mailto:contactmbcrobot@gmail.com?subject=MBC-Pro%20Sensors%20quote%20request';
+// Overseas buyers rarely use LINE: English pages take orders and questions by email instead
+const QUOTE_MAIL = 'mailto:contactmbcrobot@gmail.com?subject=MBC-Pro%20Sensors%20order%20or%20question';
 const UI = { zh: { toc: '目錄', home: '首頁' }, en: { toc: 'Contents', home: 'Home' } };
 
 // Site-wide footer: company name + trademark disclaimer (LEGO Fair Play guidelines)
@@ -346,15 +346,19 @@ const SOCIAL = [
   ['LINE', LINE_URL],
 ];
 
-// 詢價連結：LINE 開對話、訊息先打好；英文是 Email，主旨和內文先寫好。edition 是整句，例如「通用 I2C 版，接 micro:bit」
+// 訂購連結：LINE 開對話、訊息先打好；英文是 Email，主旨和內文先寫好。edition 是整句，例如「通用 I2C 版，接 micro:bit」
+// state 是 ui.orderState()：ok＝直接訂；dev＝還沒開賣，只問上市時間；其他（先詢問、測試中、還沒驗證、即將推出）多一句請先確認能不能出貨
 const LINE_ID = '%40692vcvuk';
 const lineMessage = (text) => `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(text)}`;
-function prefilledQuote(lang, name, edition) {
+function prefilledQuote(lang, name, edition, state = 'ok') {
+  const dev = state === 'dev', check = !dev && state !== 'ok';
   if (lang === 'en') {
     const what = edition ? `${name} (${edition})` : name;
-    return `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('Quote request: ' + what)}&body=${encodeURIComponent(`Hello,\n\nI'd like a quote for ${what}.\nQuantity:\nCountry:\n`)}`;
+    const text = dev ? `When will the ${what} be available?\n` : `I'd like to order ${what}.\n${check ? 'Please confirm first that it is ready to ship.\n' : ''}Quantity:\nCountry:\n`;
+    return `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent((dev ? 'Release date: ' : 'Order: ') + what)}&body=${encodeURIComponent('Hello,\n\n' + text)}`;
   }
-  return lineMessage(`您好，我想詢價：${name}${edition ? `（${edition}）` : ''}，數量：`);
+  const what = `${name}${edition ? `（${edition}）` : ''}`;
+  return lineMessage(dev ? `您好，我想問上市時間：${what}` : `您好，我想訂購：${what}，${check ? '請先確認能不能出貨，' : ''}數量：`);
 }
 
 // 價格、規格、版本、下載：_build/products.json
@@ -767,10 +771,11 @@ function collapseSections(html, file) {
   }).join('');
 }
 
-// schema.org Product + Offer：只有中文產品頁有（台幣）。英文站的美金價只放在 en/where-to-buy.md 的一張表，結構化資料也不放
+// schema.org Product + Offer：中文台幣、英文美金，都讀 products.json 的 msrp。沒有美金價的產品（只在台灣販售），英文頁不輸出
 function productLd(key, lang, url, name, description) {
   const p = PRODUCT_DATA[key];
-  if (!p || !p.msrp || p.legacy || lang === 'en') return null; // 舊版不再販售：不標價格與庫存
+  const en = lang === 'en', price = p && p.msrp && p.msrp[en ? 'usd' : 'twd'];
+  if (!price || p.legacy) return null; // 舊版不再販售：不標價格與庫存
   return {
     '@type': 'Product',
     '@id': SITE + url + '#product',
@@ -783,36 +788,38 @@ function productLd(key, lang, url, name, description) {
     offers: {
       '@type': 'Offer',
       url: SITE + url,
-      price: String(p.msrp.twd),
-      priceCurrency: 'TWD',
+      price: String(price),
+      priceCurrency: en ? 'USD' : 'TWD',
       // 每個版本都要先問的產品（site-ui.json 的 ask）不寫 InStock
       availability: 'https://schema.org/' + (p.zh.badge.includes('即將推出') ? 'PreOrder' : ui.hostsIn(key, 'ok').length ? 'InStock' : 'LimitedAvailability'),
       seller: { '@id': SITE + '/#organization' },
       // 台灣零售（使用者 2026-11-02 定）：運費固定 150 元；到貨 30 天內故障換新，不良品運費我們付、其他退貨運費買家付。
-      // 海外運費每單報價、退貨照各國經銷商 → 英文頁不寫（上面已經整個不輸出）
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: { '@type': 'MonetaryAmount', value: '150', currency: 'TWD' },
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TW' },
-        // 使用者 2026-11-04 定：3～5 個工作天出貨、寄出後台灣本島 1～3 天送達、離島另計（GSC 11-03 通知缺 deliveryTime）。
-        // 只放這組 TW；海外不加 shippingDetails／deliveryTime
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' },
-          transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
+      // 海外運費每單另計、退貨照各國經銷商 → 英文頁只寫價格，不寫運送和退貨
+      ...(en ? {} : {
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: { '@type': 'MonetaryAmount', value: '150', currency: 'TWD' },
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TW' },
+          // 使用者 2026-11-04 定：3～5 個工作天出貨、寄出後台灣本島 1～3 天送達、離島另計（GSC 11-03 通知缺 deliveryTime）。
+          // 只放這組 TW；海外不加 shippingDetails／deliveryTime
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' },
+            transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
+          },
         },
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'TW',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 30,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        refundType: 'https://schema.org/ExchangeRefund',
-        returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-        itemDefectReturnFees: 'https://schema.org/FreeReturn',
-        merchantReturnLink: SITE + '/where-to-buy.html#shipping',
-      },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'TW',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: 30,
+          returnMethod: 'https://schema.org/ReturnByMail',
+          refundType: 'https://schema.org/ExchangeRefund',
+          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+          itemDefectReturnFees: 'https://schema.org/FreeReturn',
+          merchantReturnLink: SITE + '/where-to-buy.html#shipping',
+        },
+      }),
     },
   };
 }

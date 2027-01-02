@@ -47,7 +47,7 @@ export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version 
 
   const line = (lang) => lineStage({ ...BOARD, src: boardImg(Math.max(...BOARD.widths)), srcset: BOARD.widths.map((w) => `${boardImg(w)} ${w}w`).join(', '), sizes: '(max-width: 960px) 280px, 600px' }, T[lang]);
 
-  // 照「想做什麼」分組，一次打開一組。每款只放照片、名稱、一句話、價格（英文不放），主機和限制在產品頁
+  // 照「想做什麼」分組，一次打開一組。每款只放照片、名稱、一句話、價格，主機和限制在產品頁
   const left = D.order.filter((k) => D.tasks.flatMap((x) => x.items).filter((x) => x === k).length !== 1);
   if (left.length) throw new Error(`site-ui.json：tasks 裡每款產品要剛好出現一次：${left.join(', ')}`);
   const pick = (lang) => `<div class="pk" id="pk">${D.tasks.map((g, i) => `<div class="pk-i"${i ? '' : ' data-open'}><h3><button type="button" aria-expanded="${!i}" aria-controls="pk-${i}">${g[lang]}${ico('chev')}</button></h3><div class="pk-b n${g.items.length}" id="pk-${i}">${g.items.map((k) => {
