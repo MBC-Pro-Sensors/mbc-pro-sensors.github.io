@@ -146,7 +146,8 @@ export function createUi(ctx) {
   }
 
   // ---------------------------------------------------------------- 首頁
-  const price = (k, lang) => (msrp(k, lang) ? `<span class="price">${msrp(k, lang)}</span>` : '');
+  // 有台幣價、沒有美金價＝只在台灣販售，英文卡片寫出來
+  const price = (k, lang) => (msrp(k, lang) ? `<span class="price">${msrp(k, lang)}</span>` : lang === 'en' && msrp(k, 'zh') ? '<span class="small mute">Sold in Taiwan only</span>' : '');
   const soon = (lang) => `<p class="soon">${T[lang].soon}${D.soon.map((k) => `<a href="${pre(lang)}/sensors/${k}/">${D.soonNames[k][lang]}</a>`).join('')}</p>`;
 
   // 購買頁價格表：中文台幣、英文美金（沒有美金價的 PS2 只在台灣賣，英文不列）。有限制的產品寫限制，其他寫賣點
