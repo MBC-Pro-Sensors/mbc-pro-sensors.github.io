@@ -20,6 +20,7 @@ import { createHostPage } from './host-page.mjs';
 import { createProductPage } from './product-page.mjs';
 import { tables, files, codes, refItems, foldBy, foldPage, foldExamples, testedNotes, longNotes, plain, splitParts, dropFirstH2, tidyValues, PARTS, PART_NAME, plainText, levels } from './tidy.mjs';
 import { learnPage } from './learn.mjs';
+import { createMoved } from './moved.mjs';
 import { createImgSizes } from './img-sizes.mjs';
 
 const require = createRequire(import.meta.url);
@@ -384,12 +385,12 @@ const gHostUrl = (lang, k, h) => `${gpre(lang)}/sensors/${k}/${h}/`;
 const gSwUrl = (lang, k, h, s) => `${gpre(lang)}/sensors/${k}/${h}/${s}.html`;
 const gSw = (h, s) => GHOST[h].software.find((x) => x.id === s);
 const gHostOf = (k, h) => ((GI.products[k] && GI.products[k].hosts) || []).find((x) => x.id === h);
-// 進某個主機的網址：想保留的軟體這裡也有 → 那個軟體頁；只有一種軟體 → 軟體頁；其他 → 平台頁
+// 進某個主機的網址：想保留的軟體這裡也有 → 那個軟體頁；有「產品 × 主機」頁 → 那一頁；只有一種軟體 → 軟體頁；其他 → 平台頁
 function gEnter(lang, k, h, keepSw) {
   const ah = gHostOf(k, h);
   if (!ah) return null;
   if (keepSw && ah.sws.includes(keepSw)) return gSwUrl(lang, k, h, keepSw);
-  if (ah.sws.length === 1) return gSwUrl(lang, k, h, ah.sws[0]);
+  if (ah.sws.length === 1 && !ui.stateOf(k, h)) return gSwUrl(lang, k, h, ah.sws[0]);
   return gHostUrl(lang, k, h);
 }
 const GL = {
@@ -954,11 +955,17 @@ const jobs = [];
 const partsOf = new Map(); // 原稿檔名 → 這頁拆成哪幾頁（'', values, commands, examples）
 const anchorUrl = new Map(); // 「/…/ide.html#錨點」→ 錨點搬到的網址
 const partUrl = (url, k) => (k ? url.replace(/\.html$/, `-${k}.html`) : url);
+// 已整合到新頁的舊頁：不出頁面，舊網址自動轉過去；新頁沒有的段落搬到軟體說明頁（moved.mjs）
+const moved = createMoved({ SITE, GI, files: pages, read: (f) => stripMoved(readSrc(f)), fenceMap, demote, raw, anchorUrl, urlFor, partUrl, hostUrl: gHostUrl, swUrl: gSwUrl, label: movedLabel, order: ui.D.order, nameOf: ui.nameOf,
+  combo: (k, h) => !!h && !!ui.stateOf(k, h), render: (md, file, lang) => refItems(longNotes(testedNotes(plain(renderMarkdown(hexBlocks(md), file, lang)))), lang) });
 // page＝這份說明的第一頁（同頁錨點「#ex1」是照原稿寫的，要用原稿那一頁去查）
 const relink = (doc, url, page = url) => doc.replace(/href="(\/[^"#]*\.html|)#([^"]+)"/g, (all, u, id) => {
   const to = anchorUrl.get(`${u || page}#${decodeURIComponent(id)}`);
   return to && to !== url ? `href="${to}#${id}"` : u && to === url ? `href="#${id}"` : all;
 });
+
+// 英文的六角形積木 <Pathfinder …> 會被瀏覽器當成標籤吃掉（圖變空白），先跳脫
+const hexBlocks = (src) => src.replace(/(<pre class="blocks"[^>]*>)([\s\S]*?)(<\/pre>)/g, (m, a, b, c) => a + b.replace(/<(?=[A-Za-z])/g, '&lt;') + c);
 
 for (const file of pages) {
   const lang = file.startsWith('en/') ? 'en' : 'zh';
@@ -968,8 +975,7 @@ for (const file of pages) {
   const gm = src.match(/^<!-- guide: ([^/\s]+)\/([^/\s]+)(?:\/([^/\s]+))? -->/m);
   const guide = gm ? { key: gm[1], host: gm[2], sw: gm[3] || null } : null;
   if (guide) src = expandExamples(expandIncludes(src), lang);
-  // 英文的六角形積木 <Pathfinder …> 會被瀏覽器當成標籤吃掉（圖變空白），先跳脫
-  src = src.replace(/(<pre class="blocks"[^>]*>)([\s\S]*?)(<\/pre>)/g, (m, a, b, c) => a + b.replace(/<(?=[A-Za-z])/g, '&lt;') + c);
+  src = hexBlocks(src);
   // 舊頁：<!-- moved: 新頁 -->（gen-guides 補的標記；標記被別的產生器蓋掉時用 guides-index 的對照）
   const movedMd = (src.match(/^<!-- moved: (\S+) -->/m) || [])[1] || GI.moved[file] || null;
   const movedUrl = movedMd ? mapHref(movedMd, file) : null;
@@ -1063,6 +1069,7 @@ for (const file of pages) {
     }
   }
   raw.set(file, { html, parts: parts && { ...parts, ...(parts.examples ? { examples: foldExamples(dropFirstH2(parts.examples)) } : {}) } });
+  if (moved.is(file)) continue;
   const combo = hostPageOf(file);
   const whole = { html, url, title, description, crumbs, langHref: langHref0, alternates: () => alternates0 };
   jobs.push((part) => {
@@ -1086,9 +1093,11 @@ for (const file of pages) {
       if ((h2 === 1 || part === 'examples') && !/^\s*<h2 id="(?:更多寫法|more-ways)/.test(body)) body = dropFirstH2(body);
       if (part === 'values') body = tidyValues(body, name[part]);
       if (part === 'examples') body = foldExamples(body);
+      const more = moved.extra(file, part);
+      body = more.top + body + more.bottom;
     } else {
       body = body.replace(/^\s*<p>(?:這一頁只講|This page covers)[\s\S]*?<\/p>/, '');
-      body = learnBox(lang, guide.key, guide.host, [guide.sw], 'sw') + body;
+      body = learnBox(lang, guide.key, guide.host, [guide.sw], 'sw') + body + moved.extra(file).bottom;
     }
     const at = list.indexOf(part), step = (k, cls, label) => (k === undefined ? '' : `<a class="${cls}" href="${partUrl(whole.url, k)}"><span>${label}</span><b>${name[k]}</b></a>`);
     const tabs = list.length > 1 ? `<nav class="parts" aria-label="${lang === 'en' ? 'Sections of this guide' : '這份說明的四個部分'}">${list.map((k) => `<a href="${partUrl(whole.url, k)}"${k === part ? ' aria-current="page"' : ''}>${name[k]}</a>`).join('')}</nav>` : '';
@@ -1103,6 +1112,8 @@ for (const file of pages) {
     html = hostPage.render(combo.k, combo.h, lang, html);
     description = hostPage.description(combo.k, combo.h, lang);
   }
+  if (/^(?:en\/)?reference\.md$/.test(file)) html = html.replace(/(?=<h2 id=)/, () => moved.refValues(lang));
+  if (isProductIndex && isLegacy(product)) html += collapseSections(moved.legacyValues(product, lang), file).replace(' open>', '>');
   const layout = isProductPage || combo || src.includes('<!-- layout: site -->') ? 'site' : 'docs';
   // 網站版型的標題不當連結（id 還在，別頁照樣連得到）：手機上才不會有一排按不準的小連結
   html = ui.expand(html, lang, file);
@@ -1157,6 +1168,7 @@ for (const file of pages) {
   });
   jobs[jobs.length - 1].parts = parts ? PARTS.filter((k) => parts[k] !== undefined) : [''];
 }
+moved.prepare();
 let written = 0;
 for (const job of jobs) for (const part of job.parts) { job(part); written++; }
 
@@ -1182,6 +1194,18 @@ for (const [from, [to, name]] of Object.entries(GONE)) {
 `);
 }
 
+// 3.6 已整合的舊頁：轉到新頁的對應段落；站內（含互動教學頁）連到舊頁的連結直接改連新頁
+(function walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { walk(f); continue; }
+    if (!e.name.endsWith('.html')) continue;
+    const t = fs.readFileSync(f, 'utf8'), n = moved.relink(t, '/' + path.relative(OUT, f).split(path.sep).join('/').replace(/index\.html$/, ''));
+    if (n !== t) fs.writeFileSync(f, n);
+  }
+})(OUT);
+for (const f of moved.files) { const to = path.join(OUT, urlFor(f)); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, moved.page(f)); }
+
 // 4. 404 page — also rescues old .md and Docsify hash URLs
 const notFound = page({
   lang: 'zh', url: '/404.html', title: '找不到頁面 | MBC-Pro Sensors', description: '找不到此頁面，請回到首頁或使用上方選單。',
@@ -1195,4 +1219,4 @@ fs.writeFileSync(path.join(OUT, '404.html'), finishPage(notFound));
 
 if (IMG.missing.size) console.warn(`WARN 產品照缺小尺寸 ${[...IMG.missing].join(' ')}：跑 py -3 _build/tools/img_sizes.py`);
 if (ytMissing.size) console.warn(`WARN YouTube 縮圖缺 ${[...ytMissing].join(' ')}：跑 py -3 _build/tools/yt_thumbs.py ${[...ytMissing].join(' ')}`);
-console.log(`Built ${written} pages -> ${path.relative(ROOT, OUT)}/`);
+console.log(`Built ${written} pages (+${moved.files.length} 舊網址轉到新頁) -> ${path.relative(ROOT, OUT)}/`);

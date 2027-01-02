@@ -23,7 +23,7 @@ The universal I2C edition of the Line Follower 16-ch speaks **MBC I2C protocol v
 | Model | `LINE16` |
 | Protocol F1 | `2` |
 | Speed | 100 kHz (recommended) / 400 kHz; wait 2 ms after writing the id |
-| Read | 主機寫 [編號] → 等 2 ms → 讀 2×k byte（k≤16）= 從該編號起連續 k 個 int16 小端；空號回 -32768 |
+| Read | write [id] → wait 2 ms → read 2×k bytes (k ≤ 16) = k consecutive int16 values from that id, little-endian; an undefined id returns -32768 |
 | Snapshot | updated every 10 ms; a multi-value read is atomic |
 
 ## Wiring
@@ -47,12 +47,12 @@ Each id returns one int16; click an id for the six-host reading and figure.
 | :--- | :--- | :--- | :--- |
 | [`01`](/en/sensors/line16/reference.md#v01) | line position `linePos` | -16~+16 | which channel the line is under: −16 (far left) to +16 (far right), 0 = centre; seen from behind the robot, negative = left (normally ±15; ±16 only for 200 ms after the line leaves the outermost channel) |
 | [`02`](/en/sensors/line16/reference.md#v02) | fine position `linePosFine` | -100~+100 | sub-channel position: −100 to +100, 0 = centre, negative = left (same sign as line position) |
-| [`03`](/en/sensors/line16/reference.md#v03) | line width `lineWidth` | 0~16 路 | number of channels on the line, 0~16; 0 = no line |
+| [`03`](/en/sensors/line16/reference.md#v03) | line width `lineWidth` | 0~16 channels | number of channels on the line, 0~16; 0 = no line |
 | [`04`](/en/sensors/line16/reference.md#v04) | line segments `groupCount` | 0~8 | number of separate line segments: 0 = lost, 1 = one line, ≥2 = fork / crossing |
 | [`05`](/en/sensors/line16/reference.md#v05) | line bitmap `bitmap` | 0~65535 bit | bit0 = channel 1 (left) … bit15 = channel 16; 1 = that channel sees the line |
 | [`06`](/en/sensors/line16/reference.md#v06) | last exit direction `lastDir` | -16~+16 | where the line was before it was lost: −16 to +16 (negative = left); keeps the last value |
 | [`07`](/en/sensors/line16/reference.md#v07) | threshold `threshold` | 1~99 | reflect threshold for 'on line', 1~99, default 40 (firmware shipped before 2026-11-03: 50); set with E4 |
-| [`08`](/en/sensors/line16/reference.md#v08) | calibrations done `calibCount` | 0~255 次 | number of calibrations completed since power-on (button calibrations included) |
+| [`08`](/en/sensors/line16/reference.md#v08) | calibrations done `calibCount` | 0~255 times | number of calibrations completed since power-on (button calibrations included) |
 | [`10~1F`](/en/sensors/line16/reference.md#v10) | channel 1~16 reflect `light` | 0~100 | calibrated reflect of channel 1~16, 0~100 (channel 1 = left); ids 10~1F |
 
 ## Write commands

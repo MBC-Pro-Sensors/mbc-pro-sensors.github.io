@@ -60,6 +60,9 @@ export function expandCount(v) {
 }
 // 值的顯示名稱：第 N 路 → 第 1~8 路
 export const valueName = (v, lang) => L(v.name, lang).replace(/\bN\b/, v.count ? `1~${v.count}` : 'N');
+// 範圍後面的單位；協定檔只有中文的兩個單位，英文頁換成英文
+const UNIT_EN = { 路: 'channels', 次: 'times' };
+export const unitText = (v, lang) => (v.unit ? ` ${lang === 'en' ? UNIT_EN[v.unit] || v.unit : v.unit}` : '');
 export const valueIdRange = (v) => (v.count ? `${v.id}~${(idNum(v.id) + v.count - 1).toString(16).toUpperCase().padStart(2, '0')}` : v.id);
 
 // Markdown 表格

@@ -201,6 +201,14 @@ export function createUi(ctx) {
       `<details class="finder-table" open><summary>${t.table}${ico('chev')}</summary><div class="tw"><table><thead><tr><th scope="col">${t.product}</th>${HOSTS.map((h) => `<th scope="col">${HN(h, lang)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></details><script>document.currentScript.previousElementSibling.removeAttribute('open')</script>` +
       `<script type="application/json" id="finder-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></div>`;
   };
+  // 支援、下載、讀值總表頁首的小入口：點主機、再點產品，直接到那一組的頁面（互動在 site.js）。沒有 JS 時主機連到教學頁
+  const entry = (lang, sec = '') => {
+    const en = lang === 'en', P = pre(lang), t = T[lang];
+    const text = { ex: en ? ['Find downloads by host and product', 'Examples and libraries for one pair, with wiring'] : ['選主機和產品，找下載', '範例、函式庫和接線都在同一頁'], val: en ? ['Find values by host and product', 'Values, commands and code for one pair'] : ['選主機和產品，找讀值', '讀值、命令和寫法都在同一頁'] }[sec] || (en ? ['Find the guide for your sensor', 'Wiring, examples, values and commands on one page'] : ['找你的感應器怎麼用', '接線、範例、讀值和命令都在同一頁']);
+    return `<section class="entry" data-base="${P}/sensors/"${sec ? ` data-sec="${sec}"` : ''} aria-label="${text[0]}"><p class="entry-t"><b>${text[0]}</b><span>${text[1]}</span></p>` +
+      `<p class="entry-l">${en ? '1. Host' : '1. 主機'}</p><div class="entry-h">${HOSTS.map((h) => `<a href="${P}/learn/#${h}" data-h="${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480">${HN(h, lang)}</a>`).join('')}</div>` +
+      `<div class="entry-p" hidden><p class="entry-l">${en ? '2. Product' : '2. 產品'}</p><div>${D.order.map((k) => `<a href="${P}/learn/#${k}" data-p="${k}" data-hosts="${HOSTS.filter((h) => state(k, h)).join(' ')}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><span>${nb(lang, pickName(k, lang)).replace(/PS4\S*/, '<span class="nw">$&</span>')}</span></a>`).join('')}</div></div></section>`;
+  };
   const learnList = (lang) => `<details class="plays" id="all"><summary>${T[lang].allPlay}${ico('chev')}</summary><div class="play-l">${ctx.learnItems(lang).map((x) => `<section><h3>${x.name}</h3>${x.hosts.map((h) => `<p><span>${h.name}</span>${h.items.map(([u, n]) => `<a href="${u}">${n}</a>`).join('')}</p>`).join('')}</section>`).join('')}</div></details>`;
 
   // ---------------------------------------------------------------- 說明文件左側選單
@@ -276,7 +284,7 @@ export function createUi(ctx) {
   };
 
   const where = createWhere({ BUILD, MAIL, pre, version: ctx.version });
-  const blocks = { where: where.block, 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
+  const blocks = { where: where.block, 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
     if (!blocks[n] || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);

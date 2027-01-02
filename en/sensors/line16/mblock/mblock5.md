@@ -63,11 +63,11 @@ After adding the MBC Pro Sensors extension, find the blocks in the "Pathfinder" 
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 <pre class="blocks">(Pathfinder port [1 v] line width :: sensing)</pre>
 
-<p class="ref-note">Block returns line width（0~16 路）。Host sends <code>[03]</code> → reply <code>[lo][hi][03 ^ lo ^ hi]</code>, value = int16 little-endian.</p>
+<p class="ref-note">Block returns line width（0~16 channels）。Host sends <code>[03]</code> → reply <code>[lo][hi][03 ^ lo ^ hi]</code>, value = int16 little-endian.</p>
 
 </section>
 
@@ -137,11 +137,11 @@ After adding the MBC Pro Sensors extension, find the blocks in the "Pathfinder" 
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~255` 次 | number of calibrations completed since power-on (button calibrations included) |
+| `0~255` times | number of calibrations completed since power-on (button calibrations included) |
 
 <pre class="blocks">(Pathfinder port [1 v] calibration count :: sensing)</pre>
 
-<p class="ref-note">Block returns calibrations done（0~255 次）。Host sends <code>[08]</code> → reply <code>[lo][hi][08 ^ lo ^ hi]</code>, value = int16 little-endian.</p>
+<p class="ref-note">Block returns calibrations done（0~255 times）。Host sends <code>[08]</code> → reply <code>[lo][hi][08 ^ lo ^ hi]</code>, value = int16 little-endian.</p>
 
 </section>
 

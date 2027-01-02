@@ -23,7 +23,7 @@ The universal I2C edition of the Gamepad Receiver PS4/PS5 speaks **MBC I2C proto
 | Model | `PS4` |
 | Protocol F1 | `2` |
 | Speed | 100 kHz (recommended) / 400 kHz; wait 2 ms after writing the id |
-| Read | 主機寫 [編號] → 等 2 ms → 讀 2×k byte（k≤16）= 從該編號起連續 k 個 int16 小端；空號回 -32768 |
+| Read | write [id] → wait 2 ms → read 2×k bytes (k ≤ 16) = k consecutive int16 values from that id, little-endian; an undefined id returns -32768 |
 | Snapshot | updated every 10 ms; a multi-value read is atomic |
 
 ## Wiring

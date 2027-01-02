@@ -1,5 +1,5 @@
 // sensors/<p>/matrix.md：A 原廠 0x22 對照、B 大通道 byte 表＋指標讀法；神攝手產 mVision 表
-import { AI_NOTE, genNote, backLink, chips, figureFile, pageFile, rootLink, fence, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, pageFile, rootLink, fence, L, T, table, pageHref, siteKey, valueName, unitText, valueIdRange } from './common.mjs';
 import * as mx from '../snippets/matrix.mjs';
 import { HIDE_BIG } from '../../site-flags.mjs';
 
@@ -17,7 +17,7 @@ export function render(product, common, ctx, lang) {
     out.push(`## ${T(lang, 'mVision 資料格', 'mVision data slots')}`, '');
     out.push(figureFile(ctx, 'images/figures/common/packet-mvision.svg', 'mVision packet'), '');
     out.push(table([T(lang, '資料', 'Slot'), T(lang, '值', 'Value'), T(lang, '範圍', 'Range'), T(lang, '說明', 'Meaning')],
-      product.values.filter((v) => v.mvision).map((v) => [`${v.mvision.idx}`, `[${valueName(v, lang)}](${ref}#v${v.id.toLowerCase()})`, `${v.range}${v.unit ? ' ' + v.unit : ''}`, (v.mvision.note ? v.mvision.note + '；' : '') + L(v.desc, lang)])));
+      product.values.filter((v) => v.mvision).map((v) => [`${v.mvision.idx}`, `[${valueName(v, lang)}](${ref}#v${v.id.toLowerCase()})`, `${v.range}${unitText(v, lang)}`, (v.mvision.note ? v.mvision.note + '；' : '') + L(v.desc, lang)])));
     out.push('', T(lang, common.mvision.format, common.mvision.format));
     return out.join('\n') + '\n';
   }

@@ -1,5 +1,5 @@
 // Arduino I2C v2 片段：單檔小幫手寫法 mbcRead(位址, 編號)／mbcReadMany／mbcWrite（I2C欄位定案 §1、§6）
-import { L, T, hex, valueName } from '../../gen-lib.mjs';
+import { L, T, hex, valueName, unitText } from '../../gen-lib.mjs';
 
 const CODE = 'cpp';
 
@@ -9,7 +9,7 @@ export function available(product) { return !!(product.hosts && product.hosts.i2
 export function value(product, v, lang) {
   if (!v.i2c) return null;
   const name = valueName(v, lang);
-  const unit = v.unit ? ` ${v.unit}` : '';
+  const unit = unitText(v, lang);
   if (v.count) {
     const code = `int16_t ${v.key}[${v.count}];\n` +
       `mbcReadMany(${product.addr}, ${hex(v.id)}, ${v.count}, ${v.key});   // ${name}：${v.range}${unit}\n` +

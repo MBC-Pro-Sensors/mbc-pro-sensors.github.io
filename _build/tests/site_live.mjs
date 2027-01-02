@@ -3,7 +3,7 @@
 //   2. downloads.html（中英）每個下載連結 200 且大小 > 0；.zip 下載後 tar -tf 列得出內容
 //   3. 英文頁 hreflang 互指（抽樣）
 //   4. robots.txt、llms*.txt、IndexNow 金鑰檔 200
-//   5. 舊頁（moved）有 canonical 指到新頁、頁面顯示「已整合到」提示
+//   5. 舊頁（moved）有 canonical 指到新頁、自動轉到新頁
 //   6. 線上與本機 _site 抽樣比對（去掉 ?v= 版本參數）
 // 用法：node _build/tests/site_live.mjs [--zipdir 暫存資料夾] [--sample 20] [--compare 10]
 // 有錯結束碼 1。
@@ -113,14 +113,14 @@ for (const [md] of movedPairs) {
   const u = LIVE + '/' + md.replace(/\.md$/, '.html');
   const r = await get(u);
   const canon = (r.body?.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
-  const note = /已整合到|has moved into/.test(r.body || '');
+  const to = (r.body?.match(/http-equiv="refresh" content="0; url=([^"]+)"/) || [])[1]; // 舊頁自動轉到新頁
   if (r.status !== 200) { bad(`舊頁 ${u} → ${r.status}`); continue; }
   if (!canon || canon === u) bad(`舊頁 ${u} canonical 沒指到新頁（${canon}）`);
   else { const c = await get(canon); if (c.status !== 200) bad(`舊頁 ${u} canonical ${canon} → ${c.status}`); }
-  if (!note) bad(`舊頁 ${u} 沒有「已整合到」提示`);
-  if (canon && canon !== u && note) movedOk++;
+  if (!to) bad(`舊頁 ${u} 沒有自動轉到新頁`);
+  if (canon && canon !== u && to) movedOk++;
 }
-report.push(`舊頁抽 ${movedPairs.length} 頁，canonical＋提示正確 ${movedOk}`);
+report.push(`舊頁抽 ${movedPairs.length} 頁，canonical＋轉址正確 ${movedOk}`);
 
 // 6. 線上 vs 本機
 const norm = (s) => s.replace(/\?v=[a-z0-9]+/g, '').replace(/\r\n/g, '\n');

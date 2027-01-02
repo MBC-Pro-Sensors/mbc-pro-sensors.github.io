@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ROOT, BUILD, loadProducts, loadSiteProducts, makeWriter, siteKey, L, T, table, pageHref, valueName } from './gen-lib.mjs';
+import { ROOT, BUILD, loadProducts, loadSiteProducts, makeWriter, siteKey, L, T, table, pageHref, valueName, unitText } from './gen-lib.mjs';
 import { AI_NOTE, fence } from './protocol/pages/common.mjs';
 import { FLAGS } from './site-flags.mjs';
 import * as r4lib from './r4lib.mjs';
@@ -245,7 +245,7 @@ function readingsBlock(key, host, sw, p, lang, sp, avail, heading, idPre) {
     // SPIKE 也有換算值（掌控者搖桿：I2C −100~+100，SPIKE 送 1~9）：範圍欄改寫 SPIKE 讀到的
     const sp = host === 'spike' ? ((v.spike || []).find((e) => e.mode === 9) || (v.spike || [])[0]) : null;
     const spScale = sp && ((/^\d+~\d+（\d+ = 中間）$/.test(sp.scale || "") && sp.scale) || (/1~9，5 = 中間/.test(sp.note || '') ? '1~9（5 = 中間）' : null));
-    const rng = spScale ? `\`${spScale.replace(/（.*$/, '')}\`${T(lang, `（${spScale.replace(/^[^（]*（|）$/g, '')}）`, ` (${ev3.scaleText(spScale, 'en').replace(/中間/g, 'centre').replace(/^[^(]*\(|\)$/g, '')})`)}` : `\`${v.range}\`${v.unit ? ` ${v.unit}` : ''}${scNote}`;
+    const rng = spScale ? `\`${spScale.replace(/（.*$/, '')}\`${T(lang, `（${spScale.replace(/^[^（]*（|）$/g, '')}）`, ` (${ev3.scaleText(spScale, 'en').replace(/中間/g, 'centre').replace(/^[^(]*\(|\)$/g, '')})`)}` : `\`${v.range}\`${unitText(v, lang)}${scNote}`;
     const mean = spScale ? T(lang, `SPIKE 讀到的是換算值 ${spScale}。I2C 暫存器：${L(v.desc, lang)}`, `SPIKE gives a scaled value, ${ev3.scaleText(spScale, 'en').replace(/中間/g, 'centre')}. I2C registers: ${L(v.desc, lang)}`) : L(v.desc, lang);
     out.push(table([T(lang, '範圍', 'Range'), T(lang, '意思', 'Meaning')], [[rng, mean]]), '');
     out.push(renderResult(r), '', '</section>', '');

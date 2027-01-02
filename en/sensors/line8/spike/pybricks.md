@@ -93,7 +93,7 @@ linePosFine = line.pos100()
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~8` 路 | number of channels on the line, 0~8; 0 = no line |
+| `0~8` channels | number of channels on the line, 0~8; 0 = no line |
 
 ```python
 from pybricks.iodevices import PUPDevice

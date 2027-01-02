@@ -1,5 +1,5 @@
 // sensors/<p>/arduino-i2c.md：I2C v2 值表＋命令表＋接線＋單檔小幫手
-import { AI_NOTE, genNote, backLink, chips, figureFile, notes, pageFile, commonRef, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, notes, pageFile, commonRef, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, unitText, valueIdRange } from './common.mjs';
 import * as i2c from '../snippets/i2c.mjs';
 
 export function render(product, common, ctx, lang) {
@@ -24,7 +24,7 @@ export function render(product, common, ctx, lang) {
     [T(lang, '型號', 'Model'), `\`${product.model}\``],
     [T(lang, '協議版本 F1', 'Protocol F1'), `\`${common.protoVer}\``],
     [T(lang, '速度', 'Speed'), T(lang, '100 kHz（建議）／400 kHz；寫完編號等 2 ms 再讀', '100 kHz (recommended) / 400 kHz; wait 2 ms after writing the id')],
-    [T(lang, '讀法', 'Read'), common.i2c.read],
+    [T(lang, '讀法', 'Read'), T(lang, common.i2c.read, 'write [id] → wait 2 ms → read 2×k bytes (k ≤ 16) = k consecutive int16 values from that id, little-endian; an undefined id returns -32768')],
     [T(lang, '快照', 'Snapshot'), T(lang, `每 ${common.i2c.snapshotMs} ms 更新，一次讀多個值保證同一瞬間`, `updated every ${common.i2c.snapshotMs} ms; a multi-value read is atomic`)],
   ]));
 
@@ -40,7 +40,7 @@ export function render(product, common, ctx, lang) {
   out.push('', `## ${T(lang, '值表', 'Value table')}`, '');
   out.push(T(lang, `每個編號讀回一個 int16；點編號看六平台讀法與示意圖。`, 'Each id returns one int16; click an id for the six-host reading and figure.'), '');
   out.push(table([T(lang, '編號', 'Id'), T(lang, '值', 'Value'), T(lang, '範圍', 'Range'), T(lang, '說明', 'Meaning')],
-    product.values.filter((v) => v.i2c).map((v) => [`[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`, `${valueName(v, lang)} \`${v.key}\``, `${v.range}${v.unit ? ' ' + v.unit : ''}`, L(v.desc, lang)])));
+    product.values.filter((v) => v.i2c).map((v) => [`[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`, `${valueName(v, lang)} \`${v.key}\``, `${v.range}${unitText(v, lang)}`, L(v.desc, lang)])));
 
   // 命令
   if (product.commands && product.commands.length) {

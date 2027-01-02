@@ -35,12 +35,12 @@
 | IMU Gyro port [port] update all values | — | [IMU Gyro Sensor](/en/sensors/imu/mblock.md) | reads the whole value table into a cache (FD pack-all); reporter blocks within the next 10 ms use the cache instead of asking one by one |
 | Pathfinder port [port] line position | -16~+16 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | which channel the line is under: −16 (far left) to +16 (far right), 0 = centre; seen from behind the robot, negative = left (normally ±15; ±16 only for 200 ms after the line leaves the outermost channel) |
 | Pathfinder port [port] fine line position | -100~+100 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | sub-channel position: −100 to +100, 0 = centre, negative = left (same sign as line position) |
-| Pathfinder port [port] line width | 0~16 路 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | number of channels on the line, 0~16; 0 = no line |
+| Pathfinder port [port] line width | 0~16 channels | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | number of channels on the line, 0~16; 0 = no line |
 | Pathfinder port [port] line segments | 0~8 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | number of separate line segments: 0 = lost, 1 = one line, ≥2 = fork / crossing |
 | Pathfinder port [port] line bitmap | 0~65535 bit | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | bit0 = channel 1 (left) … bit15 = channel 16; 1 = that channel sees the line |
 | Pathfinder port [port] last exit direction | -16~+16 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | where the line was before it was lost: −16 to +16 (negative = left); keeps the last value |
 | Pathfinder port [port] threshold | 1~99 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | reflect threshold for 'on line', 1~99, default 40 (firmware shipped before 2026-11-03: 50); set with E4 |
-| Pathfinder port [port] calibration count | 0~255 次 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | number of calibrations completed since power-on (button calibrations included) |
+| Pathfinder port [port] calibration count | 0~255 times | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | number of calibrations completed since power-on (button calibrations included) |
 | Pathfinder port [port] channel [1~16] reflect | 0~100 | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | calibrated reflect of channel 1~16, 0~100 (channel 1 = left); ids 10~1F |
 | Pathfinder port [port] channel [1~16] on line? | true/false | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | bit N−1 of line bitmap 05 (channel 1 = bit0, leftmost): true when that channel sees the line |
 | Pathfinder port [port] black line mode | — | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | follow a black line (default); RAM only, back to the default after reset |
@@ -52,12 +52,12 @@
 | Pathfinder port [port] update all values | — | [Line Follower 16-ch](/en/sensors/line16/mblock.md) | reads the whole value table into a cache (FD pack-all); reporter blocks within the next 10 ms use the cache instead of asking one by one |
 | Pathfinder port [port] line position | -8~+8 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | which channel the line is under: −8 (far left) to +8 (far right), 0 = centre; seen from behind the robot, negative = left |
 | Pathfinder port [port] fine line position | -100~+100 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | sub-channel position: −100 to +100, 0 = centre, negative = left (same sign as line position) |
-| Pathfinder port [port] line width | 0~8 路 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | number of channels on the line, 0~8; 0 = no line |
+| Pathfinder port [port] line width | 0~8 channels | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | number of channels on the line, 0~8; 0 = no line |
 | Pathfinder port [port] line segments | 0~4 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | number of separate line segments: 0 = lost, 1 = one line, ≥2 = fork / crossing |
 | Pathfinder port [port] line bitmap | 0~255 bit | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | bit0 = channel 1 (left) … bit7 = channel 8; 1 = that channel sees the line |
 | Pathfinder port [port] last exit direction | -8~+8 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | where the line was before it was lost: −8 to +8 (negative = left); keeps the last value |
 | Pathfinder port [port] threshold | 1~99 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | reflect threshold for 'on line', 1~99, default 50; set with E4 |
-| Pathfinder port [port] calibration count | 0~255 次 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | number of calibrations completed since power-on (button calibrations included) |
+| Pathfinder port [port] calibration count | 0~255 times | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | number of calibrations completed since power-on (button calibrations included) |
 | Pathfinder port [port] channel [1~8] reflect | 0~100 | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | calibrated reflect of channel 1~8, 0~100 (channel 1 = left); ids 10~17 |
 | Pathfinder port [port] channel [1~8] on line? | true/false | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | bit N−1 of line bitmap 05 (channel 1 = bit0, leftmost): true when that channel sees the line |
 | Pathfinder port [port] black line mode | — | [Line Follower 8-ch](/en/sensors/line8/mblock.md) | follow a black line (default); RAM only, back to the default after reset |

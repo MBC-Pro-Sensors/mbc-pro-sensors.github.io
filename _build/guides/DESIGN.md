@@ -43,7 +43,7 @@
 - `_build/guides/software/<host>-<sw>.<zh|en>.md`：通用的「安裝與設定」內文（裝軟體、裝韌體、加擴充、讀值概念），可用 `{{product}}`、`{{port}}`、`{{lib}}`、`{{libUrl}}`、`{{addr}}` 佔位。
 - `_build/guides/product/<p>/<host>-<sw>.<zh|en>.md`（選用）：這款產品在這個軟體的額外說明（例如循行者 8 路官方 App 的數據通道對照表、校準影片）。現有手寫頁（line8／line16 的 spike-education、spike-ri、spike-pybricks、ev3-official、ev3-classroom、ev3-clev3r、ev3-pybricks，exp6／servo6 的 spike-official、spike-pybricks）的內容搬到這裡。
 - `_build/gen-guides.mjs`：產生 `sensors/<p>/<host>/index.md`（平台頁）與 `sensors/<p>/<host>/<sw>.md`（軟體頁），中英同出；`--check`。
-- 舊網址（spike-hub、ev3-hub、spike-education、spike-ri、spike-pybricks、ev3-official、ev3-classroom、ev3-clev3r、ev3-pybricks、reference、arduino-i2c、arduino-examples、mblock、mblock-examples、matrix、microbit、microbit-examples、ev3-examples、spike-examples）：**保留檔案但不再出現在導覽**，頁首加一行「這頁已整合到 → 新頁」；`build.mjs` 支援 `<!-- moved: /sensors/<p>/<host>/<sw>.md -->` 標記，產出含 `rel=canonical` 指向新頁的版本＋頁首提示（不做自動跳轉，避免 GSC 軟 404）。
+- 舊網址（spike-hub、ev3-hub、spike-education、spike-ri、spike-pybricks、ev3-official、ev3-classroom、ev3-clev3r、ev3-pybricks、reference、arduino-i2c、arduino-examples、mblock、mblock-examples、matrix、microbit、microbit-examples、ev3-examples、spike-examples）：**原稿 `.md` 保留（範例、值表從那裡抽），網頁自動轉到新頁**。轉去哪裡、舊錨點落在哪一段、哪幾段搬到軟體說明頁，都在 `_build/moved.mjs`；新頁沒有內容的頁列在那支的 `KEEP`，不轉。標記 `<!-- moved: … -->` 由 `gen-guides.mjs` 補。
 - 側欄：每款產品只有一行（產品名），點進去在頁面裡選；全站區保留選購指南、I2C 協議、下載中心、MATRIX、micro:bit、mBlock 安裝。
 - `build.mjs`：切換列（第 2、3 層頁面自動加）、產品頁 `<!-- platform-grid -->` 改成「① 選你的主機」大格子＋「繼續用…」、平台頁「② 選你用的軟體」大格子、麵包屑、首頁三步選擇器。
 

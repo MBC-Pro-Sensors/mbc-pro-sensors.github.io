@@ -72,7 +72,7 @@ linePosFine = sensor.read(4)[0]   # fine position：-100~+100
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 ```python
 from pybricks.iodevices import LUMPDevice
@@ -80,8 +80,8 @@ from pybricks.parameters import Port
 
 sensor = LUMPDevice(Port.S1)   # sensor on port 1
 
-lineWidth = sensor.read(2)[1]   # line width：0~16 路
-lineWidth = sensor.read(4)[1]   # line width：0~16 路
+lineWidth = sensor.read(2)[1]   # line width：0~16 channels
+lineWidth = sensor.read(4)[1]   # line width：0~16 channels
 ```
 
 <p class="ref-note">mode 2 · int8; mode 4 · int8 · 同模式 2 (locked mode: firmware and hosts will not change it)</p>

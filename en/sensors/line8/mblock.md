@@ -26,12 +26,12 @@ Sensor → mBot adapter → RJ25 port on the board (S1 = host TX, S2 = host RX).
 | :--- | :--- | :--- | :--- |
 | Pathfinder port [port] line position | -8~+8 | [`01`](/en/sensors/line8/reference.md#v01) | which channel the line is under: −8 (far left) to +8 (far right), 0 = centre; seen from behind the robot, negative = left |
 | Pathfinder port [port] fine line position | -100~+100 | [`02`](/en/sensors/line8/reference.md#v02) | sub-channel position: −100 to +100, 0 = centre, negative = left (same sign as line position) |
-| Pathfinder port [port] line width | 0~8 路 | [`03`](/en/sensors/line8/reference.md#v03) | number of channels on the line, 0~8; 0 = no line |
+| Pathfinder port [port] line width | 0~8 channels | [`03`](/en/sensors/line8/reference.md#v03) | number of channels on the line, 0~8; 0 = no line |
 | Pathfinder port [port] line segments | 0~4 | [`04`](/en/sensors/line8/reference.md#v04) | number of separate line segments: 0 = lost, 1 = one line, ≥2 = fork / crossing |
 | Pathfinder port [port] line bitmap | 0~255 bit | [`05`](/en/sensors/line8/reference.md#v05) | bit0 = channel 1 (left) … bit7 = channel 8; 1 = that channel sees the line |
 | Pathfinder port [port] last exit direction | -8~+8 | [`06`](/en/sensors/line8/reference.md#v06) | where the line was before it was lost: −8 to +8 (negative = left); keeps the last value |
 | Pathfinder port [port] threshold | 1~99 | [`07`](/en/sensors/line8/reference.md#v07) | reflect threshold for 'on line', 1~99, default 50; set with E4 |
-| Pathfinder port [port] calibration count | 0~255 次 | [`08`](/en/sensors/line8/reference.md#v08) | number of calibrations completed since power-on (button calibrations included) |
+| Pathfinder port [port] calibration count | 0~255 times | [`08`](/en/sensors/line8/reference.md#v08) | number of calibrations completed since power-on (button calibrations included) |
 | Pathfinder port [port] channel [1~8] reflect | 0~100 | [`10~17`](/en/sensors/line8/reference.md#v10) | calibrated reflect of channel 1~8, 0~100 (channel 1 = left); ids 10~17 |
 | Pathfinder port [port] channel [1~8] on line? | true/false | [`05`](/en/sensors/line8/reference.md#v05) | bit N−1 of line bitmap 05 (channel 1 = bit0, leftmost): true when that channel sees the line |
 
@@ -66,9 +66,9 @@ The extension exposes each `F3` bit as a boolean block:
 
 | Action | Format |
 | :--- | :--- |
-| Read one value | 主機送 [編號] → 回 [值低][值高][編號^值低^值高] |
-| Write command | 寫入命令 E0~EE：收齊參數後回 [00][00][編號] 再執行；20 ms 內沒收齊就丟棄 |
-| Unknown id | [00][80][編號^0x80]（= -32768） |
+| Read one value | send [id] → reply [low][high][id^low^high] |
+| Write command | E0~EE: once all parameters arrive the sensor replies [00][00][id], then runs the command; an incomplete command is dropped after 20 ms |
+| Unknown id | [00][80][id^0x80] (= -32768) |
 | Pack all (FD) | Send `[FD]` → reply `[AA][10][16 × int16 LE][xor]`, xor = AA ^ N ^ all data bytes; content = this value table in ascending id order (shared ids and commands excluded). The extension fetches it once and serves blocks from a 10 ms cache. |
 | Shared ids | `F0` device ID, `F1` protocol version, `F2` firmware version, `F3` status flags |
 

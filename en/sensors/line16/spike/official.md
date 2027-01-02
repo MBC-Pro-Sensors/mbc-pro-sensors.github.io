@@ -61,7 +61,7 @@ The official app shows the sensor as a Color Sensor. Read it with the color, ref
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 | Hub | Value | Block (More Sensors → Color Sensor) | Decode |
 | :--- | :--- | :--- | :--- |

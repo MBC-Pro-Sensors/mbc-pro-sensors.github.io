@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { L, T, hex, valueName } from '../../gen-lib.mjs';
+import { L, T, hex, valueName, unitText } from '../../gen-lib.mjs';
 
 export function available(product) { return !!(product.hosts && product.hosts.microbit); }
 
@@ -116,7 +116,7 @@ const missNote = (kind, lang) => (kind === 'boolean'
 
 export function value(product, v, lang) {
   const c = calls(v.microbit);
-  const comment = `${valueName(v, lang)}：${v.range}${v.unit ? ' ' + v.unit : ''}`;
+  const comment = `${valueName(v, lang)}：${v.range}${unitText(v, lang)}`;
   if (!c.length) {
     // 沒有專屬積木：JavaScript 用通用讀值（只能在 JavaScript 模式用）
     const see = v.microbit && v.microbit.see;

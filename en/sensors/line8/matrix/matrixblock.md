@@ -73,7 +73,7 @@ int linePosFine = MiniR4.I2C1.MXColor.getColor(B) - 100;   // fine position
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~8` 路 | number of channels on the line, 0~8; 0 = no line |
+| `0~8` channels | number of channels on the line, 0~8; 0 = no line |
 
 Block "colour sensor → G"
 

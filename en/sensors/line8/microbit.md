@@ -31,12 +31,12 @@ The universal I2C edition of the Line Follower 8-ch works with BBC micro:bit V1 
 | :--- | :--- | :--- | :--- |
 | line position | -8~+8 | [`01`](/en/sensors/line8/reference.md#v01) | which channel the line is under: −8 (far left) to +8 (far right), 0 = centre; seen from behind the robot, negative = left |
 | fine line position | -100~+100 | [`02`](/en/sensors/line8/reference.md#v02) | sub-channel position: −100 to +100, 0 = centre, negative = left (same sign as line position) |
-| line width | 0~8 路 | [`03`](/en/sensors/line8/reference.md#v03) | number of channels on the line, 0~8; 0 = no line |
+| line width | 0~8 channels | [`03`](/en/sensors/line8/reference.md#v03) | number of channels on the line, 0~8; 0 = no line |
 | line segments | 0~4 | [`04`](/en/sensors/line8/reference.md#v04) | number of separate line segments: 0 = lost, 1 = one line, ≥2 = fork / crossing |
 | line bitmap | 0~255 bit | [`05`](/en/sensors/line8/reference.md#v05) | bit0 = channel 1 (left) … bit7 = channel 8; 1 = that channel sees the line |
 | last exit direction | -8~+8 | [`06`](/en/sensors/line8/reference.md#v06) | where the line was before it was lost: −8 to +8 (negative = left); keeps the last value |
 | line threshold | 1~99 | [`07`](/en/sensors/line8/reference.md#v07) | reflect threshold for 'on line', 1~99, default 50; set with E4 |
-| line calibration count | 0~255 次 | [`08`](/en/sensors/line8/reference.md#v08) | number of calibrations completed since power-on (button calibrations included) |
+| line calibration count | 0~255 times | [`08`](/en/sensors/line8/reference.md#v08) | number of calibrations completed since power-on (button calibrations included) |
 | channel [1~8] reflect | 0~100 | [`10~17`](/en/sensors/line8/reference.md#v10) | calibrated reflect of channel 1~8, 0~100 (channel 1 = left); ids 10~17 |
 
 ### More blocks (yes / no, events)

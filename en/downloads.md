@@ -5,6 +5,8 @@
 
 Every MBC library, block extension, example pack and catalog on one page. Check the **version and the firmware it matches** first: products shipped from October 2026 run protocol v2 firmware, and files marked "legacy" only work with firmware shipped before 2026-10.
 
+<!-- ui: entry ex -->
+
 <nav class="jump" aria-label="On this page">
 <a href="#📚-libraries-and-extensions-packed-downloads">Libraries</a>
 <a href="#🤖-mblock-5-makeblock-mbot-etc">mBlock 5</a>

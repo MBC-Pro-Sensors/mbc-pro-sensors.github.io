@@ -71,12 +71,12 @@ let linePosFine = mbc.linePositionFine()   // fine position：-100~+100
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 <pre class="blocks">(line width :: #00A4E4)</pre>
 
 ```typescript
-let lineWidth = mbc.lineWidth()   // line width：0~16 路
+let lineWidth = mbc.lineWidth()   // line width：0~16 channels
 ```
 
 <p class="ref-note">Returns 0 when the sensor does not answer; check with "device at … is ready" first.</p>
@@ -184,12 +184,12 @@ let threshold = mbc.lineThreshold()   // threshold：1~99
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~255` 次 | number of calibrations completed since power-on (button calibrations included) |
+| `0~255` times | number of calibrations completed since power-on (button calibrations included) |
 
 <pre class="blocks">(line calibration count :: #00A4E4)</pre>
 
 ```typescript
-let calibCount = mbc.lineCalibrationCount()   // calibrations done：0~255 次
+let calibCount = mbc.lineCalibrationCount()   // calibrations done：0~255 times
 ```
 
 **Related block "line follower is calibrating"**

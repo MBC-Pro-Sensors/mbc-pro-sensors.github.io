@@ -26,10 +26,10 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 
 ## 支援平台與軟體 (Platforms & Software)
 
-- [LEGO SPIKE Prime 官方 App (SPIKE 3 / Education)](https://mbc-pro-sensors.github.io/sensors/line8/spike-education.html): 支援官方 Scratch 積木拖曳直讀，初學者免繁瑣設定。
-- [Pybricks (MicroPython)](https://mbc-pro-sensors.github.io/sensors/line8/spike-pybricks.html): 提供原生高效 Python 函式庫，專為極速競賽選手調校。
-- [LEGO MINDSTORMS EV3](https://mbc-pro-sensors.github.io/sensors/line8/ev3-hub.html): 支援 EV3-G 官方軟體、EV3 Classroom 與 clev3r (BASIC)。
-- [通用微控制器 (Arduino / ESP32 / R4 / micro:bit via I2C v2)](https://mbc-pro-sensors.github.io/sensors/line8/arduino-i2c.html): I2C 協議 v2（寫值編號、讀 int16 小端），供創客靈活整合。
+- [LEGO SPIKE Prime 官方 App (SPIKE 3 / Education)](https://mbc-pro-sensors.github.io/sensors/line8/spike/official.html): 支援官方 Scratch 積木拖曳直讀，初學者免繁瑣設定。
+- [Pybricks (MicroPython)](https://mbc-pro-sensors.github.io/sensors/line8/spike/pybricks.html): 提供原生高效 Python 函式庫，專為極速競賽選手調校。
+- [LEGO MINDSTORMS EV3](https://mbc-pro-sensors.github.io/sensors/line8/ev3/): 支援 EV3-G 官方軟體、EV3 Classroom 與 clev3r (BASIC)。
+- [通用微控制器 (Arduino / ESP32 / R4 / micro:bit via I2C v2)](https://mbc-pro-sensors.github.io/sensors/line8/arduino/): I2C 協議 v2（寫值編號、讀 int16 小端），供創客靈活整合。
 <!-- gen:llms-platforms -->
 - 訂購前請先問的版本，我們會確認能不能出貨、什麼時候出貨：測距者 2 路（mBlock）、測距者 8 路（SPIKE、EV3、mBlock、micro:bit）、掌控者 PS4／PS5（SPIKE、EV3、Arduino、mBlock、micro:bit）、掌控者 PS2（SPIKE、EV3、Arduino、mBlock、micro:bit）、陀螺儀 IMU 九軸（mBlock、micro:bit）。聯絡：LINE @692vcvuk、contactmbcrobot@gmail.com
 - 測試中的版本：測距者 2 路（MATRIX）、掌控者 PS4／PS5（MATRIX）、掌控者 PS2（MATRIX）、神攝手（MATRIX）。

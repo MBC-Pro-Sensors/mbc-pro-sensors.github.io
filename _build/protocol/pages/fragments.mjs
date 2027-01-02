@@ -1,5 +1,5 @@
 // 標記式片段（<!-- gen:name -->…<!-- /gen -->）與全站索引：i2c-protocol、makeblock、guide#start、llms、reference.md、llms-protocol.txt
-import { PLATFORMS, L, T, hex, table, pageHref, siteKey, pageFile, valueName, valueIdRange, isLegacy, legacyName } from '../../gen-lib.mjs';
+import { PLATFORMS, L, T, hex, table, pageHref, siteKey, pageFile, valueName, unitText, valueIdRange, isLegacy, legacyName } from '../../gen-lib.mjs';
 import { AI_NOTE } from './common.mjs';
 import { HIDE_BIG } from '../../site-flags.mjs';
 import * as mb from '../snippets/mblock.mjs';
@@ -26,7 +26,7 @@ export function mblockBlocks(products, lang) {
   const rows = [];
   for (const p of products.filter((p) => p.hosts && p.hosts.mblock)) {
     const k = siteKey(p);
-    for (const v of p.values.filter((v) => v.mblock && v.mblock.block)) rows.push([mb.blockText(p, v, lang), `${v.range}${v.unit ? ' ' + v.unit : ''}`, `[${legacyName(p, lang, true)}](${pageHref(lang, pageFile(p, 'mblock'))})`, L(v.desc, lang)]);
+    for (const v of p.values.filter((v) => v.mblock && v.mblock.block)) rows.push([mb.blockText(p, v, lang), `${v.range}${unitText(v, lang)}`, `[${legacyName(p, lang, true)}](${pageHref(lang, pageFile(p, 'mblock'))})`, L(v.desc, lang)]);
     for (const x of mb.extraReporters(p, lang)) rows.push([x.text, T(lang, '是／否', 'true/false'), `[${legacyName(p, lang, true)}](${pageHref(lang, pageFile(p, 'mblock'))})`, x.desc]);
     for (const c of (p.commands || []).filter((c) => c.mblock)) rows.push([mb.commandText(p, c, lang), '—', `[${legacyName(p, lang, true)}](${pageHref(lang, pageFile(p, 'mblock'))})`, L(c.desc, lang)]);
     for (const x of mb.extraCommands(p, lang)) rows.push([x.text, '—', `[${legacyName(p, lang, true)}](${pageHref(lang, pageFile(p, 'mblock'))})`, x.desc]);
@@ -77,11 +77,12 @@ export function llmsPlatforms(lang, ui) {
 }
 
 // ---- 全站索引 reference.md
-export function referenceIndex(products, siteProducts, ctx, lang) {
+export function referenceIndex(products, siteProducts, ctx, lang, order) {
   const byKey = Object.fromEntries(products.map((p) => [siteKey(p), p]));
   const out = [AI_NOTE, '<!-- 本頁由 _build/gen-reference.mjs 產生，請勿手改 -->'];
   out.push(`# ${T(lang, '指令參考索引：產品 × 平台', 'Value reference index: product × host')}`, '');
-  out.push(T(lang, '每款產品一頁「指令參考」，列出每個值在六個平台各怎麼讀；表格裡每一格連到那個平台的說明頁。', 'Each product has one reference page listing how every value is read on the six hosts; every cell links to that host\'s page.'), '');
+  out.push('<!-- ui: entry val -->', '');
+  out.push(T(lang, '點產品，看它有哪些值、哪個主機讀得到；點主機，直接到那一組的讀值和寫法。', 'Click a product to see its values and which hosts can read them. Click a host to go straight to the values and code for that pair.'), '');
   const rows = Object.entries(siteProducts).filter(([, sp]) => !sp.legacy).map(([k, sp]) => {
     const p = byKey[k];
     const r = sp.routes || {};
@@ -90,6 +91,8 @@ export function referenceIndex(products, siteProducts, ctx, lang) {
     const first = ctx.hasFile(refMd.slice(1)) ? `[${name}](${pageHref(lang, refMd)})` : `[${name}](${pageHref(lang, `/sensors/${k}/index.md`)})`;
     // 平台格：優先 ref，沒有就 start；目標頁還沒產生就留 —（check-links 才不會有斷鏈）
     const cell = (pl) => {
+      const pair = `/sensors/${k}/${pl.id}/index.md`;   // 產品 × 主機頁
+      if (r[pl.id] && order.includes(k) && ctx.hasFile(pair.slice(1))) return `[${pl.name[lang]}](${pageHref(lang, pair)}#val)`;
       const rt = r[pl.id];
       if (!rt) return '—';
       const t = [rt.ref, rt.start].find((x) => x && (/^https?:/.test(x) || ctx.hasFile(x.replace(/^\//, ''))));

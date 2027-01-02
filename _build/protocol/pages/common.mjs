@@ -1,5 +1,5 @@
 // 頁面樣板共用：頁首註解、六平台「怎麼讀」<details>、程式框、示意圖、頁尾假設
-import { PLATFORMS, L, T, hex, pageHref, siteKey, pageFile, valueName, valueIdRange, table } from '../../gen-lib.mjs';
+import { PLATFORMS, L, T, hex, pageHref, siteKey, pageFile, valueName, valueIdRange, unitText, table } from '../../gen-lib.mjs';
 import * as i2c from '../snippets/i2c.mjs';
 import * as mblock from '../snippets/mblock.mjs';
 import * as ev3 from '../snippets/ev3.mjs';
@@ -71,7 +71,7 @@ export function howTo(product, item, lang, kind) {
 export function valueInfo(product, v, lang) {
   const rows = [
     [T(lang, '用途', 'Meaning'), L(v.desc, lang)],
-    [T(lang, '範圍', 'Range'), `\`${v.range}\`${v.unit ? ` ${v.unit}` : ''}`],
+    [T(lang, '範圍', 'Range'), `\`${v.range}\`${unitText(v, lang)}`],
     [T(lang, 'I2C／mBlock 編號', 'I2C / mBlock id'), `\`${valueIdRange(v)}\``],
   ];
   if (v.locked) rows.push([T(lang, '鎖住', 'Locked'), T(lang, '🔒 已鎖住的樂高模式排法不再改', '🔒 LEGO mode layout will not change')]);
@@ -116,4 +116,4 @@ export const flagsTable = (product, lang) => table(
   ['bit', T(lang, '名稱', 'Name'), T(lang, '說明', 'Meaning')],
   (product.flags || []).map((f) => [`b${f.bit}`, `${L(f.name, lang)} (\`${f.key}\`)`, L(f.desc, lang)]));
 
-export { hex, L, T, table, pageHref, siteKey, pageFile, valueName, valueIdRange };
+export { hex, L, T, table, pageHref, siteKey, pageFile, valueName, unitText, valueIdRange };

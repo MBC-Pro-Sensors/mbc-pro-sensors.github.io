@@ -133,10 +133,10 @@ int16_t linePosFine = mbcRead(0x16, 0x02);   // fine position：-100~+100
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 ```cpp
-int16_t lineWidth = mbcRead(0x16, 0x03);   // line width：0~16 路
+int16_t lineWidth = mbcRead(0x16, 0x03);   // line width：0~16 channels
 ```
 
 <p class="ref-note">Returns <code>MBC_NONE</code> (−32768) when the module does not answer.</p>
@@ -217,10 +217,10 @@ int16_t threshold = mbcRead(0x16, 0x07);   // threshold：1~99
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~255` 次 | number of calibrations completed since power-on (button calibrations included) |
+| `0~255` times | number of calibrations completed since power-on (button calibrations included) |
 
 ```cpp
-int16_t calibCount = mbcRead(0x16, 0x08);   // calibrations done：0~255 次
+int16_t calibCount = mbcRead(0x16, 0x08);   // calibrations done：0~255 times
 ```
 
 <p class="ref-note">Returns <code>MBC_NONE</code> (−32768) when the module does not answer.</p>

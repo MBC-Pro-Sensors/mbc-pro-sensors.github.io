@@ -44,9 +44,9 @@ The extension exposes each `F3` bit as a boolean block:
 
 | Action | Format |
 | :--- | :--- |
-| Read one value | 主機送 [編號] → 回 [值低][值高][編號^值低^值高] |
-| Write command | 寫入命令 E0~EE：收齊參數後回 [00][00][編號] 再執行；20 ms 內沒收齊就丟棄 |
-| Unknown id | [00][80][編號^0x80]（= -32768） |
+| Read one value | send [id] → reply [low][high][id^low^high] |
+| Write command | E0~EE: once all parameters arrive the sensor replies [00][00][id], then runs the command; an incomplete command is dropped after 20 ms |
+| Unknown id | [00][80][id^0x80] (= -32768) |
 | Pack all (FD) | Send `[FD]` → reply `[AA][18][24 × int16 LE][xor]`, xor = AA ^ N ^ all data bytes; content = this value table in ascending id order (shared ids and commands excluded). The extension fetches it once and serves blocks from a 10 ms cache. |
 | Shared ids | `F0` device ID, `F1` protocol version, `F2` firmware version, `F3` status flags |
 

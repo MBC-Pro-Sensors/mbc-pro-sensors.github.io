@@ -73,7 +73,7 @@ linePosFine = (w & 0xFF) - 100   # fine position（lo byte）
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 Add this sensor's blocks on the MBC Blocks website and use the "line width" block; on the hub it runs this Pybricks code (mode 9):
 

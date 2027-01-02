@@ -1,7 +1,7 @@
 // sensors/<p>/reference.md：每個值一節（示意圖＋資訊表＋六平台怎麼讀）、命令、F3 旗標、共用暫存器連結、假設
 import { PLATFORMS } from '../../gen-lib.mjs';
 import { HIDE_BIG } from '../../site-flags.mjs';
-import { AI_NOTE, genNote, backLink, chips, figure, howTo, valueInfo, examplesLine, flagsTable, commonRef, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figure, howTo, valueInfo, examplesLine, flagsTable, commonRef, hex, L, T, table, pageHref, siteKey, valueName, unitText, valueIdRange } from './common.mjs';
 
 export function render(product, common, ctx, lang) {
   const name = L(product.name, lang);
@@ -30,7 +30,7 @@ export function render(product, common, ctx, lang) {
   const platHead = PLATFORMS.filter((p) => product.hosts && product.hosts[p.hostKey]);
   out.push(table(
     [T(lang, '編號', 'Id'), T(lang, '值', 'Value'), T(lang, '範圍', 'Range'), ...platHead.map((p) => p.name[lang])],
-    product.values.map((v) => [`[\`${valueIdRange(v)}\`](#v${v.id.toLowerCase()})`, `[${valueName(v, lang)}](#v${v.id.toLowerCase()})`, `${v.range}${v.unit ? ' ' + v.unit : ''}`, ...platHead.map((p) => mark(product, v, p))]),
+    product.values.map((v) => [`[\`${valueIdRange(v)}\`](#v${v.id.toLowerCase()})`, `[${valueName(v, lang)}](#v${v.id.toLowerCase()})`, `${v.range}${unitText(v, lang)}`, ...platHead.map((p) => mark(product, v, p))]),
     [':---', ':---', ':---', ...platHead.map(() => ':---:')]));
   out.push('', T(lang, '✓ = 這個平台有這個值；— = 沒有（表格裡的平台欄位只列產品支援的平台）。', '✓ = available on that host; — = not sent.'));
 

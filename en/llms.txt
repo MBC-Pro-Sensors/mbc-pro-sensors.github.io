@@ -20,8 +20,8 @@ The Chinese master file is https://mbc-pro-sensors.github.io/llms.txt ; the full
 
 ## Platforms & protocols
 
-- [SPIKE / Robot Inventor / Pybricks](https://mbc-pro-sensors.github.io/en/sensors/line8/spike-hub.html): official app blocks read mode 0, Pybricks reads mode 9 via MBC libraries.
-- [MINDSTORMS EV3](https://mbc-pro-sensors.github.io/en/sensors/line8/ev3-hub.html): EV3-G, EV3 Classroom, clev3r and Pybricks.
+- [SPIKE / Robot Inventor / Pybricks](https://mbc-pro-sensors.github.io/en/sensors/line8/spike/): official app blocks read mode 0, Pybricks reads mode 9 via MBC libraries.
+- [MINDSTORMS EV3](https://mbc-pro-sensors.github.io/en/sensors/line8/ev3/): EV3-G, EV3 Classroom, clev3r and Pybricks.
 - [Universal I2C protocol v2](https://mbc-pro-sensors.github.io/en/i2c-protocol.html): register number = value number, int16 little-endian, burst reads; shared F0–F5, F8 re-address, EF reboot.
 <!-- gen:llms-platforms -->
 - Editions to ask about before you order, we confirm whether they are ready and when they ship: Ranger 2-Way (mBlock); Ranger 8-Way (SPIKE, EV3, mBlock, micro:bit); Controller PS4/PS5 (SPIKE, EV3, Arduino, mBlock, micro:bit); IMU 9-Axis Gyro (mBlock, micro:bit). Contact: contactmbcrobot@gmail.com

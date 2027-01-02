@@ -19,6 +19,7 @@ const httpIdx = argv.indexOf('--http');
 const HTTP = httpIdx > -1 ? argv[httpIdx + 1].replace(/\/$/, '') : null;
 
 const GI = JSON.parse(fs.readFileSync(path.join(BUILD, 'generated', 'guides-index.json'), 'utf8'));
+const PAIRS = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8')).order; // 有「產品 × 主機」頁的產品
 const G = JSON.parse(fs.readFileSync(path.join(BUILD, 'guides.json'), 'utf8'));
 const HOST = Object.fromEntries(GI.hosts.map((h) => [h.id, h]));
 const SWDEF = {}; // host/sw -> guides.json 定義
@@ -45,12 +46,12 @@ const swUrl = (lang, p, h, s) => `${pre(lang)}/sensors/${p}/${h}/${s}.html`;
 const hostUrl = (lang, p, h) => `${pre(lang)}/sensors/${p}/${h}/`;
 const prodUrl = (lang, p) => `${pre(lang)}/sensors/${p}/`;
 const hostsOf = (p) => Object.fromEntries(GI.products[p].hosts.map((h) => [h.id, h.sws]));
-// 從某產品／主機挑最接近的頁：同軟體 > 只有一種軟體 > 平台頁
+// 從某產品／主機挑最接近的頁：同軟體 > 產品 × 主機頁（9 款都有）> 只有一種軟體 > 平台頁
 function bestFor(lang, p, h, s) {
   const hs = hostsOf(p)[h];
   if (!hs) return prodUrl(lang, p);
   if (s && hs.includes(s)) return swUrl(lang, p, h, s);
-  if (hs.length === 1) return swUrl(lang, p, h, hs[0]);
+  if (hs.length === 1 && !PAIRS.includes(p)) return swUrl(lang, p, h, hs[0]);
   return hostUrl(lang, p, h);
 }
 

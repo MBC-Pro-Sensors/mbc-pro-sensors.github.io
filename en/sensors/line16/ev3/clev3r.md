@@ -67,7 +67,7 @@ linePosFine = Sensor.ReadRawValue(1, 0)
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~16` 路 | number of channels on the line, 0~16; 0 = no line |
+| `0~16` channels | number of channels on the line, 0~16; 0 = no line |
 
 ```basic
 ' clev3r (BASIC)

@@ -18,6 +18,7 @@ const PART = opt('--part', '');
 const run = (p) => !PART || PART === p;
 if (PART && !['nav', 'desktop', 'mobile', 'nojs'].includes(PART)) { console.error('--part 只能是 nav、desktop、mobile、nojs'); process.exit(2); }
 const GI = JSON.parse(fs.readFileSync(path.join(BUILD, 'generated', 'guides-index.json'), 'utf8'));
+const PAIRS = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8')).order; // 有「產品 × 主機」頁的產品
 const PRODUCTS = JSON.parse(fs.readFileSync(path.join(BUILD, 'products.json'), 'utf8'));
 const UI = JSON.parse(fs.readFileSync(path.join(BUILD, 'site-ui.json'), 'utf8'));
 const hostsOf = (p) => Object.fromEntries(GI.products[p].hosts.map((h) => [h.id, h.sws]));
@@ -29,7 +30,7 @@ function bestFor(en, p, h, s) {
   const hs = hostsOf(p)[h];
   if (!hs) return `${pre(en)}/sensors/${p}/`;
   if (s && hs.includes(s)) return `${pre(en)}/sensors/${p}/${h}/${s}.html`;
-  if (hs.length === 1) return `${pre(en)}/sensors/${p}/${h}/${hs[0]}.html`;
+  if (hs.length === 1 && !PAIRS.includes(p)) return `${pre(en)}/sensors/${p}/${h}/${hs[0]}.html`;
   return `${pre(en)}/sensors/${p}/${h}/`;
 }
 
@@ -64,7 +65,7 @@ const cases = [
   ['/sensors/exp6/spike/mbcblocks.html', 'p', 'servo6', 'Servo6 沒有 MBC 積木網站 → 平台頁'],
   ['/sensors/line8/arduino/ide.html', 'p', 'tof2', '換產品保留 Arduino IDE'],
   ['/sensors/imu/matrix/matrixblock.html', 'p', 'unicam', '神攝手 MATRIX → 入口頁（積木、Arduino 函式庫）'],
-  ['/sensors/line8/mblock/mblock5.html', 'h', 'microbit', '換主機到只有一種軟體的 micro:bit'],
+  ['/sensors/line8/mblock/mblock5.html', 'h', 'microbit', '換主機到 micro:bit → 產品 × 主機頁'],
   ['/en/sensors/line8/spike/pybricks.html', 'p', 'tof2', '英文頁換產品'],
   ['/en/sensors/ps4/ev3/pybricks.html', 'h', 'arduino', '英文頁換主機'],
 ];

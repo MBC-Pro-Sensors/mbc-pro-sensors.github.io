@@ -128,7 +128,7 @@ export function createHostPage({ ui, GI, raw, swHref, learnLinks, plainWords, es
       const r = row(el), id = el.match(/id="([^"]+)"/)[1], key = text((el.match(/<small>([\s\S]*?)<\/small>/) || [])[1] || '');
       const mean = (el.match(/<p class="mean">([\s\S]*?)<\/p>/) || [])[1] || '', rg = text(r.d), scaled = /換算值|scaled value/.test(rg);
       const plain = ((plainWords[k] || {}).values || {})[key];
-      out.push({ t: r.title, url: `${url}#${id}`, r: rg.replace(/\s*[（(][\s\S]*$/, '').replace(/~/g, lang === 'en' ? '~' : '～').replace(/(^|[～~])-(\d)/g, '$1−$2').replace(lang === 'en' ? /\s*[\u4e00-\u9fff]+$/ : /$^/, '').trim(), d: `${plain ? plain[lang] : short(mean, lang)}${scaled ? (lang === 'en' ? `. ${T.en.ev3}` : `。${T.zh.ev3}`) : ''}` });
+      out.push({ t: r.title, url: `${url}#${id}`, r: rg.replace(/\s*[（(][\s\S]*$/, '').replace(/~/g, lang === 'en' ? '~' : '～').replace(/(^|[～~])-(\d)/g, '$1−$2').replace(lang === 'en' ? /\s*(?:[\u4e00-\u9fff]+|channels|times)$/ : /$^/, '').trim(), d: `${plain ? plain[lang] : short(mean, lang)}${scaled ? (lang === 'en' ? `. ${T.en.ev3}` : `。${T.zh.ev3}`) : ''}` });
     }
     if (out.length) return out;
     // 函式庫的頁面（MATRIX Arduino）：函式｜範圍｜說明 的表

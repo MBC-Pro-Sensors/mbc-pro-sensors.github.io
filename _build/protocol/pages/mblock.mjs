@@ -1,5 +1,5 @@
 // sensors/<p>/mblock.md：mBlock 5 積木表＋接線＋封包
-import { AI_NOTE, genNote, backLink, chips, figureFile, pageFile, flagsTable, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, pageFile, flagsTable, L, T, table, pageHref, siteKey, valueName, unitText, valueIdRange } from './common.mjs';
 import * as mb from '../snippets/mblock.mjs';
 
 export function render(product, common, ctx, lang) {
@@ -24,7 +24,7 @@ export function render(product, common, ctx, lang) {
   // 積木表
   out.push('', `## ${T(lang, '讀值積木', 'Reporter blocks')}`, '');
   out.push(table([T(lang, '積木', 'Block'), T(lang, '傳回', 'Returns'), T(lang, '編號', 'Id'), T(lang, '說明', 'Meaning')],
-    [...product.values.filter((v) => v.mblock && v.mblock.block).map((v) => [mb.blockText(product, v, lang), `${v.range}${v.unit ? ' ' + v.unit : ''}`, `[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`, L(v.desc, lang)]),
+    [...product.values.filter((v) => v.mblock && v.mblock.block).map((v) => [mb.blockText(product, v, lang), `${v.range}${unitText(v, lang)}`, `[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`, L(v.desc, lang)]),
       ...mb.extraReporters(product, lang).map((x) => [x.text, T(lang, '是／否', 'true/false'), `[\`${x.id}\`](${ref}#v${x.id.toLowerCase()})`, x.desc])]));
   const cmds = (product.commands || []).filter((c) => c.mblock);
   const extraCmds = mb.extraCommands(product, lang);
@@ -41,9 +41,9 @@ export function render(product, common, ctx, lang) {
   out.push('', `## ${T(lang, '封包格式（給自己寫解碼器的人）', 'Packet format (for your own decoder)')}`, '');
   out.push(figureFile(ctx, 'images/figures/common/packet-mblock.svg', 'mBlock 3-byte packet'));
   out.push('', table([T(lang, '動作', 'Action'), T(lang, '格式', 'Format')], [
-    [T(lang, '讀一個值', 'Read one value'), common.mblock.read],
-    [T(lang, '寫入命令', 'Write command'), common.mblock.ack],
-    [T(lang, '不認得的編號', 'Unknown id'), common.mblock.unknown],
+    [T(lang, '讀一個值', 'Read one value'), T(lang, common.mblock.read, 'send [id] → reply [low][high][id^low^high]')],
+    [T(lang, '寫入命令', 'Write command'), T(lang, common.mblock.ack, 'E0~EE: once all parameters arrive the sensor replies [00][00][id], then runs the command; an incomplete command is dropped after 20 ms')],
+    [T(lang, '不認得的編號', 'Unknown id'), T(lang, common.mblock.unknown, '[00][80][id^0x80] (= -32768)')],
     [T(lang, '整包 FD', 'Pack all (FD)'), mb.packAll(product, lang)],
     [T(lang, '共用編號', 'Shared ids'), common.values.filter((v) => v.mblock).map((v) => `\`${v.id}\` ${L(v.name, lang)}`).join(T(lang, '、', ', '))],
   ]));

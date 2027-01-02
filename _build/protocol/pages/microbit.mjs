@@ -1,5 +1,5 @@
 // sensors/<p>/microbit.md：MakeCode 擴充積木表＋接線
-import { AI_NOTE, genNote, backLink, chips, figureFile, notes, pageFile, rootLink, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, valueIdRange } from './common.mjs';
+import { AI_NOTE, genNote, backLink, chips, figureFile, notes, pageFile, rootLink, flagsTable, fence, hex, L, T, table, pageHref, siteKey, valueName, unitText, valueIdRange } from './common.mjs';
 import * as mb from '../snippets/microbit.mjs';
 
 export function render(product, common, ctx, lang) {
@@ -21,7 +21,7 @@ export function render(product, common, ctx, lang) {
 
   out.push('', `## ${T(lang, '讀值積木', 'Reporter blocks')}`, '');
   out.push(table([T(lang, '積木', 'Block'), T(lang, '傳回', 'Returns'), T(lang, '編號', 'Id'), T(lang, '說明', 'Meaning')],
-    product.values.filter((v) => mb.blockText(product, v, lang)).map((v) => [mb.blockText(product, v, lang), `${v.range}${v.unit ? ' ' + v.unit : ''}`, `[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`, L(v.desc, lang)])));
+    product.values.filter((v) => mb.blockText(product, v, lang)).map((v) => [mb.blockText(product, v, lang), `${v.range}${unitText(v, lang)}`, `[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`, L(v.desc, lang)])));
   const more = product.values.flatMap((v) => mb.alsoText(product, v, lang).map((t) => [t, `[\`${valueIdRange(v)}\`](${ref}#v${v.id.toLowerCase()})`]));
   if (more.length) out.push('', `### ${T(lang, '其他積木（是／否、事件）', 'More blocks (yes / no, events)')}`, '', table([T(lang, '積木', 'Block'), T(lang, '相關的值', 'Related value')], more));
   const cmds = (product.commands || []).filter((c) => mb.commandText(product, c, lang));

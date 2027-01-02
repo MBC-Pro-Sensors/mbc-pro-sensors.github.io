@@ -8,6 +8,7 @@
 <p>壞掉了、要下載、想問人，從這裡開始</p>
 </section>
 <section class="wrap">
+<!-- ui: entry -->
 <nav class="ways" aria-label="支援項目"><a href="#fix"><!-- ico: wrench --><b>讀不到值、壞掉了</b><small>選產品看常見問題，或填表報修</small></a><a href="#download"><!-- ico: file --><b>下載</b><small>擴充套件、函式庫、範例程式、3D 外殼</small></a><a href="#ask"><!-- ico: chat --><b>問人</b><small>LINE 或 Email，3 個工作天內回覆</small></a></nav>
 </section>
 <section class="wrap block" id="fix">

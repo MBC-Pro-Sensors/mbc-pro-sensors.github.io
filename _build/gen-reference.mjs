@@ -63,7 +63,7 @@ for (const p of products) {
 
 // 2. 全站索引與純文字協定（全部產品 JSON，不受 --only 影響）
 const all = loadProducts(null);
-for (const lang of LANGS) w.write(`${lang === 'en' ? 'en/' : ''}reference.md`, frag.referenceIndex(all, siteProducts, ctx, lang));
+for (const lang of LANGS) w.write(`${lang === 'en' ? 'en/' : ''}reference.md`, frag.referenceIndex(all, siteProducts, ctx, lang, siteUi.order));
 const protocolText = frag.llmsProtocol(all, common);
 w.write('llms-protocol.txt', protocolText);
 

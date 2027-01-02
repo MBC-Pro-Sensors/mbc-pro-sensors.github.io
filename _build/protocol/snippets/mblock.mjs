@@ -1,5 +1,5 @@
 // mBlock 5 片段：scratchblocks 積木文字＋新版 3 byte 封包（mBlock欄位定案）
-import { L, T, hex, valueName } from '../../gen-lib.mjs';
+import { L, T, hex, valueName, unitText } from '../../gen-lib.mjs';
 
 export function available(product) { return !!(product.hosts && product.hosts.mblock); }
 
@@ -41,7 +41,7 @@ export function value(product, v, lang) {
   const bytes = T(lang,
     `主機送 \`[${first.slice(2)}]\` → 回 \`[值低][值高][${first.slice(2)} ^ 值低 ^ 值高]\`，值 = int16 小端${v.count ? `；第 N 路的編號 = ${hex(v.id)} + (N − 1)` : ''}。`,
     `Host sends \`[${first.slice(2)}]\` → reply \`[lo][hi][${first.slice(2)} ^ lo ^ hi]\`, value = int16 little-endian${v.count ? `; channel N uses id ${hex(v.id)} + (N − 1)` : ''}.`);
-  return { html: blocks(reporter), note: `${T(lang, '積木傳回', 'Block returns')} ${valueName(v, lang)}（${v.range}${v.unit ? ' ' + v.unit : ''}）。${bytes}` };
+  return { html: blocks(reporter), note: `${T(lang, '積木傳回', 'Block returns')} ${valueName(v, lang)}（${v.range}${unitText(v, lang)}）。${bytes}` };
 }
 
 export function command(product, c, lang) {

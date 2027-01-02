@@ -8,6 +8,7 @@
 <p>Something broke, need a file, or want to ask someone? Start here</p>
 </section>
 <section class="wrap">
+<!-- ui: entry -->
 <nav class="ways" aria-label="Support topics"><a href="#fix"><!-- ico: wrench --><b>No readings, or something broke</b><small>Pick your product, or report a problem</small></a><a href="#download"><!-- ico: file --><b>Downloads</b><small>Extension, libraries, examples, enclosures</small></a><a href="#ask"><!-- ico: chat --><b>Ask a person</b><small>Email or LINE, reply within 3 business days</small></a></nav>
 </section>
 <section class="wrap block" id="fix">

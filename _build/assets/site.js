@@ -233,6 +233,27 @@
     step1.querySelector('.link').addEventListener('click', function () { S = { p: '', h: '' }; history.replaceState(null, '', location.pathname); draw(); hBtns[0].focus(); });
   }
 
+  // --- 支援、下載、讀值總表頁首的小入口：點主機，下面列出有這個版本的產品，點了直接到那一組 ---
+  var entry = document.querySelector('.entry');
+  if (entry) {
+    var eh = [].slice.call(entry.querySelectorAll('.entry-h a')), ep = entry.querySelector('.entry-p'), sec = entry.dataset.sec ? '#' + entry.dataset.sec : '';
+    eh.forEach(function (a) {
+      a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', 'false');
+      var pick = function (e) {
+        e.preventDefault();
+        eh.forEach(function (x) { x.setAttribute('aria-pressed', x === a ? 'true' : 'false'); });
+        ep.querySelectorAll('a').forEach(function (p) {
+          p.hidden = (' ' + p.dataset.hosts + ' ').indexOf(' ' + a.dataset.h + ' ') < 0;
+          p.href = entry.dataset.base + p.dataset.p + '/' + a.dataset.h + '/' + sec;
+        });
+        ep.hidden = false;
+        try { localStorage.setItem('mbc.host', a.dataset.h); } catch (err) {}
+      };
+      a.addEventListener('click', pick);
+      a.addEventListener('keydown', function (e) { if (e.key === ' ') pick(e); });
+    });
+  }
+
   // --- 產品 × 主機頁：換軟體（?sw=…，記住 mbc.sw）。每種軟體的內容都在頁面裡，只切換顯示哪一塊 ---
   var hp = document.getElementById('hp');
   if (hp) {

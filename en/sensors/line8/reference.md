@@ -25,12 +25,12 @@ Every value and command the Line Follower 8-ch reports to each host: what it mea
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | [`01`](#v01) | [line position](#v01) | -8~+8 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [`02`](#v02) | [fine position](#v02) | -100~+100 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [`03`](#v03) | [line width](#v03) | 0~8 路 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [`03`](#v03) | [line width](#v03) | 0~8 channels | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [`04`](#v04) | [line segments](#v04) | 0~4 | ✓ | — | ✓ | ✓ | — | ✓ |
 | [`05`](#v05) | [line bitmap](#v05) | 0~255 bit | ✓ | ✓ | ✓ | ✓ | — | ✓ |
 | [`06`](#v06) | [last exit direction](#v06) | -8~+8 | — | — | ✓ | ✓ | — | ✓ |
 | [`07`](#v07) | [threshold](#v07) | 1~99 | — | — | ✓ | ✓ | — | ✓ |
-| [`08`](#v08) | [calibrations done](#v08) | 0~255 次 | — | — | ✓ | ✓ | — | ✓ |
+| [`08`](#v08) | [calibrations done](#v08) | 0~255 times | — | — | ✓ | ✓ | — | ✓ |
 | [`10~17`](#v10) | [channel 1~8 reflect](#v10) | 0~100 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ = available on that host; — = not sent.
@@ -272,7 +272,7 @@ let linePosFine = mbc.linePositionFine()   // fine position：-100~+100
 | Item | Detail |
 | :--- | :--- |
 | Meaning | number of channels on the line, 0~8; 0 = no line |
-| Range | `0~8` 路 |
+| Range | `0~8` channels |
 | I2C / mBlock id | `03` |
 | Locked | 🔒 LEGO mode layout will not change |
 
@@ -316,7 +316,7 @@ from pybricks.parameters import Port
 
 sensor = LUMPDevice(Port.S1)   # sensor on port 1
 
-lineWidth = sensor.read(2)[1]   # line width：0~8 路
+lineWidth = sensor.read(2)[1]   # line width：0~8 channels
 ```
 
 ```basic
@@ -333,7 +333,7 @@ lineWidth = Sensor.ReadRawValue(1, 1)
 Returns `MBC_NONE` (−32768) when the module does not answer.
 
 ```cpp
-int16_t lineWidth = mbcRead(0x16, 0x03);   // line width：0~8 路
+int16_t lineWidth = mbcRead(0x16, 0x03);   // line width：0~8 channels
 ```
 
 </details>
@@ -341,7 +341,7 @@ int16_t lineWidth = mbcRead(0x16, 0x03);   // line width：0~8 路
 <details class="plat plat-mblock" data-host="mblock">
 <summary><span class="plat-dot"></span>mBlock</summary>
 
-Block returns line width（0~8 路）。Host sends `[03]` → reply `[lo][hi][03 ^ lo ^ hi]`, value = int16 little-endian.
+Block returns line width（0~8 channels）。Host sends `[03]` → reply `[lo][hi][03 ^ lo ^ hi]`, value = int16 little-endian.
 
 <pre class="blocks">(Pathfinder port [1 v] line width :: sensing)</pre>
 
@@ -367,7 +367,7 @@ Returns 0 when the sensor does not answer; check with "device at … is ready" f
 <pre class="blocks">(line width :: #00A4E4)</pre>
 
 ```typescript
-let lineWidth = mbc.lineWidth()   // line width：0~8 路
+let lineWidth = mbc.lineWidth()   // line width：0~8 channels
 ```
 
 </details>
@@ -741,7 +741,7 @@ let threshold = mbc.lineThreshold()   // threshold：1~99
 | Item | Detail |
 | :--- | :--- |
 | Meaning | number of calibrations completed since power-on (button calibrations included) |
-| Range | `0~255` 次 |
+| Range | `0~255` times |
 | I2C / mBlock id | `08` |
 
 **How to read it**
@@ -766,7 +766,7 @@ Not sent in any EV3 mode (the locked EV3 modes stay as they are). Use Arduino I2
 Returns `MBC_NONE` (−32768) when the module does not answer.
 
 ```cpp
-int16_t calibCount = mbcRead(0x16, 0x08);   // calibrations done：0~255 次
+int16_t calibCount = mbcRead(0x16, 0x08);   // calibrations done：0~255 times
 ```
 
 </details>
@@ -774,7 +774,7 @@ int16_t calibCount = mbcRead(0x16, 0x08);   // calibrations done：0~255 次
 <details class="plat plat-mblock" data-host="mblock">
 <summary><span class="plat-dot"></span>mBlock</summary>
 
-Block returns calibrations done（0~255 次）。Host sends `[08]` → reply `[lo][hi][08 ^ lo ^ hi]`, value = int16 little-endian.
+Block returns calibrations done（0~255 times）。Host sends `[08]` → reply `[lo][hi][08 ^ lo ^ hi]`, value = int16 little-endian.
 
 <pre class="blocks">(Pathfinder port [1 v] calibration count :: sensing)</pre>
 
@@ -795,7 +795,7 @@ Returns 0 when the sensor does not answer; check with "device at … is ready" f
 <pre class="blocks">(line calibration count :: #00A4E4)</pre>
 
 ```typescript
-let calibCount = mbc.lineCalibrationCount()   // calibrations done：0~255 次
+let calibCount = mbc.lineCalibrationCount()   // calibrations done：0~255 times
 ```
 
 **Related block "line follower is calibrating"**

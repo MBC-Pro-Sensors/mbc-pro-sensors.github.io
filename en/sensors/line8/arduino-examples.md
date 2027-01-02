@@ -1324,7 +1324,7 @@ Light L 100 98 12 8 35 100 100 99 R  on line (L→R) ..##....
 ```
 
 > [!TIP]
-> Raise the threshold when the line is faint (grey); lower it when the field is shiny. The threshold set with `E4` is kept in RAM, so the sensor goes back to 50 after a reboot. To make it stick, send `E4` once at the start of your program every time.
+> If the white field is read as the line, lower the threshold. If the black line is missed (a faint line, or a shiny one), raise it. The threshold set with `E4` is kept in RAM, so the sensor goes back to 50 after a reboot. To make it stick, send `E4` once at the start of your program every time.
 
 ---
 

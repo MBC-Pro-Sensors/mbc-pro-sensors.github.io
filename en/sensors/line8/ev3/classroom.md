@@ -57,7 +57,7 @@ The EV3 sees a stock LEGO sensor; read it with the stock Classroom sensor blocks
 
 | Range | Meaning |
 | :--- | :--- |
-| `0~8` 路 | number of channels on the line, 0~8; 0 = no line |
+| `0~8` channels | number of channels on the line, 0~8; 0 = no line |
 
 | Value | Block | Decode | Mode |
 | :--- | :--- | :--- | :--- |
