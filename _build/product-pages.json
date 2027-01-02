@@ -273,19 +273,29 @@
       }
     },
     "ps2": {
+      "big": {
+        "photos": {"_": "ps2-spike"}, "of": {"ev3": "spike", "arduino": "spike", "mblock": "spike", "matrix": "spike", "microbit": "spike"},
+        "widths": [640, 1200, 1800], "ratio": [1800, 1631], "which": "pad"
+      },
       "zh": {
-        "facts": ["接收器由主機供電，不需電池", "附一支無線手把", "只在台灣販售", "同一場地 12 套以上一起用，改買 PS4／PS5 版比較不會互相干擾", "fit", "ship"],
         "why": "原廠遙控器|按鍵太少",
         "a": ["原廠遙控器只有幾個按鍵", "光是開車就用完了，手臂和夾爪沒有鍵可以控制"],
         "b": ["掌控者 PS2 有雙搖桿加 16 鍵", "搖桿開車，按鍵控制手臂和夾爪，官方積木就能讀"],
-        "stats": [["16 鍵", "方向鍵、圖形鍵、肩鍵都讀得到"], ["2 支", "類比搖桿，推多少讀多少"], ["2.4G", "無線手把，插上接收器就能用"]]
+        "stats": [["16 鍵", "方向鍵、圖形鍵、肩鍵都讀得到"], ["2 支", "類比搖桿，推多少讀多少"], ["2.4G", "無線手把，插上接收器就能用"]],
+        "big": {
+          "how": {"title": "打開手把，|就能遙控", "steps": ["把接收器接上主機", "打開手把電源，指示燈穩定亮著就是連上了", "在程式裡讀數值，就知道按了哪些鍵"]},
+          "notes": ["只在台灣販售"]
+        }
       },
       "en": {
-        "facts": ["The receiver is powered by the hub, no battery needed", "One wireless gamepad included", "Sold in Taiwan only", "With 12 or more sets in one venue, choose the PS4/PS5 version to avoid interference", "fit", "6-month warranty"],
         "why": "The stock remote runs out of buttons",
         "a": ["The stock remote has only a few buttons", "Driving uses them all up, with none left for an arm or a gripper"],
         "b": ["The Controller PS2 has two sticks and 16 buttons", "Drive with the sticks, work the arm and gripper with the buttons, all read by the official blocks"],
-        "stats": [["16", "buttons, including D-pad, shapes and shoulders"], ["2", "analog sticks"], ["2.4G", "wireless gamepad, just plug in the receiver"]]
+        "stats": [["16", "buttons, including D-pad, shapes and shoulders"], ["2", "analog sticks"], ["2.4G", "wireless gamepad, just plug in the receiver"]],
+        "big": {
+          "how": {"title": "Switch the gamepad on|and drive", "steps": ["Plug the receiver into the hub", "Switch the gamepad on. When the indicator LED stays on, it is connected", "Read the values in your program to see which buttons are pressed"]},
+          "notes": ["Sold in Taiwan only"]
+        }
       }
     },
     "exp6": {

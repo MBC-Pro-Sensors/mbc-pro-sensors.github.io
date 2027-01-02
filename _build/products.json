@@ -501,6 +501,7 @@
     "specs": {
       "zh": {
         "power": "由主機供電，不需電池",
+        "box": "接收器、無線手把 1 支、25 公分連接線",
         "extra": [
           [
             "無線",
@@ -514,6 +515,7 @@
       },
       "en": {
         "power": "Powered by the controller, no battery needed",
+        "box": "the receiver, one wireless gamepad and a 25 cm cable",
         "extra": [
           [
             "Wireless",

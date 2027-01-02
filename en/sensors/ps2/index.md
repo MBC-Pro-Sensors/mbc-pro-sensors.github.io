@@ -1,5 +1,11 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: Controller 2.4G (PS2) Gamepad Receiver for Robots | MBC-Pro Sensors -->
+<!-- description: The Controller 2.4G (PS2) is a gamepad receiver with a wireless gamepad in the box: two sticks and 16 buttons to drive a robot. Sold in Taiwan only. -->
 # Controller 2.4G Receiver (PS2)
+
+## Specifications
+
+<!-- specs -->
 
 ## Before you buy: how many sets in one venue
 
@@ -10,6 +16,14 @@
 | Practice, home and small projects | Works very well |
 | School clubs with up to 10 sets | Works well |
 | 12 or more sets in one venue | Use the [PS4/PS5 receiver](/en/sensors/ps4/) instead. It only listens to its own gamepad |
+
+## In the box
+
+- 1 Controller 2.4G (PS2) receiver, with the connector for the edition you choose
+- 1 wireless gamepad
+- 1 connection cable, 25 cm
+
+A case is not included.
 
 ## Editions and software
 
@@ -68,10 +82,6 @@ New to coding? Start with the [Arduino Examples](/en/sensors/ps2/arduino-example
 
 Commands `E5` (rumble) and `E6` (light bar) are acknowledged but ignored by the PS2 receiver (PS2 pads have no light bar, and rumble is turned off). `F0` device ID: low byte `0x42`, high byte `1` (= PS2). For `F1`–`F5`, `F8` (change address) and `EF` (restart) see the [MBC Universal I2C Protocol](/en/i2c-protocol.md). How to read it from Arduino, and every value in detail: [Arduino IDE guide](/en/sensors/ps2/arduino/ide.md).
 
-## Specifications
-
-<!-- specs -->
-
 ## Example files (Taiwan only)
 
 | Hub | Files |
@@ -80,3 +90,9 @@ Commands `E5` (rumble) and `E6` (light bar) are acknowledged but ignored by the 
 | SPIKE (Pybricks 3.6.1, no longer updated) | Old files are under "Legacy (no longer updated)" on the [Downloads page](/en/downloads.md) |
 | EV3 / SPIKE App / Pybricks blocks | [Command guide (PDF)](/examples/ps2/PS2_Controller_Command_Guide_EN_Taiwan_only.pdf) |
 | mBot etc. (MakeBlock) | [Block extension and controller example](/en/makeblock.md) |
+
+## Shipping, payment and warranty
+
+- **Availability**: sold in Taiwan only
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)
