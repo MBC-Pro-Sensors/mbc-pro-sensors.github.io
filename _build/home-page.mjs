@@ -29,7 +29,7 @@ export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version 
     return `<div class="a-vid" id="reel"><picture>` +
       `<source media="${m}" type="image/avif" srcset="${f}-m.avif" width="640" height="589"><source media="${m}" srcset="${f}-m.webp" width="640" height="589"><source type="image/avif" srcset="${f}.avif">` +
       `<img src="${f}.webp" alt="${t.alt}" width="1920" height="720" fetchpriority="high"></picture>` +
-      `<a class="a-play" href="${yt(REEL.id)}" data-yt="${REEL.id}" data-title="${t.title}" ${ext}><i>${ico('play')}</i><span>${t.play} <small>${REEL.time}</small></span></a></div>`;
+      `<a class="a-play" href="${yt(REEL.id)}" data-yt="${REEL.id}" data-title="${t.title}" aria-label="${t.play} ${REEL.time}" ${ext}><i></i><small>${REEL.time}</small></a></div>`;
   };
 
   const line = (lang) => {
