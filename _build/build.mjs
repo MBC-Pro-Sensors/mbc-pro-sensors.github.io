@@ -16,6 +16,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { stripHidden } from './site-flags.mjs';
 import { createUi } from './site-ui.mjs';
+import { createHostPage } from './host-page.mjs';
 import { createProductPage } from './product-page.mjs';
 import { tables, files, codes, refItems, foldBy, foldPage, foldExamples, testedNotes, longNotes, plain, splitParts, dropFirstH2, tidyValues, PARTS, PART_NAME, plainText, levels } from './tidy.mjs';
 import { learnPage } from './learn.mjs';
@@ -895,6 +896,11 @@ ${ui.footer(lang, { credit })}`}${/class="[^"]*\bblocks\b/.test(body) ? `
 
 // 新版外觀（site-ui.mjs）
 const ui = createUi({ BUILD, ROOT, GI, PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, version: () => BUILD_ID, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
+// 「產品 × 主機」頁：首頁產品卡上的 9 款才有（sensors/<產品>/<主機>/index.md）；舊版和開發中的產品照原來的平台頁
+const raw = new Map(); // 原稿檔名 → 建好的內文（html）和分頁（parts），產品 × 主機頁從這裡抽內容
+const hostPage = createHostPage({ ui, GI, raw, swHref: gSwUrl, escAttr, quoteButton: (lang, label) => ui.askLink(lang, 'ubtn', label), plainWords: ui.plain,
+  learnLinks: (lang, k, h, s) => learnOf(lang, k, h, s ? [s] : null).flatMap((g) => g.items.map((x) => [x.url, LK[lang].kinds[x.kind]])) });
+const hostPageOf = (file) => { const m = file.match(/^(?:en\/)?sensors\/([^/]+)\/([^/]+)\/index\.md$/); return m && ui.stateOf(m[1], m[2]) ? { k: m[1], h: m[2] } : null; };
 const productPage = createProductPage({ BUILD, GI, PRODUCTS: PRODUCT_DATA, ui, enter: gEnter, quote: prefilledQuote, escAttr });
 
 // -------------------------------------------------------------------- build
@@ -1056,6 +1062,8 @@ for (const file of pages) {
       if (k) movedIds[m[1]] = k;
     }
   }
+  raw.set(file, { html, parts: parts && { ...parts, ...(parts.examples ? { examples: foldExamples(dropFirstH2(parts.examples)) } : {}) } });
+  const combo = hostPageOf(file);
   const whole = { html, url, title, description, crumbs, langHref: langHref0, alternates: () => alternates0 };
   jobs.push((part) => {
   let { html, url, title, description, crumbs } = whole;
@@ -1091,14 +1099,18 @@ for (const file of pages) {
       .replace(/(<nav class="breadcrumbs"[^>]*>[\s\S]*?)<\/nav>/, (m, t) => (part ? `${t}<span>›</span><a href="${whole.url}">${escAttr(h1Text)}</a></nav>` : m));
     html = jump + switcherHtml(lang, guide) + tabs + h1Html + body + next;
   }
-  const layout = isProductPage || src.includes('<!-- layout: site -->') ? 'site' : 'docs';
+  if (combo) {
+    html = hostPage.render(combo.k, combo.h, lang, html);
+    description = hostPage.description(combo.k, combo.h, lang);
+  }
+  const layout = isProductPage || combo || src.includes('<!-- layout: site -->') ? 'site' : 'docs';
   // 網站版型的標題不當連結（id 還在，別頁照樣連得到）：手機上才不會有一排按不準的小連結
   html = ui.expand(html, lang, file);
   if (layout === 'site') html = html.replace(/<a href="#[^"]*" data-id="[^"]*" class="anchor"><span>([\s\S]*?)<\/span><\/a>/g, '$1');
   // edition chooser pages (SPIKE / EV3 hub) are navigation only: keep them out of the index and the sitemap;
   // micro:bit 範例頁在擴充上機驗證前也先不收錄
-  // 只有一種軟體的平台頁（產品頁直接連軟體頁）標 <!-- noindex -->
-  const noindex = /(spike|ev3)-hub\.md$/.test(file) || /microbit-examples\.md$/.test(file) || src.includes('<!-- noindex -->');
+  // 只有一種軟體的平台頁標 <!-- noindex -->；產品 × 主機頁（combo）全部收錄
+  const noindex = /(spike|ev3)-hub\.md$/.test(file) || /microbit-examples\.md$/.test(file) || (src.includes('<!-- noindex -->') && !combo);
   // 右側目錄：文件頁（非產品 index，產品 index 的 h2 已摺成 details）
   const toc = layout === 'docs' && !isProductIndex && !folded && !(parts && Object.keys(parts).length > 1) && !src.includes('<!-- toc: none -->') ? tocHtml(html, lang, src.includes('<!-- toc: h4 -->')) : '';
 

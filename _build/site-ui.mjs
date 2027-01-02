@@ -25,6 +25,7 @@ const NAV = {
 // 這個網址算在上方選單的哪一項
 function navKey(url) {
   const u = url.replace(/^\/en\//, '/');
+  if (/^\/sensors\/\w+\/\w+\/$/.test(u)) return 'learn'; // 產品 × 主機頁
   if (/^\/sensors\//.test(u)) return 'products';
   if (/^\/(learn|articles)\//.test(u)) return 'learn';
   if (/^\/competitions\./.test(u)) return 'results';
@@ -42,9 +43,9 @@ const T = {
     credit: '照片出處', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a>（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>），已去背；SPIKE 和 EV3 是 LEGO 原廠照片，mBot 是 Makeblock 原廠照片，MATRIX 是 MATRIX Robotics 原廠照片，micro:bit 是賣場商品照',
     d1: '我要挑產品', d2: '我已經有產品',
     search: '搜尋說明文件', intro: '產品介紹', ref: '讀值參考', other: '換產品', sideBtn: '全部說明',
-    f1: '選產品', f2: '選主機', f3: '選軟體', can: '{h} 能用 {n} 款', canAsk: '，另 {m} 款請先問', canTest: '，另 {m} 款測試中', all: '看全部 9 款', noHost: '這款沒有這個主機的版本',
-    goDoc: '看說明和範例', goPlay: '先在網頁上玩', fHint: '說明頁教接線和程式，互動教學不用接線就能玩', fWarn: '這個組合還沒上機驗證', fSoon: '這個版本即將推出，要買請先用 LINE 問', fAsk: '還沒買的話，訂購這個版本前請先問我們', fTest: '這個版本測試中', table: '全部產品和主機一覽', product: '產品', guide: '讀值教學',
+    f1: '你的主機是哪一台', f1p: '{p}接哪一台主機', f2: '你的產品是哪一款', f2h: '接 {h} 的是哪一款產品', reset: '看全部', none: '沒有 {h} 版', no: '{p}沒有 {h} 版', has: '有這些版本，點一台看教學', guideOf: '教學', table: '全部產品和主機一覽', product: '產品', guide: '讀值教學',
     allPlay: '全部互動教學',
+    tags: ['請先問', '測試中', '即將推出'],
     tag: { ask: '先詢問', testing: '測試中', unverified: '還沒驗證', coming: '即將推出' }, askTitle: '訂購前請先問',
     soon: '開發中', n: (c) => `${c} 款可用`, nAsk: (c) => `另 ${c} 款請先問`, play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
   },
@@ -56,9 +57,9 @@ const T = {
     credit: 'Photo credits', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), background removed. SPIKE and EV3: LEGO product photos. mBot: Makeblock product photo. MATRIX: MATRIX Robotics product photo. micro:bit: retailer product photo',
     d1: 'Find a product', d2: 'I already have one',
     search: 'Search the docs', intro: 'Product page', ref: 'Reading reference', other: 'Change product', sideBtn: 'All pages',
-    f1: 'Pick your product', f2: 'Pick your hub or board', f3: 'Pick your software', can: '{n} products work with {h}', canAsk: ', ask us about {m} more', canTest: ', {m} more in testing', all: 'Show all 9', noHost: 'No edition for this host',
-    goDoc: 'Open the guide', goPlay: 'Try it in the browser', fHint: 'The guide covers wiring and code. The interactive tutorial needs no wiring', fWarn: 'This combination has not been tested on hardware yet', fSoon: 'This edition is coming soon. Ask us before you order', fAsk: 'Haven’t bought it yet? Ask us before you order this edition', fTest: 'This edition is in testing', table: 'All products and hosts', product: 'Product', guide: 'Guide',
+    f1: 'Which hub or board do you have?', f1p: 'Which hub or board will the {p} plug into?', f2: 'Which product do you have?', f2h: 'Which product are you using with {h}?', reset: 'Show all', none: 'No {h} edition', no: 'There is no {h} edition of the {p}', has: 'It comes in these editions. Pick one to open its guide', guideOf: 'Guide', table: 'All products and hosts', product: 'Product', guide: 'Guide',
     allPlay: 'All interactive tutorials',
+    tags: ['Ask first', 'In testing', 'Coming soon'],
     tag: { ask: 'Ask first', testing: 'In testing', unverified: 'Not tested yet', coming: 'Coming soon' }, askTitle: 'Ask before you order',
     soon: 'In development', n: (c) => `${c} products`, nAsk: (c) => `${c} more, ask first`, play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
   },
@@ -177,27 +178,25 @@ export function createUi(ctx) {
   const linkProduct = (text, k, lang) => text.replace(card(k, lang)[0], (n) => `<a class="link" href="${pre(lang)}/sensors/${k}/">${n}</a>`);
   const resultsList = (lang) => `<ul class="lst">${D.results.filter((r) => !r.thumb).map((r) => `<li id="${r.video}"><big>${r[lang].rank}</big><div><h3>${r[lang].title}</h3><p>${linkProduct(r[lang].text, r.product, lang)}</p></div><a class="ubtn ghost" href="${yt(r.video)}" target="_blank" rel="noopener">${ico('play')}${T[lang].play}</a></li>`).join('')}</ul>`;
 
-  // ---------------------------------------------------------------- 教學頁：三步選擇器（互動在 site.js）、互動教學清單
+  // ---------------------------------------------------------------- 教學頁：先點主機、再點產品（互動在 site.js），點完就到「產品 × 主機」頁
   const HN = (id, lang) => D.hosts[id][lang === 'en' ? 1 : 0];
   const pickName = (k, lang) => (D.pickNames[k] || {})[lang] || card(k, lang)[0];
-  // 這個組合的互動教學；軟體頁不只一種寫法時給第一種，其他的在說明頁最上面
-  const play = (lang, k, h, s) => { const g = ctx.learnOf(lang, k, h, s === 'guide' ? null : [s])[0]; return g ? g.items[0].url : ''; };
+  // 小標示：沒有上機紀錄的（先問、還沒驗證）都寫「請先問」
+  const stateTag = (s, lang) => { const n = { ask: 0, unverified: 0, testing: 1, coming: 2 }[s]; return n === undefined ? '' : `<span class="hp-tag">${T[lang].tags[n]}</span>`; };
   const finder = (lang) => {
-    const t = T[lang], P0 = 'line8', H0 = 'spike', S0 = 'pybricks'; // 一打開先選好的組合
-    const data = { can: t.can, canAsk: t.canAsk, hint: t.fHint, warn: t.fWarn, soon: t.fSoon, ask: t.fAsk, no: t.noHost, canTest: t.canTest, test: t.fTest, un: D.unverified, cm: D.coming, ak: D.ask, ts: D.testing, tg: [t.tag.ask, t.tag.testing], alias: ctx.learnAlias, hosts: Object.fromEntries(HOSTS.map((h) => [h, HN(h, lang)])), products: {} };
-    for (const k of D.order) data.products[k] = { n: pickName(k, lang), h: Object.fromEntries(hostsOf(k, lang).map((h) => [h.id, h.sws.map((s) => [s.id, s.name, s.url, play(lang, k, h.id, s.id)])])) };
-    const sws = data.products[P0].h[H0], cur = sws.find(([id]) => id === S0);
-    const step = (n, title, extra, cls, body) => `<div class="step"><span class="no">${n}</span><div class="step-h"><h2>${title}</h2>${extra}</div><div class="${cls}" role="group" aria-label="${title}">${body}</div></div>`;
-    // 沒有 JS、搜尋引擎用的對照表；有 JS 就收起來
+    const t = T[lang];
+    const data = { t: { f1: t.f1, f1p: t.f1p, f2: t.f2, f2h: t.f2h, none: t.none, no: t.no, has: t.has }, tags: { ask: t.tags[0], unverified: t.tags[0], testing: t.tags[1], coming: t.tags[2] }, base: `${pre(lang)}/sensors/`, alias: ctx.learnAlias, hosts: Object.fromEntries(HOSTS.map((h) => [h, HN(h, lang)])),
+      products: Object.fromEntries(D.order.map((k) => [k, { n: pickName(k, lang), h: Object.fromEntries(HOSTS.map((h) => [h, state(k, h)]).filter(([, s]) => s)) }])) };
+    // 沒有 JS、搜尋引擎用的對照表；有 JS 就收起來。每格第一個連結是這個組合的頁面，下面是各軟體的細節頁
     const rows = ctx.navProducts(lang).map(([k, p]) => {
-      const own = hostsOf(k, lang);
-      return `<tr><th scope="row"><a href="${pre(lang)}/sensors/${k}/">${D.cards[k] ? card(k, lang)[0] : L(p.short, lang)}</a></th>${HOSTS.map((h) => { const x = own.find((o) => o.id === h); return `<td>${x ? x.sws.map((s) => `<a href="${s.url}">${s.name}</a>`).join('') : '—'}</td>`; }).join('')}</tr>`;
+      const own = hostsOf(k, lang), n = D.cards[k] ? card(k, lang)[0] : L(p.short, lang);
+      return `<tr><th scope="row"><a href="${pre(lang)}/sensors/${k}/">${n}</a></th>${HOSTS.map((h) => { const x = own.find((o) => o.id === h); return `<td>${x ? `<a href="${x.url}"><b>${HN(h, lang)} ${t.guideOf}</b></a>${x.sws.filter((s) => s.id !== 'guide').map((s) => `<a href="${s.url}">${s.name}</a>`).join('')}` : '—'}</td>`; }).join('')}</tr>`;
     }).join('');
+    const step = (n, id, title, body) => `<section class="lp-st" id="${id}"${n === 2 ? ' hidden' : ''}><div class="lp-h2"><em>${n}</em><h2>${title}</h2><button type="button" class="link" hidden>${t.reset}</button></div>${body}</section>`;
     return `<div class="ats">${[...new Set([...HOSTS, ...D.order, ...Object.keys(ctx.learnAlias || {})])].map((id) => `<span id="${id}"></span>`).join('')}</div><div class="finder" id="finder-box"><div class="finder-pick">` +
-      step(1, t.f1, `<p class="cnt" hidden><span></span><button type="button">${t.all}</button></p>`, 'o9 finder-prods', D.order.map((k) => `<button type="button" class="opt" data-key="${k}" aria-pressed="${k === P0}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600"><span>${pickName(k, lang).replace(/\d+-Way/, '<span class="nb">$&</span>')}</span>${D.ask[k] || D.testing[k] ? `<span class="tag" hidden>${t.tag[D.ask[k] ? 'ask' : 'testing']}</span>` : ''}</button>`).join('')) +
-      step(2, t.f2, '', 'o6 finder-hosts', HOSTS.map((h) => `<button type="button" class="opt" data-host="${h}" aria-pressed="${h === H0}">${hn(h, lang)}</button>`).join('')) +
-      step(3, t.f3, '', 'oN finder-sws', sws.map(([id, n]) => `<button type="button" class="opt" data-sw="${id}" aria-pressed="${id === S0}">${n}</button>`).join('')) +
-      `<div class="step end"><span class="no" aria-hidden="true"></span><div class="go-box finder-result" aria-live="polite"><div><b>${[pickName(P0, lang), HN(H0, lang), cur[1]].join(' × ')}</b><span class="mute">${t.fHint}</span></div><div class="bt"><a class="ubtn lg go-doc" href="${cur[2]}">${t.goDoc}</a><a class="ubtn ghost lg go-play" href="${cur[3]}">${t.goPlay}</a></div></div></div></div>` +
+      step(1, 'pick-h', t.f1, `<div class="lp-hs">${HOSTS.map((h) => `<button type="button" data-h="${h}" aria-pressed="false"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480"><b>${HN(h, lang)}</b></button>`).join('')}</div>`) +
+      step(2, 'pick-p', t.f2, `<div class="lp-ps">${D.order.map((k) => `<button type="button" data-key="${k}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><b>${nb(lang, pickName(k, lang))}</b><span class="hp-tag" hidden></span></button>`).join('')}</div>`) +
+      `<div class="lp-no" role="status" hidden><p><b></b><span></span></p><div class="bt"></div>${ask(lang, 'ubtn', t.cta)}</div></div>` +
       `<noscript><style>.finder-pick{display:none}</style></noscript>` +
       `<details class="finder-table" open><summary>${t.table}${ico('chev')}</summary><div class="tw"><table><thead><tr><th scope="col">${t.product}</th>${HOSTS.map((h) => `<th scope="col">${HN(h, lang)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></details><script>document.currentScript.previousElementSibling.removeAttribute('open')</script>` +
       `<script type="application/json" id="finder-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></div>`;
@@ -288,5 +287,7 @@ export function createUi(ctx) {
     const [name, s, h] = card(k, lang);
     return { '@type': 'ListItem', position: i + 1, name, description: lang === 'en' ? `${s} (${h})` : `${s}（${h}）`, url: `${site}${pre(lang)}/sensors/${k}/`, image: `${site}/images/home/p-${k}.webp` };
   });
-  return { D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
+  // 「產品 × 主機」頁（host-page.mjs）用的：首頁產品卡上的產品才有狀態
+  const stateOf = (k, h) => (D.order.includes(k) && HOSTS.includes(h) ? state(k, h) : '');
+  return { nameOf: pickName, hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

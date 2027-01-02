@@ -9,7 +9,9 @@ const CELL = [
   [/class="tile"/, '(max-width: 760px) calc(100vw - 40px), (max-width: 1248px) 56vw, 668px'],
   [/class="p"/, '(max-width: 760px) calc(50vw - 48px), (max-width: 1248px) 31vw, 336px'],
   [/class="host"/, '(max-width: 760px) calc(33vw - 21px), (max-width: 1100px) 31vw, 180px'],
-  [/\bdata-key=/, '(max-width: 760px) calc(33vw - 24px), (max-width: 1100px) 18vw, 115px'],
+  [/\bdata-key=/, '(max-width: 860px) calc(33vw - 32px), (max-width: 1100px) 22vw, 200px'],
+  [/\bdata-h=/, '(max-width: 860px) calc(33vw - 32px), (max-width: 1100px) 30vw, 164px'],
+  [/class="hp-pic"/, '(max-width: 860px) 174px, (max-width: 1100px) 320px, 440px'],
   [/\bdata-src=/, '(max-width: 760px) calc(25vw - 19px), 160px'],
   [/class="(?:me|im)"/, '76px'],
 ];

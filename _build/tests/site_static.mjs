@@ -4,7 +4,8 @@
 // 有錯結束碼 1。檢查：
 //   軟體頁（sensors/<p>/<host>/<sw>.html，中英）：切換列存在、data-p/h/s、三段目前值、aria-current、下拉連結目標存在且符合規則、
 //     麵包屑、「安裝與設定／讀值／範例」都在（說明拆成 開始使用｜讀值｜命令｜範例 幾頁，沒拆的在同一頁）、分頁列、範例區只有本軟體的 <details>
-//   平台頁：軟體格子＝這款這個主機的軟體，連結存在
+//   產品 × 主機頁（首頁產品卡的 9 款）：接線、第一次用、範例、讀值、命令五段都有內容，每種軟體各一塊，軟體鈕＝這款這個主機的軟體
+//   平台頁（舊版、開發中的產品）：軟體格子＝這款這個主機的軟體，連結存在
 //   產品頁：① 選你的主機 格子＝這款可用的主機
 //   全部頁：未展開的建置指令（<!-- setup: / examples: / include… / sw-grid / platform-grid / product-hero / finder -->）、{{佔位}}、安裝步驟的備用文字
 import fs from 'node:fs';
@@ -66,7 +67,7 @@ function segs(html) {
   return out;
 }
 
-let nSw = 0, nPlat = 0, nProd = 0;
+let nSw = 0, nHost = 0, nPlat = 0, nProd = 0;
 const noExamples = [];
 for (const lang of ['zh', 'en']) {
   for (const p of Object.keys(GI.products)) {
@@ -95,7 +96,21 @@ for (const lang of ['zh', 'en']) {
         const rel = urlToFile(hostUrl(lang, p, h));
         const html = read(rel);
         if (!html) bad(rel, '平台頁不存在');
-        else {
+        else if (html.includes('<div class="hp" id="hp"')) {
+          nHost++;
+          const secs = [...html.matchAll(/<section class="hp-s[^"]*" id="(\w+)">([\s\S]*?)(?=<section class="hp-s|<div class="wrap"><div class="hp-buy")/g)].map((m) => [m[1], m[2]]);
+          for (const id of ['wire', 'first', 'ex', 'val', 'cmd']) {
+            const s = (secs.find(([x]) => x === id) || [])[1];
+            if (!s || s.replace(/<h2>[\s\S]*?<\/h2>/, '').replace(/<[^>]+>/g, '').trim().length < 8) bad(rel, `「${id}」這一段沒有內容`);
+            // 沒有 JS 也要看得到：每種軟體各一塊，不然就是全部軟體共用
+            const panes = [...new Set([...(s || '').matchAll(/<div class="hp-pane[^"]*" data-pane="(\w+)"/g)].map((m) => m[1]))];
+            if (panes.length && panes.join() !== sws.join()) bad(rel, `「${id}」的軟體 ${panes} ≠ ${sws}`);
+          }
+          const tabs = [...html.matchAll(/<a href="([^"]+)" data-sw="(\w+)"/g)].map((m) => ({ href: m[1], sw: m[2] }));
+          if (sws.length > 1 && tabs.map((t) => t.sw).join() !== sws.join()) bad(rel, `軟體鈕 ${tabs.map((t) => t.sw)} ≠ ${sws}`);
+          for (const t of tabs) { checkTarget(rel, t.href, '軟體鈕'); if (t.href !== swUrl(lang, p, h, t.sw)) bad(rel, `軟體鈕 ${t.sw} 連到 ${t.href}`); }
+          if (/<meta name="robots" content="noindex/.test(html)) bad(rel, '產品 × 主機頁要給搜尋引擎收錄');
+        } else {
           nPlat++;
           const grid = (html.match(/<div class="pick-grid pick-sw[^"]*">([\s\S]*?)<\/div>/) || [])[1];
           if (!grid) bad(rel, '沒有「選你用的軟體」格子');
@@ -244,7 +259,7 @@ if (HTTP) {
   for (const f of fails) problems.push(`HTTP：${f}`);
 }
 
-console.log(`軟體頁 ${nSw}、平台頁 ${nPlat}、產品頁 ${nProd}、全部 HTML ${nAll}；切換列／格子連結目標 ${linkTargets.size} 個${HTTP ? `，HTTP 檢查 ${httpChecked}` : ''}`);
+console.log(`軟體頁 ${nSw}、產品 × 主機頁 ${nHost}、平台頁 ${nPlat}、產品頁 ${nProd}、全部 HTML ${nAll}；切換列／格子連結目標 ${linkTargets.size} 個${HTTP ? `，HTTP 檢查 ${httpChecked}` : ''}`);
 console.log(`範例節只有說明（沒有範例程式）的軟體頁 ${noExamples.length} 頁`);
 if (problems.length) { console.log(`問題 ${problems.length} 個：`); for (const p of problems) console.log('  ' + p); process.exit(1); }
 console.log('全部通過');

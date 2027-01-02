@@ -176,68 +176,89 @@
     d.addEventListener('toggle', function () { if (d.open) { try { localStorage.setItem('mbc-host', d.dataset.host); } catch (e) {} } });
   });
 
-  // --- 教學頁三步選擇器：產品 → 主機 → 軟體，結果直接連到說明頁和互動教學（記住 mbc.product／mbc.host／mbc.sw）---
-  // 網址 #spike＝只列出這個主機能用的產品；#line8、#laser8（互動教學代號）＝先選好那一款
+  // --- 教學頁：先點主機、再點產品，點完就到「產品 × 主機」頁（記住 mbc.product／mbc.host）---
+  // 網址 #spike＝主機先選好，直接挑產品；#line8、#laser8（互動教學代號）＝產品先選好，直接挑主機
   var finder = document.getElementById('finder-box'), finderData = document.getElementById('finder-data');
   if (finder && finderData) {
-    var F = JSON.parse(finderData.textContent), S = { p: '', h: '', s: '' }, only = false, drawn = '';
-    var pBtns = finder.querySelectorAll('.finder-prods .opt'), hBtns = finder.querySelectorAll('.finder-hosts .opt');
-    var swBox = finder.querySelector('.finder-sws'), cnt = finder.querySelector('.cnt'), result = finder.querySelector('.finder-result');
-    var goDoc = result.querySelector('.go-doc'), goPlay = result.querySelector('.go-play');
-    var has = function (m, k, h) { return (m[k] || []).indexOf(h) > -1; };
-    var asks = function (k, h) { return has(F.ak, k, h); }; // 訂購前要先問：照樣列出來，加「先詢問」
-    var tests = function (k, h) { return has(F.ts, k, h); }; // 測試中：照樣列出來，加「測試中」
-    var tested = function (k, h) { return !!F.products[k].h[h] && !has(F.un, k, h) && !has(F.cm, k, h) && !asks(k, h) && !tests(k, h); };
-    var press = function (btns, attr, v) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === v ? 'true' : 'false'); }); };
-    var save = function () { try { localStorage.setItem('mbc.product', S.p); localStorage.setItem('mbc.host', S.h); localStorage.setItem('mbc.sw', S.s); } catch (e) {} };
+    var F = JSON.parse(finderData.textContent), S = { p: '', h: '' };
+    var hBtns = finder.querySelectorAll('.lp-hs button'), pBtns = finder.querySelectorAll('.lp-ps button'), no = finder.querySelector('.lp-no');
+    var step1 = document.getElementById('pick-h'), step2 = document.getElementById('pick-p');
+    var fill = function (s) { return s.replace('{h}', F.hosts[S.h] || '').replace('{p}', S.p ? F.products[S.p].n : ''); };
+    var save = function () { try { localStorage.setItem('mbc.product', S.p); localStorage.setItem('mbc.host', S.h); } catch (e) {} };
+    var open_ = function (p, h) { S.p = p; S.h = h; save(); location.href = F.base + p + '/' + h + '/'; };
     var draw = function () {
-      // 選到的產品沒有這個主機、這個主機沒有這個軟體 → 換成第一個有的
-      var keys = Object.keys(F.products);
-      if (!F.products[S.p] || (only && !tested(S.p, S.h) && !asks(S.p, S.h) && !tests(S.p, S.h))) S.p = keys.filter(function (k) { return !only || tested(k, S.h); })[0] || keys.filter(function (k) { return asks(k, S.h) || tests(k, S.h); })[0];
-      var p = F.products[S.p];
-      if (!p.h[S.h]) S.h = Object.keys(p.h)[0];
-      var sws = p.h[S.h], cur = sws.filter(function (x) { return x[0] === S.s; })[0] || sws[0], n = 0, m = 0, q = 0;
-      S.s = cur[0];
-      pBtns.forEach(function (b) {
-        var a = only && asks(b.dataset.key, S.h), t = only && tests(b.dataset.key, S.h), tag = b.querySelector('.tag');
-        b.hidden = only && !a && !t && !tested(b.dataset.key, S.h);
-        if (tag) { tag.hidden = !a && !t; tag.textContent = F.tg[t ? 1 : 0]; }
-        if (a) m++; else if (t) q++; else if (!b.hidden) n++;
+      var fixed = S.p && !S.h; // 產品先選好：只挑主機
+      step1.querySelector('h2').textContent = fixed ? fill(F.t.f1p) : F.t.f1;
+      step2.querySelector('h2').textContent = S.h ? fill(F.t.f2h) : F.t.f2;
+      step1.querySelector('.link').hidden = !fixed;
+      step2.hidden = !S.h;
+      hBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.h === S.h ? 'true' : 'false');
+        b.classList.toggle('off', !!fixed && !F.products[S.p].h[b.dataset.h]);
       });
-      cnt.hidden = !only;
-      cnt.firstElementChild.textContent = F.can.replace('{h}', F.hosts[S.h]).replace('{n}', n) + (m ? F.canAsk.replace('{m}', m) : '') + (q ? F.canTest.replace('{m}', q) : '');
-      hBtns.forEach(function (b) { b.disabled = !p.h[b.dataset.host]; b.title = b.disabled ? F.no : ''; });
-      if (drawn !== S.p + S.h) { // 軟體清單有變才重畫，按鍵盤操作時焦點才不會不見
-        drawn = S.p + S.h;
-        swBox.textContent = '';
-        sws.forEach(function (x) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'opt'; b.dataset.sw = x[0]; b.textContent = x[1];
-          b.addEventListener('click', function () { S.s = x[0]; draw(); save(); });
-          swBox.appendChild(b);
-        });
-      }
-      press(pBtns, 'key', S.p); press(hBtns, 'host', S.h); press(swBox.querySelectorAll('.opt'), 'sw', S.s);
-      result.querySelector('b').textContent = [p.n, F.hosts[S.h], cur[1]].join(' × ');
-      result.querySelector('.mute').textContent = has(F.cm, S.p, S.h) ? F.soon : has(F.un, S.p, S.h) ? F.warn : asks(S.p, S.h) ? F.ask : tests(S.p, S.h) ? F.test : F.hint;
-      goDoc.href = cur[2];
-      goPlay.hidden = !cur[3];
-      if (cur[3]) goPlay.href = cur[3];
+      pBtns.forEach(function (b) {
+        var s = S.h ? F.products[b.dataset.key].h[S.h] : 'ok', tag = b.querySelector('.hp-tag'), w = s ? F.tags[s] : fill(F.t.none);
+        b.classList.toggle('off', !s);
+        tag.hidden = !w; tag.textContent = w || '';
+      });
+      no.hidden = true;
+    };
+    // 沒有這個版本：說清楚，並列出這款有的版本可以直接點
+    var none = function (p, h) {
+      var bt = no.querySelector('.bt'), P = F.products[p];
+      no.querySelector('b').textContent = F.t.no.replace('{h}', F.hosts[h]).replace('{p}', P.n);
+      no.querySelector('span').textContent = F.t.has;
+      bt.textContent = '';
+      Object.keys(P.h).forEach(function (x) { var a = document.createElement('a'); a.className = 'ubtn ghost'; a.href = F.base + p + '/' + x + '/'; a.textContent = F.hosts[x]; bt.appendChild(a); });
+      no.hidden = false;
+      no.scrollIntoView({ block: 'nearest' });
     };
     var fromHash = function () {
       var id = decodeURIComponent(location.hash.slice(1));
-      if (F.hosts[id]) { only = true; S.h = id; return true; }
-      if (F.products[id] || F.alias[id]) { only = false; S.p = F.products[id] ? id : F.alias[id]; return true; }
+      if (F.hosts[id]) { S = { p: '', h: id }; return true; }
+      if (F.products[id] || F.alias[id]) { S = { p: F.products[id] ? id : F.alias[id], h: '' }; return true; }
       return false;
     };
-    try { S.p = localStorage.getItem('mbc.product') || ''; S.h = localStorage.getItem('mbc.host') || ''; S.s = localStorage.getItem('mbc.sw') || ''; } catch (e) {}
-    if (!F.products[S.p]) { S.p = 'line8'; if (!S.h) { S.h = 'spike'; S.s = 'pybricks'; } }
     fromHash();
     draw();
-    window.addEventListener('hashchange', function () { if (fromHash()) draw(); });
-    pBtns.forEach(function (b) { b.addEventListener('click', function () { S.p = b.dataset.key; draw(); save(); }); });
-    hBtns.forEach(function (b) { b.addEventListener('click', function () { S.h = b.dataset.host; draw(); save(); }); });
-    cnt.querySelector('button').addEventListener('click', function () { only = false; history.replaceState(null, '', location.pathname); draw(); pBtns[0].focus(); });
+    window.addEventListener('hashchange', function () { if (fromHash()) { draw(); window.scrollTo(0, 0); } });
+    hBtns.forEach(function (b) { b.addEventListener('click', function () {
+      var h = b.dataset.h;
+      if (S.p && !S.h) { if (F.products[S.p].h[h]) open_(S.p, h); else none(S.p, h); return; }
+      S = { p: '', h: h }; draw();
+      history.replaceState(null, '', '#' + h);
+      step2.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }); });
+    pBtns.forEach(function (b) { b.addEventListener('click', function () { var p = b.dataset.key; if (F.products[p].h[S.h]) open_(p, S.h); else none(p, S.h); }); });
+    step1.querySelector('.link').addEventListener('click', function () { S = { p: '', h: '' }; history.replaceState(null, '', location.pathname); draw(); hBtns[0].focus(); });
+  }
+
+  // --- 產品 × 主機頁：換軟體（?sw=…，記住 mbc.sw）。每種軟體的內容都在頁面裡，只切換顯示哪一塊 ---
+  var hp = document.getElementById('hp');
+  if (hp) {
+    var tabs = [].slice.call(hp.querySelectorAll('.hp-sw a')), panes = [].slice.call(hp.querySelectorAll('[data-pane]')), secs = [].slice.call(hp.querySelectorAll('.hp-s'));
+    var has = function (id) { return tabs.some(function (a) { return a.dataset.sw === id; }); };
+    var show = function (id) {
+      tabs.forEach(function (a) { if (a.dataset.sw === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      panes.forEach(function (x) { x.classList.toggle('on', x.dataset.pane === id); });
+    };
+    try { localStorage.setItem('mbc.product', hp.dataset.p); localStorage.setItem('mbc.host', hp.dataset.h); } catch (e) {}
+    if (tabs.length) {
+      var want = new URLSearchParams(location.search).get('sw');
+      if (!has(want)) { try { want = localStorage.getItem('mbc.sw'); } catch (e) {} }
+      if (has(want) && want !== hp.dataset.def) show(want);
+      if (location.hash) { var goal = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (goal) goal.scrollIntoView(); }
+      tabs.forEach(function (a) { a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // 要開新分頁就讓它開細節頁
+        e.preventDefault();
+        // 換軟體時，正在看的那一段留在原來的位置
+        var at = secs.filter(function (s) { return s.getBoundingClientRect().top < 260; }).pop(), y = at ? at.getBoundingClientRect().top : 0;
+        show(a.dataset.sw);
+        if (at) window.scrollBy(0, at.getBoundingClientRect().top - y);
+        try { localStorage.setItem('mbc.sw', a.dataset.sw); } catch (err) {}
+        history.replaceState(null, '', location.pathname + '?sw=' + a.dataset.sw + location.hash);
+      }); });
+    }
   }
 
   // --- 切換列（第 2、3 層頁面）：一次只開一個下拉；Esc 關閉；點外面關閉；記住目前的產品／主機／軟體 ---

@@ -86,6 +86,28 @@
     "ps2": ["spike", "ev3", "arduino", "mblock", "microbit"],
     "imu": ["mblock", "microbit"]
   },
+  "_plain": "產品 × 主機頁的讀值、命令一句話說明：協定檔的說明比較長，這裡寫白話版，用協定檔的 key 對應。沒寫的照協定檔第一句",
+  "plain": {
+    "line8,line16": {
+      "values": {
+        "linePos": { "zh": "線在左邊是負的，右邊是正的，0 是正中間", "en": "Negative when the line is on the left, positive on the right, 0 in the middle" },
+        "linePosFine": { "zh": "跟線位置一樣，分得更細，寫 PID 用這個", "en": "Same as line position with finer steps. Use this one for PID" },
+        "lineWidth": { "zh": "有幾個點踩到線，0 是找不到線", "en": "How many points are on the line, 0 when there is no line" },
+        "groupCount": { "zh": "1 是一條線，2 以上是分岔或十字路口", "en": "1 is a single line, 2 or more is a fork or an intersection" },
+        "bitmap": { "zh": "每個點各自有沒有踩到線，進階用", "en": "Whether each point is on the line, for advanced use" },
+        "light": { "zh": "每個點看到多亮，數字越大越白", "en": "How bright each point is, higher is whiter" }
+      },
+      "commands": {
+        "blackLine": { "zh": "追白底上的黑線，開機預設就是這個", "en": "Follow a black line on white. This is the default at power-on" },
+        "whiteLine": { "zh": "改追黑底上的白線，重開機會變回黑線", "en": "Follow a white line on black. Goes back to black line after a restart" },
+        "calibBlack": { "zh": "壓在黑線上，把現在看到的記成黑", "en": "Hold it over the black line to store the current reading as black" },
+        "calibWhite": { "zh": "壓在白底上，把現在看到的記成白", "en": "Hold it over the white surface to store the current reading as white" },
+        "setThreshold": { "zh": "多黑才算踩到線，1～99，預設 40", "en": "How dark counts as on the line, 1~99, default 40" },
+        "calibAuto": { "zh": "跟按校準鍵一樣，5 秒內來回掃黑線和白底", "en": "Same as the calibration button: sweep across the black line and the white surface for 5 seconds" },
+        "reverse": { "zh": "感應器反著裝時用，左右對調", "en": "Swaps left and right when the sensor is mounted backwards" }
+      }
+    }
+  },
   "results": [
     {
       "video": "eqOu4tsxHf0", "thumb": true, "product": "line8",
