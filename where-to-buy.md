@@ -29,14 +29,12 @@
 <ul class="four"><li><big>NT$150</big><p>台灣寄送，每筆運費；離島另計</p></li><li><big><span class="nb">3～5 個</span><span class="nb">工作天</span></big><p>確認訂單後出貨，本島再 1～3 天送達</p></li><li><big>30 天內</big><p>故障免費換新，寄回運費我們付</p></li><li><big>6 個月</big><p>產品保固</p></li></ul>
 <p class="after mute">其他原因退換貨，運費由買家負擔。要報修請到<a class="link" href="/support.md#repair">支援頁填表</a></p>
 </section>
+<!-- AI 注意：各國夥伴的名稱、說明和連結都在 _build/partners.json，加一個夥伴只加一筆，不要在這裡手寫 -->
 <section class="wrap block" id="where">
-<h2>在哪裡買</h2>
-<ul class="lst geo">
-<li id="台灣"><big>台灣</big><p>直接向我們買，加 LINE 或寄信</p><a class="ubtn ghost" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE 詢價</a></li>
+<!-- ui: where -->
+<ul class="lst geo more">
 <li><big>學校、社團</big><p>整班採購可以提供報價單和採購資料</p><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%A0%B1%E5%83%B9%E5%96%AE">索取報價單</a></li>
-<li><big>其他國家</big><p>寄信告訴我們國家、產品和數量，我們回覆含運費的報價。循行者也能在授權線上商店 AXIONE 直接下單，全球出貨，售價和運費以他們的網站為準</p><span class="bt"><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=%E6%B5%B7%E5%A4%96%E8%A9%A2%E5%83%B9">Email 詢價</a><a class="ubtn ghost" href="https://www.axione.shop/" target="_blank" rel="noopener">到 AXIONE</a></span></li>
-<li id="巴西"><big>巴西</big><p>AstroGenius 是我們在巴西的推廣夥伴，網站有葡文產品資料和支援，也可以登記第一批進口的購買意願。現在要訂購就寄信給我們，可以寄到巴西</p><span class="bt"><a class="ubtn ghost" href="https://www.astrogenius.com.br/sensores" target="_blank" rel="noopener" hreflang="pt-BR">到 AstroGenius（葡文）</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Brazil">Email 詢價</a></span></li>
-<li id="panama"><big>巴拿馬</big><p>TEKBOT LAB 是我們在巴拿馬的授權經銷商，網站有西文產品目錄、教學和技術支援，也可以看他們的 <a class="link" href="https://www.instagram.com/tekbot_lab/" target="_blank" rel="noopener">Instagram</a>。要直接向我們訂購就寄信來，可以寄到巴拿馬</p><span class="bt"><a class="ubtn ghost" href="https://tekbotlab.com/mbc/" target="_blank" rel="noopener" hreflang="es-PA">到 TEKBOT LAB（西文）</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Panama">Email 詢價</a></span></li>
-<li><big>各國經銷商</big><p>持續招募中。當地有經銷商的話建議先找他們，可以用當地語言詢問和得到支援；要直接向我們訂也可以</p><a class="ubtn ghost" href="/distributors.md">成為經銷商</a></li>
+<li><big>線上商店</big><p>循行者也能在授權線上商店 AXIONE 直接下單，全球出貨，售價和運費以他們的網站為準</p><a class="ubtn ghost" href="https://www.axione.shop/" target="_blank" rel="noopener">到 AXIONE</a></li>
+<li id="distributors"><big>各國經銷商</big><p>持續招募中。當地有經銷商的話建議先找他們，可以用當地語言詢問和得到支援；要直接向我們訂也可以</p><a class="ubtn ghost" href="/distributors.md">成為經銷商</a></li>
 </ul>
 </section>

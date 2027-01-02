@@ -1,0 +1,51 @@
+{
+  "//": "「哪裡買得到」的夥伴資料，只有這一份：地圖、選單、圖例、卡片、首頁和購買頁都讀它。加一個夥伴＝在 partners 加一筆。country 是兩碼國家碼（worldmap.json 有的都能用）；type 是下面 types 的其中一種；id 是網址 #錨點（不寫就用國家碼小寫）；label 寫 left 時，地圖上的名字放在圓點左邊；mail、waitlist 可以蓋掉 types 的設定。圖例只會列出有用到的 type。text 可以放 <a> 連結。",
+  "types": {
+    "excl": { "zh": "獨家代理", "en": "Exclusive distributor", "mail": false, "waitlist": false },
+    "dist": { "zh": "授權經銷商", "en": "Authorized distributor", "mail": true, "waitlist": true },
+    "promo": { "zh": "推廣夥伴", "en": "Promotion partner", "mail": true, "waitlist": false }
+  },
+  "partners": [
+    {
+      "country": "TW", "type": "dist", "id": { "zh": "台灣", "en": "taiwan" }, "mail": false, "waitlist": false,
+      "zh": {
+        "tag": "台灣總部和授權線上商店",
+        "name": "向我們買，或到 AXIONE",
+        "text": "加 LINE 或寄信向我們買。AXIONE 有賣循行者，售價和運費以他們的網站為準",
+        "links": [["LINE 詢價", "https://line.me/R/ti/p/@692vcvuk"], ["到 AXIONE", "https://www.axione.shop/"]]
+      },
+      "en": {
+        "tag": "Head office and authorized online store, Taiwan",
+        "name": "Order from us or AXIONE",
+        "text": "Order from us on LINE. Prices in Taiwan dollars are on the <a class=\"link\" href=\"/where-to-buy.html\" hreflang=\"zh-TW\">Chinese page</a>. AXIONE sells the Pathfinder at its own prices and shipping rates",
+        "links": [["LINE @692vcvuk", "https://line.me/R/ti/p/@692vcvuk"], ["Go to AXIONE", "https://www.axione.shop/"]]
+      }
+    },
+    {
+      "country": "PA", "type": "dist", "id": { "zh": "panama", "en": "panama" }, "label": "left",
+      "zh": {
+        "name": "TEKBOT LAB",
+        "text": "網站有西文產品目錄、教學和技術支援，也可以看他們的 <a class=\"link\" href=\"https://www.instagram.com/tekbot_lab/\" target=\"_blank\" rel=\"noopener\">Instagram</a>。要直接向我們訂購就寄信來，可以寄到巴拿馬",
+        "links": [["到 TEKBOT LAB（西文）", "https://tekbotlab.com/mbc/", "es-PA"]]
+      },
+      "en": {
+        "name": "TEKBOT LAB",
+        "text": "Their site has a product catalog, tutorials and technical support in Spanish. They are also on <a class=\"link\" href=\"https://www.instagram.com/tekbot_lab/\" target=\"_blank\" rel=\"noopener\">Instagram</a>. To order from us, email us and we ship to Panama",
+        "links": [["Go to TEKBOT LAB (Spanish)", "https://tekbotlab.com/mbc/", "es-PA"]]
+      }
+    },
+    {
+      "country": "BR", "type": "promo", "id": { "zh": "巴西", "en": "brazil" },
+      "zh": {
+        "name": "AstroGenius",
+        "text": "網站有葡文產品資料和支援，也可以登記第一批進口的購買意願。現在要訂購就寄信給我們，可以寄到巴西",
+        "links": [["到 AstroGenius（葡文）", "https://www.astrogenius.com.br/sensores", "pt-BR"]]
+      },
+      "en": {
+        "name": "AstroGenius",
+        "text": "Their site has product information and support in Portuguese, and an interest list for the first import. To order now, email us and we ship to Brazil",
+        "links": [["Go to AstroGenius (Portuguese)", "https://www.astrogenius.com.br/sensores", "pt-BR"]]
+      }
+    }
+  ]
+}

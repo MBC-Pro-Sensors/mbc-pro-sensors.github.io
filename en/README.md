@@ -17,4 +17,7 @@
 <div class="sec-h"><h2>Competition results</h2><a class="link" href="/en/competitions.md">See all results</a></div>
 <!-- ui: results-home -->
 </div></section>
+<section class="sec" id="where"><div class="wrap">
+<!-- ui: where -->
+</div></section>
 </div>

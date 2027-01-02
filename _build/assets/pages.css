@@ -384,6 +384,34 @@ details[open] summary .ico { transform: rotate(180deg); }
 .sp-preview { max-height: 360px; overflow: auto; padding: 16px 20px; border-radius: var(--r-s); background: var(--mat); font: 14px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .sp-form:not(.sp-ready) :is(.sp-btns, .sp-preview-box) { opacity: .5; pointer-events: none; }
 
+/* 哪裡買得到：選國家＋地圖（首頁最下面、購買頁）。卡片疊在同一格，換國家時高度不變 */
+.where { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 48px; align-items: center; }
+.where-pick label { display: block; margin: 20px 0 8px; font-weight: 600; }
+.where select { width: 100%; height: 56px; padding: 0 14px; border: 2px solid var(--ink); border-radius: var(--r-s); background: var(--mat); color: var(--ink); font: 600 18px var(--font); cursor: pointer; }
+.where-a { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 20px; border-radius: var(--r); background: var(--mat-2); }
+.where-a li { padding: 24px; scroll-margin-top: 196px; } .where-a li + li { border-top: 1px solid var(--rule); }
+.js .where-a li { grid-area: 1 / 1; border: 0; visibility: hidden; } .js .where-a li.on { visibility: visible; }
+.where-a p { line-height: 1.6; text-wrap: pretty; } .where-a h3 { margin: 4px 0; font-size: 26px; line-height: 1.35; }
+.where-a .k { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink-2); } .where-a .w { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
+.where-a .ubtn { width: 100%; margin-top: 12px; white-space: normal; text-align: center; } .where-a hr { margin: 18px 0 14px; border: 0; border-top: 1px solid var(--rule); }
+html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display: none; } html:not(.js) .where-a li { scroll-margin-top: 16px; }
+.wm { position: relative; container-type: inline-size; aspect-ratio: 1000 / 466; } .wm > img, .wm > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wm-on { pointer-events: none; stroke: var(--mat); stroke-width: .8; } .wm-on path { pointer-events: auto; } .wm path[data-c] { cursor: pointer; } .wm path[data-c]:hover { opacity: .75; }
+.wm-land .sel { fill: var(--ink); } .wm-land circle.sel { stroke: var(--ink); stroke-width: 11px; vector-effect: non-scaling-stroke; }
+.wm-on .dist { fill: var(--teal); } .wm-on .promo { fill: url(#wm-hat); stroke: var(--teal); } .wm-on .excl { fill: var(--h-ev3); }
+#wm-hat path { stroke: none; } #wm-hat .a { fill: #d4f1f0; } #wm-hat .b { fill: var(--teal); }
+/* 圓點和名字整塊都能按，高度 44px */
+.wm-pin { position: absolute; display: flex; align-items: center; gap: max(8px, var(--g) * 1cqw - 6px); height: 44px; margin: -22px 0 0 -14px; padding-left: 4px; color: #fff; font-size: 16px; line-height: 1.35; white-space: nowrap; }
+.wm-pin.l { flex-direction: row-reverse; margin: -22px -14px 0 0; padding: 0 4px 0 0; }
+.wm-pin i { width: 20px; height: 20px; flex: none; border: 3px solid var(--mat); border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); background: var(--teal); }
+.wm-pin.promo i { background: #d4f1f0; } .wm-pin.excl i { background: var(--h-ev3); }
+.wm-pin b { padding: 5px 11px; border-radius: var(--r-s); background: var(--ink); }
+.wm-pin.sel i { background: var(--ink); box-shadow: 0 0 0 3px var(--ink), 0 0 0 8px rgba(10, 186, 181, .4); } .wm-pin.sel { z-index: 1; }
+.wm-lg { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; } .wm-lg li { display: flex; align-items: center; gap: 10px; }
+.wm-sw { flex: none; width: 18px; height: 18px; border-radius: 4px; background: #dfe5e5; } .where-a [data-c=""] .wm-sw { background: #c6d0d1; }
+.wm-sw.dist { background: var(--teal); } .wm-sw.excl { background: var(--h-ev3); } .wm-sw.promo { background: repeating-linear-gradient(135deg, var(--teal) 0 3px, #d4f1f0 3px 7px); box-shadow: inset 0 0 0 1px var(--teal); }
+.lst.more { margin-top: 48px; }
+
 /* 沒有左邊界可以放黑線的寬度 */
 @media (max-width: 1375px) {
   .hero-line .w { display: none; } .hero-line .n { display: inline; }
@@ -437,3 +465,13 @@ details[open] summary .ico { transform: rotate(180deg); }
   .fix .opt { font-size: 14px; } .rep .acc > summary { padding: 16px 20px; } .rep .acc > summary h2 { font-size: 20px; }
   .sp-form { padding: 20px; } .sp-grid { grid-template-columns: minmax(0, 1fr); } .sp-btns .ubtn { width: 100%; }
 }
+
+/* 哪裡買得到：平板以下改成上下排；手機的名字縮小 */
+@media (max-width: 960px) { .where { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 760px) {
+  .where h2 + .where-pick label { margin-top: 16px; } .where-a li { padding: 20px; }
+  .wm { margin-inline: -14px; } .wm-pin { gap: max(6px, var(--g) * 1cqw - 4px); margin-left: -11px; font-size: 13px; } .wm-pin.l { margin-right: -11px; }
+  .wm-pin i { width: 14px; height: 14px; border-width: 2px; } .wm-pin b { padding: 3px 7px; } .wm-pin.sel i { box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px rgba(10, 186, 181, .4); }
+  .wm-lg { gap: 6px 18px; margin-top: 16px; font-size: 15px; } .lst.more { margin-top: 40px; }
+}
+@media (max-width: 375px) { .wm-pin { font-size: 12px; } .wm-pin b { padding: 3px 5px; } }

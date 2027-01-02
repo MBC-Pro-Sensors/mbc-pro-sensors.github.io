@@ -4,6 +4,7 @@
 // Markdown 裡用 <!-- ui: 名稱 --> 插入清單，名稱見最下面的 blocks。
 import fs from 'node:fs';
 import path from 'node:path';
+import { createWhere } from './where.mjs';
 
 const ICO = {
   right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -275,7 +276,8 @@ export function createUi(ctx) {
       : `接 ${HN(h, lang)} 的這幾款，訂購前請先${ask(lang, 'link', '用 LINE 問我們')}，我們會確認能不能出貨、什麼時候出貨：${list}。`));
   };
 
-  const blocks = { 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
+  const where = createWhere({ BUILD, MAIL, pre, version: ctx.version });
+  const blocks = { where: where.block, 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
     if (!blocks[n] || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
@@ -286,5 +288,5 @@ export function createUi(ctx) {
     const [name, s, h] = card(k, lang);
     return { '@type': 'ListItem', position: i + 1, name, description: lang === 'en' ? `${s} (${h})` : `${s}（${h}）`, url: `${site}${pre(lang)}/sensors/${k}/`, image: `${site}/images/home/p-${k}.webp` };
   });
-  return { D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey };
+  return { D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

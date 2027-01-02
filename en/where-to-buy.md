@@ -36,14 +36,9 @@
 <h2>How ordering works</h2>
 <ol class="four how"><li><big>Ask</big><p>Email us your hub or board, the products, the quantities and your country</p></li><li><big>Get a quote</big><p>We reply within 3 business days. The quote includes shipping</p></li><li><big>Pay</big><p>Email us about payment <a class="link" href="mailto:contactmbcrobot@gmail.com?subject=Payment">contactmbcrobot<wbr>@gmail.com</a></p></li><li><big>We ship</big><p>We send your order to your country after you confirm it</p></li></ol>
 </section>
-<!-- AI 注意：一個國家一列，新的國家接在巴西後面、台灣前面，id 用英文小寫國名 -->
+<!-- AI 注意：各國夥伴的名稱、說明和連結都在 _build/partners.json，加一個夥伴只加一筆，不要在這裡手寫 -->
 <section class="wrap block" id="where">
-<h2>In your country</h2>
-<ul class="lst geo">
-<li id="brazil"><big>Brazil</big><p>AstroGenius is our promotion partner in Brazil. Their site has product information and support in Portuguese, and an interest list for the first import. To order now, email us and we ship to Brazil</p><span class="bt"><a class="ubtn ghost" href="https://www.astrogenius.com.br/sensores" target="_blank" rel="noopener" hreflang="pt-BR">Go to AstroGenius (Portuguese)</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Brazil">Email us</a></span></li>
-<li id="panama"><big>Panama</big><p>TEKBOT LAB is our authorized distributor in Panama. Their site has a product catalog, tutorials and technical support in Spanish. They are also on <a class="link" href="https://www.instagram.com/tekbot_lab/" target="_blank" rel="noopener">Instagram</a>. To order from us, email us and we ship to Panama</p><span class="bt"><a class="ubtn ghost" href="https://tekbotlab.com/mbc/" target="_blank" rel="noopener" hreflang="es-PA">Go to TEKBOT LAB (Spanish)</a><a class="ubtn ghost" href="mailto:contactmbcrobot@gmail.com?subject=Order%20from%20Panama">Email us</a></span></li>
-<li id="taiwan"><big>Taiwan</big><p>Order from us on LINE. Prices in Taiwan dollars are on the Chinese page</p><a class="ubtn ghost" href="/where-to-buy.md" hreflang="zh-TW">Chinese page</a></li>
-</ul>
+<!-- ui: where -->
 </section>
 <section class="wrap block" id="warranty">
 <h2>Warranty and replacement</h2>

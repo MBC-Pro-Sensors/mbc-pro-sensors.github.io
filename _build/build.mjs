@@ -894,7 +894,7 @@ ${ui.footer(lang, { credit })}`}${/class="[^"]*\bblocks\b/.test(body) ? `
 }
 
 // 新版外觀（site-ui.mjs）
-const ui = createUi({ BUILD, ROOT, GI, PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
+const ui = createUi({ BUILD, ROOT, GI, PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, version: () => BUILD_ID, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
 const productPage = createProductPage({ BUILD, GI, PRODUCTS: PRODUCT_DATA, ui, enter: gEnter, quote: prefilledQuote, escAttr });
 
 // -------------------------------------------------------------------- build
@@ -928,6 +928,7 @@ for (const f of tracked) {
   fs.copyFileSync(src, dst);
 }
 fs.cpSync(path.join(BUILD, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+ui.whereAssets(path.join(OUT, 'assets')); // 世界地圖底圖、時區表
 // 互動教學頁的樣式：字型跟 shell.css 一樣，表格跟 content.css 一樣，建置時接在後面，不用維護兩份
 {
   const css = (f) => fs.readFileSync(path.join(BUILD, 'assets', f), 'utf8');
