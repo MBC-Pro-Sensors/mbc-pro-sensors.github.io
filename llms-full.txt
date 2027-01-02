@@ -90,7 +90,7 @@
 **A**: 感應器上有專用校準按鍵。按住按鈕 0.5 秒，綠燈亮起後 5 秒內將感應器在賽道的白色區域與黑色線條上方來回滑動，綠燈熄滅即自動儲存（不用再按），關機後校準數據仍保存在感應器內部。
 
 ### Q5: MBC 產品可以用在比賽嗎？
-**A**: 由各比賽主辦單位決定，報名前請先問主辦單位。有哪些隊伍帶去比賽，請看比賽成績：https://mbc-pro-sensors.github.io/competitions.html
+**A**: 由各比賽主辦單位決定，報名前請先問主辦單位。有哪些隊伍帶去比賽，請看影片頁：https://mbc-pro-sensors.github.io/competitions.html
 
 ### Q6: 測距者的雷射對眼睛安全嗎？神攝手會用到 Wi-Fi 嗎？
 **A**: 測距者 2 路與 8 路使用 Class 1 雷射元件（IEC 60825-1:2014），正常使用下對眼睛安全，需要書面證明可以向我們索取。神攝手的韌體沒有任何 Wi-Fi 或藍牙程式碼，跟主機之間用線材連接。
@@ -101,7 +101,7 @@
 ---
 
 ## 5. 官方資源與程式庫連結
-- 比賽成績：https://mbc-pro-sensors.github.io/competitions.html（English: https://mbc-pro-sensors.github.io/en/competitions.html）
+- 比賽影片：https://mbc-pro-sensors.github.io/competitions.html（English: https://mbc-pro-sensors.github.io/en/competitions.html）
 - English FAQ：https://mbc-pro-sensors.github.io/en/faq.html
 - 官方文檔入口：https://mbc-pro-sensors.github.io/
 - Line8 產品與校準說明：https://mbc-pro-sensors.github.io/sensors/line8/

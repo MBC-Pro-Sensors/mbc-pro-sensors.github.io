@@ -32,7 +32,7 @@ No. In the official app it requires **Python text mode**. The EXP6 works with **
 
 ### Can I use MBC sensors in competitions?
 
-That is up to each organizer. Please ask them before you register. Teams that already compete with our sensors are listed in the [Competition Results](/en/competitions.md).
+That is up to each organizer. Please ask them before you register. Teams that already compete with our sensors are listed on the [Videos](/en/competitions.md) page.
 
 ### Is the laser in the Ranger sensors eye-safe?
 

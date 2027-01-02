@@ -151,9 +151,6 @@ ok('這款沒有 EV3 → 不顯示「繼續用」', cont.hidden === true && cont
 // 主機頁籤：索引有這個主機、不在未驗證／未推出名單；site-ui.json 的 ask、testing 另外標示
 const listed = (m, k, h) => (UI[m][k] || []).includes(h);
 const hasHost = (k, h) => (k === 'unicam' ? h in UNICAM : !!hostsOf(k)[h]);
-const onHost = (h) => UI.order.filter((k) => hasHost(k, h) && !listed('unverified', k, h) && !listed('coming', k, h));
-const askOn = (h) => onHost(h).filter((k) => listed('ask', k, h));
-const testOn = (h) => onHost(h).filter((k) => listed('testing', k, h)); // 標「測試中」
 const tagOf = (k, h) => (!hasHost(k, h) ? '沒有' : listed('ask', k, h) || listed('unverified', k, h) ? '請先問' : listed('testing', k, h) ? '測試中' : listed('coming', k, h) ? '即將推出' : '');
 const PROD = `[...document.querySelectorAll('.lp-ps button')].map((b) => b.dataset.key + ':' + (b.querySelector('.hp-tag').hidden ? '' : b.querySelector('.hp-tag').textContent.slice(0, 4).trim()) + (b.classList.contains('off') ? '-' : '')).join()`;
 const shownId = (id) => `!!document.getElementById('${id}').getClientRects().length`;
@@ -192,7 +189,7 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
   await tab.goto(`${BASE}/sensors/line16/spike/`);
   const PANE = `(() => { const on = [...document.querySelectorAll('#hp [data-pane]')].filter((x) => x.getClientRects().length); return { cur: document.querySelector('.hp-sw [aria-current]').dataset.sw, on: [...new Set(on.map((x) => x.dataset.pane))].join(), q: location.search } })()`;
   let pn = await tab.eval(PANE);
-  ok(`${label}：SPIKE 先顯示 Pybricks`, pn.cur === 'pybricks' && pn.on === 'pybricks', JSON.stringify(pn));
+  ok(`${label}：SPIKE 先顯示樂高官方 App`, pn.cur === 'official' && pn.on === 'official', JSON.stringify(pn));
   await tab.click('.hp-sw a[data-sw="mbcblocks"]'); await sleep(120);
   pn = await tab.eval(PANE);
   ok(`${label}：換成 MBC 積木網站`, pn.cur === 'mbcblocks' && pn.on === 'mbcblocks' && pn.q === '?sw=mbcblocks', JSON.stringify(pn));
@@ -200,11 +197,12 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
   pn = await tab.eval(PANE);
   ok(`${label}：換一款產品還記得軟體`, pn.cur === 'mbcblocks' && pn.on === 'mbcblocks', JSON.stringify(pn));
   await tab.eval('localStorage.clear(), 1');
-  // 首頁主機方塊的數量跟資料一致（只寫能用的款數；要先問的在教學頁和產品頁標）
-  await tab.goto(BASE + '/');
-  const tiles = await tab.eval(`[...document.querySelectorAll('.hosts .host')].map((a) => a.getAttribute('href').split('#')[1] + ':' + [...a.querySelectorAll('.small')].map((s) => s.textContent.match(/\\d+/)[0]).join('+')).join(' ')`);
-  const wantTiles = GI.hosts.map(({ id: h }) => `${h}:${onHost(h).length - askOn(h).length - testOn(h).length}`).join(' ');
-  ok(`${label}：首頁主機方塊的數量對`, tiles === wantTiles, tiles);
+  // 首頁點主機：到教學入口，那台主機已經選好
+  for (const { id: h } of GI.hosts) {
+    await tab.goto(BASE + '/');
+    await clickNav(`.hosts a[href="/learn/#${h}"]`);
+    ok(`${label}：首頁點 ${h} 就選好主機`, await tab.eval(`location.pathname === '/learn/' && document.querySelector('.lp-hs [data-h="${h}"]').getAttribute('aria-pressed') === 'true' && ${shownId('pick-p')}`));
+  }
   // 產品頁：要先問的主機有標籤，選到才出現提醒
   for (const [en, k] of [[false, 'tof8'], [true, 'tof8'], [false, 'ps4'], [false, 'tof2'], [false, 'line8']]) {
     await tab.goto(`${BASE}${pre(en)}/sensors/${k}/`);

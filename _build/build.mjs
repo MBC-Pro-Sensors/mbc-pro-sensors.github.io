@@ -1187,7 +1187,7 @@ sm.push('</urlset>', '');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sm.join('\n'));
 
 // 3.5 拿掉的頁面：舊網址自動轉到新頁（別人貼過的連結不會斷），不進 sitemap 和站內搜尋
-const GONE = { '/wro-rules.html': ['/competitions.html', '比賽成績'], '/en/wro-rules.html': ['/en/competitions.html', 'Competition results'] };
+const GONE = { '/wro-rules.html': ['/competitions.html', '影片'], '/en/wro-rules.html': ['/en/competitions.html', 'Videos'] };
 for (const [from, [to, name]] of Object.entries(GONE)) {
   fs.writeFileSync(path.join(OUT, from), `<!DOCTYPE html>
 <html lang="${from.startsWith('/en/') ? 'en' : 'zh-TW'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} | MBC-Pro Sensors</title><link rel="canonical" href="${SITE + to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">${name}</a></p></body></html>

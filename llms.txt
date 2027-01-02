@@ -59,9 +59,9 @@ MBC-Pro Sensors 解決了樂高原廠感測器在機器人競賽中的痛點（�
 | 陀螺儀 IMU 九軸 | 2,500 |
 | MBC Servo4 舵機擴充器（適用 SPIKE™）（開發中） | 洽詢 |
 
-## 比賽成績 (Competition Results)
+## 比賽影片和成績 (Competition Videos)
 
-- [比賽成績](https://mbc-pro-sensors.github.io/competitions.html) / [Competition Results (English)](https://mbc-pro-sensors.github.io/en/competitions.html): 帶 MBC 感應器參加 WRO 的隊伍、組別、名次與影片。
+- [影片](https://mbc-pro-sensors.github.io/competitions.html) / [Videos (English)](https://mbc-pro-sensors.github.io/en/competitions.html): 帶 MBC 感應器參加 WRO 的隊伍、組別、名次與影片。
 - 能不能在比賽使用，由各比賽主辦單位決定，報名前請先問主辦單位。Eligibility is up to each organizer; please ask them before you register.
 
 ## 深入知識庫 (Full Documentation)

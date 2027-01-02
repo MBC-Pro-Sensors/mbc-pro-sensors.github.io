@@ -1,7 +1,7 @@
 {
-  "_about": "2026-12 改版的短文案：產品卡、主機、比賽成績。首頁、教學、購買、支援共用。價格在 products.json（msrp），比賽規則由主辦單位公布，這兩樣都不寫在這裡。",
+  "_about": "2026-12 改版的短文案：產品卡、主機、影片頁和首頁的比賽成績。首頁、教學、購買、支援共用。價格在 products.json（msrp），比賽規則由主辦單位公布，這兩樣都不寫在這裡。",
   "order": ["line8", "line16", "tof2", "tof8", "unicam", "ps4", "ps2", "exp6", "imu"],
-  "_tasks": "首頁產品照「想做什麼」分組；兩款的佔兩格、一款的佔一格，湊滿 3 格一列。每款都要出現一次",
+  "_tasks": "首頁產品照「想做什麼」分組，一次打開一組，第一組先打開。每款都要出現一次",
   "tasks": [
     { "zh": "跟著線走", "en": "Follow a line", "items": ["line8", "line16"] },
     { "zh": "認顏色和形狀", "en": "Recognize colors and shapes", "items": ["unicam"] },
@@ -55,6 +55,16 @@
       "zh": ["陀螺儀 IMU 九軸", "走直線、轉角度都準", "{ok}，沒有 SPIKE 版"],
       "en": ["IMU 9-Axis Gyro", "Drives straight and turns to the exact angle", "{ok}, no SPIKE edition"]
     }
+  },
+  "_kinds": "首頁產品名稱旁邊的小字：這是什麼東西。名稱本身看得出來的（EXP6、陀螺儀）不用寫",
+  "kinds": {
+    "line8": { "zh": "循線感應器", "en": "Line sensor" },
+    "line16": { "zh": "循線感應器", "en": "Line sensor" },
+    "tof2": { "zh": "雷射測距感應器", "en": "Laser distance sensor" },
+    "tof8": { "zh": "雷射測距感應器", "en": "Laser distance sensor" },
+    "unicam": { "zh": "相機感應器", "en": "Camera sensor" },
+    "ps4": { "zh": "手把接收器", "en": "Gamepad receiver" },
+    "ps2": { "zh": "手把接收器", "en": "Gamepad receiver" }
   },
   "pickNames": {
     "ps4": { "zh": "掌控者 PS4／5", "en": "Controller PS4/PS5" },
@@ -135,9 +145,10 @@
       "en": { "rank": "Competed", "title": "WRO 2025 International Final, Singapore, Elementary", "text": "Coach Laumo's team, using the Pathfinder" }
     }
   ],
+  "_resultsHome": "首頁三行：ref 是上面 results 的第幾筆（名次、影片從那裡拿），後面兩段是標題和說明",
   "resultsHome": [
-    { "video": "eqOu4tsxHf0", "zh": ["WRO 2026 國際決賽", "馬來西亞 ZYRIX Robotics 兩支隊伍，用循行者"], "en": ["WRO 2026 International Final", "Two teams from ZYRIX Robotics, Malaysia, using the Pathfinder"] },
-    { "ref": 2, "zh": ["WRO 2026 台灣北區賽 高中組", "LauXiao 教練的隊伍，用循行者 8 路"], "en": ["WRO 2026 Taiwan Northern Regional, Senior", "Coach LauXiao's team, using the Pathfinder 8-Way"] },
-    { "ref": 3, "zh": ["WRO 2025 線上賽 國小組", "Laumo 教練的隊伍，用循行者"], "en": ["WRO 2025 Taiwan Online Competition, Elementary", "Coach Laumo's team, using the Pathfinder"] }
+    { "ref": 0, "zh": ["WRO 2026 RoboMission Junior", "馬來西亞 ZYRIX Robotics，用循行者"], "en": ["WRO 2026 RoboMission Junior", "ZYRIX Robotics, Malaysia, using the Pathfinder"] },
+    { "ref": 2, "zh": ["WRO 2026 台灣北區賽 高中組", "LauXiao 教練，用循行者 8 路"], "en": ["WRO 2026 Taiwan Northern Regional, Senior", "Coach LauXiao, using the Pathfinder 8-Way"] },
+    { "ref": 3, "zh": ["WRO 2025 線上賽 國小組", "Laumo 教練，用循行者"], "en": ["WRO 2025 Taiwan Online Competition, Elementary", "Coach Laumo, using the Pathfinder"] }
   ]
 }

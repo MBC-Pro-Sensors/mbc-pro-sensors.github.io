@@ -1,8 +1,8 @@
 <!-- layout: site -->
-<!-- title: Competition Results: WRO Teams Using MBC Sensors | MBC-Pro Sensors -->
+<!-- title: Competition Videos: WRO Teams Using MBC Sensors | MBC-Pro Sensors -->
 <!-- description: WRO teams that raced with the MBC Pathfinder: the 2026 International Final (Junior and Senior), 2nd place at the Taiwan Northern Regional and 1st place in the 2025 online event, each with video. -->
 <section class="wrap ph">
-<h1>Competition results</h1>
+<h1>Videos</h1>
 <p>These teams raced with our sensors. Watch how their robots run</p>
 </section>
 <section class="wrap">

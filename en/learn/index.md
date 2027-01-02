@@ -4,6 +4,7 @@
 <section class="wrap lp-head">
 <h1>Tutorials</h1>
 <p>Pick your hub, then your product. Everything you need is on one page</p>
+<p class="lp-fix">No readings, or something broke? <a class="link" href="/en/support.html">Support and repairs</a></p>
 </section>
 <section class="wrap">
 <!-- ui: finder -->
@@ -20,7 +21,7 @@
 <!-- ui: learn-list -->
 <div class="lp-x">
 <div><h2>Not sure which one to buy?</h2><p>Start with what your robot should do, then pick the edition for your hub</p><a class="link" href="/en/#products">See all products</a></div>
-<div><h2>Still stuck?</h2><p>Send our engineers a short video. We reply within 3 business days</p><a class="link" href="/en/contact.html">Contact us</a></div>
+<div><h2>Still stuck?</h2><p>Check the common questions, then send the report form. We reply within 3 business days</p><a class="link" href="/en/support.html">Support and repairs</a><a class="link" href="/en/downloads.html">All downloads</a><a class="link" href="/en/contact.html">Contact us</a></div>
 </div>
 <p class="small mute old">Using the older ESP32-CAM camera (School or WRO edition)? <a class="link" href="/en/sensors/esp32cam/index.md">Its tutorials are here</a></p>
 </section>

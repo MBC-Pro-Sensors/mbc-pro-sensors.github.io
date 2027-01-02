@@ -4,6 +4,7 @@
 <section class="wrap lp-head">
 <h1>找教學</h1>
 <p>選主機，再選產品，要的資料都在同一頁</p>
+<p class="lp-fix">讀不到值、壞掉了？<a class="link" href="/support.html">支援與報修</a></p>
 </section>
 <section class="wrap">
 <!-- ui: finder -->
@@ -28,7 +29,7 @@
 </div>
 <div class="lp-x">
 <div><h2>還不知道該買哪一款？</h2><p>先看想讓機器人做什麼，再照主機選版本</p><a class="link" href="/#products">看全部產品</a></div>
-<div><h2>還是不行？</h2><p>拍一段影片傳給工程師，3 個工作天內回覆</p><a class="link" href="/contact.html">聯絡我們</a></div>
+<div><h2>還是不行？</h2><p>先看常見問題，再填表報修，3 個工作天內回覆</p><a class="link" href="/support.html">支援與報修</a><a class="link" href="/downloads.html">全部下載</a><a class="link" href="/contact.html">聯絡我們</a></div>
 </div>
 <p class="small mute old">找神攝手舊版（學校版、WRO 版）的教學，<a class="link" href="/sensors/esp32cam/index.md">到這裡</a></p>
 </section>

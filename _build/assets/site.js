@@ -266,9 +266,12 @@
     try { localStorage.setItem('mbc.product', hp.dataset.p); localStorage.setItem('mbc.host', hp.dataset.h); } catch (e) {}
     if (tabs.length) {
       var want = new URLSearchParams(location.search).get('sw');
+      // 網址的 #段落 只在某一種軟體裡：先換到那一種，不然段落是藏起來的
+      var goal = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null, inside = goal && goal.closest('[data-pane]');
+      if (!has(want) && inside) want = inside.dataset.pane;
       if (!has(want)) { try { want = localStorage.getItem('mbc.sw'); } catch (e) {} }
       if (has(want) && want !== hp.dataset.def) show(want);
-      if (location.hash) { var goal = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (goal) goal.scrollIntoView(); }
+      if (goal) goal.scrollIntoView();
       tabs.forEach(function (a) { a.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // 要開新分頁就讓它開細節頁
         e.preventDefault();

@@ -5,10 +5,10 @@ import path from 'node:path';
 
 // 圖外面那個標籤 → 那一格在手機、平板、電腦的寬度（CSS 像素）。改了 pages.css、docs.css 的格子寬度要一起改。
 const CELL = [
-  [/class="hero-pic"/, '(max-width: 760px) 320px, (max-width: 1020px) calc(100vw - 380px), 640px'],
+  [/class="pic"/, '(max-width: 600px) 150px, (max-width: 960px) 200px, 340px'],
+  [/class="pic one"/, '(max-width: 960px) 254px, 560px'],
   [/class="tile"/, '(max-width: 760px) calc(100vw - 40px), (max-width: 1248px) 56vw, 668px'],
-  [/class="p"/, '(max-width: 760px) calc(50vw - 48px), (max-width: 1248px) 31vw, 336px'],
-  [/class="host"/, '(max-width: 760px) calc(33vw - 21px), (max-width: 1100px) 31vw, 180px'],
+  [/class="host"/, '(max-width: 960px) calc(33vw - 21px), 187px'],
   [/\bdata-key=/, '(max-width: 860px) calc(33vw - 32px), (max-width: 1100px) 22vw, 200px'],
   [/\bdata-h=/, '(max-width: 860px) calc(33vw - 32px), (max-width: 1100px) 30vw, 164px'],
   [/class="hp-pic"/, '(max-width: 860px) 174px, (max-width: 1100px) 320px, 440px'],

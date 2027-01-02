@@ -1,16 +1,18 @@
-// 新版外觀（2026-12 改版）：上方選單、頁尾、產品卡、主機、比賽成績、價格表、說明文件左側選單。
+// 新版外觀（2026-12 改版）：上方選單、頁尾、產品卡文字、影片頁、價格表、說明文件左側選單。首頁的區塊在 home-page.mjs。
 // build.mjs 把資料和工具傳進來（createUi(ctx)），這個檔只管組 HTML。
 // 短文案在 site-ui.json，價格與規格在 products.json；頁面文字在各自的 .md。
 // Markdown 裡用 <!-- ui: 名稱 --> 插入清單，名稱見最下面的 blocks。
 import fs from 'node:fs';
 import path from 'node:path';
 import { createWhere } from './where.mjs';
+import { createHome } from './home-page.mjs';
 
 const ICO = {
   right: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
   chev: '<path d="m6 9 6 6 6-6"/>',
   play: '<path d="M6 3v18l14-9z"/>',
+  pause: '<path d="M8 5v14M16 5v14"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
   chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
@@ -19,10 +21,10 @@ const ICO = {
 export const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICO[n]}</svg>`;
 
 const NAV = {
-  zh: [['products', '產品', '/#products'], ['learn', '教學', '/learn/'], ['results', '比賽成績', '/competitions.html'], ['buy', '購買', '/where-to-buy.html'], ['support', '支援', '/support.html']],
-  en: [['products', 'Products', '/en/#products'], ['learn', 'Tutorials', '/en/learn/'], ['results', 'Results', '/en/competitions.html'], ['buy', 'Where to buy', '/en/where-to-buy.html'], ['support', 'Support', '/en/support.html']],
+  zh: [['products', '產品', '/#products'], ['learn', '教學', '/learn/'], ['results', '影片', '/competitions.html'], ['buy', '購買', '/where-to-buy.html']],
+  en: [['products', 'Products', '/en/#products'], ['learn', 'Tutorials', '/en/learn/'], ['results', 'Videos', '/en/competitions.html'], ['buy', 'Buy', '/en/where-to-buy.html']],
 };
-// 這個網址算在上方選單的哪一項
+// 這個網址算在上方選單的哪一項。支援那幾頁（support）選單上沒有，header() 標在「教學」
 function navKey(url) {
   const u = url.replace(/^\/en\//, '/');
   if (/^\/sensors\/\w+\/\w+\/$/.test(u)) return 'learn'; // 產品 × 主機頁
@@ -30,38 +32,36 @@ function navKey(url) {
   if (/^\/(learn|articles)\//.test(u)) return 'learn';
   if (/^\/competitions\./.test(u)) return 'results';
   if (/^\/(where-to-buy|guide|distributors)\./.test(u)) return 'buy';
-  if (/^\/(support|faq|downloads|pybricks-blocks|contact|i2c-protocol|makeblock|matrix|microbit|reference)\./.test(u)) return 'support';
+  if (/^\/(support|faq|downloads|pybricks-blocks|i2c-protocol|makeblock|matrix|microbit|reference)\./.test(u)) return 'support';
   return '';
 }
 
 const T = {
   zh: {
     home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 詢價', copy: '複製', gmail: '用 Gmail 開啟',
-    ask: '有問題，直接問工程師', askSub: '告訴我們你的主機型號，3 個工作天內回覆', company: '公司', social: '看我們的影片和貼文',
-    companyLinks: [['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
+    ask: '有問題，直接問工程師', askSub: '告訴我們你的主機型號，3 個工作天內回覆', more: '更多', social: '影片和貼文',
+    moreLinks: [['支援與報修', '/support.html'], ['常見問題', '/faq.html'], ['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
     owner: '少伯創意機器人有限公司（MBC Robot）',
     credit: '照片出處', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a>（<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>），已去背；SPIKE 和 EV3 是 LEGO 原廠照片，mBot 是 Makeblock 原廠照片，MATRIX 是 MATRIX Robotics 原廠照片，micro:bit 是賣場商品照',
-    d1: '我要挑產品', d2: '我已經有產品',
     search: '搜尋說明文件', intro: '產品介紹', ref: '讀值參考', other: '換產品', sideBtn: '全部說明',
     f1: '你的主機是哪一台', f1p: '{p}接哪一台主機', f2: '你的產品是哪一款', f2h: '接 {h} 的是哪一款產品', reset: '看全部', none: '沒有 {h} 版', no: '{p}沒有 {h} 版', has: '有這些版本，點一台看教學', guideOf: '教學', table: '全部產品和主機一覽', product: '產品', guide: '讀值教學',
     allPlay: '全部互動教學',
     tags: ['請先問', '測試中', '即將推出'],
     tag: { ask: '先詢問', testing: '測試中', unverified: '還沒驗證', coming: '即將推出' }, askTitle: '訂購前請先問',
-    soon: '開發中', n: (c) => `${c} 款可用`, nAsk: (c) => `另 ${c} 款請先問`, play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
+    soon: '開發中', play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
   },
   en: {
     home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Get a quote', copy: 'Copy', gmail: 'Open in Gmail',
-    ask: 'Ask our engineers', askSub: 'Tell us which hub or board you use. We reply within 3 business days', company: 'Company', social: 'Videos and posts',
-    companyLinks: [['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
+    ask: 'Questions? Ask our engineers', askSub: 'Tell us your hub or board. We reply within 3 business days', more: 'More', social: 'Follow us',
+    moreLinks: [['Support and repairs', '/en/support.html'], ['FAQ', '/en/faq.html'], ['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
     owner: 'Shaobo Creative Robotics Company Limited (MBC Robot)',
     credit: 'Photo credits', creditText: 'Arduino <a href="https://www.sparkfun.com/arduino-uno-r3.html">SparkFun Electronics</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), background removed. SPIKE and EV3: LEGO product photos. mBot: Makeblock product photo. MATRIX: MATRIX Robotics product photo. micro:bit: retailer product photo',
-    d1: 'Find a product', d2: 'I already have one',
     search: 'Search the docs', intro: 'Product page', ref: 'Reading reference', other: 'Change product', sideBtn: 'All pages',
     f1: 'Which hub or board do you have?', f1p: 'Which hub or board will the {p} plug into?', f2: 'Which product do you have?', f2h: 'Which product are you using with {h}?', reset: 'Show all', none: 'No {h} edition', no: 'There is no {h} edition of the {p}', has: 'It comes in these editions. Pick one to open its guide', guideOf: 'Guide', table: 'All products and hosts', product: 'Product', guide: 'Guide',
     allPlay: 'All interactive tutorials',
     tags: ['Ask first', 'In testing', 'Coming soon'],
     tag: { ask: 'Ask first', testing: 'In testing', unverified: 'Not tested yet', coming: 'Coming soon' }, askTitle: 'Ask before you order',
-    soon: 'In development', n: (c) => `${c} products`, nAsk: (c) => `${c} more, ask first`, play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
+    soon: 'In development', play: 'Watch the video', video: (t) => `${t}, competition video`, nt: 'US$',
   },
 };
 
@@ -113,7 +113,7 @@ export function createUi(ctx) {
   const money = (n) => n.toLocaleString('en-US');
 
   function header(lang, url, langHref) {
-    const t = T[lang], cur = navKey(url);
+    const t = T[lang], cur = navKey(url).replace('support', 'learn');
     return `<header class="hd"><div class="hd-in"><a class="hd-logo" href="${t.home}"><img src="/images/brand/logo-nav.webp" alt="" width="58" height="40">MBC-Pro Sensors</a>` +
       `<nav class="hd-nav" id="hd-nav" aria-label="${t.nav}">${NAV[lang].map(([k, l, u]) => `<a href="${u}"${k === cur ? ` aria-current="${u === url ? 'page' : 'true'}"` : ''}>${l}</a>`).join('')}` +
       `<a class="hd-lang tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}" lang="${lang === 'en' ? 'zh-TW' : 'en'}">${t.lang}</a></nav>` +
@@ -125,34 +125,20 @@ export function createUi(ctx) {
   function footer(lang, { credit = false } = {}) {
     const t = T[lang];
     // 聯絡按鈕：中文 LINE 在前，英文 Email 在前；第一個用主色
-    const ct = [['LINE @692vcvuk', `href="${LINE_URL}" target="_blank" rel="noopener"`], [MAIL, `href="mailto:${MAIL}"`]];
+    const ct = [[lang === 'en' ? 'LINE' : 'LINE @692vcvuk', `href="${LINE_URL}" target="_blank" rel="noopener"`], [lang === 'en' ? 'Email us' : 'Email', `href="mailto:${MAIL}" title="${MAIL}"`]];
     if (lang === 'en') ct.reverse();
     const links = (a, ext) => a.map(([n, u]) => `<dd><a href="${u}"${ext ? ' target="_blank" rel="noopener me"' : ''}>${n}</a></dd>`).join('');
     return `<footer class="ft"><div class="ft-in"><div class="ft-g">` +
       `<div><p class="q">${t.ask}</p><p class="mute">${t.askSub}</p><div class="ct">${ct.map(([n, a], i) => `<a class="ubtn${i ? ' ghost' : ''}" ${a}>${n}</a>`).join('')}</div></div>` +
-      `<dl><dt>${t.company}</dt>${links(t.companyLinks)}</dl><dl><dt>${t.social}</dt>${links(SOCIAL.filter(([n]) => n !== 'LINE'), true)}</dl></div>` +
+      `<dl><dt>${t.more}</dt>${links(t.moreLinks)}</dl><dl><dt>${t.social}</dt>${links(SOCIAL.filter(([n]) => n !== 'LINE'), true)}</dl></div>` +
       `<p class="legal">${LEGAL[lang]}<br>© ${new Date().getFullYear()} ${t.owner}</p>` +
       (credit ? `<details class="cred"><summary>${t.credit}</summary><p>${t.creditText}</p></details>` : '') + '</div></footer>';
   }
 
   // ---------------------------------------------------------------- 首頁
-  // 兩個並列的入口：挑產品、已經有產品
-  const doors = (lang) => `<div class="hero-go"><a class="ubtn lg" href="#products">${T[lang].d1}</a><a class="ubtn ghost lg" href="${pre(lang)}/learn/">${T[lang].d2}</a></div>`;
-  // 黑線從右邊進來、穿過感應器底下；寬螢幕再彎到左邊，接 elbow 往下串各區塊
-  const heroPic = () => '<div class="hero-pic"><img src="/images/home/p-line16.webp" alt="" width="800" height="600" fetchpriority="high"></div>' +
-    '<svg class="hero-line" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M2400 5H334Q294 5 294 45V170"/><path class="n" d="M-1200 5H2400"/></svg>';
-  const elbow = () => '<svg class="elbow" viewBox="0 0 363 84" aria-hidden="true"><path d="M358 0V14Q358 40 332 40H31Q5 40 5 66V84"/></svg><div class="rail" aria-hidden="true"></div>';
   // 英文卡片不放價格（價目表在 en/where-to-buy.md）
   const price = (k, lang) => (lang === 'zh' && PRODUCTS[k].msrp ? `<span class="price">NT$${money(PRODUCTS[k].msrp.twd)}</span>` : '');
-  // 照「想做什麼」分組；每款只放照片、名稱、價格、一句話，主機和限制在產品頁
-  const left = D.order.filter((k) => D.tasks.flatMap((t) => t.items).filter((x) => x === k).length !== 1);
-  if (left.length) throw new Error(`site-ui.json：tasks 裡每款產品要剛好出現一次：${left.join(', ')}`);
-  const cards = (lang) => `<div class="tasks">${D.tasks.map((t) => `<section class="task n${t.items.length}"><h3>${t[lang]}</h3><div class="ps">${t.items.map((k) => {
-    const [n, s] = card(k, lang);
-    return `<a class="p" href="${pre(lang)}/sensors/${k}/"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><span class="px"><b>${n}</b>${price(k, lang)}<span class="s">${s}</span></span></a>`;
-  }).join('')}</div></section>`).join('')}</div>`;
   const soon = (lang) => `<p class="soon">${T[lang].soon}${D.soon.map((k) => `<a href="${pre(lang)}/sensors/${k}/">${D.soonNames[k][lang]}</a>`).join('')}</p>`;
-  const hosts = (lang) => `<div class="hosts">${HOSTS.map((h) => `<a class="host" href="${pre(lang)}/learn/#${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480" loading="lazy"><b>${HN(h, lang)}</b><span class="small">${T[lang].n(productsIn(h, 'ok').length)}</span></a>`).join('')}</div>`;
 
   // 購買頁價格表：中文台幣、英文美金（沒有美金價的 PS2 只在台灣賣，英文不列）。有限制的產品寫限制，其他寫賣點
   const prices = (lang) => `<table class="pt"><tbody>${D.order.filter((k) => PRODUCTS[k].msrp[lang === 'zh' ? 'twd' : 'usd']).map((k) => {
@@ -160,18 +146,8 @@ export function createUi(ctx) {
     return `<tr><td class="im"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"></td><td><a href="${pre(lang)}/sensors/${k}/"><b>${n}</b><span class="small mute">${/只|需|沒有|先問| only|not included|No SPIKE|Ask us/i.test(h) ? h : s}</span></a></td><td><span class="price">${T[lang].nt}${money(lang === 'zh' ? m.twd : m.usd)}</span></td></tr>`;
   }).join('')}</tbody></table>`;
 
-  // ---------------------------------------------------------------- 比賽成績
+  // ---------------------------------------------------------------- 影片頁（competitions.md）
   const vid = (id, alt, attrs = '') => `<span class="vid"${attrs}><img src="/images/yt/${id}.webp" alt="${alt}" width="640" height="360" loading="lazy"><span class="pl">${ico('play')}</span></span>`;
-  // 首頁：一支影片，旁邊兩行名次
-  const resultsHome = (lang) => {
-    const t = T[lang], url = `${pre(lang)}/competitions.html`;
-    const tx = (r) => `<span class="tx"><b class="rt">${r[lang][0]}</b><span class="rp">${r[lang][1]}</span></span>`;
-    const big = D.resultsHome.filter((r) => r.ref === undefined), rows = D.resultsHome.filter((r) => r.ref !== undefined);
-    return `<div class="res">${big.map((r) => `<a class="rc" href="${url}">${vid(r.video, t.video(r[lang][0]))}${tx(r)}</a>`).join('')}<div class="rl">${rows.map((r) => {
-      const src = D.results[r.ref];
-      return `<a href="${url}#${src.video}"><big>${src[lang].rank}</big>${tx(r)}</a>`;
-    }).join('')}</div></div>`;
-  };
   const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
   const resultsBig = (lang) => `<div class="two">${D.results.filter((r) => r.thumb).map((r) => `<a class="rc" id="${r.video}" href="${yt(r.video)}" target="_blank" rel="noopener">${vid(r.video, T[lang].video(r[lang].title))}<b class="rt">${r[lang].cap}</b></a>`).join('')}</div>`;
   // 內文裡的產品名稱連到產品頁
@@ -254,9 +230,9 @@ export function createUi(ctx) {
   };
 
   // 支援頁「讀不到值、壞掉了」：每款產品一格，連到產品頁的常見問題（掌控者沒有常見問題，連到接線那一段）；site.js 的 openTarget 會打開那個收合區
+  const fixHref = (k, lang) => `${pre(lang)}/sensors/${k}/#${((D.fix[k] || D.fix._)[lang]).toLowerCase().replace(/ /g, '-')}`;
   const fix = (lang) => `<div class="o9 fix">${D.order.map((k) => {
-    const h = ((D.fix[k] || D.fix._)[lang]).toLowerCase().replace(/ /g, '-');
-    return `<a class="opt" href="${pre(lang)}/sensors/${k}/#${h}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><span>${pickName(k, lang).replace(/\d+-Way/, '<span class="nb">$&</span>')}</span></a>`;
+    return `<a class="opt" href="${fixHref(k, lang)}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><span>${pickName(k, lang).replace(/\d+-Way/, '<span class="nb">$&</span>')}</span></a>`;
   }).join('')}</div>`;
 
   // Email 按鈕下面：看得到、選得到的信箱地址，加「複製」和「用 Gmail 開啟」（電腦沒設郵件程式時用）。href＝那顆按鈕的 mailto
@@ -284,7 +260,8 @@ export function createUi(ctx) {
   };
 
   const where = createWhere({ BUILD, MAIL, pre, version: ctx.version });
-  const blocks = { where: where.block, 'ext-download': extDownload, doors, 'hero-pic': heroPic, elbow, cards, soon, hosts, prices, 'results-home': resultsHome, 'results-big': resultsBig, 'results-list': resultsList, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
+  const home = createHome({ D, HOSTS, HN, pre, card, price, ico, kind: (k, lang) => (D.kinds[k] || {})[lang] || '', version: ctx.version });
+  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
     if (!blocks[n] || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
@@ -297,5 +274,5 @@ export function createUi(ctx) {
   });
   // 「產品 × 主機」頁（host-page.mjs）用的：首頁產品卡上的產品才有狀態
   const stateOf = (k, h) => (D.order.includes(k) && HOSTS.includes(h) ? state(k, h) : '');
-  return { nameOf: pickName, hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
+  return { nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

@@ -13,6 +13,7 @@ const T = {
     wire: '接線', first: '第一次用', ex: '範例和函式庫', exNav: '範例', val: '讀值', cmd: '命令', more: '完整說明', other: '其他說明',
     play: '不用接線，先在網頁上玩', full: '看完整用法', fullOf: (s) => `看 ${s} 的完整用法`, dl: '下載', open: '打開', see: '看程式',
     exAll: '看全部範例和程式碼', valAll: '看每個讀值的程式寫法', cmdAll: '看命令的完整用法', moreEx: (n) => `另外 ${n} 個範例和說明`, moreVal: (n) => `另外 ${n} 個讀值`, moreCmd: (n) => `另外 ${n} 個命令`, files: (n) => `其他檔案，共 ${n} 個`,
+    fix: '插上去沒反應？', fixText: (n) => `先照${n}的檢查方法試一次，還是不行再填表報修，3 個工作天內回覆`, faq: (t) => `看${t || '常見問題'}`, repair: '填表報修',
     noWire: '接線方式寫在完整說明裡', noFirst: '安裝步驟寫在完整說明裡', noEx: '這個軟體還沒有整支的範例', noVal: '讀值寫在完整說明裡', noCmd: '這個組合目前沒有可以下的命令', waysCmd: '命令寫在完整說明裡', camSpike: '這種讀法不能下命令，要改設定請用 Pybricks 函式庫，或在相機的 MODE 選單選', camCmd: '這個主機不能下命令。相機模式在相機的 MODE 選單選',
     ev3: 'EV3 讀到的是換算值，算法看程式寫法', buy: '還沒買？', order: (n, e) => `這個組合要訂「${n}，${e}」`, state: { ok: '', ask: '，訂購前請先問我們', unverified: '，還沒上機驗證，訂購前請先問我們', testing: '，這個版本測試中', coming: '，這個版本即將推出' },
     quote: 'LINE 詢價', intro: '產品介紹和規格', center: '下載中心', zip: '打包下載', lib: '函式庫', colon: '：', sep: '、',
@@ -23,6 +24,7 @@ const T = {
     wire: 'Wiring', first: 'First run', ex: 'Examples and library', exNav: 'Examples', val: 'Values', cmd: 'Commands', more: 'Full guide', other: 'More details',
     play: 'Try it in the browser, no wiring needed', full: 'See the full guide', fullOf: (s) => `See the full ${s} guide`, dl: 'Download', open: 'Open', see: 'View code',
     exAll: 'See every example with its code', valAll: 'See how to read each value in code', cmdAll: 'See how to send each command', moreEx: (n) => `${n} more examples and notes`, moreVal: (n) => `${n} more values`, moreCmd: (n) => `${n} more commands`, files: (n) => `${n} other files`,
+    fix: 'No response after plugging in?', fixText: (n) => `Go through the ${n} checks first. Still stuck? Send the report form and we reply within 3 business days`, faq: (t) => (t ? `See “${t}”` : 'See the checks'), repair: 'Report a problem',
     noWire: 'The wiring is in the full guide', noFirst: 'The setup steps are in the full guide', noEx: 'There is no full example program for this software yet', noVal: 'The values are in the full guide', noCmd: 'There are no commands for this combination at the moment', waysCmd: 'The commands are in the full guide', camSpike: 'This way of reading cannot send commands. Use the Pybricks library, or pick the mode in the MODE menu on the camera', camCmd: 'This hub cannot send commands. Pick the camera mode in the MODE menu on the camera',
     ev3: 'The EV3 gives a scaled value, see the code for the formula', buy: 'Haven’t bought it yet?', order: (n, e) => `Order “${n}, ${e}” for this setup`, state: { ok: '', ask: '. Please ask us before you order', unverified: '. Not tested on hardware yet, please ask us before you order', testing: '. This edition is in testing', coming: '. This edition is coming soon' },
     quote: 'Get a quote', intro: 'Product page and specs', center: 'Download centre', zip: 'Everything in one ZIP', lib: 'Library', colon: ': ', sep: ', ',
@@ -253,7 +255,7 @@ export function createHostPage({ ui, GI, raw, swHref, learnLinks, plainWords, es
 
   function render(k, h, lang, hostHtml) {
     const L = T[lang], name = ui.nameOf(k, lang), hn = ui.hostName(h, lang), sws = data(k, h, lang), many = sws.length > 1, P = pre(lang);
-    const def = (sws.find((s) => s.id === 'pybricks' && h === 'spike') || sws[0]).id, st = ui.stateOf(k, h);
+    const def = (sws.find((s) => s.id === 'official') || sws[0]).id, st = ui.stateOf(k, h);
     const body = hostHtml.replace(/<h1[\s\S]*?<\/h1>(?:<nav class="breadcrumbs"[\s\S]*?<\/nav>)?/, '').replace(/<nav class="gsw[\s\S]*?<\/nav>/, ''), i = body.search(/<h2 id=|<details class="row"/), intro = i < 0 ? body : body.slice(0, i);
     const hs = sections(body), ed = hs.find((s) => RE.edition.test(s.title)), introP = (without(intro, /<(?:details|blockquote)\b[^>]*>/).match(/<p>[\s\S]*?<\/p>/) || [''])[0];
     const lead = ed ? ed.body.replace(/<figure[\s\S]*?<\/figure>/g, '') : introP.replace(/(?:這一頁|This page)[\s\S]*(?=<\/p>)/, '');
@@ -273,6 +275,8 @@ export function createHostPage({ ui, GI, raw, swHref, learnLinks, plainWords, es
     const one = ps.every(([s]) => JSON.stringify(s.play) === JSON.stringify(ps[0][0].play));
     const play = (one ? ps.slice(0, 1) : ps).map(([s]) => (s.play.length ? `<p class="hp-play${many && !one ? ` hp-pane${s.id === def ? ' on' : ''}" data-pane="${s.id}` : ''}"><b>${L.play}</b>${s.play.map(([u, n]) => `<a class="link" href="${u}">${n}</a>`).join('')}</p>` : '')).join('');
     const sec = (id, cls, title, html, right = '') => `<section class="hp-s${cls}" id="${id}"><div class="wrap"><div class="hp-h"><h2>${title}</h2>${right}</div>${html}</div></section>`;
+    // 教學頁的人最常卡在這裡：連到這款產品的常見問題和報修表單
+    const help = `<div class="hp-fix" id="fix"><div><h3>${L.fix}</h3><p>${L.fixText(name)}</p></div><p class="bt"><a class="ubtn ghost" href="${ui.fixHref(k, lang)}">${L.faq(ui.fixTitle(k, lang))}</a><a class="ubtn ghost" href="${P}/support.html#repair">${L.repair}</a></p></div>`;
     const full = sws[0].full ? body.replace(/<!-- [\s\S]*? -->/g, '') : '';
     return `<div class="hp" id="hp" data-p="${k}" data-h="${h}" data-def="${def}">${ids.map((x) => `<span class="at" id="${x}"></span>`).join('')}` +
       `<nav class="hp-bar" aria-label="${L.bar}"><div class="wrap"><a class="hp-re" href="${P}/learn/#${k}"><small>${L.host}</small><b>${hn}</b><span>${L.change}</span></a><i></i><a class="hp-re" href="${P}/learn/#${h}"><small>${L.product}</small><b>${ui.nb(lang, name)}</b><span>${L.change}</span></a>` +
@@ -280,7 +284,7 @@ export function createHostPage({ ui, GI, raw, swHref, learnLinks, plainWords, es
       `<div class="wrap hp-top"><div><h1>${L.on(ui.nb(lang, name), hn)}</h1>${ui.stateTag(st, lang)}<div class="hp-lead">${lead}</div><nav class="hp-nav" aria-label="${L.jump}"><a href="#wire">${L.wire}</a><a href="#ex">${L.exNav}</a><a href="#val">${L.val}</a><a href="#cmd">${L.cmd}</a></nav></div><div class="hp-pic"><img src="/images/home/p-${k}.webp" alt="${escAttr(name)}" width="800" height="600" fetchpriority="high"></div></div>` +
       (notice ? `<div class="wrap hp-note dt">${notice}</div>` : '') +
       sec('wire', ' g', L.wire, fig ? `<div class="hp-wr">${fig}<div>${block('wire')}</div></div>` : block('wire')) +
-      sec('first', '', L.first, (play ? `<div class="hp-plays">${play}</div>` : '') + block('first')) +
+      sec('first', '', L.first, (play ? `<div class="hp-plays">${play}</div>` : '') + block('first') + help) +
       sec('ex', ' g', L.ex, block('ex')) + sec('val', '', L.val, block('val')) + sec('cmd', ' g', L.cmd, block('cmd')) +
       (full ? sec('more', '', L.more, `<div class="hp-full dt">${full}</div>`) : extra ? sec('more', '', L.other, `<div class="hp-full dt">${extra}</div>`) : '') +
       `<div class="wrap"><div class="hp-buy"><p><b>${L.buy}</b> ${L.order(name, EDITION[lang][h])}${L.state[st]}</p>${quoteButton(lang, L.quote)}</div><p class="hp-links"><a class="link" href="${P}/sensors/${k}/">${name}${lang === 'en' ? ': ' : ''}${L.intro}</a><a class="link" href="${P}/downloads.html">${L.center}</a></p></div>` +
