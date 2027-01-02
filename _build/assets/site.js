@@ -91,6 +91,9 @@
   var buy = document.querySelector('.pb-buy'), top = document.querySelector('.hd'), seen = {};
   if (buy && cta && top && 'IntersectionObserver' in window) [top, cta].forEach(function (el, n) { new IntersectionObserver(function (e) { seen[n] = e[e.length - 1].isIntersecting; buy.classList.toggle('off', !!(seen[0] || seen[1])); }, { rootMargin: n ? '-64px 0px 0px' : '0px' }).observe(el); });
 
+  // 手機版：有「看效果」示意圖的產品頁比較長，規格先收起來，點了再打開（下面帶 #錨點 進來的照樣會打開）
+  if (document.querySelector('.pb-why') && matchMedia('(max-width: 860px)').matches) document.querySelectorAll('.pb-f details.acc[open]').forEach(function (d) { d.open = false; });
+
   // --- 產品頁可展開區塊：網址帶 #錨點 時自動展開該區塊 ---
   function openTarget() {
     var id = decodeURIComponent(location.hash.slice(1));

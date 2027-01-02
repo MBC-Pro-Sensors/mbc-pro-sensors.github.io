@@ -707,3 +707,25 @@ html[lang="en"] .pb .cta { flex-direction: column; } html[lang="en"] .pb h1 { fo
 }
 @media (min-width: 600px) and (max-width: 860px) { .pb-how .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; } .pb-how .yt-lite { aspect-ratio: 1; } }
 @media (prefers-reduced-motion: reduce) { .pb-bar { transition: none; } }
+/* 照片比較方正的產品（.pb.sq）：品名在左、照片在右上；--r＝照片的寬÷高 */
+.pb h1 { word-break: keep-all; overflow-wrap: anywhere; }
+.pb.sq h1 { font-size: min(88px, 6.4vw); } .pb.sq .pb-t { grid-area: 1 / 1; max-width: 56%; } .pb.sq .pb-pic { grid-area: 1 / 1 / 3 / 2; align-self: center; width: auto; height: clamp(260px, 100vh - 560px, 440px); aspect-ratio: var(--r); margin: 0 0 20px; } .pb.sq .pb-b { grid-area: 3 / 1; }
+html[lang="en"] .pb.sq h1 { font-size: min(76px, 5.6vw); }
+.pb .seg { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pb .opt .tag { white-space: nowrap; } .pb .opt[aria-pressed="true"] .tag { color: var(--ink); }
+.pb-note { margin-top: 8px; } .pb-note li { position: relative; padding-left: 16px; font-size: 16px; font-weight: 600; line-height: 1.5; } .pb-note li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 1px; background: var(--ink); } .pb-note + .cta { margin-top: 16px; }
+.pb-ld.sq .ld-s { --bw: min(640px, 56vw); height: calc(var(--bw) * var(--hr) + 210px); } .pb-ld.sq .led { width: 3.1%; margin: -2.6% 0 0 -1.55%; }
+.pb-why > .block { padding-block: 104px 112px; } .pb-why .block > h2, .pb-why ~ .block > h2, .pb-why ~ .block .bh h2 { font-size: min(64px, 5.4vw); line-height: 1.16; } .pb-why ~ .block { padding-block: 96px; } .pb-why .two h3 { font-size: 24px; } .pb-why ~ .block .bh .link { display: inline-flex; align-items: center; min-height: 44px; } html[lang="en"] .pb-why .block > h2, html[lang="en"] .pb-why ~ .block > h2, html[lang="en"] .pb-why ~ .block .bh h2 { font-size: min(56px, 4.8vw); }
+.pb-how.solo .wrap { display: block; } .pb-how.solo ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.pb-cards.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pb-cards.duo > :first-child .nu { color: inherit; } .nu-pic { width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.pb-s .hosts:has(> :only-child) { grid-template-columns: minmax(0, 280px); }
+@media (max-width: 1100px) { .pb.sq .pb-pic { height: 320px; } }
+@media (max-width: 860px) {
+  .pb.sq h1, html[lang="en"] .pb.sq h1 { font-size: min(42px, 10.6vw); } .pb.sq .pb-t { max-width: none; } .pb.sq .pb-pic { width: auto; height: clamp(190px, 54vw, 300px); max-width: 100%; margin: 10px auto 12px; }
+  .pb .opt.tagged { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; } .pb .opt.tagged .tag { padding: 0; line-height: 1.3; }
+  .pb-note { margin-top: 2px; } .pb-note li { font-size: 15px; } .pb-note + .cta { margin-top: 10px; }
+  .pb-ld.sq .ld-s { --bw: clamp(250px, 72vw, 460px); height: calc(var(--bw) * var(--hr) + 128px); } .pb-ld.sq .ld-b { top: 38%; }
+  .pb-why > .block { padding-block: 30px; } .pb-why .block > h2, .pb-why ~ .block > h2, .pb-why ~ .block .bh h2 { font-size: 32px; } html[lang="en"] .pb-why .block > h2, html[lang="en"] .pb-why ~ .block > h2, html[lang="en"] .pb-why ~ .block .bh h2 { font-size: 29px; } .pb-why ~ .block { padding-block: 24px; } .pb-why .two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .pb-why .two > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 2px 14px; align-content: center; } .pb-why .two .field { grid-row: 1 / 3; align-self: center; } .pb-why .two h3 { align-self: end; margin: 0; font-size: 17px; line-height: 1.4; } .pb-why .two p { font-size: 15px; line-height: 1.5; }
+  .pb-why ~ .block .stats.row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .pb-why ~ .block .modes + .stats { grid-template-columns: 1fr 1fr; margin-top: 24px; } .pb-why ~ .block .stats.row li { padding-top: 8px; border-top-width: 4px; } .pb-why ~ .block .stats.row big { min-width: 0; font-size: 28px; font-weight: 600; } .pb-why ~ .block .stats.row span { font-size: 14px; line-height: 1.45; } .pb-why ~ .block .modes { gap: 12px; } .pb-why ~ .block .modes p { font-size: 15px; line-height: 1.5; }
+  .pb-how.solo ol { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 0; }
+  .pb-cards.duo { grid-template-columns: minmax(0, 1fr); } .nu-pic { grid-row: 1 / 4; width: 96px; } .pb-s .hosts:has(> :only-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

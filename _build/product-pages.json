@@ -28,18 +28,36 @@
   },
   "which": {
     "line": {
-      "zh": { "title": "8 路還是 16 路？", "nav": "8／16 路" }, "en": { "title": "8-Way or 16-Way?", "nav": "8 or 16" },
+      "same": true,
+      "zh": { "title": "8 路還是 16 路？", "nav": "8／16 路", "point": "數字是同時看幾個點" }, "en": { "title": "8-Way or 16-Way?", "nav": "8 or 16", "point": "The number is the points watched at once" },
       "cards": [
         { "n": 1, "zh": ["原廠顏色感應器", "線一偏就看不到，位置要靠程式猜，校準要自己寫"], "en": ["Stock color sensor", "When the line slips away, your code has to guess where it went. You write the calibration yourself"] },
         { "n": 8, "key": "line8", "zh": ["循行者 8 路", "一般地圖選這款，比賽最常見。裝外殼寬 5.4 公分，體積小"], "en": ["Pathfinder 8-Way", "For typical maps, the most common choice in competitions. 5.4 cm wide with the case on"] },
         { "n": 16, "key": "line16", "zh": ["循行者 16 路", "急彎和十字路口多，選這款。裝外殼寬 10.2 公分，視野更寬"], "en": ["Pathfinder 16-Way", "For fast turns and many intersections. A wider view, 10.2 cm wide with the case on"] }
       ]
+    },
+    "tof": {
+      "zh": { "title": "2 路還是 8 路？", "nav": "2／8 路", "point": "數字是同時量幾個點" }, "en": { "title": "2-Way or 8-Way?", "nav": "2 or 8", "point": "The number is the points measured at once" },
+      "cards": [
+        { "n": 2, "key": "tof2", "zh": ["測距者 2 路", "防撞、量距離、判斷物體在左邊還是右邊，選這款"], "en": ["Ranger 2-Way", "For collision avoidance, distance and telling left from right"] },
+        { "n": 8, "key": "tof8", "zh": ["測距者 8 路", "相撲對戰、要看前方 180°，選這款"], "en": ["Ranger 8-Way", "For sumo and for a full 180° view"] }
+      ]
+    },
+    "pad": {
+      "zh": { "title": "PS2 還是 PS4／PS5？", "nav": "選哪款" }, "en": { "title": "PS2 or PS4/PS5?", "nav": "Which one" },
+      "cards": [
+        { "key": "ps2", "zh": ["掌控者 PS2", "附一支無線手把。個人練習、社團 10 套以內選這款"], "en": ["Controller 2.4G (PS2)", "Comes with a wireless gamepad, for up to 10 sets in one venue. Sold in Taiwan only"] },
+        { "key": "ps4", "zh": ["掌控者 PS4／PS5", "用自己的 PS4 或 PS5 手把。只認配對的手把，同場很多隊選這款"], "en": ["Controller PS4/PS5", "Use your own PS4 or PS5 gamepad. It only listens to that one, even with many teams around"] }
+      ]
     }
   },
   "pages": {
     "line8": {
-      "photos": ["line8", "line8-ev3"],
-      "photoOf": { "ev3": "line8-ev3" },
+      "big": {
+        "photos": {"_": "line8-spike", "ev3": "line8-ev3"}, "of": {"arduino": "spike", "mblock": "spike", "matrix": "spike", "microbit": "spike"},
+        "stage": {"img": "line8-top", "widths": [600, 1200], "w": 1200, "h": 701, "mid": 50, "span": 36, "half": 15, "leds": [[13.16, 19.32], [23.01, 12.13], [33.5, 11.82], [43.99, 11.19], [54.39, 11.04], [64.88, 10.72], [75.37, 10.41], [85.86, 17.29]]},
+        "widths": [640, 1200, 1800], "alt": 900, "ratio": [1800, 1225], "how": "TKi7b20x8UY", "which": "line"
+      },
       "video": "MuG9kp2-8FY",
       "zh": {
         "hints": { "arduino": "買通用 I2C 版，用排針或 XH2.54 接頭接 Arduino、ESP32、樹莓派" },
@@ -48,7 +66,13 @@
         "why": "線一偏，|原廠感應器|就看不到了",
         "a": ["原廠顏色感應器看 1 個點", "線一偏就看不到，要靠程式猜它跑去哪裡"],
         "b": ["循行者 8 路看 8 個點", "哪幾個點踩到線一清二楚，直接告訴你線在左邊還是右邊"],
-        "stats": [["8 個", "偵測點，同時看線"], ["±100", "線的位置，0 是正中間"], ["5 秒", "一鍵校準，關機也記得"]]
+        "stats": [["8 個", "偵測點，同時看線"], ["±100", "線的位置，0 是正中間"], ["5 秒", "一鍵校準，關機也記得"]],
+        "big": {
+          "see": {"title": "線在哪，|燈就亮哪", "lead": "線偏哪邊、偏多少，變成一個數字交給程式", "unit": ["0 是正中間", "負的在左，正的在右"], "board": "循行者 8 路 SPIKE 版，從上往下看"},
+          "how": {"title": "換場地，|校準 5 秒", "steps": ["按住校準鍵 0.5 秒再放開，旁邊的綠燈亮", "5 秒內，讓每個點都掃過黑線和白地", "綠燈熄滅就存好了，關機也記得"], "video": "循行者一鍵校準示範", "play": "播放影片：循行者一鍵校準示範"},
+          "caseTo": "_3d-列印外殼下載",
+          "faqSub": {"常見問題": "沒反應、晃來晃去、紅燈一直亮"}
+        }
       },
       "en": {
         "hints": { "arduino": "Get the Universal I2C edition, pin header or XH2.54 plug, for Arduino, ESP32 and Raspberry Pi" },
@@ -57,7 +81,13 @@
         "why": "One small drift and a single-point sensor loses the line",
         "a": ["The stock color sensor sees 1 point", "When the line slips away, your code has to guess where it went"],
         "b": ["The Pathfinder 8-Way sees 8 points", "It knows which points are on the line and tells you left or right directly"],
-        "stats": [["8", "points watching the line at once"], ["±100", "line position, 0 is dead center"], ["5 s", "one-button calibration, kept after power-off"]]
+        "stats": [["8", "points watching the line at once"], ["±100", "line position, 0 is dead center"], ["5 s", "one-button calibration, kept after power-off"]],
+        "big": {
+          "see": {"title": "The lights show|where the line is", "lead": "Which way the line has moved, and how far, goes straight to your program as one number", "unit": ["0 is dead center", "− is left, + is right"], "board": "Pathfinder 8-Way, SPIKE edition, seen from above"},
+          "how": {"title": "New mat?|Calibrate in 5 seconds", "steps": ["Hold the button for 0.5 seconds and let go. The green LED lights up", "Within 5 seconds, sweep every point across the black line and the white area", "When the LED goes out, the values are saved, even after a power-off"], "video": "Pathfinder one-button calibration", "play": "Play video: Pathfinder one-button calibration"},
+          "caseTo": "_3d-printable-enclosure",
+          "faqSub": {"Questions": "No response, wobbling, red LED"}
+        }
       }
     },
     "line16": {

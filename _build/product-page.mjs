@@ -71,6 +71,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const P = D.pages[key], x = P[lang], own = ui.hostsOf(key, lang).map((h) => h.id);
     return { own, first: firstHost(key, lang), list: ui.HOSTS.filter((h) => own.includes(h) || (P.none || x.none || []).includes(h)), hint: (h) => (x.hints || {})[h] || D.hints[lang][h] };
   }
+  const num = (key, h, lang) => { const C = D.pages[key][lang].colors; if (!C) return ''; const [n, s] = colors(C, h, lang); return ` data-n="${escAttr(n)}" data-n-text="${escAttr(s)}"`; }; // 神攝手：換主機時「幾色」跟著換
   const askLine = (key, lang, h) => (ui.hostsIn(key, 'ask').length ? `<p class="ask"${ui.state(key, h) === 'ask' ? '' : ' hidden'}>${T[lang].askFirst}</p>` : '');
 
   function buy(key, lang, soon) {
@@ -79,10 +80,9 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
     const ext = lang === 'en' ? '' : ' target="_blank" rel="noopener"';
     // 只有一種主機就不用選，直接寫清楚插哪裡
     const { own, list, first, hint } = hosts(key, lang);
-    const num = (h) => { if (!x.colors) return ''; const [n, s] = colors(x.colors, h, lang); return ` data-n="${escAttr(n)}" data-n-text="${escAttr(s)}"`; };
     const pick = own.length > 1
       ? `<fieldset><legend>${t.pick}</legend><div class="seg">${list.map((h) => (own.includes(h)
-        ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}"${P.photos ? ` data-img="${img((P.photoOf || {})[h] || P.photos[0])}"` : ''}${num(h)}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
+        ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}"${P.photos ? ` data-img="${img((P.photoOf || {})[h] || P.photos[0])}"` : ''}${num(key, h, lang)}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
         : `<button type="button" class="opt" disabled aria-label="${escAttr(t.none(ui.D.hosts[h][lang === 'en' ? 1 : 0]))}">${ui.hn(h, lang)}</button>`)).join('')}</div></fieldset>`
       : '';
     const facts = (x.facts || ['power', 'fit', 'ship']).map((f) => D.facts[lang][f] || f);
@@ -152,7 +152,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
 
   // 大圖版要用的零件，跟舊版型同一份
   const big = createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts: {
-    hosts, why, numbers, ask: askLine, none: (h, lang) => T[lang].none(ui.D.hosts[h][lang === 'en' ? 1 : 0]), crumb: (lang) => [T[lang].crumb, T[lang].all],
+    hosts, why, numbers, num, ask: askLine, none: (h, lang) => T[lang].none(ui.D.hosts[h][lang === 'en' ? 1 : 0]), crumb: (lang) => [T[lang].crumb, T[lang].all],
     same: (lang) => { const C = D.cmp[lang]; return `<details class="pb-same"><summary><h3>${C.both}</h3>${ico('chev')}</summary>${table(C.sameHead, C.same, 1)}<p class="small mute">${C.note}</p></details>`; },
     tiles: (key, lang) => { const [cont, tiles, data] = pickHost(key, lang, (h, url) => `<a class="pick-tile host" href="${url}" data-host="${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480" loading="lazy"><b>${ui.D.hosts[h][lang === 'en' ? 1 : 0]}</b></a>`); return `${cont}<div class="hosts">${tiles}</div>${data}`; },
     accordions: ([body, key, lang, file], opt) => accordions(mergeSpecs(body, key, lang), file, opt),
