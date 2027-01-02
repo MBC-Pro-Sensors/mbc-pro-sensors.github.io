@@ -1,5 +1,70 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: Pathfinder 16-Way Line Sensor for SPIKE, EV3 and Arduino | MBC-Pro Sensors -->
+<!-- description: The Pathfinder 16-Way is a line sensor that watches the line at 16 points and gives its position as one number from −100 to +100. One-button calibration in 5 seconds. Editions for SPIKE, EV3, Arduino, mBlock, MATRIX and micro:bit. -->
 # Pathfinder 16-Way Sensor (LineSensor16)
+
+## Specifications
+
+<!-- specs -->
+
+| Item | Spec |
+|---|---|
+| Sensing points | 16, white-light grayscale. It sees light and dark, not colors |
+| Sensing width | 83 mm, from point 1 to point 16 |
+| Case width | 10.2 cm |
+| Hub ports used | 1 |
+| Mount height | 3–12 mm above the mat |
+| I2C address | `0x16`, Universal I2C edition |
+
+## Questions
+
+### No response after plugging in
+
+Check whether the green LED next to the socket blinks. If it does not, try these in order:
+
+1. Check that both ends of the cable are fully plugged in
+2. Try another port on the hub
+3. Try another cable
+4. Try another hub, to rule out a broken port
+
+### The robot wobbles along the line
+
+The usual reason is that the sensor has not been calibrated, or calibration did not work. Calibrate again first. If it still wobbles, check that the sensor is 3–12 mm above the mat.
+
+### Calibrated, but it still cannot find the line
+
+During calibration every point must cross the darkest line and the whitest area. Also check that the light is even and the sensor is 3–12 mm above the mat.
+
+### The red LED stays on
+
+This is the single red LED, not the row of 16 small ones. When it stays on, the sensor cannot communicate with the hub. Check the cable, try another port, then another cable. If it stays on with another hub too, [contact us](/en/support.md).
+
+### Different apps show different values
+
+The education app (yellow hub) and the home app (teal hub) use different formats. Check which one you have, then follow the guide for that app.
+
+### 8-Way or 16-Way
+
+Choose the 8-Way for most mats. It is smaller and easier to mount. Choose the 16-Way for tracks with many sharp turns and intersections, because it sees a wider area.
+
+### Can I use it in a competition
+
+That is up to the organizer. Please ask them before you buy.
+
+### Still stuck
+
+Send us these three things by email or with the [repair form](/en/support.md), and we can find the cause faster:
+
+1. A short video of the robot running, or of the LEDs on the sensor
+2. A screenshot of your program or the project file
+3. Your hub model and the app you use
+
+## In the box
+
+- 1 Pathfinder 16-Way line sensor, with the connector for the edition you choose
+- 1 connection cable, 25 cm
+
+The case is not included. Its files are a free download for your own 3D printer, see [3D-printable enclosure](#_3d-printable-enclosure).
 
 ## Editions and connectors
 
@@ -17,7 +82,7 @@ Each edition has its own connector and protocol, so they are not interchangeable
 
 1. Use the supplied cable or an original LEGO cable. Plug one end into the socket on the side of the sensor and the other into the hub: any port from A to F on SPIKE, sensor ports 1 to 4 on EV3
 2. The plug only goes in one way, with the latch facing up. If it does not slide in, turn it around. Do not force it
-3. Switch the hub on. When the green LED next to the socket blinks once per second, the sensor is connected
+3. Switch the hub on. When the green LED next to the socket keeps blinking, 1 second on and 1 second off, the sensor is connected
 
 For Arduino, mBot, MATRIX and micro:bit, pick your host above to see the wiring.
 
@@ -36,10 +101,10 @@ Every mat has its own shade of black and white, so calibrate again whenever you 
 
 | LED or button | What you see | What it means |
 |---|---|---|
-| Green LED by the socket | Blinks once per second | Power and firmware are fine |
+| Green LED by the socket | 1 second on, 1 second off | Power and firmware are fine |
 | Green LED by the button | On for 5 seconds, then off | Calibrating while on, done when off |
-| Red LED | Stays on | No communication with the hub. Check the cable, try another port, try another cable |
-| 16 small LEDs on the board | Some are lit | Those points are on the black line |
+| The single red LED | Stays on | No communication with the hub. Check the cable, try another port, try another cable |
+| The row of 16 small red LEDs | Some are lit | Those points are on the black line |
 
 **White-line mode**: hold the calibration button while you plug the sensor in, and it follows a white line on a black field. Without the button it follows a black line, and it goes back to black after a power-off. Position and line width switch to the white line, while the light value of each point is not inverted.
 
@@ -55,16 +120,6 @@ Every mat has its own shade of black and white, so calibrate again whenever you 
 Seen from behind the robot, point 1 is on the far left and point 16 on the far right. The sensor filters out separate patches of color before it works out the line position. The outermost points are watched separately, so you know right away when the track splits or the robot runs off it.
 
 For the reading method and mode numbers of each host, see the [reading reference](/en/sensors/line16/reference.md).
-
-## Specifications
-
-<!-- specs -->
-
-| Item | Spec |
-|---|---|
-| Sensing points | 16, white-light grayscale. It sees light and dark, not colors |
-| Height above the mat | 3–12 mm |
-| Universal I2C address | `0x16` |
 
 ## 3D-printable enclosure
 
@@ -94,41 +149,8 @@ Enclosure version: 2026-12-23 (both ends now close with a rail; front and back e
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use, modify and share, including commercially, as long as you credit "MBC Robot (Shaobo Creative Robotics)".
 
-## Questions
+## Shipping, payment and warranty
 
-### No response after plugging in
-
-Check whether the green LED next to the socket blinks. If it does not, try these in order:
-
-1. Check that both ends of the cable are fully plugged in
-2. Try another port on the hub
-3. Try another cable
-4. Try another hub, to rule out a broken port
-
-### The robot wobbles along the line
-
-The usual reason is that the sensor has not been calibrated, or calibration did not work. Calibrate again first. If it still wobbles, check that the sensor is 3–12 mm above the mat.
-
-### Calibrated, but it still cannot find the line
-
-During calibration every point must cross the darkest line and the whitest area. Also check that the light is even and the sensor is 3–12 mm above the mat.
-
-### The red LED stays on
-
-The sensor cannot communicate with the hub. Check the cable, try another port, then another cable. If it stays on with another hub too, [contact us](/en/support.md).
-
-### Different apps show different values
-
-The education app (yellow hub) and the home app (teal hub) use different formats. Check which one you have, then follow the guide for that app.
-
-### 8-Way or 16-Way
-
-Choose the 8-Way for most mats. It is smaller and easier to mount. Choose the 16-Way for tracks with many sharp turns and intersections, because it sees a wider area.
-
-### Still stuck
-
-Send us these three things by email or with the [repair form](/en/support.md), and we can find the cause faster:
-
-1. A short video of the robot running, or of the LEDs on the sensor
-2. A screenshot of your program or the project file
-3. Your hub model and the app you use
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)

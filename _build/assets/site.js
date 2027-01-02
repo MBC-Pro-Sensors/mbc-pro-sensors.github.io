@@ -60,10 +60,10 @@
   }
 
   // --- 產品頁：選主機 → 換版本說明、照片、詢價連結；點小圖 → 換大圖 ---
-  var pd = document.querySelector('.pd');
+  var pd = document.querySelector('.pd, .pb');
   if (pd) {
-    var big = pd.querySelector('.tile img'), thumbs = pd.querySelectorAll('.thumbs button');
-    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quote = pd.querySelector('.cta .quote'), gmail = pd.querySelector('.mailrow a'), num = document.querySelector('.stats .by-host'), opts = pd.querySelectorAll('.seg .opt');
+    var big = pd.querySelector('.tile img, .pb-pic img'), thumbs = pd.querySelectorAll('.thumbs button');
+    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quotes = document.querySelectorAll('a.quote'), mail = pd.querySelector('.cta .mail'), cap = pd.querySelector('.pb-cap'), gmail = pd.querySelector('.mailrow a'), num = document.querySelector('.stats .by-host'), opts = pd.querySelectorAll('.seg .opt');
     var show = function (src) {
       if (big && big.getAttribute('src') !== src) { big.removeAttribute('srcset'); big.src = src; }
       thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
@@ -74,13 +74,19 @@
         opts.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         if (hint) hint.textContent = b.dataset.hint;
         if (askP) askP.hidden = !('ask' in b.dataset);
-        if (quote) quote.href = b.dataset.href;
+        quotes.forEach(function (a) { a.href = b.dataset.href; });
+        if (mail && b.dataset.mail) mail.href = b.dataset.mail;
+        if (cap) cap.textContent = b.dataset.cap || '';
         if (gmail) gmail.href = b.dataset.href.replace(/^mailto:([^?]+)\??/, 'https://mail.google.com/mail/?view=cm&fs=1&to=$1&').replace('&subject=', '&su=');
         if (b.dataset.img) show(b.dataset.img);
         if (num) { num.querySelector('big').textContent = b.dataset.n; num.querySelector('span').textContent = b.dataset.nText; }
       });
     });
   }
+
+  // --- 產品頁大圖版：手機下方的價格和詢價固定列，畫面上已經有詢價按鈕時先收起來 ---
+  var bar = document.querySelector('.pb-bar'), cta = document.querySelector('.pb .cta');
+  if (bar && cta && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { bar.classList.toggle('off', e[e.length - 1].isIntersecting); }).observe(cta);
 
   // --- 產品頁可展開區塊：網址帶 #錨點 時自動展開該區塊 ---
   function openTarget() {

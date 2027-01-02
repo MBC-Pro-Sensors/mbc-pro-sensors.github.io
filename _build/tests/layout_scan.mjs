@@ -13,7 +13,7 @@ const opt = (k, d) => { const i = argv.indexOf(k); return i > -1 ? argv[i + 1] :
 const BASE = opt('--base', 'http://localhost:8772').replace(/\/$/, '');
 const SHOTS = opt('--shots', '');
 
-const MOBILE_PAGES = ['/', '/en/', '/sensors/line8/', '/sensors/tof8/', '/sensors/exp6/', '/sensors/line8/spike/', '/sensors/ps4/ev3/', '/sensors/imu/matrix/',
+const MOBILE_PAGES = ['/', '/en/', '/sensors/line8/', '/sensors/line16/', '/en/sensors/line16/', '/sensors/tof8/', '/sensors/exp6/', '/sensors/line8/spike/', '/sensors/ps4/ev3/', '/sensors/imu/matrix/',
   '/sensors/line8/spike/pybricks.html', '/sensors/tof2/mblock/mblock5.html', '/sensors/line16/microbit/makecode.html', '/sensors/ps2/matrix/matrixblock.html',
   '/sensors/tof8/arduino/ide.html', '/sensors/tof8/arduino/ide-values.html', '/sensors/line8/spike/pybricks-values.html', '/sensors/line8/spike/pybricks-commands.html', '/sensors/line8/spike/pybricks-examples.html', '/en/sensors/esp32cam/ev3/classroom.html', '/downloads.html', '/i2c-protocol.html', '/reference.html', '/en/sensors/line8/',
   '/learn/', '/en/learn/', '/learn/line8/pybricks-builtin.html', '/en/learn/line8/arduino.html', '/competitions.html', '/where-to-buy.html', '/en/where-to-buy.html', '/support.html', '/en/support.html', '/faq.html', '/contact.html'];

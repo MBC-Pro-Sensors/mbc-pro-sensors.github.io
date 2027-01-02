@@ -15,9 +15,19 @@ const T = {
 const REEL = { id: 'D29Fl1JDr8M', time: '1:44', file: '/images/home/video/wro-senior' };
 // 循行者 8 路照片（images/home/top8.webp）上 8 顆燈的位置，占照片寬、高的百分比
 const LEDS = [[13.16, 19.32], [23.01, 12.13], [33.5, 11.82], [43.99, 11.19], [54.39, 11.04], [64.88, 10.72], [75.37, 10.41], [85.86, 17.29]];
-// 黑線寬度占照片寬的 30%；位置 −100～100 對到最左、最右那顆燈。home.js 的算法要一樣
-const START = -34, HALF = 15, lit = (x, p) => Math.abs(x - (50 + p * 0.36)) < HALF;
+const START = -34;
 const signed = (p) => (p < 0 ? `−${-p}` : p > 0 ? `+${p}` : '0');
+/* 可以拖的黑線，首頁和產品頁（product-big.mjs）共用。長度都是照片寬的 %：half＝黑線寬的一半，
+   mid、span＝位置 0 在哪裡、到 ±100（最外側那顆燈）有多遠。沒寫就是首頁那張 8 路照片的值；home.js、pages.css 的預設值要一樣 */
+export function lineStage({ src, srcset, sizes, w, h, leds, mid = 50, span = 36, half = 15 }, t) {
+  const own = mid !== 50 || span !== 36 || half !== 15;
+  const lit = (x) => Math.abs(x - (mid + START * span / 100)) < half;
+  return `<div class="ld-s" id="ld-s" style="--p:${START}${own ? `;--lw:${half / 50};--lm:${+(mid / 100 - 0.5).toFixed(4)};--lk:${span / 1e4}" data-mid="${mid}" data-span="${span}" data-half="${half}` : ''}"><div class="ld-line"></div><div class="ld-b"><img src="${src}" srcset="${srcset}" sizes="${sizes}" alt="${t.board}" width="${w}" height="${h}" loading="lazy">` +
+    `${leds.map(([x, y]) => `<i class="led${lit(x) ? ' on' : ''}" data-x="${x}" style="left:${x}%;top:${y}%"></i>`).join('')}</div>` +
+    `<label class="ld-r"><span>${t.drag}</span><input id="ld-r" type="range" min="-100" max="100" value="${START}" autocomplete="off" aria-label="${t.pos}" data-say="${t.say.join('|')}"></label></div>`;
+}
+export const lineNumber = () => `<b id="ld-v" aria-hidden="true">${signed(START)}</b>`;
+export const lineText = (lang) => T[lang];
 
 export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version }) {
   const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
@@ -32,13 +42,7 @@ export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version 
       `<a class="a-play" href="${yt(REEL.id)}" data-yt="${REEL.id}" data-title="${t.title}" aria-label="${t.play} ${REEL.time}" ${ext}><i></i><small>${REEL.time}</small></a></div>`;
   };
 
-  const line = (lang) => {
-    const t = T[lang];
-    return `<div class="ld-s" id="ld-s" style="--p:${START}"><div class="ld-line"></div><div class="ld-b"><img src="/images/home/top8.webp" srcset="/images/home/top8-600.webp 600w, /images/home/top8.webp 1200w" sizes="(max-width: 960px) 280px, 600px" alt="${t.board}" width="1200" height="701" loading="lazy">` +
-      `${LEDS.map(([x, y]) => `<i class="led${lit(x, START) ? ' on' : ''}" data-x="${x}" style="left:${x}%;top:${y}%"></i>`).join('')}</div>` +
-      `<label class="ld-r"><span>${t.drag}</span><input id="ld-r" type="range" min="-100" max="100" value="${START}" autocomplete="off" aria-label="${t.pos}" data-say="${t.say.join('|')}"></label></div>`;
-  };
-  const number = () => `<b id="ld-v" aria-hidden="true">${signed(START)}</b>`;
+  const line = (lang) => lineStage({ src: '/images/home/top8.webp', srcset: '/images/home/top8-600.webp 600w, /images/home/top8.webp 1200w', sizes: '(max-width: 960px) 280px, 600px', w: 1200, h: 701, leds: LEDS }, T[lang]);
 
   // 照「想做什麼」分組，一次打開一組。每款只放照片、名稱、一句話、價格（英文不放），主機和限制在產品頁
   const left = D.order.filter((k) => D.tasks.flatMap((x) => x.items).filter((x) => x === k).length !== 1);
@@ -56,5 +60,5 @@ export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version 
     return `<li><a href="${yt(src.video)}" ${ext}><big>${src[lang].rank}</big><span class="tx"><b>${title}</b><span>${lang === 'en' ? text : text.split(/(?<=，)/).map((x) => `<span class="nb">${x}</span>`).join('')}</span></span><span class="th"><img src="/images/yt/${src.video}.webp" alt="" width="640" height="360" loading="lazy"><i>${ico('play')}</i></span></a></li>`;
   }).join('')}</ul><script src="/assets/home.js?v=${version()}" defer></script>`;
 
-  return { doors, reel, 'line-demo': line, 'line-number': number, pick, hosts, 'results-home': results };
+  return { doors, reel, 'line-demo': line, 'line-number': lineNumber, pick, hosts, 'results-home': results };
 }

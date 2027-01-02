@@ -81,7 +81,7 @@ for (const lang of ['zh', 'en']) {
       if (!html) bad(rel, '產品頁不存在');
       else {
         nProd++;
-        const pick = (html.match(/<div class="pick-grid pick-hosts">([\s\S]*?)<\/div><script/) || [])[1];
+        const pick = (html.match(/<div class="(?:pick-grid pick-hosts|hosts)">([\s\S]*?)<\/div><script/) || [])[1];
         if (!pick) bad(rel, '沒有「① 選你的主機」格子');
         else {
           const tiles = [...pick.matchAll(/<a class="pick-tile[^"]*" href="([^"]+)" data-host="([^"]+)"/g)].map((m) => ({ href: m[1], host: m[2] }));

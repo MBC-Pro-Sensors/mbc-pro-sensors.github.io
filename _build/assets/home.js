@@ -1,4 +1,4 @@
-// 首頁的互動：比賽影片、可以拖的黑線、「想讓機器人做什麼」的分類。區塊的 HTML 在 _build/home-page.mjs
+// 首頁的互動：比賽影片、可以拖的黑線（產品頁大圖版也用這一份）、「想讓機器人做什麼」的分類。區塊的 HTML 在 _build/home-page.mjs
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,14 +27,15 @@
   if (box) {
     var range = $('ld-r'), out = $('ld-v'), leds = [].slice.call(box.querySelectorAll('.led')), board = box.querySelector('.ld-b'), say = range.dataset.say.split('|');
     var pos = +range.value, touched = false, from = null;
+    var mid = +box.dataset.mid || 50, span = +box.dataset.span || 36, half = +box.dataset.half || 15; // 照片寬的 %，意思寫在 home-page.mjs 的 lineStage
     var set = function (p) {
       pos = Math.round(Math.max(-100, Math.min(100, p)));
-      var text = pos < 0 ? '−' + -pos : pos > 0 ? '+' + pos : '0', at = 50 + pos * 0.36;
+      var text = pos < 0 ? '−' + -pos : pos > 0 ? '+' + pos : '0', at = mid + pos * span / 100;
       box.style.setProperty('--p', pos);
       range.value = pos;
       range.setAttribute('aria-valuetext', text + (document.documentElement.lang === 'en' ? ', ' : '，') + say[pos < 0 ? 0 : pos ? 2 : 1]);
       out.textContent = text;
-      leds.forEach(function (l) { l.classList.toggle('on', Math.abs(l.dataset.x - at) < 15); });
+      leds.forEach(function (l) { l.classList.toggle('on', Math.abs(l.dataset.x - at) < half); });
     };
     set(pos);
     range.addEventListener('input', function () { touched = true; set(+range.value); });
@@ -45,7 +46,7 @@
       box.setPointerCapture(e.pointerId);
       box.classList.add('drag');
     });
-    box.addEventListener('pointermove', function (e) { if (from) set(from.p + (e.clientX - from.x) / (board.offsetWidth * 0.0036)); });
+    box.addEventListener('pointermove', function (e) { if (from) set(from.p + (e.clientX - from.x) / (board.offsetWidth * span / 1e4)); });
     ['pointerup', 'pointercancel'].forEach(function (n) { box.addEventListener(n, function () { from = null; box.classList.remove('drag'); }); });
     // 第一次捲到時自己走一趟（約 5 秒），讓人看到會動；一碰就停
     if (!calm && 'IntersectionObserver' in window) {

@@ -46,7 +46,7 @@ for (const lang of ['zh', 'en']) {
   for (const key of ['home', ...PRODUCTS]) {
     if (ONLY.length && !ONLY.includes(key)) continue;
     await tab.goto(`${BASE}${pre}${key === 'home' ? '/' : `/sensors/${key}/`}`);
-    const d = JSON.parse(await tab.eval(`JSON.stringify({ h1: document.querySelector('main h1, h1').textContent.trim(), h1Html: document.querySelector('main h1, h1').innerHTML.trim(), lead: (document.querySelector('.buy .lead, .a-row .a-lead') || {}).textContent || '', img: (document.querySelector('.pd .tile img') || {}).src || '' })`));
+    const d = JSON.parse(await tab.eval(`JSON.stringify({ h1: document.querySelector('main h1, h1').textContent.trim(), h1Html: document.querySelector('main h1, h1').innerHTML.trim(), lead: (document.querySelector('.buy .lead, .pb .lead, .a-row .a-lead') || {}).textContent || '', img: (document.querySelector('.pd .tile img, .pb-pic img') || {}).src || '' })`));
     const imgs = [key === 'home' ? `${BASE}/images/home/video/wro-senior-m.webp` : d.img]; // 首頁＝影片定格
     if (!d.h1 || !d.lead.trim() || !imgs[0]) throw new Error(`${lang} ${key}：頁面上找不到標題、一句話或產品照`);
     const html = card({ home: key === 'home' && (lang === 'en' ? 'Video: ZYRIX Robotics' : '影片：ZYRIX Robotics'), h1: d.h1, h1Html: d.h1Html, lead: d.lead.trim().replace(/\s+/g, ' '), imgs, lang });

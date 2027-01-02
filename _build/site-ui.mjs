@@ -307,5 +307,5 @@ export function createUi(ctx) {
   });
   // 「產品 × 主機」頁（host-page.mjs）用的：首頁產品卡上的產品才有狀態
   const stateOf = (k, h) => (D.order.includes(k) && HOSTS.includes(h) ? state(k, h) : '');
-  return { learnBuy, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
+  return { learnBuy, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, money, price, vid, mailRow, version: ctx.version, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

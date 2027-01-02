@@ -1,5 +1,5 @@
 {
-  "_about": "產品頁上半部的文字（2026-12 改版）：照片、選主機的說明、三條重點、解決什麼困擾、數字、比較表（diff＝8 路和 16 路的差別，價格由 products.json 帶入；same＝兩款相同，跟原廠比。寬度量自外殼工程圖）、神攝手的五種模式和各主機色數（{n} 讀 protocol/unicam 的逐格對照表）。stats 固定三個，型錄也讀這一份；神攝手的網頁前兩個改用 colors 和 modes 顯示。品名和賣點在 site-ui.json 的 cards，價格與規格在 products.json，下半部可展開的內容在 sensors/<產品>/index.md。版型在 product-page.mjs，示意圖在 product-art.mjs。文字用 | 分段＝可以換行的地方。",
+  "_about": "產品頁上半部的文字（2026-12 改版）：照片、選主機的說明、三條重點、解決什麼困擾、數字、比較表（diff＝8 路和 16 路的差別，價格由 products.json 帶入；same＝兩款相同，跟原廠比。寬度量自外殼工程圖）、神攝手的五種模式和各主機色數（{n} 讀 protocol/unicam 的逐格對照表）。stats 固定三個，型錄也讀這一份；神攝手的網頁前兩個改用 colors 和 modes 顯示。品名和賣點在 site-ui.json 的 cards，價格與規格在 products.json，下半部可展開的內容在 sensors/<產品>/index.md。版型在 product-page.mjs，示意圖在 product-art.mjs。有 big 的產品改用 product-big.mjs 的大圖版，欄位說明在那個檔案開頭；which＝大圖版「該選哪一款」的卡片。文字用 | 分段＝可以換行的地方。",
   "hints": {
     "zh": {
       "spike": "買 SPIKE 版，插 SPIKE Prime 和 Robot Inventor（51515），不支援 SPIKE Essential",
@@ -25,6 +25,16 @@
   "facts": {
     "zh": { "power": "由主機供電，不需電池", "fit": "每種主機的接頭不同，版本不能互換", "ship": "確認訂單後 3～5 個工作天出貨，台灣運費 NT$150，離島另計，保固 6 個月" },
     "en": { "power": "Powered by the hub, no battery needed", "fit": "Each host has its own connector, so editions are not interchangeable", "ship": "6-month warranty, shipping quoted per order" }
+  },
+  "which": {
+    "line": {
+      "zh": { "title": "8 路還是 16 路？", "nav": "8／16 路" }, "en": { "title": "8-Way or 16-Way?", "nav": "8 or 16" },
+      "cards": [
+        { "n": 1, "zh": ["原廠顏色感應器", "線一偏就看不到，位置要靠程式猜，校準要自己寫"], "en": ["Stock color sensor", "When the line slips away, your code has to guess where it went. You write the calibration yourself"] },
+        { "n": 8, "key": "line8", "zh": ["循行者 8 路", "一般地圖選這款，比賽最常見。裝外殼寬 5.4 公分，體積小"], "en": ["Pathfinder 8-Way", "For typical maps, the most common choice in competitions. 5.4 cm wide with the case on"] },
+        { "n": 16, "key": "line16", "zh": ["循行者 16 路", "急彎和十字路口多，選這款。裝外殼寬 10.2 公分，視野更寬"], "en": ["Pathfinder 16-Way", "For fast turns and many intersections. A wider view, 10.2 cm wide with the case on"] }
+      ]
+    }
   },
   "pages": {
     "line8": {
@@ -52,13 +62,28 @@
     },
     "line16": {
       "video": "MuG9kp2-8FY",
+      "big": {
+        "photos": { "_": "line16-spike", "ev3": "line16-ev3", "arduino": "line16-i2c", "microbit": "line16-i2c" },
+        "of": { "mblock": "spike", "matrix": "spike" }, "widths": [760, 1200, 1800], "alt": 1200, "ratio": [1800, 855],
+        "stage": {
+          "img": "line16-top", "widths": [760, 1200, 1900], "w": 1900, "h": 554, "mid": 48.4, "span": 43.4, "half": 10,
+          "leds": [[4.99, 24.45], [9.1, 19.24], [13.89, 18.97], [18.76, 18.42], [24.04, 18.15], [29.51, 17.7], [34.9, 17.55], [40.45, 17.39], [46.09, 17.51], [52.04, 16.67], [58.26, 16.5], [64.59, 15.71], [71.28, 15.32], [78.23, 15.03], [85.01, 14.75], [91.8, 21.87]]
+        },
+        "how": "TKi7b20x8UY", "which": "line"
+      },
       "zh": {
         "hints": { "arduino": "買通用 I2C 版，用排針或 XH2.54 接頭接 Arduino、ESP32、樹莓派" },
         "videoAlt": "循行者循線示範影片",
         "why": "線一偏，|原廠感應器|就看不到了",
         "a": ["原廠顏色感應器看 1 個點", "線一偏就看不到，要靠程式猜它跑去哪裡"],
         "b": ["循行者 16 路看 16 個點", "視野更寬，急彎、分岔和十字路口都在眼前，直接告訴你線在哪一邊"],
-        "stats": [["16 個", "偵測點，同時看線"], ["±100", "線的位置，0 是正中間"], ["5 秒", "一鍵校準，關機也記得"]]
+        "stats": [["16 個", "偵測點，同時看線"], ["±100", "線的位置，0 是正中間"], ["5 秒", "一鍵校準，關機也記得"]],
+        "big": {
+          "see": { "title": "線在哪，|燈就亮哪", "lead": "線偏哪邊、偏多少，變成一個數字交給程式", "unit": ["0 是正中間", "負的在左，正的在右"], "board": "循行者 16 路 SPIKE 版，從上往下看" },
+          "how": { "title": "換場地，|校準 5 秒", "steps": ["按住校準鍵 0.5 秒再放開，旁邊的綠燈亮", "5 秒內，讓每個點都掃過黑線和白地", "綠燈熄滅就存好了，關機也記得"], "video": "循行者一鍵校準示範", "play": "播放影片：循行者一鍵校準示範" },
+          "caseTo": "_3d-列印外殼下載",
+          "faqSub": { "常見問題": "沒反應、晃來晃去、讀不到線" }
+        }
       },
       "en": {
         "hints": { "arduino": "Get the Universal I2C edition, pin header or XH2.54 plug, for Arduino, ESP32 and Raspberry Pi" },
@@ -66,7 +91,13 @@
         "why": "One small drift and a single-point sensor loses the line",
         "a": ["The stock color sensor sees 1 point", "When the line slips away, your code has to guess where it went"],
         "b": ["The Pathfinder 16-Way sees 16 points", "A wider view keeps sharp turns, forks and intersections in sight and tells you which side the line is on"],
-        "stats": [["16", "points watching the line at once"], ["±100", "line position, 0 is dead center"], ["5 s", "one-button calibration, kept after power-off"]]
+        "stats": [["16", "points watching the line at once"], ["±100", "line position, 0 is dead center"], ["5 s", "one-button calibration, kept after power-off"]],
+        "big": {
+          "see": { "title": "The lights show|where the line is", "lead": "Which way the line has moved, and how far, goes straight to your program as one number", "unit": ["0 is dead center", "− is left, + is right"], "board": "Pathfinder 16-Way, SPIKE edition, seen from above" },
+          "how": { "title": "New mat?|Calibrate in 5 seconds", "steps": ["Hold the button for 0.5 seconds and let go. The green LED lights up", "Within 5 seconds, sweep every point across the black line and the white area", "When the LED goes out, the values are saved, even after a power-off"], "video": "Pathfinder one-button calibration", "play": "Play video: Pathfinder one-button calibration" },
+          "caseTo": "_3d-printable-enclosure",
+          "faqSub": { "Questions": "No response, wobbling, no line" }
+        }
       }
     },
     "tof2": {
