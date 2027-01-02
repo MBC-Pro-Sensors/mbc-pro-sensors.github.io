@@ -1,5 +1,5 @@
 {
-  "//": "「哪裡買得到」的夥伴資料，只有這一份：地圖、選單、圖例、卡片、首頁和購買頁都讀它。加一個夥伴＝在 partners 加一筆。country 是兩碼國家碼（worldmap.json 有的都能用）；type 是下面 types 的其中一種；id 是網址 #錨點（不寫就用國家碼小寫）；label 寫 left 時，地圖上的名字放在圓點左邊；mail、waitlist 可以蓋掉 types 的設定。圖例只會列出有用到的 type。text 可以放 <a> 連結。",
+  "//": "「哪裡買得到」的夥伴資料，只有這一份：地圖、選單、圖例、卡片、首頁和購買頁都讀它。加一個夥伴＝在 partners 加一筆。country 是兩碼國家碼（worldmap.json 有的都能用）；type 是下面 types 的其中一種；id 是網址 #錨點（不寫就用國家碼小寫）；label 寫 left 時，地圖上的名字放在圓點左邊；mail、waitlist 可以蓋掉 types 的設定。圖例只會列出有用到的 type。text 可以放 <a> 連結。links 的網址只寫 mailto: 時，會換成先寫好內容的訂購信。",
   "types": {
     "excl": { "zh": "獨家代理", "en": "Exclusive distributor", "mail": false, "waitlist": false },
     "dist": { "zh": "授權經銷商", "en": "Authorized distributor", "mail": true, "waitlist": true },
@@ -12,13 +12,13 @@
         "tag": "台灣總部和授權線上商店",
         "name": "向我們買，或到 AXIONE",
         "text": "加 LINE 或寄信向我們買。AXIONE 有賣循行者，售價和運費以他們的網站為準",
-        "links": [["LINE 訂購", "https://line.me/R/ti/p/@692vcvuk"], ["到 AXIONE", "https://www.axione.shop/"]]
+        "links": [["LINE 訂購", "https://line.me/R/ti/p/@692vcvuk"], ["Email 訂購", "mailto:"], ["到 AXIONE", "https://www.axione.shop/"]]
       },
       "en": {
         "tag": "Head office and authorized online store, Taiwan",
         "name": "Order from us or AXIONE",
-        "text": "Order from us on LINE. Prices in Taiwan dollars are on the <a class=\"link\" href=\"/where-to-buy.html\" hreflang=\"zh-TW\">Chinese page</a>. AXIONE sells the Pathfinder at its own prices and shipping rates",
-        "links": [["LINE @692vcvuk", "https://line.me/R/ti/p/@692vcvuk"], ["Go to AXIONE", "https://www.axione.shop/"]]
+        "text": "Order from us on LINE or by email. Prices in Taiwan dollars are on the <a class=\"link\" href=\"/where-to-buy.html\" hreflang=\"zh-TW\">Chinese page</a>. AXIONE sells the Pathfinder at its own prices and shipping rates",
+        "links": [["LINE @692vcvuk", "https://line.me/R/ti/p/@692vcvuk"], ["Email us", "mailto:"], ["Go to AXIONE", "https://www.axione.shop/"]]
       }
     },
     {

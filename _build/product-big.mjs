@@ -27,9 +27,8 @@ const T = {
     faqT: ['Specs and', 'questions'], seeOther: (n) => `See the ${n}`,
   },
 };
-const MAIL = 'contactmbcrobot@gmail.com';
 
-export function createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts }) {
+export function createBigPage({ D, ui, PRODUCTS, quote, quote2, escAttr, ico, parts }) {
   const src = (n, w) => `/images/product/${n}-${w}.webp`;
   const set = (n, ws) => ws.map((w) => `${src(n, w)} ${w}w`).join(', ');
   const kindOf = (key, lang) => (ui.D.kinds[key] || {})[lang] || '';
@@ -42,15 +41,16 @@ export function createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts }) {
     const W = B.which && D.which[B.which];
 
     // ---- 最上面：品名、大圖、選主機、價格和訂購
-    const photo = (h) => B.photos[h] || B.photos._, st = (h) => ui.orderState(key, h || own[0]), q = (h) => quote(lang, name, h ? ed(h) : '', st(h));
+    const photo = (h) => B.photos[h] || B.photos._, st = (h) => ui.orderState(key, h || own[0]), q = (h) => quote(lang, name, h ? ed(h) : '', st(h)), q2 = (h) => quote2(lang, name, h ? ed(h) : '', st(h));
     // 照片跟選的主機是不是同一個版本：big.of 寫照片上是哪個主機的版本
     const caption = (h) => { const on = (B.of || {})[h] || h, plain = (v) => ed(v).split(/，| for /)[0]; return plain(on) === plain(h) ? '' : t.other(plain(on), plain(h)); };
-    const mailTo = (h) => `mailto:${MAIL}?subject=${encodeURIComponent(`訂購：${name}${h ? `（${ed(h)}）` : ''}`)}&body=${encodeURIComponent(`您好，我想訂購：${name}${h ? `（${ed(h)}）` : ''}\n${st(h) === 'ok' ? '' : '請先確認能不能出貨\n'}數量：\n`)}`;
     const cta = (h, big) => `<a class="ubtn${big ? ' lg' : ''} quote" href="${escAttr(q(h))}"${ext}>${t.line}</a>`;
+    // 固定列：主要的方式和另一種方式各一顆（中文 LINE、Email，英文 Email、LINE）
+    const both = (h) => `${cta(h)}<a class="ubtn ghost quote2" href="${escAttr(q2(h))}"${lang === 'en' ? ' target="_blank" rel="noopener"' : ''}>${ui.T[lang].cta2}</a>`;
     const sq = B.ratio[0] / B.ratio[1] < 1.9; // 方正的照片：照片在右上
     const many = own.length > 1, sel = many ? first : '', wide = Math.max(...B.widths);
     const opts = list.map((h) => (own.includes(h)
-      ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}" data-img="${h === first ? src(photo(h), wide) : src(photo(h), photo(h) === photo(first) ? wide : B.alt)}" data-cap="${escAttr(caption(h))}"${lang === 'zh' ? ` data-mail="${escAttr(mailTo(h))}"` : ''}${parts.num(key, h, lang)}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
+      ? `<button type="button" class="opt${ui.state(key, h) === 'ok' ? '' : ' tagged'}" aria-pressed="${h === first}"${ui.state(key, h) === 'ask' ? ' data-ask' : ''} data-hint="${escAttr(hint(h))}" data-href="${escAttr(q(h))}" data-href2="${escAttr(q2(h))}" data-img="${h === first ? src(photo(h), wide) : src(photo(h), photo(h) === photo(first) ? wide : B.alt)}" data-cap="${escAttr(caption(h))}"${parts.num(key, h, lang)}>${ui.hn(h, lang)}${ui.tag(ui.state(key, h), lang)}</button>`
       : `<button type="button" class="opt" disabled aria-label="${escAttr(parts.none(h, lang))}">${ui.hn(h, lang)}</button>`)).join('');
     const box = ((PRODUCTS[key].specs || {})[lang] || {}).box;
     const top = `<section class="pb${sq ? ' sq' : ''}"${sq ? ` style="--r:${(B.ratio[0] / B.ratio[1]).toFixed(3)}"` : ''}><div class="wrap"><div class="pb-t"><h1>${name}</h1>${kind ? `<p class="pb-kind">${kind}</p>` : ''}<p class="lead">${lead}</p></div>` +
@@ -58,7 +58,7 @@ export function createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts }) {
       `<div class="pb-b"><div class="pb-h">${many ? `<fieldset><legend>${t.host}<small>${t.swap}</small></legend><div class="seg">${opts}</div></fieldset>` : ''}` +
       `<div class="hint" aria-live="polite"><p>${hint(first)}</p>${parts.ask(key, lang, first)}</div><p class="pb-cap small mute" aria-live="polite">${caption(first)}</p></div>` +
       `<div class="pb-c">${price ? `<p class="pb-p"><b>${price}</b><small>${only}</small></p>` : ''}${box ? `<p class="pb-box"><b>${t.box}${box}</b><small>${X.caseTo ? `<a class="link" href="#${X.caseTo}">${X.caseText || t.noCase}</a>` : t.bare}</small></p>` : ''}${X.notes ? `<ul class="pb-note">${X.notes.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}` +
-      `<div class="cta">${cta(sel, 1)}<a class="ubtn ghost lg mail" href="${lang === 'en' ? '/en/where-to-buy.html' : escAttr(mailTo(sel))}">${t.mail}</a></div>${lang === 'en' ? ui.mailRow(lang, q(sel)) : ''}` +
+      `<div class="cta">${cta(sel, 1)}<a class="ubtn ghost lg mail${lang === 'en' ? '" href="/en/where-to-buy.html' : ` quote2" href="${escAttr(q2(sel))}`}">${t.mail}</a></div>${lang === 'en' ? ui.mailRow(lang, q(sel), q2(sel)) : ''}` +
       `<p class="pb-school"><a class="link" href="${ui.pre(lang)}/where-to-buy.html#school">${ui.T[lang].school[0]}</a></p></div></div></div></section>`;
 
     // ---- 看效果：可以拖的黑線
@@ -83,9 +83,9 @@ export function createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts }) {
     const faq = sec('faq', 'pb-f', `<h2>${ui.nb(lang, ...t.faqT)}</h2><div>${parts.accordions(body, { open: true, sub: X.faqSub || {} })}</div>`);
     const nav = [['see', t.see], ...(W ? [['compare', W[lang].nav]] : []), ...(use ? [['pick-host', t.use]] : []), ['faq', t.faq]];
     return `<nav class="wrap crumb" aria-label="${parts.crumb(lang)[0]}"><a href="${ui.pre(lang)}/#products">${parts.crumb(lang)[1]}</a><span>${name}</span></nav>` +
-      `<div class="pb-nav"><div class="wrap"><b>${name}</b><nav aria-label="${t.nav}">${nav.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('')}</nav><span class="pb-buy">${cta(sel)}</span></div></div>` +
+      `<div class="pb-nav"><div class="wrap"><b>${name}</b><nav aria-label="${t.nav}">${nav.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('')}</nav><span class="pb-buy">${both(sel)}</span></div></div>` +
       top + see + how + parts.numbers(key, lang) + which + use + faq +
-      `<div class="pb-bar"><span><b>${name}</b><small>${kind}</small></span>${cta(sel)}</div>` +
+      `<div class="pb-bar">${both(sel)}</div>` +
       (S ? `<script src="/assets/home.js?v=${ui.version()}" defer></script>` : '');
   }
   return { render };

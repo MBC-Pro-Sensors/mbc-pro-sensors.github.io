@@ -38,7 +38,7 @@ function navKey(url) {
 
 const T = {
   zh: {
-    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 訂購', copy: '複製', gmail: '用 Gmail 開啟',
+    home: '/', nav: '主選單', menu: '選單', lang: 'EN', langFull: 'English', cta: 'LINE 訂購', cta2: 'Email 訂購', copy: '複製', gmail: '用 Gmail 開啟',
     ask: '有問題，直接問工程師', askSub: '告訴我們你的主機型號，3 個工作天內回覆', more: '更多', social: '影片和貼文',
     moreLinks: [['支援與報修', '/support.html'], ['常見問題', '/faq.html'], ['經銷合作', '/distributors.html'], ['隱私權政策', '/privacy.html'], ['服務條款', '/terms.html']],
     owner: '少伯創意機器人有限公司（MBC Robot）',
@@ -54,7 +54,7 @@ const T = {
     soon: '開發中', play: '看影片', video: (t) => `${t} 比賽影片`, nt: 'NT$',
   },
   en: {
-    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Order or ask', copy: 'Copy', gmail: 'Open in Gmail',
+    home: '/en/', nav: 'Main menu', menu: 'Menu', lang: '中文', langFull: '中文', cta: 'Order or ask', cta2: 'Order on LINE', copy: 'Copy', gmail: 'Open in Gmail',
     ask: 'Questions? Ask our engineers', askSub: 'Tell us your hub or board. We reply within 3 business days', more: 'More', social: 'Follow us',
     moreLinks: [['Support and repairs', '/en/support.html'], ['FAQ', '/en/faq.html'], ['Become a distributor', '/en/distributors.html'], ['Privacy policy', '/en/privacy.html'], ['Terms of use', '/en/terms.html']],
     owner: 'Shaobo Creative Robotics Company Limited (MBC Robot)',
@@ -88,6 +88,10 @@ export function createUi(ctx) {
   const ask = (lang, cls, label) => (lang === 'en'
     ? `<a class="${cls}" href="${QUOTE_MAIL}">${label}</a>`
     : `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener">${label}</a>`);
+  // 訂購按鈕一組：中文「LINE 訂購」「Email 訂購」，訊息都先寫好產品和版本；英文一顆，帶到購買頁，那裡 Email 和 LINE 都有
+  const amp = (href) => href.replace(/&/g, '&amp;');
+  const orderBtns = (lang, name, edition, st) => `<div class="od">${lang === 'en' ? `<a class="ubtn" href="/en/where-to-buy.html#quote">${T.en.cta}</a>`
+    : `<a class="ubtn" href="${ctx.quote(lang, name, edition, st)}" target="_blank" rel="noopener">${T.zh.cta}</a><a class="ubtn ghost" href="${amp(ctx.quote2(lang, name, edition, st))}">${T.zh.cta2}</a>`}</div>`;
   // 產品的主機和軟體：[{ id, url, sws: [{ id, url, name }] }]。神攝手不在共用索引裡，每個主機只有一頁讀值教學，資料由 build.mjs 的 navProducts 給
   const hostsOf = (k, lang) => {
     const p = GI.products[k], base = `${pre(lang)}/sensors/${k}/`;
@@ -126,9 +130,11 @@ export function createUi(ctx) {
     const t = T[lang], cur = navKey(url).replace('support', 'learn');
     return `<header class="hd"><div class="hd-in"><a class="hd-logo" href="${t.home}"><img src="/images/brand/logo-nav.webp" alt="" width="58" height="40">MBC-Pro Sensors</a>` +
       `<nav class="hd-nav" id="hd-nav" aria-label="${t.nav}">${NAV[lang].map(([k, l, u]) => `<a href="${u}"${k === cur ? ` aria-current="${u === url ? 'page' : 'true'}"` : ''}>${l}</a>`).join('')}` +
-      `<a class="hd-lang tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}" lang="${lang === 'en' ? 'zh-TW' : 'en'}">${t.lang}</a></nav>` +
+      `<a class="hd-lang tn-lang" href="${langHref}" hreflang="${lang === 'en' ? 'zh-TW' : 'en'}" lang="${lang === 'en' ? 'zh-TW' : 'en'}">${t.lang}</a>` +
+      // 手機放不下兩顆訂購按鈕，Email 訂購放在打開的選單最下面
+      `${lang === 'en' ? '' : `<a class="hd-m" href="${amp(ctx.orderByMail(lang))}">${t.cta2}</a>`}</nav>` +
       // 英文帶到購買頁的「怎麼訂購」：直接開 mailto 的話，電腦沒設郵件程式就沒反應
-      (lang === 'en' ? `<a class="ubtn hd-cta" href="/en/where-to-buy.html#quote">${t.cta}</a>` : ask(lang, 'ubtn hd-cta', t.cta)) +
+      (lang === 'en' ? `<a class="ubtn hd-cta" href="/en/where-to-buy.html#quote">${t.cta}</a>` : `${ask(lang, 'ubtn hd-cta', t.cta)}<a class="ubtn ghost hd-mail" href="${amp(ctx.orderByMail(lang))}">${t.cta2}</a>`) +
       `<button class="hd-menu" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="hd-nav">${ico('menu')}</button></div></header>`;
   }
 
@@ -182,7 +188,7 @@ export function createUi(ctx) {
     return `<div class="ats">${[...new Set([...HOSTS, ...D.order, ...Object.keys(ctx.learnAlias || {})])].map((id) => `<span id="${id}"></span>`).join('')}</div><div class="finder" id="finder-box"><div class="finder-pick">` +
       step(1, 'pick-h', t.f1, `<div class="lp-hs">${HOSTS.map((h) => `<button type="button" data-h="${h}" aria-pressed="false"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480"><b>${HN(h, lang)}</b></button>`).join('')}</div>`) +
       step(2, 'pick-p', t.f2, `<div class="lp-ps">${D.order.map((k) => `<button type="button" data-key="${k}"><img src="/images/home/p-${k}.webp" alt="" width="800" height="600" loading="lazy"><b>${nb(lang, pickName(k, lang))}</b><span class="hp-tag" hidden></span></button>`).join('')}</div>`) +
-      `<div class="lp-no" role="status" hidden><p><b></b><span></span></p><div class="bt"></div>${ask(lang, 'ubtn', t.cta)}</div></div>` +
+      `<div class="lp-no" role="status" hidden><p><b></b><span></span></p><div class="bt"></div>${orderBtns(lang, '{p}', '主機是 {h}', 'ask')}</div></div>` +
       `<noscript><style>.finder-pick{display:none}</style></noscript>` +
       `<details class="finder-table" open><summary>${t.table}${ico('chev')}</summary><div class="tw"><table><thead><tr><th scope="col">${t.product}</th>${HOSTS.map((h) => `<th scope="col">${HN(h, lang)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></details><script>document.currentScript.previousElementSibling.removeAttribute('open')</script>` +
       `<script type="application/json" id="finder-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script></div>`;
@@ -247,7 +253,8 @@ export function createUi(ctx) {
 
   // Email 按鈕下面：看得到、選得到的信箱地址，加「複製」和「用 Gmail 開啟」（電腦沒設郵件程式時用）。href＝那顆按鈕的 mailto
   const gmail = (href) => href.replace(/^mailto:([^?]+)\??/, 'https://mail.google.com/mail/?view=cm&fs=1&to=$1&').replace('&subject=', '&su=');
-  const mailRow = (lang, href = QUOTE_MAIL) => `<p class="mailrow"><span>${MAIL}</span><button class="link" type="button">${T[lang].copy}</button><a class="link" href="${gmail(href).replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${T[lang].gmail}</a></p>`;
+  // line＝同一段訊息的 LINE 連結（英文產品頁才有）
+  const mailRow = (lang, href = QUOTE_MAIL, line = '') => `<p class="mailrow"><span>${MAIL}</span><button class="link" type="button">${T[lang].copy}</button><a class="link" href="${gmail(href).replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${T[lang].gmail}</a>${line && `<a class="link quote2" href="${line}" target="_blank" rel="noopener">${T[lang].cta2}</a>`}</p>`;
 
   // 說明文件裡的提醒：<!-- ui: ask-note tof8 -->＝這款哪些主機要先問，<!-- ui: ask-host spike -->＝這個主機哪些產品要先問；測試中的另外寫一句；都沒有就不印
   const askBox = (lang, text, title = T[lang].askTitle) => `<blockquote class="callout callout-note"><p class="callout-title">${title}</p><p>${text}</p></blockquote>`;
@@ -288,17 +295,18 @@ export function createUi(ctx) {
     const t = T[lang], dev = ks.every((k) => D.soon.includes(k)), list = [...ks].sort((a, b) => D.order.indexOf(a) - D.order.indexOf(b)).filter((k) => dev || msrp(k, lang));
     const one = (k) => {
       const [name, lead] = dev ? [D.soonNames[k][lang], ''] : card(k, lang), m = dev ? '' : msrp(k, lang), st = h && !dev && !legacy ? stateOf(k, h) : '';
-      const q = lang === 'en' ? `href="${dev ? '/en/contact.html' : '/en/where-to-buy.html#quote'}"` : `href="${ctx.quote(lang, name, st ? ctx.edition(lang, h) : '', dev ? 'dev' : orderState(k, st && h))}" target="_blank" rel="noopener"`;
+      const about = [lang, name, st ? ctx.edition(lang, h) : '', dev ? 'dev' : orderState(k, st && h)];
+      const q = lang === 'en' ? `href="${dev ? '/en/contact.html' : '/en/where-to-buy.html#quote'}"` : `href="${ctx.quote(...about)}" target="_blank" rel="noopener"`;
       const img = dev ? '' : `<img src="/images/home/s/p-${k}-320.webp" alt="" width="320" height="240" loading="lazy">`;
       return `<li>${img}<div><b>${name}</b>${lead ? `<span>${lead}</span>` : ''}${m ? `<strong>${m}</strong>` : ''}${st ? `<small>${ctx.orderLine(lang, k, h)}</small>` : ''}</div>` +
-        `<p class="bt"><a class="pri" ${q}>${dev ? t.devAsk : t.cta}</a><a href="${pre(lang)}/sensors/${k}/">${t.see}</a></p></li>`;
+        `<p class="bt"><a class="pri" ${q}>${dev ? t.devAsk : t.cta}</a>${lang === 'en' || dev ? '' : `<a href="${amp(ctx.quote2(...about))}">${t.cta2}</a>`}<a href="${pre(lang)}/sensors/${k}/">${t.see}</a></p></li>`;
     };
     return `<aside class="learn-buy" aria-labelledby="learn-buy-t"><h2 id="learn-buy-t">${legacy ? t.ownOld : dev ? t.ownDev : ks.length > 1 ? t.ownMany : t.own}</h2><ul>${list.map(one).join('')}</ul>${t.only && !dev ? `<p>${t.only}</p>` : ''}</aside>`;
   };
 
-  const where = createWhere({ BUILD, MAIL, pre, version: ctx.version });
+  const where = createWhere({ BUILD, MAIL, pre, orderByMail: (lang) => amp(ctx.orderByMail(lang)), version: ctx.version });
   const home = createHome({ D, HOSTS, HN, pre, card, price, ico, kind: (k, lang) => (D.kinds[k] || {})[lang] || '', version: ctx.version });
-  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, school, twd, usd, finder, entry, 'learn-list': learnList, fix, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
+  const blocks = { ...home, where: where.block, 'ext-download': extDownload, soon, prices, 'results-big': resultsBig, 'results-list': resultsList, school, twd, usd, finder, entry, 'learn-list': learnList, fix, 'order-mail': () => `<a class="ubtn ghost lg" href="${amp(ctx.orderByMail('zh'))}">${T.zh.cta2}</a>`, 'mail-row': (lang, about) => mailRow(lang, about && `mailto:${MAIL}?subject=${{ support: 'Technical%20support', question: 'MBC-Pro%20Sensors%20question' }[about]}`), 'ask-note': askNote, 'ask-host': askHost };
   // 把 <!-- ui: 名稱 --> 換成產生的 HTML；打錯名稱直接報錯，不要靜靜漏掉
   const expand = (html, lang, file) => html.replace(/<!-- ico: (\w+) -->/g, (_, n) => ico(n)).replace(/<!-- ui: ([\w-]+)(?: ([\w-]+))? -->/g, (_, n, arg) => {
     if (!blocks[n] || (/^(twd|usd)$/.test(n) && !((PRODUCTS[arg] || {}).msrp || {})[n]) || (/^ask-/.test(n) && !(n === 'ask-host' ? HOSTS : D.order).includes(arg))) throw new Error(`${file}: 沒有這個區塊 ${_}`);
@@ -311,5 +319,5 @@ export function createUi(ctx) {
   });
   // 「產品 × 主機」頁（host-page.mjs）用的：首頁產品卡上的產品才有狀態
   const stateOf = (k, h) => (D.order.includes(k) && HOSTS.includes(h) ? state(k, h) : '');
-  return { learnBuy, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, askLink: ask, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, msrp, orderState, price, vid, mailRow, version: ctx.version, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
+  return { learnBuy, orderBtns, mount: Object.fromEntries(Object.entries(D.mount).flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), nameOf: pickName, fixHref, fixTitle: (k, lang) => (D.fix[k] || {})[lang], hostName: HN, stateOf, stateTag, ico, plain: Object.fromEntries(Object.entries(D.plain).filter(([k]) => k[0] !== '_').flatMap(([ks, v]) => ks.split(',').map((k) => [k, v]))), D, T, HOSTS, pre, card, hn, nb, ask, hostsOf, state, hostsIn, tag, itemList, msrp, orderState, price, vid, mailRow, version: ctx.version, header, footer, side, expand, blocks, navKey, whereAssets: where.assets };
 }

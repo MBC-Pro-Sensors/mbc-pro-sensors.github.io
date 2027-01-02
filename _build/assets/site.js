@@ -63,7 +63,7 @@
   var pd = document.querySelector('.pd, .pb');
   if (pd) {
     var big = pd.querySelector('.tile img, .pb-pic img'), thumbs = pd.querySelectorAll('.thumbs button');
-    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quotes = document.querySelectorAll('a.quote'), mail = pd.querySelector('.cta .mail'), cap = pd.querySelector('.pb-cap'), gmail = pd.querySelector('.mailrow a'), num = document.querySelector('.stats .by-host'), opts = pd.querySelectorAll('.seg .opt');
+    var hint = pd.querySelector('.hint p'), askP = pd.querySelector('.hint .ask'), quotes = document.querySelectorAll('a.quote'), quotes2 = document.querySelectorAll('a.quote2'), cap = pd.querySelector('.pb-cap'), gmail = pd.querySelector('.mailrow a'), num = document.querySelector('.stats .by-host'), opts = pd.querySelectorAll('.seg .opt');
     var show = function (src) {
       if (big && big.getAttribute('src') !== src) { big.removeAttribute('srcset'); big.src = src; }
       thumbs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.src === src ? 'true' : 'false'); });
@@ -75,9 +75,9 @@
         if (hint) hint.textContent = b.dataset.hint;
         if (askP) askP.hidden = !('ask' in b.dataset);
         quotes.forEach(function (a) { a.href = b.dataset.href; });
-        if (mail && b.dataset.mail) mail.href = b.dataset.mail;
+        if (b.dataset.href2) quotes2.forEach(function (a) { a.href = b.dataset.href2; });
         if (cap) cap.textContent = b.dataset.cap || '';
-        if (gmail) gmail.href = b.dataset.href.replace(/^mailto:([^?]+)\??/, 'https://mail.google.com/mail/?view=cm&fs=1&to=$1&').replace('&subject=', '&su=');
+        if (gmail) gmail.href = mbcOrder.gmail(b.dataset.href);
         if (b.dataset.img) show(b.dataset.img);
         if (num) { num.querySelector('big').textContent = b.dataset.n; num.querySelector('span').textContent = b.dataset.nText; }
       });
@@ -121,19 +121,6 @@
       : /\.(zip|py|pdf|llsp3|lms|lmsp|ev3|bp|ino)(\?|$)/i.test(href) ? 'file_download'
       : null;
     if (name) window.gtag('event', name, { link_url: href, page_path: location.pathname, placement: a.className || 'link' });
-  });
-
-  // --- 信箱地址旁的「複製」：瀏覽器不讓複製時，改成把地址選起來 ---
-  document.querySelectorAll('.mailrow button').forEach(function (b) {
-    var label = b.textContent, addr = b.previousElementSibling;
-    var pick = function () { window.getSelection().selectAllChildren(addr); };
-    b.addEventListener('click', function () {
-      if (!navigator.clipboard) { pick(); return; }
-      navigator.clipboard.writeText(addr.textContent).then(function () {
-        b.textContent = lang === 'en' ? 'Copied ✓' : '已複製 ✓';
-        setTimeout(function () { b.textContent = label; }, 2000);
-      }, pick);
-    });
   });
 
   // --- 程式碼區塊右上角「複製」按鈕（新手照抄範例用）---
@@ -193,7 +180,7 @@
   var finder = document.getElementById('finder-box'), finderData = document.getElementById('finder-data');
   if (finder && finderData) {
     var F = JSON.parse(finderData.textContent), S = { p: '', h: '' };
-    var hBtns = finder.querySelectorAll('.lp-hs button'), pBtns = finder.querySelectorAll('.lp-ps button'), no = finder.querySelector('.lp-no');
+    var hBtns = finder.querySelectorAll('.lp-hs button'), pBtns = finder.querySelectorAll('.lp-ps button'), no = finder.querySelector('.lp-no'), order = [].map.call(no.querySelectorAll('.od a'), function (a) { return [a, a.getAttribute('href')]; });
     var step1 = document.getElementById('pick-h'), step2 = document.getElementById('pick-p');
     var fill = function (s) { return s.replace('{h}', F.hosts[S.h] || '').replace('{p}', S.p ? F.products[S.p].n : ''); };
     var save = function () { try { localStorage.setItem('mbc.product', S.p); localStorage.setItem('mbc.host', S.h); } catch (e) {} };
@@ -220,6 +207,8 @@
       var bt = no.querySelector('.bt'), P = F.products[p];
       no.querySelector('b').textContent = F.t.no.replace('{h}', F.hosts[h]).replace('{p}', P.n);
       no.querySelector('span').textContent = F.t.has;
+      // 訂購訊息裡的 {p}、{h} 換成點到的產品和主機
+      order.forEach(function (o) { o[0].href = o[1].split('%7Bp%7D').join(encodeURIComponent(P.n)).split('%7Bh%7D').join(encodeURIComponent(F.hosts[h])); });
       bt.textContent = '';
       Object.keys(P.h).forEach(function (x) { var a = document.createElement('a'); a.className = 'ubtn ghost'; a.href = F.base + p + '/' + x + '/'; a.textContent = F.hosts[x]; bt.appendChild(a); });
       no.hidden = false;

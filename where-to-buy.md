@@ -16,7 +16,7 @@
 <p>用 LINE 或 Email 告訴我們：</p>
 <ul><li>主機型號，例如 SPIKE Prime、EV3</li><li>要買的產品和數量</li><li>寄送地點</li></ul>
 <a class="ubtn lg first" href="https://line.me/R/ti/p/@692vcvuk" target="_blank" rel="noopener">LINE 訂購</a>
-<a class="ubtn ghost lg" href="mailto:contactmbcrobot@gmail.com?subject=%E8%A8%82%E8%B3%BC">Email 訂購</a>
+<!-- ui: order-mail -->
 <!-- ui: school -->
 <p class="note">每種主機的版本不同，不能互換，不確定就看<a class="link" href="/guide.md">選購指南</a></p>
 <p class="note">能不能在比賽使用由主辦單位決定，購買前請先確認</p>

@@ -340,10 +340,6 @@ details[open] summary .ico { transform: rotate(180deg); }
 .how p { text-wrap: pretty; } .how .link { display: inline-block; }
 .ways2 { display: grid; gap: 24px; }
 .go-box p { margin-top: 4px; max-width: 760px; } .go-box .bt { flex: none; }
-/* 信箱地址＋複製＋用 Gmail 開啟 */
-.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 8px; font-size: 15px; }
-.mailrow span { color: var(--ink); overflow-wrap: anywhere; user-select: all; }
-.mailrow .link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0; }
 
 /* 支援頁：三個入口、故障先選產品 */
 .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -477,7 +473,6 @@ html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display
   .four { grid-template-columns: 1fr 1fr; gap: 24px 16px; } .four big { font-size: 26px; }
   .ext .x { padding: 24px; }
   .ways { grid-template-columns: 1fr; gap: 8px; } .ways a { padding: 14px 16px; gap: 0 14px; } .ways b { font-size: 18px; }
-  .mailrow span { flex-basis: 100%; }
   .fix .opt { font-size: 14px; } .rep .acc > summary { padding: 16px 20px; } .rep .acc > summary h2 { font-size: 20px; }
   .sp-form { padding: 20px; } .sp-grid { grid-template-columns: minmax(0, 1fr); } .sp-btns .ubtn { width: 100%; }
 }
@@ -515,6 +510,9 @@ html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display
 .lp-ps .hp-tag[hidden] { display: none; }
 .lp-no { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin: -40px 0 72px; padding: 20px 28px; border-radius: var(--r); box-shadow: inset 0 0 0 3px var(--ink); }
 .lp-no[hidden] { display: none; }
+/* 訂購按鈕一組（LINE、Email），手機一人一半 */
+.od { display: flex; flex: none; gap: 10px; }
+@media (max-width: 860px) { .od { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .od .ubtn { padding-inline: 10px; } }
 .lp-no b { display: block; font-size: 20px; } .lp-no .bt { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; }
 .tw td b { font-weight: 600; }
 
@@ -614,7 +612,7 @@ html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display
   .lp-st { padding-bottom: 32px; } .lp-h2 { gap: 4px 10px; margin-bottom: 12px; } .lp-h2 h2 { font-size: 22px; } .lp-h2 em { width: 34px; height: 34px; border-width: 5px; font-size: 15px; }
   .lp-hs, .lp-ps { grid-template-columns: repeat(3, 1fr); gap: 10px; } .lp-hs button, .lp-ps button { padding: 8px 6px 10px; font-size: 15px; } .lp-hs img { margin-bottom: 6px; } .lp-ps img { height: 72px; margin-bottom: 6px; }
   .lp-ps .hp-tag { left: 4px; top: 4px; padding: 0 6px; font-size: 13px; }
-  .lp-no { display: block; margin: -16px 0 32px; padding: 16px; } .lp-no .bt { margin: 12px 0; } .lp-no > .ubtn { width: 100%; }
+  .lp-no { display: block; margin: -16px 0 32px; padding: 16px; } .lp-no .bt { margin: 12px 0; }
   .hp-bar { padding: 8px 0; } .hp-bar .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1.35fr); gap: 8px 0; } .hp-bar i { height: 8px; } .hp-bar i + .hp-sw { grid-column: 1 / -1; } .hp-bar i:has(+ .hp-sw) { display: none; }
   .hp-re { min-height: 52px; padding: 4px 10px; border-width: 2px; gap: 0 6px; justify-content: space-between; } .hp-re b { font-size: 16px; } .hp-re > span { font-size: 15px; } .hp-bar small { font-size: 12px; }
   .hp-sw { min-height: 0; padding: 0; border: 0; } .hp-sw > div { width: 100%; flex-wrap: nowrap; } .hp-sw a { flex: 1; padding: 4px; font-size: 14px; }
@@ -636,7 +634,7 @@ html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display
   .hp-vt li, .hp-vt.c li, .hp-vt.nod li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .hp-vt h3 { font-size: 17px; } .hp-vt h3 code { font-size: 15px; } .hp-vt b { font-size: 20px; } .hp-vt.nod b { font-size: 17px; }
   .hp-vt p, .hp-vt b + p, .hp-vt b:empty + p { grid-column: 1 / -1; font-size: 15px; line-height: 1.55; } .hp-vt.c > li > code { grid-column: 2; grid-row: 1; justify-self: end; padding: 4px 8px; font-size: 13px; }
   .hp-none { font-size: 16px; } .hp-none .hp-go { display: flex; margin: 0; }
-  .hp-buy { display: block; margin: 28px 0 12px; padding: 16px; } .hp-buy .ubtn { width: 100%; margin-top: 12px; } .hp-s.g + .wrap .hp-buy { margin-top: 28px; }
+  .hp-buy { display: block; margin: 28px 0 12px; padding: 16px; } .hp-buy .od { margin-top: 12px; } .hp-s.g + .wrap .hp-buy { margin-top: 28px; }
 }
 /* ---------- 導購補充：學校報價單、影片頁的產品、聯絡頁公司、教學頁的安裝和韌體小字 ---------- */
 .panel .school { margin-top: 24px; padding: 18px; border-radius: var(--r-s); background: #fff; scroll-margin-top: 16px; } .panel .school h3 { font-size: 20px; } .panel .school p { margin-top: 4px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
@@ -653,7 +651,7 @@ main:has(.pb) { padding-bottom: 0; }
 .pb-nav { position: sticky; top: 0; z-index: 50; margin-top: 12px; background: var(--mat); border-bottom: 1px solid var(--rule); }
 .pb-nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; } .pb-nav b { font-size: 20px; }
 .pb-nav nav { display: flex; gap: 4px; margin: 0 auto 0 8px; } .pb-buy.off { visibility: hidden; } .pb-nav nav a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; font-weight: 500; white-space: nowrap; } .pb-nav nav a:hover { color: var(--teal-ink); }
-.pb-buy { display: flex; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; white-space: nowrap; }
+.pb-buy { display: flex; align-items: center; gap: 10px; }
 .pb { overflow: hidden; background: var(--mat-2); }
 .pb .wrap { display: grid; grid-template-rows: auto 1fr auto; min-height: clamp(660px, 100vh - 130px, 800px); padding: 44px 0 40px; }
 .pb h1 { font-size: min(112px, 8.4vw); line-height: 1.08; letter-spacing: -.01em; } .pb-kind { margin-top: 8px; font-size: 32px; font-weight: 600; line-height: 1.3; } .pb .lead { font-size: 22px; line-height: 1.5; color: var(--ink-2); }
@@ -701,8 +699,8 @@ html[lang="en"] .pb .cta { flex-direction: column; } html[lang="en"] .pb h1 { fo
   .pb-s .hosts { margin-top: 12px; } .pb-s .host img { aspect-ratio: 1.45; } .pb-go { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; } .pb-go a { padding: 10px 16px; box-shadow: inset 0 0 0 2px var(--ink); } .pb-go b { font-size: 18px; } .pb-go span { font-size: 15px; line-height: 1.5; }
   .pb-f { padding-top: 0; } .pb-f > .wrap { display: block; } .pb-f h2:not(.acc h2) { margin-bottom: 12px; } .pb-f .nb { display: inline; } .pb-f summary { min-height: 48px; padding: 6px 0; gap: 10px; } .pb-s.pb-f .acc h2 { font-size: 18px; } .pb-f summary small { font-size: 14px; } .pb-f .dt { padding-bottom: 12px; } .pb-s.pb-f .dt table.spec { margin: 0; } .pb-s.pb-f .dt table.spec th, .pb-s.pb-f .dt table.spec td { padding-block: 6px; }
   .pb-nav ~ [id], .pb-nav ~ * [id], .pb-nav ~ #compare { scroll-margin-top: 58px; }
-  .pb-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 20px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--mat); transition: transform .2s; } .pb-bar.off { transform: translateY(110%); visibility: hidden; }
-  .pb-bar b { display: block; font-size: 21px; line-height: 1.25; } .pb-bar small { display: block; font-size: 13px; line-height: 1.3; color: var(--ink-3); } .pb-bar .ubtn { flex: none; min-width: 160px; min-height: 48px; }
+  .pb-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 20px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--mat); transition: transform .2s; } .pb-bar.off { transform: translateY(110%); visibility: hidden; }
+  .pb-bar .ubtn { min-height: 48px; padding-inline: 10px; }
   body:has(.pb-bar) .ft { padding-bottom: 84px; }
 }
 @media (min-width: 600px) and (max-width: 860px) { .pb-how .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; } .pb-how .yt-lite { aspect-ratio: 1; } }
@@ -722,7 +720,6 @@ html[lang="en"] .pb.sq h1 { font-size: min(76px, 5.6vw); }
 @media (max-width: 860px) {
   .pb.sq h1, html[lang="en"] .pb.sq h1 { font-size: min(42px, 10.6vw); } .pb.sq .pb-t { max-width: none; } .pb.sq .pb-pic { width: auto; height: clamp(190px, 54vw, 300px); max-width: 100%; margin: 10px auto 12px; }
   .pb .opt.tagged { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; } .pb .opt.tagged .tag { padding: 0; line-height: 1.3; }
-  .pb.sq ~ .pb-bar b { font-size: 17px; word-break: keep-all; }
   .pb-note { margin-top: 2px; } .pb-note li { font-size: 15px; } .pb-note + .cta { margin-top: 10px; }
   .pb-ld.sq .ld-s { --bw: clamp(250px, 72vw, 460px); height: calc(var(--bw) * var(--hr) + 128px); } .pb-ld.sq .ld-b { top: 38%; }
   .pb-why > .block { padding-block: 30px; } .pb-why .block > h2, .pb-why ~ .block > h2, .pb-why ~ .block .bh h2 { font-size: 32px; } html[lang="en"] .pb-why .block > h2, html[lang="en"] .pb-why ~ .block > h2, html[lang="en"] .pb-why ~ .block .bh h2 { font-size: 29px; } .pb-why ~ .block { padding-block: 24px; } .pb-why .two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .pb-why .two > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 2px 14px; align-content: center; } .pb-why .two .field { grid-row: 1 / 3; align-self: center; } .pb-why .two h3 { align-self: end; margin: 0; font-size: 17px; line-height: 1.4; } .pb-why .two p { font-size: 15px; line-height: 1.5; }

@@ -346,20 +346,29 @@ const SOCIAL = [
   ['LINE', LINE_URL],
 ];
 
-// 訂購連結：LINE 開對話、訊息先打好；英文是 Email，主旨和內文先寫好。edition 是整句，例如「通用 I2C 版，接 micro:bit」
+// 訂購連結：訊息先打好產品、版本、數量，LINE 寫成一行，Email 一項一行，內容一樣。edition 是整句，例如「通用 I2C 版，接 micro:bit」
 // state 是 ui.orderState()：ok＝直接訂；dev＝還沒開賣，只問上市時間；其他（先詢問、測試中、還沒驗證、即將推出）多一句請先確認能不能出貨
 const LINE_ID = '%40692vcvuk';
 const lineMessage = (text) => `https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(text)}`;
-function prefilledQuote(lang, name, edition, state = 'ok') {
+function orderText(lang, name, edition, state) {
   const dev = state === 'dev', check = !dev && state !== 'ok';
   if (lang === 'en') {
     const what = edition ? `${name} (${edition})` : name;
-    const text = dev ? `When will the ${what} be available?\n` : `I'd like to order ${what}.\n${check ? 'Please confirm first that it is ready to ship.\n' : ''}Quantity:\nCountry:\n`;
-    return `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent((dev ? 'Release date: ' : 'Order: ') + what)}&body=${encodeURIComponent('Hello,\n\n' + text)}`;
+    return [(dev ? 'Release date: ' : 'Order: ') + what, dev ? [`When will the ${what} be available?`] : [`I'd like to order ${what}.`, ...(check ? ['Please confirm first that it is ready to ship.'] : []), 'Quantity:', 'Country:']];
   }
   const what = `${name}${edition ? `（${edition}）` : ''}`;
-  return lineMessage(dev ? `您好，我想問上市時間：${what}` : `您好，我想訂購：${what}，${check ? '請先確認能不能出貨，' : ''}數量：`);
+  return [(dev ? '上市時間：' : '訂購：') + what, dev ? [`您好，我想問上市時間：${what}`] : [`您好，我想訂購：${what}`, ...(check ? ['請先確認能不能出貨'] : []), '數量：']];
 }
+const orderOnLine = (lang, name, edition, state = 'ok') => { const [, say] = orderText(lang, name, edition, state); return lineMessage(lang === 'en' ? `Hello, ${say.join(' ')}` : say.join('，')); };
+// name 不寫＝還沒選產品的地方（上方選單、購買頁、台灣的卡片），留格子給客人填
+function orderByMail(lang, name, edition, state = 'ok') {
+  if (!name && lang === 'en') return QUOTE_MAIL;
+  const [subject, say] = name ? orderText(lang, name, edition, state) : ['訂購', ['您好，我想訂購：', '產品：', '主機（例如 SPIKE Prime、EV3）：', '數量：']];
+  return `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent([...(lang === 'en' ? ['Hello,', ''] : []), ...say, ''].join('\r\n'))}`;
+}
+// 每個訂購的地方兩種方式都要有。quote＝主要按鈕（中文 LINE、英文 Email），quote2＝另一種
+const prefilledQuote = (lang, ...a) => (lang === 'en' ? orderByMail : orderOnLine)(lang, ...a);
+const prefilledQuote2 = (lang, ...a) => (lang === 'en' ? orderOnLine : orderByMail)(lang, ...a);
 
 // 價格、規格、版本、下載：_build/products.json
 const PRODUCT_DATA = JSON.parse(fs.readFileSync(path.join(BUILD, 'products.json'), 'utf8'));
@@ -904,13 +913,13 @@ ${ui.footer(lang, { credit })}`}${/class="[^"]*\bblocks\b/.test(body) ? `
 }
 
 // 新版外觀（site-ui.mjs）
-const ui = createUi({ BUILD, ROOT, GI, lineMessage, quote: prefilledQuote, edition: (lang, h) => EDITION[lang][h], orderLine: (...a) => hostPage.orderLine(...a), PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, version: () => BUILD_ID, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
+const ui = createUi({ BUILD, ROOT, GI, lineMessage, quote: prefilledQuote, quote2: prefilledQuote2, orderByMail, edition: (lang, h) => EDITION[lang][h], orderLine: (...a) => hostPage.orderLine(...a), PRODUCTS: PRODUCT_DATA, LINE_URL, QUOTE_MAIL, SOCIAL, LEGAL: FOOTER, readSidebar: (lang) => stripHidden(fs.readFileSync(path.join(ROOT, lang === 'en' ? 'en/_sidebar.md' : '_sidebar.md'), 'utf8')), mapHref, isLegacy, stripEmoji, navProducts, learnOf, learnItems, learnAlias, version: () => BUILD_ID, hasPage: (f) => pages.includes(f) && !GI.moved[f] });
 // 「產品 × 主機」頁：首頁產品卡上的 9 款才有（sensors/<產品>/<主機>/index.md）；舊版和開發中的產品照原來的平台頁
 const raw = new Map(); // 原稿檔名 → 建好的內文（html）和分頁（parts），產品 × 主機頁從這裡抽內容
-const hostPage = createHostPage({ ui, GI, raw, swHref: gSwUrl, escAttr, quoteButton: (lang, label) => ui.askLink(lang, 'ubtn', label), plainWords: ui.plain,
+const hostPage = createHostPage({ ui, GI, raw, swHref: gSwUrl, escAttr, plainWords: ui.plain,
   learnLinks: (lang, k, h, s) => learnOf(lang, k, h, s ? [s] : null).flatMap((g) => g.items.map((x) => [x.url, LK[lang].kinds[x.kind]])) });
 const hostPageOf = (file) => { const m = file.match(/^(?:en\/)?sensors\/([^/]+)\/([^/]+)\/index\.md$/); return m && ui.stateOf(m[1], m[2]) ? { k: m[1], h: m[2] } : null; };
-const productPage = createProductPage({ BUILD, GI, PRODUCTS: PRODUCT_DATA, ui, enter: gEnter, quote: prefilledQuote, escAttr });
+const productPage = createProductPage({ BUILD, GI, PRODUCTS: PRODUCT_DATA, ui, enter: gEnter, quote: prefilledQuote, quote2: prefilledQuote2, escAttr });
 
 // -------------------------------------------------------------------- build
 const BUILD_ID = Date.now().toString(36);
@@ -957,7 +966,11 @@ ui.whereAssets(path.join(OUT, 'assets')); // 世界地圖底圖、時區表
   const css = (f) => fs.readFileSync(path.join(BUILD, 'assets', f), 'utf8');
   const table = (css('content.css').match(/\/\* -+ 表格[\s\S]*?(?=\/\* -+ 程式碼)/) || [''])[0];
   if (!table) throw new Error('content.css 找不到表格段落，互動教學頁會沒有表格樣式');
-  fs.writeFileSync(path.join(OUT, 'assets', 'learn.css'), [...(css('shell.css').match(/^@font-face .*$/gm) || []), css('learn.css'), table].join('\n'));
+  fs.writeFileSync(path.join(OUT, 'assets', 'learn.css'), [...(css('shell.css').match(/^@font-face .*$/gm) || []), css('learn.css'), table, css('order-dlg.css')].join('\n'));
+  // 按 LINE、Email 的小視窗只有一份，接到一般頁面和互動教學頁都會載入的檔案裡
+  fs.writeFileSync(path.join(OUT, 'assets', 'shell.css'), css('shell.css') + css('order-dlg.css'));
+  for (const f of ['site.js', 'learn.js']) fs.writeFileSync(path.join(OUT, 'assets', f), css('order-dlg.js') + css(f));
+  for (const f of ['order-dlg.css', 'order-dlg.js']) fs.rmSync(path.join(OUT, 'assets', f));
 }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 

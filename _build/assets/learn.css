@@ -183,4 +183,4 @@ pre.code:not(:has(.ln)) { padding: 16px; white-space: pre; overflow-x: auto; }
 .learn-buy .bt .pri { box-shadow: none; background: var(--teal); } .learn-buy .bt a:hover { background: var(--mat-3); } .learn-buy .bt .pri:hover { background: #18c9c4; }
 .learn-buy > p { margin: 16px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
 .learn-buy + .learn-legal { margin-top: 32px !important; }
-@media (max-width: 860px) { .learn-buy { margin-top: 40px; padding: 18px; } .learn-buy h2 { font-size: 20px; } .learn-buy li { flex-wrap: wrap; gap: 12px 14px; } .learn-buy img { width: 84px; align-self: flex-start; } .learn-buy li > div { flex-basis: 180px; } .learn-buy .bt { flex-basis: 100%; } .learn-buy .bt a { flex: 1; padding-inline: 10px; } }
+@media (max-width: 860px) { .learn-buy { margin-top: 40px; padding: 18px; } .learn-buy h2 { font-size: 20px; } .learn-buy li { flex-wrap: wrap; gap: 12px 14px; } .learn-buy img { width: 84px; align-self: flex-start; } .learn-buy li > div { flex-basis: 180px; } .learn-buy .bt { flex-basis: 100%; } .learn-buy .bt { flex-wrap: wrap; gap: 8px; } .learn-buy .bt a { flex: 1 0 auto; padding-inline: 8px; font-size: 15px; } }

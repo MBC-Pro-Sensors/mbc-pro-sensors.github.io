@@ -26,7 +26,7 @@ const SPEC = {
   en: { power: 'Power', size: 'Size', weight: 'Weight', box: 'In the box', warranty: ['Warranty', '6 months'] },
 };
 
-export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAttr }) {
+export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, quote2, escAttr }) {
   const D = JSON.parse(fs.readFileSync(path.join(BUILD, 'product-pages.json'), 'utf8'));
   const img = (id) => `/images/home/p-${id}.webp`;
   const L = (o, lang) => (o && (o[lang] || o.zh)) || '';
@@ -91,7 +91,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
       (soon ? `<p class="pr dev">${t.dev}</p>` : msrp ? `<p class="pr">${msrp}</p><p class="small mute">${ui.T[lang].only}</p>` : '') +
       pick + (own.length ? `<div class="hint" aria-live="polite"><p>${hint(first)}</p>${askLine(key, lang, first)}</div>` : '') +
       `<div class="cta"><a class="ubtn lg quote" href="${escAttr(q(own.length > 1 ? first : ''))}"${ext}>${soon ? t.devAsk : t.line}</a>` +
-      (soon ? '' : `<a class="ubtn ghost lg" href="${lang === 'en' ? '/en/where-to-buy.html' : `mailto:contactmbcrobot@gmail.com?subject=${encodeURIComponent('訂購：' + name)}`}">${t.mail}</a>`) + '</div>' +
+      (soon ? '' : `<a class="ubtn ghost lg" href="${lang === 'en' ? '/en/where-to-buy.html' : escAttr(quote2(lang, name, '', ui.orderState(key)))}">${t.mail}</a>`) + '</div>' +
       (lang === 'en' ? ui.mailRow(lang, q(own.length > 1 ? first : '')) : '') +
       (soon ? '' : `<p class="small"><a class="link" href="${ui.pre(lang)}/where-to-buy.html#school">${ui.T[lang].school[0]}</a></p>`) +
       `<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul></div>`;
@@ -151,7 +151,7 @@ export function createProductPage({ BUILD, GI, PRODUCTS, ui, enter, quote, escAt
   }
 
   // 大圖版要用的零件，跟舊版型同一份
-  const big = createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts: {
+  const big = createBigPage({ D, ui, PRODUCTS, quote, quote2, escAttr, ico, parts: {
     hosts, why, numbers, num, ask: askLine, none: (h, lang) => T[lang].none(ui.D.hosts[h][lang === 'en' ? 1 : 0]), crumb: (lang) => [T[lang].crumb, T[lang].all],
     same: (lang) => { const C = D.cmp[lang]; return `<details class="pb-same"><summary><h3>${C.both}</h3>${ico('chev')}</summary>${table(C.sameHead, C.same, 1)}<p class="small mute">${C.note}</p></details>`; },
     tiles: (key, lang) => { const [cont, tiles, data] = pickHost(key, lang, (h, url) => `<a class="pick-tile host" href="${url}" data-host="${h}"><img src="/images/home/h-${h}.webp" alt="" width="480" height="480" loading="lazy"><b>${ui.D.hosts[h][lang === 'en' ? 1 : 0]}</b></a>`); return `${cont}<div class="hosts">${tiles}</div>${data}`; },

@@ -20,7 +20,7 @@ const T = {
 };
 const ORDER = ['excl', 'dist', 'promo'];
 
-export function createWhere({ BUILD, MAIL, pre, version }) {
+export function createWhere({ BUILD, MAIL, pre, orderByMail, version }) {
   const read = (f) => JSON.parse(fs.readFileSync(path.join(BUILD, f), 'utf8'));
   const M = read('worldmap.json'), { types, partners } = read('partners.json');
   for (const p of partners) {
@@ -40,7 +40,7 @@ export function createWhere({ BUILD, MAIL, pre, version }) {
 
   const card = (x, lang, on) => {
     const t = T[lang], name = M[lang][x.c];
-    const one = (p) => `<p class="k">${sw(p.type)}${p[lang].tag || t.tag(name, types[p.type][lang])}</p><h3>${p[lang].name}</h3><p>${p[lang].text}</p>${p[lang].links.map(btn).join('')}`;
+    const one = (p) => `<p class="k">${sw(p.type)}${p[lang].tag || t.tag(name, types[p.type][lang])}</p><h3>${p[lang].name}</h3><p>${p[lang].text}</p>${p[lang].links.map(([n, href, ...a], i) => btn([n, href === 'mailto:' ? orderByMail(lang) : href, ...a], i)).join('')}`;
     return `<li data-c="${x.c}" id="${x.id(lang)}"${on ? ' class="on"' : ''}>${x.list.map(one).join('<hr>')}` +
       (x.mail ? btn([t.mail, mailto(`Order from ${M.en[x.c]}`)], 1) : '') +
       (x.waitlist ? `<p class="w">${t.wait.replace('{href}', mailto(t.waitSubject + name))}</p>` : '') + '</li>';
