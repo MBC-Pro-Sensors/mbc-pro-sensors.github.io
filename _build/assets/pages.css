@@ -32,16 +32,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .a-row { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin: 24px 0 40px; }
 .a-go { display: flex; gap: 12px; }
 .a-go .ubtn { min-height: 60px; padding: 14px 36px; font-size: 20px; }
-.a-vid { position: relative; overflow: hidden; background: var(--mat-3); aspect-ratio: 8 / 3; }
-.a-vid img, .a-vid video, .a-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.a-vid video { opacity: 0; transition: opacity .4s; } .a-vid.run video { opacity: 1; }
+.a-vid { position: relative; overflow: hidden; background: var(--mat-3); aspect-ratio: 8 / 3; cursor: pointer; }
+.a-vid img, .a-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .a-vid.full { aspect-ratio: auto; height: min(56.25vw, 80vh); background: var(--mat-2); } .a-vid.full picture { display: none; }
-.a-play { position: absolute; left: max(24px, calc(50vw - 600px)); bottom: 32px; display: flex; align-items: center; gap: 16px; min-height: 64px; padding-right: 24px; overflow: hidden; border-radius: var(--r-s); background: var(--mat); font-size: 19px; font-weight: 600; }
-.a-play[hidden], .a-pause[hidden] { display: none; }
-.a-play i { display: grid; place-items: center; width: 64px; height: 64px; background: var(--teal); } .a-play:hover i { background: var(--teal-hover); }
-.a-play .ico { width: 24px; height: 24px; fill: currentColor; } .a-play small { font-size: 16px; font-weight: 400; color: var(--ink-3); }
-.a-pause { position: absolute; right: max(24px, calc(50vw - 600px)); bottom: 32px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: var(--r-s); background: var(--mat); }
-.a-pause .ico { width: 22px; height: 22px; stroke-width: 2.5; } .a-pause .ico + .ico, .a-pause.off .ico { display: none; } .a-pause.off .ico + .ico { display: block; fill: currentColor; }
+/* 影片一律只放圖，正中間一顆圓形播放鈕；整張圖都能點 */
+.a-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-size: 20px; font-weight: 600; }
+.a-play[hidden] { display: none; }
+.a-play i { display: grid; place-items: center; width: 112px; height: 112px; border: 6px solid #fff; border-radius: 50%; background: var(--teal); } .a-play:hover i { background: var(--teal-hover); } .a-play span { padding: 8px 20px; border-radius: var(--r-s); background: var(--mat); }
+.a-play .ico { width: 44px; height: 44px; margin-left: 6px; fill: currentColor; } .a-play small { font-size: 17px; font-weight: 400; color: var(--ink-3); }
 .a-cap { display: flex; justify-content: space-between; gap: 24px; padding-top: 16px; color: var(--ink-3); } .a-cap b { color: var(--ink); }
 /* 可以拖的黑線：--bw＝感應器照片的寬，--p＝線的位置 −100～100（home.js 改） */
 .ld { overflow: hidden; margin-top: 96px; background: var(--mat-2); }
@@ -93,7 +91,7 @@ html:not(.js) .ld-r { display: none; }
 .rs big { font-size: min(80px, 6.4vw); font-weight: 600; line-height: 1.16; } html[lang="en"] .rs big { font-size: min(68px, 5.4vw); letter-spacing: -.02em; }
 .rs .tx > * { display: block; } .rs .tx .nb { font-size: inherit; } .rs .tx b { font-size: 24px; line-height: 1.35; } .rs .tx span { font-size: 18px; line-height: 1.6; color: var(--ink-3); text-wrap: pretty; } .rs a:hover .tx b { color: var(--teal-ink); }
 .rs .th { position: relative; overflow: hidden; border-radius: var(--r-s); } .rs .th img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.rs .th i { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-s); background: var(--teal); } .rs .th .ico { fill: currentColor; }
+.rs .th i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 60px; height: 60px; border: 4px solid #fff; border-radius: 50%; background: var(--teal); } .rs .th .ico { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; }
 /* 沒有 JavaScript：產品分類全部展開 */
 html:not(.js) .pick { min-height: 0; } html:not(.js) .pk, html:not(.js) .pick-h { max-width: none; } html:not(.js) .pk-b { display: grid; position: static; height: auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: auto; margin-bottom: 24px; } html:not(.js) .pk .pk-c { display: flex; } html:not(.js) .pk-c .pic { flex: none; height: 200px; } html:not(.js) .pk h3 .ico { display: none; }
 @media (min-width: 961px) { html[lang="en"] .a-hero h1 { font-size: min(76px, 5.6vw); line-height: 1.08; letter-spacing: -.015em; } html[lang="en"] .a-top { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: end; margin-bottom: 40px; } html[lang="en"] .a-row { display: block; margin: 0 0 6px; } html[lang="en"] .a-go { margin-top: 20px; } html[lang="en"] .a-go .ubtn { padding-inline: 28px; } }
@@ -101,7 +99,7 @@ html:not(.js) .pick { min-height: 0; } html:not(.js) .pk, html:not(.js) .pick-h 
   .on-m { display: inline; } .on-d { display: none; } .home h2 { font-size: 34px; } .a-lead { font-size: 17px; }
   .a-hero { padding-top: 20px; } .a-hero h1 { font-size: 42px; } html[lang="en"] .a-hero h1 { font-size: 35px; }
   .a-row { display: block; margin: 10px 0 20px; } .a-go { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } .a-go .ubtn { min-height: 54px; padding: 10px 12px; font-size: 18px; }
-  .a-play { left: 20px; bottom: 20px; gap: 12px; min-height: 56px; padding-right: 16px; font-size: 17px; } .a-play i { width: 56px; height: 56px; } .a-play small { font-size: 15px; } .a-pause { right: 20px; bottom: 24px; }
+  .a-play { gap: 14px; font-size: 18px; } .a-play i { width: 88px; height: 88px; border-width: 5px; } .a-play .ico { width: 34px; height: 34px; margin-left: 5px; } .a-play small { font-size: 16px; }
   .a-cap { display: block; padding-top: 12px; font-size: 15px; line-height: 1.55; } .a-cap > span { display: block; }
   .ld { margin-top: 32px; } .ld .wrap { display: block; width: 100%; min-height: 0; } .ld-t { padding: 32px 20px 0; } .ld-t .a-lead { margin-top: 8px; } .ld-go { display: none; }
   .ld-n { gap: 12px; margin-top: 10px; } .ld-n b { font-size: 80px; } .ld-n span { font-size: 16px; line-height: 1.5; }
@@ -117,10 +115,10 @@ html:not(.js) .pick { min-height: 0; } html:not(.js) .pk, html:not(.js) .pick-h 
   .hosts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .host { padding-bottom: 10px; } .host img { aspect-ratio: 1.3; } .host b { font-size: 17px; }
   .try { padding: 32px 0; } .try .wrap { display: block; } .try .a-lead { margin: 6px 0 14px; } .try figure { display: none; } .try .ubtn { width: 100%; min-height: 54px; }
   .rs a { grid-template-columns: minmax(0, 1fr) 104px; gap: 2px 14px; padding: 12px 0; } .rs big, html[lang="en"] .rs big { font-size: 28px; align-self: end; } .rs .tx { grid-column: 1; grid-row: 2; align-self: start; } .rs .tx b { font-size: 16px; } .rs .tx span { font-size: 15px; line-height: 1.45; }
-  .rs .th { grid-column: 2; grid-row: 1 / 3; } .rs .th img { aspect-ratio: 1.2; } .rs .th i { left: 8px; bottom: 8px; width: 36px; height: 36px; }
+  .rs .th { grid-column: 2; grid-row: 1 / 3; } .rs .th img { aspect-ratio: 1.2; } .rs .th i { width: 48px; height: 48px; border-width: 3px; } .rs .th .ico { width: 18px; height: 18px; }
 }
-@media (max-width: 600px) { .a-vid { aspect-ratio: 1 / .92; } .a-play { left: 20px; } }
-@media (prefers-reduced-motion: reduce) { .a-vid video, .led, .pk h3 button, .pk h3 button::before, .pk h3 .ico, .pk-c .go .ico { transition: none; } }
+@media (max-width: 600px) { .a-vid { aspect-ratio: 1 / .92; } }
+@media (prefers-reduced-motion: reduce) { .led, .pk h3 button, .pk h3 button::before, .pk h3 .ico, .pk-c .go .ico { transition: none; } }
 
 /* 產品照片框（產品頁大圖） */
 .tile { aspect-ratio: 4 / 3; background: var(--mat-2); border-radius: var(--r); overflow: hidden; }
@@ -133,8 +131,8 @@ html:not(.js) .pick { min-height: 0; } html:not(.js) .pk, html:not(.js) .pick-h 
 .rc { display: flex; flex-direction: column; }
 .vid { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--mat-3); }
 .vid img { width: 100%; height: 100%; object-fit: cover; }
-.vid .pl { position: absolute; left: 20px; bottom: 20px; width: 52px; height: 52px; border-radius: var(--r-s); background: var(--teal); display: grid; place-items: center; }
-.vid .pl svg { fill: currentColor; width: 20px; height: 20px; }
+.vid .pl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border: 5px solid #fff; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+.vid .pl svg { fill: currentColor; width: 32px; height: 32px; margin-left: 4px; }
 .rt { margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.5; }
 .rc .rp { color: var(--ink-2); line-height: 1.6; }
 .rc .rt { color: var(--ink); line-height: 1.5; }

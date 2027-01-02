@@ -3,15 +3,15 @@
 // 沒有 JavaScript 時：影片是一張圖加連結，黑線停在 −34，產品分類全部展開。
 const T = {
   zh: {
-    d1: '挑產品', d2: '找教學', alt: 'WRO 比賽場地上，循線機器人正要放下積木', play: '看完整比賽', title: 'WRO 2026 國際決賽 RoboMission Senior，Team Aurum', pause: '暫停影片', go: '播放影片',
+    d1: '挑產品', d2: '找教學', alt: 'WRO 比賽場地上，循線機器人正要放下積木', play: '看完整比賽', title: 'WRO 2026 國際決賽 RoboMission Senior，Team Aurum',
     board: '循行者 8 路 SPIKE 版，從上往下看', drag: '拖動黑線，看數字和燈怎麼變', pos: '黑線的位置', say: ['線在左邊', '正中間', '線在右邊'], see: '看產品',
   },
   en: {
-    d1: 'Find a product', d2: 'Tutorials', alt: 'A line-following robot about to drop its bricks on the WRO game mat', play: 'Watch the full run', title: 'WRO 2026 International Final, RoboMission Senior, Team Aurum', pause: 'Pause video', go: 'Play video',
+    d1: 'Find a product', d2: 'Tutorials', alt: 'A line-following robot about to drop its bricks on the WRO game mat', play: 'Watch the full run', title: 'WRO 2026 International Final, RoboMission Senior, Team Aurum',
     board: 'Pathfinder 8-Way, SPIKE edition, seen from above', drag: 'Drag the line and watch the number and lights', pos: 'Line position', say: ['line on the left', 'centered', 'line on the right'], see: 'See product',
   },
 };
-// 首頁的比賽影片：短片在 images/home/video/（從海報那一格開始播），完整版點了才載入 YouTube
+// 首頁的比賽影片：只放一張圖（images/home/video/），點了才載入 YouTube，不自動下載任何影片
 const REEL = { id: 'D29Fl1JDr8M', time: '1:44', file: '/images/home/video/wro-senior' };
 // 循行者 8 路照片（images/home/top8.webp）上 8 顆燈的位置，占照片寬、高的百分比
 const LEDS = [[13.16, 19.32], [23.01, 12.13], [33.5, 11.82], [43.99, 11.19], [54.39, 11.04], [64.88, 10.72], [75.37, 10.41], [85.86, 17.29]];
@@ -26,11 +26,10 @@ export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version 
 
   const reel = (lang) => {
     const t = T[lang], f = REEL.file, m = '(max-width: 600px)';
-    return `<div class="a-vid" id="reel" data-pc="${f}.mp4" data-m="${f}-m.mp4"><picture>` +
+    return `<div class="a-vid" id="reel"><picture>` +
       `<source media="${m}" type="image/avif" srcset="${f}-m.avif" width="640" height="589"><source media="${m}" srcset="${f}-m.webp" width="640" height="589"><source type="image/avif" srcset="${f}.avif">` +
       `<img src="${f}.webp" alt="${t.alt}" width="1920" height="720" fetchpriority="high"></picture>` +
-      `<a class="a-play" href="${yt(REEL.id)}" data-yt="${REEL.id}" data-title="${t.title}" ${ext}><i>${ico('play')}</i><span>${t.play} <small>${REEL.time}</small></span></a>` +
-      `<button class="a-pause" type="button" data-pause="${t.pause}" data-go="${t.go}" aria-label="${t.pause}" hidden>${ico('pause')}${ico('play')}</button></div>`;
+      `<a class="a-play" href="${yt(REEL.id)}" data-yt="${REEL.id}" data-title="${t.title}" ${ext}><i>${ico('play')}</i><span>${t.play} <small>${REEL.time}</small></span></a></div>`;
   };
 
   const line = (lang) => {
