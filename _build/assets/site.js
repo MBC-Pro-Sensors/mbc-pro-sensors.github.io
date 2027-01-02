@@ -87,6 +87,9 @@
   // --- 產品頁大圖版：手機下方的價格和詢價固定列，畫面上已經有詢價按鈕時先收起來 ---
   var bar = document.querySelector('.pb-bar'), cta = document.querySelector('.pb .cta');
   if (bar && cta && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { bar.classList.toggle('off', e[e.length - 1].isIntersecting); }, { rootMargin: '-64px 0px 0px' }).observe(cta); // 64px＝固定在上面的頁內選單，被它蓋住就不算看得到
+  // 電腦版：頁內選單右邊的價格和詢價，等最上面的選單和商品區的詢價按鈕都捲出畫面才出現（第一個畫面不要三顆一樣的按鈕）
+  var buy = document.querySelector('.pb-buy'), top = document.querySelector('.hd'), seen = {};
+  if (buy && cta && top && 'IntersectionObserver' in window) [top, cta].forEach(function (el, n) { new IntersectionObserver(function (e) { seen[n] = e[e.length - 1].isIntersecting; buy.classList.toggle('off', !!(seen[0] || seen[1])); }, { rootMargin: n ? '-64px 0px 0px' : '0px' }).observe(el); });
 
   // --- 產品頁可展開區塊：網址帶 #錨點 時自動展開該區塊 ---
   function openTarget() {

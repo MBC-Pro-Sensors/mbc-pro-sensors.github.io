@@ -163,7 +163,7 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
   ok(`${label}：一打開只問主機，產品還沒出現`, await tab.eval(`${shownId('pick-h')} && !${shownId('pick-p')}`));
   // 每台主機：9 款都列出來，沒有的寫「沒有 X 版」，要先問、測試中、即將推出的有標示
   for (const h of GI.hosts.map((x) => x.id)) {
-    await tab.click(`.lp-hs button[data-h="${h}"]`); await sleep(120);
+    await tab.click(`.lp-hs button[data-h="${h}"]`); await sleep(500); // 點完會平滑捲動，沒停就點下一台會點偏
     const got = await tab.eval(PROD), want = UI.order.map((k) => { const s = tagOf(k, h); return `${k}:${s === '沒有' ? `沒有 ${UI.hosts[h][0]}`.slice(0, 4).trim() + '-' : s.slice(0, 4)}`; }).join();
     ok(`${label}：點 ${h}，產品和標示都對`, got === want && await tab.eval(shownId('pick-p')), got === want ? '' : `${got}｜預期 ${want}`);
   }

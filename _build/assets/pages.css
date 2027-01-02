@@ -652,7 +652,7 @@ html:not(.js) .where { align-items: start; } html:not(.js) .where-pick { display
 main:has(.pb) { padding-bottom: 0; }
 .pb-nav { position: sticky; top: 0; z-index: 50; margin-top: 12px; background: var(--mat); border-bottom: 1px solid var(--rule); }
 .pb-nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; } .pb-nav b { font-size: 20px; }
-.pb-nav nav { display: flex; gap: 4px; margin-left: auto; } .pb-nav nav a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; font-weight: 500; white-space: nowrap; } .pb-nav nav a:hover { color: var(--teal-ink); }
+.pb-nav nav { display: flex; gap: 4px; margin: 0 auto 0 8px; } .pb-buy.off { visibility: hidden; } .pb-nav nav a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; font-weight: 500; white-space: nowrap; } .pb-nav nav a:hover { color: var(--teal-ink); }
 .pb-buy { display: flex; align-items: center; gap: 16px; font-size: 19px; font-weight: 600; white-space: nowrap; }
 .pb { overflow: hidden; background: var(--mat-2); }
 .pb .wrap { display: grid; grid-template-rows: auto 1fr auto; min-height: clamp(660px, 100vh - 130px, 800px); padding: 44px 0 40px; }
