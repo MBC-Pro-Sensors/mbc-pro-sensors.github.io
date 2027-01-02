@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ld-line { position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--bw) * var(--lw, .3)); margin-left: calc(var(--bw) * (var(--lm, 0) - var(--lw, .3) / 2)); background: var(--ink); transform: translateX(calc(var(--p) * var(--bw) * var(--lk, .0036))); touch-action: none; } /* 按住線拖的時候頁面不捲 */
 .ld-b { position: absolute; left: 50%; top: 50%; width: var(--bw); transform: translate(-50%, -56%); pointer-events: none; filter: drop-shadow(0 18px 26px rgba(20, 24, 27, .38)) drop-shadow(0 0 2px rgba(255, 255, 255, .55)); }
 .ld-b img { width: 100%; }
-.led { position: absolute; width: 3.1%; aspect-ratio: .62; margin: -2.6% 0 0 -1.55%; border-radius: 2px; background: #ff6a5e; opacity: 0; transition: opacity .12s; } /* 踩到黑線的燈是紅色 */
+.led { position: absolute; width: 2.2%; aspect-ratio: .62; margin: -1.77% 0 0 -1.1%; border-radius: 2px; background: #ff6a5e; opacity: 0; transition: opacity .12s; } /* 踩到黑線的燈是紅色 */
 .led.on { opacity: 1; box-shadow: 0 0 6px 3px #ff1f14, 0 0 22px 10px rgba(255, 20, 10, .7); }
 .ld-r { position: absolute; left: 50%; bottom: 44px; display: grid; justify-items: center; gap: 6px; width: min(440px, 84%); padding: 12px 20px; border-radius: var(--r); background: var(--mat); font-size: 15px; color: var(--ink-2); transform: translateX(-50%); cursor: default; }
 .ld-r input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 4px no-repeat; touch-action: none; cursor: grab; }
@@ -668,7 +668,7 @@ main:has(.pb) { padding-bottom: 0; }
 /* 一段只講一件事 */
 .pb-s { padding: 120px 0; } .pb-s h2, .pb-ld h2 { font-size: min(64px, 5.4vw); line-height: 1.16; }
 .pb-ld { margin: 0; background: var(--mat); } .pb-ld .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 0 40px; align-content: start; min-height: 0; padding-top: 104px; } .pb-ld .ld-t { padding: 0; } .pb-ld .ld-n { position: relative; z-index: 2; align-self: end; margin: 0; }
-.pb-ld .ld-s { --bw: min(1040px, 82vw); grid-column: 1 / -1; height: calc(var(--bw) * .29 + 250px); } .pb-ld .ld-b { top: 44%; transform: translate(-50%, -50%); } .pb-ld .led { width: 1.5%; margin: -1.25% 0 0 -.75%; } .pb-ld .ld-r { background: var(--mat-2); }
+.pb-ld .ld-s { --bw: min(1040px, 82vw); grid-column: 1 / -1; height: calc(var(--bw) * .29 + 250px); } .pb-ld .ld-b { top: 44%; transform: translate(-50%, -50%); } .pb-ld .led { width: 1.2%; margin: -.97% 0 0 -.6%; } .pb-ld .ld-r { background: var(--mat-2); }
 .pb-how { background: var(--mat-2); } .pb-how .wrap { display: grid; grid-template-columns: minmax(0, 1fr) min(560px, 44vw); gap: 72px; align-items: center; }
 .pb-how ol { display: grid; gap: 18px; margin-top: 36px; counter-reset: n; } .pb-how li { position: relative; padding-left: 56px; font-size: 22px; line-height: 1.55; counter-increment: n; } .pb-how li::before { content: counter(n); position: absolute; left: 0; top: -4px; font-size: 40px; font-weight: 600; line-height: 1; }
 .pb-how .yt-lite { aspect-ratio: 560 / 600; } .pb-how iframe.yt-on { aspect-ratio: 9 / 16; max-height: 80vh; }

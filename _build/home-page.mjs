@@ -13,8 +13,8 @@ const T = {
 };
 // 首頁的比賽影片：只放一張圖（images/home/video/），點了才載入 YouTube，不自動下載任何影片
 const REEL = { id: 'D29Fl1JDr8M', time: '1:44', file: '/images/home/video/wro-senior' };
-// 循行者 8 路照片（images/home/top8.webp）上 8 顆燈的位置，占照片寬、高的百分比
-const LEDS = [[13.16, 19.32], [23.01, 12.13], [33.5, 11.82], [43.99, 11.19], [54.39, 11.04], [64.88, 10.72], [75.37, 10.41], [85.86, 17.29]];
+// 循行者 8 路正上方圖（images/product/line8-flat-*.webp）上 8 顆燈的位置，占圖寬、高的百分比，由電路板檔的座標算出
+const LEDS = [[14.3, 18.19], [24.52, 10.88], [34.69, 10.88], [44.87, 10.88], [55.04, 10.88], [65.21, 10.88], [75.39, 10.88], [85.6, 18.19]];
 const START = -34;
 const signed = (p) => (p < 0 ? `−${-p}` : p > 0 ? `+${p}` : '0');
 /* 可以拖的黑線，首頁和產品頁（product-big.mjs）共用。長度都是照片寬的 %：half＝黑線寬的一半，
@@ -42,7 +42,7 @@ export function createHome({ D, HOSTS, HN, pre, card, kind, price, ico, version 
       `<a class="a-play" href="${yt(REEL.id)}" data-yt="${REEL.id}" data-title="${t.title}" aria-label="${t.play} ${REEL.time}" ${ext}><i></i><small>${REEL.time}</small></a></div>`;
   };
 
-  const line = (lang) => lineStage({ src: '/images/home/top8.webp', srcset: '/images/home/top8-600.webp 600w, /images/home/top8.webp 1200w', sizes: '(max-width: 960px) 280px, 600px', w: 1200, h: 701, leds: LEDS }, T[lang]);
+  const line = (lang) => lineStage({ src: '/images/product/line8-flat-1200.webp', srcset: '/images/product/line8-flat-600.webp 600w, /images/product/line8-flat-1200.webp 1200w', sizes: '(max-width: 960px) 280px, 600px', w: 1200, h: 670, span: 35.6, leds: LEDS }, T[lang]);
 
   // 照「想做什麼」分組，一次打開一組。每款只放照片、名稱、一句話、價格（英文不放），主機和限制在產品頁
   const left = D.order.filter((k) => D.tasks.flatMap((x) => x.items).filter((x) => x === k).length !== 1);

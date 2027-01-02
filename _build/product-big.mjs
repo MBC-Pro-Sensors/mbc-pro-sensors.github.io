@@ -12,14 +12,14 @@ const T = {
   zh: {
     nav: '這一頁有什麼', see: '看效果', use: '接線範例', faq: '規格問題', host: '你的主機', swap: '每種主機的接頭不同，不能互換',
     other: (e, want) => `照片是 ${e}，${want}的插座不一樣`, box: '盒子裡有', noCase: '外殼不附，檔案免費下載，自己列印',
-    price: '台灣建議售價', only: '台灣建議售價，只含產品，不含到校安裝、教學和保養', line: 'LINE 詢價', mail: 'Email 詢價',
+    only: '台灣建議售價，只含產品，不含到校安裝、教學和保養', line: 'LINE 詢價', mail: 'Email 詢價',
     useT: '買回來怎麼用', useP: '點你的主機，接線圖、範例和讀值都在同一頁', play: ['先在網頁上玩', '不用接線，放積木就會動'], case: ['3D 列印外殼', '檔案免費下載，能跟樂高結合'],
     faqT: ['規格和', '常見問題'], seeOther: (n) => `看${n}`, point: '數字是同時看幾個點',
   },
   en: {
     nav: 'On this page', see: 'How it works', use: 'Tutorials', faq: 'Specs', host: 'Your hub or board', swap: 'The connectors differ',
     other: (e, want) => `The photo shows the ${e}. The ${want} has a different socket`, box: 'In the box: ', noCase: 'Case not included, free files to print your own',
-    price: '', only: '', line: 'Get a quote', mail: 'US$ price list and where to buy',
+    only: '', line: 'Get a quote', mail: 'US$ price list and where to buy',
     useT: 'Start using it', useP: 'Pick your hub or board: wiring, examples and readings are on one page', play: ['Try it in the browser', 'No wiring, just drop the blocks'], case: ['3D-printable case', 'Free files, fits LEGO bricks'],
     faqT: ['Specs and', 'questions'], seeOther: (n) => `See the ${n}`, point: 'The number is the points watched at once',
   },
@@ -80,9 +80,9 @@ export function createBigPage({ D, ui, PRODUCTS, quote, escAttr, ico, parts }) {
     const faq = sec('faq', 'pb-f', `<h2>${ui.nb(lang, ...t.faqT)}</h2><div>${parts.accordions(body, { open: true, sub: X.faqSub || {} })}</div>`);
     const nav = [['see', t.see], ...(W ? [['compare', W[lang].nav]] : []), ...(use ? [['pick-host', t.use]] : []), ['faq', t.faq]];
     return `<nav class="wrap crumb" aria-label="${parts.crumb(lang)[0]}"><a href="${ui.pre(lang)}/#products">${parts.crumb(lang)[1]}</a><span>${name}</span></nav>` +
-      `<div class="pb-nav"><div class="wrap"><b>${name}</b><nav aria-label="${t.nav}">${nav.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('')}</nav><span class="pb-buy">${price ? `<span>${price}</span>` : ''}${cta(sel)}</span></div></div>` +
+      `<div class="pb-nav"><div class="wrap"><b>${name}</b><nav aria-label="${t.nav}">${nav.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('')}</nav><span class="pb-buy">${cta(sel)}</span></div></div>` +
       top + see + how + parts.numbers(key, lang) + which + use + faq +
-      `<div class="pb-bar"><span><b>${price || name}</b><small>${price ? t.price : kind}</small></span>${cta(sel)}</div>` +
+      `<div class="pb-bar"><span><b>${name}</b><small>${kind}</small></span>${cta(sel)}</div>` +
       (S ? `<script src="/assets/home.js?v=${ui.version()}" defer></script>` : '');
   }
   return { render };
