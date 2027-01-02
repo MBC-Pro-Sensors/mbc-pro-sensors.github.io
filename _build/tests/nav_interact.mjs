@@ -208,8 +208,8 @@ for (const [label, setVp] of [run('desktop') && ['桌機 1280', desktop], run('m
     await tab.goto(`${BASE}${pre(en)}/sensors/${k}/`);
     const got = [];
     for (const h of Object.keys(hostsOf(k))) {
-      await tab.eval(`[...document.querySelectorAll('.pd .seg .opt:not(:disabled)')].find((b) => b.querySelector('.hn').getAttribute('style').includes('--h-${h})')).click(), 1`);
-      got.push(await tab.eval(`(() => { const b = document.querySelector('.pd .seg .opt[aria-pressed="true"]'), a = document.querySelector('.pd .hint .ask'); return '${h}:' + (b.querySelector('.tag') ? 1 : 0) + (a && a.getClientRects().length ? 1 : 0); })()`));
+      await tab.eval(`[...document.querySelectorAll('.pb .seg .opt:not(:disabled)')].find((b) => b.querySelector('.hn').getAttribute('style').includes('--h-${h})')).click(), 1`);
+      got.push(await tab.eval(`(() => { const b = document.querySelector('.pb .seg .opt[aria-pressed="true"]'), a = document.querySelector('.pb .hint .ask'); return '${h}:' + (b.querySelector('.tag') ? 1 : 0) + (a && a.getClientRects().length ? 1 : 0); })()`));
     }
     const want = Object.keys(hostsOf(k)).map((h) => `${h}:${listed('ask', k, h) ? '11' : ['testing', 'unverified', 'coming'].some((s) => listed(s, k, h)) ? '10' : '00'}`);
     ok(`${label}：${pre(en)}/sensors/${k}/ 要先問的主機有標籤和提醒，其他沒有`, got.join() === want.join(), got.join(' '));

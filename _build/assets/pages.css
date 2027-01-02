@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ld-line { position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--bw) * var(--lw, .3)); margin-left: calc(var(--bw) * (var(--lm, 0) - var(--lw, .3) / 2)); background: var(--ink); transform: translateX(calc(var(--p) * var(--bw) * var(--lk, .0036))); touch-action: none; } /* 按住線拖的時候頁面不捲 */
 .ld-b { position: absolute; left: 50%; top: 50%; width: var(--bw); transform: translate(-50%, -56%); pointer-events: none; filter: drop-shadow(0 18px 26px rgba(20, 24, 27, .38)) drop-shadow(0 0 2px rgba(255, 255, 255, .55)); }
 .ld-b img { width: 100%; }
-.led { position: absolute; width: 3.1%; aspect-ratio: .62; margin: -2.6% 0 0 -1.55%; border-radius: 2px; background: #ff6a5e; opacity: 0; transition: opacity .12s; } /* 踩到黑線的燈是紅色 */
+.led { position: absolute; width: 2.2%; aspect-ratio: .62; margin: -1.77% 0 0 -1.1%; border-radius: 2px; background: #ff6a5e; opacity: 0; transition: opacity .12s; } /* 踩到黑線的燈是紅色 */
 .led.on { opacity: 1; box-shadow: 0 0 6px 3px #ff1f14, 0 0 22px 10px rgba(255, 20, 10, .7); }
 .ld-r { position: absolute; left: 50%; bottom: 44px; display: grid; justify-items: center; gap: 6px; width: min(440px, 84%); padding: 12px 20px; border-radius: var(--r); background: var(--mat); font-size: 15px; color: var(--ink-2); transform: translateX(-50%); cursor: default; }
 .ld-r input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 4px no-repeat; touch-action: none; cursor: grab; }
@@ -668,7 +668,7 @@ main:has(.pb) { padding-bottom: 0; }
 /* 一段只講一件事 */
 .pb-s { padding: 120px 0; } .pb-s h2, .pb-ld h2 { font-size: min(64px, 5.4vw); line-height: 1.16; }
 .pb-ld { margin: 0; background: var(--mat); } .pb-ld .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 0 40px; align-content: start; min-height: 0; padding-top: 104px; } .pb-ld .ld-t { padding: 0; } .pb-ld .ld-n { position: relative; z-index: 2; align-self: end; margin: 0; }
-.pb-ld .ld-s { --bw: min(1040px, 82vw); grid-column: 1 / -1; height: calc(var(--bw) * .29 + 250px); } .pb-ld .ld-b { top: 44%; transform: translate(-50%, -50%); } .pb-ld .led { width: 1.5%; margin: -1.25% 0 0 -.75%; } .pb-ld .ld-r { background: var(--mat-2); }
+.pb-ld .ld-s { --bw: min(1040px, 82vw); grid-column: 1 / -1; height: calc(var(--bw) * .29 + 250px); } .pb-ld .ld-b { top: 44%; transform: translate(-50%, -50%); } .pb-ld .led { width: 1.2%; margin: -.97% 0 0 -.6%; } .pb-ld .ld-r { background: var(--mat-2); }
 .pb-how { background: var(--mat-2); } .pb-how .wrap { display: grid; grid-template-columns: minmax(0, 1fr) min(560px, 44vw); gap: 72px; align-items: center; }
 .pb-how ol { display: grid; gap: 18px; margin-top: 36px; counter-reset: n; } .pb-how li { position: relative; padding-left: 56px; font-size: 22px; line-height: 1.55; counter-increment: n; } .pb-how li::before { content: counter(n); position: absolute; left: 0; top: -4px; font-size: 40px; font-weight: 600; line-height: 1; }
 .pb-how .yt-lite { aspect-ratio: 560 / 600; } .pb-how iframe.yt-on { aspect-ratio: 9 / 16; max-height: 80vh; }
@@ -713,7 +713,7 @@ html[lang="en"] .pb .cta { flex-direction: column; } html[lang="en"] .pb h1 { fo
 html[lang="en"] .pb.sq h1 { font-size: min(76px, 5.6vw); }
 .pb .seg { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pb .opt .tag { white-space: nowrap; } .pb .opt[aria-pressed="true"] .tag { color: var(--ink); }
 .pb-note { margin-top: 8px; } .pb-note li { position: relative; padding-left: 16px; font-size: 16px; font-weight: 600; line-height: 1.5; } .pb-note li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 1px; background: var(--ink); } .pb-note + .cta { margin-top: 16px; }
-.pb-ld.sq .ld-s { --bw: min(640px, 56vw); height: calc(var(--bw) * var(--hr) + 210px); } .pb-ld.sq .led { width: 3.1%; margin: -2.6% 0 0 -1.55%; }
+.pb-ld.sq .ld-s { --bw: min(640px, 56vw); height: calc(var(--bw) * var(--hr) + 236px); } .pb-ld.sq .led { width: 2.2%; margin: -1.77% 0 0 -1.1%; }
 .pb-why > .block { padding-block: 104px 112px; } .pb-why .block > h2, .pb-why ~ .block > h2, .pb-why ~ .block .bh h2 { font-size: min(64px, 5.4vw); line-height: 1.16; } .pb-why ~ .block { padding-block: 96px; } .pb-why .two h3 { font-size: 24px; } .pb-why ~ .block .bh .link { display: inline-flex; align-items: center; min-height: 44px; } html[lang="en"] .pb-why .block > h2, html[lang="en"] .pb-why ~ .block > h2, html[lang="en"] .pb-why ~ .block .bh h2 { font-size: min(56px, 4.8vw); }
 .pb-how.solo .wrap { display: block; } .pb-how.solo ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
 .pb-cards.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pb-cards.duo > :first-child .nu { color: inherit; } .nu-pic { width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
@@ -722,6 +722,7 @@ html[lang="en"] .pb.sq h1 { font-size: min(76px, 5.6vw); }
 @media (max-width: 860px) {
   .pb.sq h1, html[lang="en"] .pb.sq h1 { font-size: min(42px, 10.6vw); } .pb.sq .pb-t { max-width: none; } .pb.sq .pb-pic { width: auto; height: clamp(190px, 54vw, 300px); max-width: 100%; margin: 10px auto 12px; }
   .pb .opt.tagged { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; } .pb .opt.tagged .tag { padding: 0; line-height: 1.3; }
+  .pb.sq ~ .pb-bar b { font-size: 17px; word-break: keep-all; }
   .pb-note { margin-top: 2px; } .pb-note li { font-size: 15px; } .pb-note + .cta { margin-top: 10px; }
   .pb-ld.sq .ld-s { --bw: clamp(250px, 72vw, 460px); height: calc(var(--bw) * var(--hr) + 128px); } .pb-ld.sq .ld-b { top: 38%; }
   .pb-why > .block { padding-block: 30px; } .pb-why .block > h2, .pb-why ~ .block > h2, .pb-why ~ .block .bh h2 { font-size: 32px; } html[lang="en"] .pb-why .block > h2, html[lang="en"] .pb-why ~ .block > h2, html[lang="en"] .pb-why ~ .block .bh h2 { font-size: 29px; } .pb-why ~ .block { padding-block: 24px; } .pb-why .two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .pb-why .two > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 2px 14px; align-content: center; } .pb-why .two .field { grid-row: 1 / 3; align-self: center; } .pb-why .two h3 { align-self: end; margin: 0; font-size: 17px; line-height: 1.4; } .pb-why .two p { font-size: 15px; line-height: 1.5; }
