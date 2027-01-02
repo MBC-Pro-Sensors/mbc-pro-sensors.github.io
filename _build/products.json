@@ -894,6 +894,7 @@
     "specs": {
       "zh": {
         "power": "SPIKE／EV3／MATRIX／mBlock（RJ25）由主機供電，不需電池；Arduino／micro:bit 要接 5 V",
+        "box": "感應器、25 公分連接線",
         "extra": [
           [
             "影像",
@@ -911,6 +912,7 @@
       },
       "en": {
         "power": "Powered by SPIKE / EV3 / MATRIX (and mBlock boards over RJ25), no battery; Arduino / micro:bit need 5 V",
+        "box": "the sensor and a 25 cm cable",
         "extra": [
           [
             "Image",

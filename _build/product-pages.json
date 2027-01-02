@@ -191,6 +191,10 @@
       }
     },
     "unicam": {
+      "big": {
+        "photos": {"_": "unicam-spike"}, "of": {"ev3": "spike", "arduino": "spike", "mblock": "spike", "matrix": "spike", "microbit": "spike"},
+        "widths": [640, 1200, 1800], "ratio": [1800, 1568]
+      },
       "zh": {
         "hints": {
           "arduino": "通用 I2C 版還沒上機驗證，要買請先用 LINE 問",
@@ -198,7 +202,6 @@
           "matrix": "MATRIX 版測試中",
           "microbit": "通用 I2C 版還沒上機驗證，要買請先用 LINE 問"
         },
-        "facts": ["SPIKE 和 EV3 已上機驗證，MATRIX 測試中，其他主機還沒", "接 SPIKE、EV3 由主機供電，不需電池", "fit", "ship"],
         "why": "顏色感應器|一次只看一個點",
         "a": ["顏色感應器只看正前方一個點", "東西不在那個點上就看不到，也不知道它在哪一邊"],
         "b": ["神攝手看整個畫面", "每個顏色在哪裡、有多大都告訴你，也認得出形狀"],
@@ -208,7 +211,13 @@
           "list": [["顏色追蹤", "先教它認顏色，它告訴你每個顏色在哪裡、有多大"], ["座標取色", "在畫面上定幾個點，告訴你每一點是什麼顏色"], ["照順序給色號", "從左到右，依序告訴你每塊的顏色"], ["循線", "告訴你線偏哪一邊，前面是路口還是轉彎"], ["物體偵測", "分得出圓形、三角形、方形，還有顏色和位置"]]
         },
         "colors": { "n": "{n} 色", "any": "接 {host}，一次最多告訴你 {n} 種顏色在哪裡", "spike": "接 SPIKE，用 Pybricks 函式庫一次最多 {n} 種顏色。官方 App 的積木是 7 種，Robot Inventor 的 App 是 4 種", "more": ["每台主機給幾色", "#各主機給幾色"] },
-        "stats": [["16 色", "最多同時找 16 種顏色，看主機能收幾種"], ["5 種", "相機模式，按鍵就能切換"], ["1.8 吋", "彩色螢幕，設定都在相機上做"]]
+        "stats": [["16 色", "最多同時找 16 種顏色，看主機能收幾種"], ["5 種", "相機模式，按鍵就能切換"], ["1.8 吋", "彩色螢幕，設定都在相機上做"]],
+        "big": {
+          "how": {"title": "先教顏色，|再讓程式讀", "steps": ["在相機上停在目標，按 OK，對準要認的顏色，就教會一色", "停在 MENU 按 OK，選相機模式", "在程式裡讀位置和大小。教過的顏色關機也記得"]},
+          "caseText": "外殼不附，SPIKE 版有免費檔案，可以自己列印",
+          "faqSub": {"常見問題": "讀值跟模式對不起來、紅色讀到 0"},
+          "caseTo": "_3d-列印外殼下載"
+        }
       },
       "en": {
         "hints": {
@@ -217,7 +226,6 @@
           "matrix": "The MATRIX edition is in testing",
           "microbit": "The Universal I2C edition has not been tested on hardware yet. Ask us before you order"
         },
-        "facts": ["Hardware-verified on SPIKE and EV3, MATRIX in testing, other hosts not yet", "Powered by the SPIKE or EV3 hub, no battery needed", "fit", "ship"],
         "why": "A color sensor sees only one point at a time",
         "a": ["A color sensor reads the one point in front of it", "Anything outside that point is invisible, and you cannot tell which side it is on"],
         "b": ["The SharpShot Vision sees the whole picture", "It tells you where each color is and how big it is, and it recognizes shapes too"],
@@ -227,7 +235,13 @@
           "list": [["Color tracking", "Teach it a color and it tells you where that color is and how big"], ["Color at points", "Set a few points on the picture and get the color at each one"], ["Color order", "Tells you the color of each block, from left to right"], ["Line following", "Tells you which way the line drifts and whether a junction or a turn is ahead"], ["Object detection", "Tells circles, triangles and squares apart, with their color and position"]]
         },
         "colors": { "n": "{n} colors", "any": "On {host} it reports the position of up to {n} colors at once", "spike": "On SPIKE it reports up to {n} colors at once with the Pybricks library. Blocks in the official app get 7, and the Robot Inventor app gets 4", "more": ["Colors on each host", "#colors-per-host"] },
-        "stats": [["16", "colors at most, how many at once depends on the host"], ["5", "camera modes, switched with the buttons"], ["1.8\"", "color screen, all settings on the camera"]]
+        "stats": [["16", "colors at most, how many at once depends on the host"], ["5", "camera modes, switched with the buttons"], ["1.8\"", "color screen, all settings on the camera"]],
+        "big": {
+          "how": {"title": "Teach a color,|then read it", "steps": ["On the camera, stop on a target, press OK and aim at the color you want to teach", "Stop on MENU, press OK and pick a camera mode", "Read position and size in your program. Taught colors are kept after a power-off"]},
+          "caseText": "Case not included, free files for the SPIKE edition",
+          "faqSub": {"Questions": "Values do not match the mode, red reads 0"},
+          "caseTo": "_3d-printable-enclosure"
+        }
       }
     },
     "ps4": {

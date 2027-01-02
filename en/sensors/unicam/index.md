@@ -1,5 +1,11 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: SharpShot Vision Camera Sensor for SPIKE and EV3 | MBC-Pro Sensors -->
+<!-- description: SharpShot Vision is a camera sensor with five modes: color tracking (up to 16 colors), color at points, color order, line following and object detection. Hardware-verified on SPIKE and EV3, MATRIX in testing, other hosts not yet. -->
 # SharpShot Vision Camera Sensor
+
+## Specifications
+
+<!-- specs -->
 
 ## Before you buy: which hosts are tested
 
@@ -9,6 +15,32 @@
 | EV3 | Passed on real hardware on 2026-11-03. It can read values but cannot switch the camera mode from a program |
 | MATRIX Mini R4 | In testing |
 | Arduino, micro:bit and mBlock | Not tested on real hardware yet. The data layout is final and passed tests on a computer, but details may change after hardware testing |
+
+## Questions
+
+### The values do not match the mode chosen on the camera
+
+A SPIKE hub cannot read which mode the camera is in, so your program must match the camera setting.
+
+- Pybricks library: pass the mode number when you create the object, for example `mode=13`, and the camera switches to it
+- Official app: it cannot send commands, so pick the mode in the camera's MENU first
+- EV3: read mode 0 to see the current mode
+- I2C: read `0x01`, or switch from your program with command `E0`
+
+### Red reads 0. Was nothing found
+
+The hue code of red is 0, the same as "nothing". Read the total number of blocks first to know how many slots are valid.
+
+### Can I use programs written for the legacy camera
+
+No. The data layout is different, so rewrite them with the reading guide for your host.
+
+## In the box
+
+- 1 SharpShot Vision camera sensor, with the connector for the edition you choose
+- 1 connection cable, 25 cm
+
+The case is not included. The files for the SPIKE edition are a free download for your own 3D printer, see [3D-printable enclosure](#_3d-printable-enclosure).
 
 ## Editions and software
 
@@ -211,10 +243,6 @@ SharpShot Vision units shipped before October 2026 (School and WRO editions) are
 
 - Programs written for a legacy edition do not run as-is on the current SharpShot Vision: the value layout is different, so rewrite them with the host guides on this page.
 
-## Specifications
-
-<!-- specs -->
-
 ## 3D-printable enclosure
 
 Want to protect the SharpShot? The LEGO-compatible enclosure for the SharpShot Vision Camera Sensor is a free download: print it on your own 3D printer. It has a front shell (camera side) and a back shell (screen side); together they are 2 LEGO units thick (15.6 mm).
@@ -253,21 +281,8 @@ These points may change after hardware testing.
 6. **Color order** takes up to 32 blocks (hosts actually get 2 to 18); the engine handles 16 colors, LEGO hosts use up to 14.
 7. **Object detection** runs outline analysis on top of 16-color matching, so its frame rate has to be measured separately; when a frame cannot be finished in time the camera lowers the frame rate in mode 5 only (down to 25 fps). Shape thresholds come from the hardware-tuned object-detection edition; on the computer shapes are recognized correctly 99% of the time (area above about 310 pixels).
 
-## Questions
+## Shipping, payment and warranty
 
-### The values do not match the mode chosen on the camera
-
-A SPIKE hub cannot read which mode the camera is in, so your program must match the camera setting.
-
-- Pybricks library: pass the mode number when you create the object, for example `mode=13`, and the camera switches to it
-- Official app: it cannot send commands, so pick the mode in the camera's MENU first
-- EV3: read mode 0 to see the current mode
-- I2C: read `0x01`, or switch from your program with command `E0`
-
-### Red reads 0. Was nothing found
-
-The hue code of red is 0, the same as "nothing". Read the total number of blocks first to know how many slots are valid.
-
-### Can I use programs written for the legacy camera
-
-No. The data layout is different, so rewrite them with the reading guide for your host.
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)
