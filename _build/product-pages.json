@@ -149,21 +149,35 @@
       }
     },
     "tof8": {
+      "big": {
+        "photos": {"_": "tof8-spike"}, "of": {"ev3": "spike", "arduino": "spike", "mblock": "spike", "matrix": "spike", "microbit": "spike"},
+        "widths": [640, 1040], "ratio": [1040, 719], "which": "tof"
+      },
       "zh": {
         "hints": { "microbit": "買通用 I2C 版，接 micro:bit V1、V2，一定要外接 5 V 供電" },
-        "facts": ["power", "Class 1 護眼雷射（IEC 60825-1:2014），可以跟我們要安全聲明", "fit", "ship"],
         "why": "超音波反應慢，|還會有鬼影",
         "a": ["超音波一次送出一大片聲波", "旁邊的東西也會反射回來，讀到其實不存在的障礙物"],
         "b": ["測距者 8 路看前方 180°", "8 道雷射同時量，直接告訴你最近的目標在哪個方向、多遠"],
-        "stats": [["180°", "前方一次看完"], ["8 點", "每個方向各量一個距離"], ["17 個", "方位，直接指出最近的目標"]]
+        "stats": [["180°", "前方一次看完"], ["8 點", "每個方向各量一個距離"], ["17 個", "方位，直接指出最近的目標"]],
+        "big": {
+          "how": {"title": "裝上去，|開機就能量", "steps": ["裝在車頭，第 4、5 路朝正前方，離地至少 5 公分", "接上主機，等 2～4 秒，指示燈亮起來就能用", "讀方位和距離，就知道最近的目標在哪一邊、多遠"]},
+          "caseText": "外殼不附，SPIKE 版有免費檔案，可以自己列印",
+          "faqSub": {"常見問題": "讀到 120、有一顆沒有數值"},
+          "caseTo": "_3d-列印外殼下載（實驗版）"
+        }
       },
       "en": {
         "hints": { "microbit": "Get the Universal I2C edition for micro:bit V1 and V2. It must have an external 5 V supply" },
-        "facts": ["power", "Class 1 eye-safe laser (IEC 60825-1:2014), safety statement on request", "fit", "ship"],
         "why": "Ultrasonic sensors are slow and pick up ghosts",
         "a": ["Ultrasonic sends out one wide cone of sound", "Things off to the side echo back too, so you read obstacles that are not there"],
         "b": ["The Ranger 8-Way covers the 180° in front", "8 laser beams measure at once and tell you the direction and distance of the nearest target"],
-        "stats": [["180°", "in front, in one reading"], ["8", "laser points, one distance each"], ["17", "bearing steps to point at the nearest target"]]
+        "stats": [["180°", "in front, in one reading"], ["8", "laser points, one distance each"], ["17", "bearing steps to point at the nearest target"]],
+        "big": {
+          "how": {"title": "Mount it, switch on, measure", "steps": ["Mount it at the front of the robot, channels 4 and 5 facing straight ahead, at least 5 cm above the floor", "Plug it in and wait 2 to 4 seconds. When the indicator LED lights up, it is ready", "Read the bearing and the distance to know where the nearest target is"]},
+          "caseText": "Case not included, free files for the SPIKE edition",
+          "faqSub": {"Questions": "It reads 120, one laser is missing"},
+          "caseTo": "_3d-printable-enclosure-experimental"
+        }
       }
     },
     "unicam": {

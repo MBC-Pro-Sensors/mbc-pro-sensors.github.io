@@ -1,5 +1,41 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: Ranger 8-Way Laser Distance Sensor, 180° in Front | MBC-Pro Sensors -->
+<!-- description: The Ranger 8-Way is a laser distance sensor. 8 beams measure the 180° in front at once and tell you the direction and distance of the nearest target, up to 120 cm. -->
 # Ranger 8-Way Laser Ranging (TOF8)
+
+## Specifications
+
+<!-- specs -->
+
+| Item | Spec |
+| :--- | :--- |
+| Sensing elements | 8 laser time-of-flight (ToF) ranging units |
+| Range | 0 to 1200 mm (a reading of 1200 mm / 120 cm = no target in that direction) |
+| Field of view | 180° in front (90° to each side) |
+| Bearing resolution | 17 bearings (0 to 16, 8 = straight ahead) |
+| Startup | About 2 to 4 s to initialize all 8 sensors (the link to the hub stays alive meanwhile) |
+| Fault detection | Detects init failures, bus errors and timeouts per sensor; readable by the host |
+
+## Questions
+
+### It reads 120 cm or 1200 mm
+
+Nothing is within range in that direction. This is normal. EV3 reads 100.
+
+### The two forward lasers read differently
+
+They have a tiny difference in angle, so the values differ slightly. Use the average. EV3 mode 0 already does this.
+
+### One sensor never reports
+
+Read the fault bitmaps to find out which one: mode 9 on SPIKE, or `0x34` to `0x36` over I2C. Then [contact us](/en/support.md) for service.
+
+## In the box
+
+- 1 Ranger 8-Way laser distance sensor, with the connector for the edition you choose
+- 1 connection cable, 25 cm
+
+The case is not included. The files for the SPIKE edition are a free download for your own 3D printer, see [3D-printable enclosure](#_3d-printable-enclosure-experimental).
 
 ## Editions and software
 
@@ -105,19 +141,6 @@ if (iicRead(0x29, 0x11, d, 6)) {
 }
 ```
 
-## Specifications
-
-<!-- specs -->
-
-| Item | Spec |
-| :--- | :--- |
-| Sensing elements | 8 laser time-of-flight (ToF) ranging units |
-| Range | 0 to 1200 mm (a reading of 1200 mm / 120 cm = no target in that direction) |
-| Field of view | 180° in front (90° to each side) |
-| Bearing resolution | 17 bearings (0 to 16, 8 = straight ahead) |
-| Startup | About 2 to 4 s to initialize all 8 sensors (the link to the hub stays alive meanwhile) |
-| Fault detection | Detects init failures, bus errors and timeouts per sensor; readable by the host |
-
 ## Example files
 
 | Hub | Files |
@@ -175,16 +198,8 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): free to use,
 
 Photos: Luan Veras, Team AstroGenius (first: top shell Rev. A; second: closed cover r3, top and side).
 
-## Questions
+## Shipping, payment and warranty
 
-### It reads 120 cm or 1200 mm
-
-Nothing is within range in that direction. This is normal. EV3 reads 100.
-
-### The two forward lasers read differently
-
-They have a tiny difference in angle, so the values differ slightly. Use the average. EV3 mode 0 already does this.
-
-### One sensor never reports
-
-Read the fault bitmaps to find out which one: mode 9 on SPIKE, or `0x34` to `0x36` over I2C. Then [contact us](/en/support.md) for service.
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)
