@@ -1,5 +1,11 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: 掌控者 PS4／PS5 手把接收器（藍牙） | MBC-Pro Sensors -->
+<!-- description: 掌控者 PS4／PS5 是手把接收器，用 PS4 或 PS5 手把遙控機器人。只認配對的手把，0.3 秒沒收到訊號，搖桿和按鍵就歸零。不含手把。 -->
 # 掌控者 PS4/PS5 藍牙遙控接收器
+
+## 規格
+
+<!-- specs -->
 
 ## 該選 PS2 版還是 PS4／PS5 版
 
@@ -11,6 +17,13 @@
 | 斷線自動停車 | — | 0.3 秒 |
 | 距離 | 約 10～15 公尺 | 比賽場地內穩定，空曠處實測 100 公尺 |
 | 類比扳機 | 沒有 | 有 |
+
+## 盒子裡有什麼
+
+- 掌控者 PS4／PS5 接收器 1 個，接頭照您選的主機版本
+- 25 公分連接線 1 條
+
+不含手把，請自備 PS4 或 PS5 手把。外殼不附。
 
 ## 版本和支援的軟體
 
@@ -96,10 +109,6 @@ uint8_t red[3] = {255, 0, 0};
 mbcWrite(0x42, 0xE6, red, 3);           // 燈條改成紅色（剛好 3 byte）
 ```
 
-## 規格
-
-<!-- specs -->
-
 ## 範例檔案下載
 
 | 主機 | 檔案 |
@@ -109,3 +118,9 @@ mbcWrite(0x42, 0xE6, red, 3);           // 燈條改成紅色（剛好 3 byte）
 | SPIKE（Pybricks 4.1） | [全部下載（.zip）](/examples/ps4/ps4_pybricks_spike_v4.x.zip)・[函式庫 MBC_sensors.py](/examples/ps4/pybricks/MBC_sensors.py)・[新手範例](/sensors/ps4/spike-examples.md) |
 | SPIKE（Pybricks 3.6.1，不再更新） | 舊版檔案在[下載專區](/downloads.md)的「舊版（不再更新）」 |
 | mBot 等（MakeBlock） | [積木擴展與手把遙控範例](/makeblock.md) |
+
+## 出貨、付款和保固
+
+- **出貨**：確認訂單後 3～5 個工作天出貨，台灣運費 NT$150，離島另計
+- **付款**：請來信詢問，[聯絡我們](/contact.md)
+- **保固**：6 個月。壞掉了看[支援與報修](/support.md)

@@ -245,21 +245,31 @@
       }
     },
     "ps4": {
+      "big": {
+        "photos": {"_": "ps4-spike"}, "of": {"ev3": "spike", "arduino": "spike", "mblock": "spike", "matrix": "spike", "microbit": "spike"},
+        "widths": [690], "ratio": [690, 575], "which": "pad"
+      },
       "zh": {
         "hints": { "microbit": "買通用 I2C 版，接 micro:bit V1、V2，一定要外接 5 V 供電" },
-        "facts": ["接收器由主機供電，不需電池", "不含手把，請自備", "fit", "ship"],
         "why": "訊號一斷，|機器人就暴衝",
         "a": ["一般遙控斷線，車子還在跑", "最後一個指令停在那裡，馬達不會自己停"],
         "b": ["掌控者 PS4／PS5 斷線自動停車", "0.3 秒沒收到手把資料，搖桿和按鍵全部歸零"],
-        "stats": [["0.3 秒", "沒收到訊號就歸零"], ["2 款", "PS4、PS5 手把都能用"], ["1 支", "只認你配對的手把，不會連到別隊"]]
+        "stats": [["0.3 秒", "沒收到訊號就歸零"], ["2 款", "PS4、PS5 手把都能用"], ["1 支", "只認你配對的手把，不會連到別隊"]],
+        "big": {
+          "how": {"title": "配對一次，|就記住你的手把", "steps": ["按一下接收器上的 Reset 鍵，開放 30 秒配對", "PS4 手把長按 SHARE 和 PS，PS5 手把長按建立（Create）和 PS，按到燈條快速閃爍", "連上就記住了，之後打開手把會自動連線"]},
+          "notes": ["不含手把，請自備 PS4 或 PS5 手把"]
+        }
       },
       "en": {
         "hints": { "microbit": "Get the Universal I2C edition for micro:bit V1 and V2. It must have an external 5 V supply" },
-        "facts": ["The receiver is powered by the hub, no battery needed", "Gamepad not included, use your own", "fit", "ship"],
         "why": "Lose the signal and the robot runs away",
         "a": ["With most remotes the robot keeps driving", "The last command stays in place and nothing stops the motors"],
         "b": ["The Controller PS4/PS5 stops the robot", "After 0.3 s without gamepad data, every stick and button goes back to zero"],
-        "stats": [["0.3 s", "without a signal and it resets to zero"], ["2", "gamepad types, PS4 and PS5"], ["1", "gamepad bonded, never another team's"]]
+        "stats": [["0.3 s", "without a signal and it resets to zero"], ["2", "gamepad types, PS4 and PS5"], ["1", "gamepad bonded, never another team's"]],
+        "big": {
+          "how": {"title": "Pair once,|and it remembers", "steps": ["Press Reset on the receiver. You have 30 seconds", "Hold SHARE and PS (PS4) or Create and PS (PS5) until the light bar flashes quickly", "Done. From then on, just switch the gamepad on"]},
+          "notes": ["Gamepad not included, use your own"]
+        }
       }
     },
     "ps2": {

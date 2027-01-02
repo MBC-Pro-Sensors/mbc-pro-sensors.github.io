@@ -1,5 +1,11 @@
 <!-- AI 注意：在此專案的 Markdown 檔案中，直接插入的 HTML 程式碼請勿使用任何縮排，否則會被 Markdown 解析器誤認為程式碼區塊（變成文本視窗）。 -->
+<!-- title: Controller PS4/PS5 Bluetooth Gamepad Receiver for Robots | MBC-Pro Sensors -->
+<!-- description: The Controller PS4/PS5 is a gamepad receiver that lets you drive a robot with a PS4 or PS5 gamepad. It only listens to the gamepad you pair, and resets to zero after 0.3 s without a signal. Gamepad not included. -->
 # Controller PS4/PS5 Bluetooth Receiver
+
+## Specifications
+
+<!-- specs -->
 
 ## PS2 or PS4/PS5 receiver
 
@@ -11,6 +17,13 @@
 | Stops when the signal drops | — | Within 0.3 s |
 | Range | About 10 to 15 m | Stable across a venue, 100 m measured in the open |
 | Analog triggers | No | Yes |
+
+## In the box
+
+- 1 Controller PS4/PS5 receiver, with the connector for the edition you choose
+- 1 connection cable, 25 cm
+
+The gamepad is not included. Use your own PS4 or PS5 gamepad. A case is not included.
 
 ## Editions and software
 
@@ -96,10 +109,6 @@ uint8_t red[3] = {255, 0, 0};
 mbcWrite(0x42, 0xE6, red, 3);           // light bar red (exactly 3 bytes)
 ```
 
-## Specifications
-
-<!-- specs -->
-
 ## Example files
 
 | Hub | Files |
@@ -109,3 +118,9 @@ mbcWrite(0x42, 0xE6, red, 3);           // light bar red (exactly 3 bytes)
 | SPIKE (Pybricks 4.1) | [Download all (.zip)](/examples/ps4/ps4_pybricks_spike_v4.x.zip) · [Library MBC_sensors.py](/examples/ps4/pybricks/MBC_sensors.py) · [Beginner examples](/en/sensors/ps4/spike-examples.md) |
 | SPIKE (Pybricks 3.6.1, no longer updated) | Old files are under "Legacy (no longer updated)" on the [Downloads page](/en/downloads.md) |
 | mBot etc. (MakeBlock) | [Block extension and controller example](/en/makeblock.md) |
+
+## Shipping, payment and warranty
+
+- **Shipping**: quoted for each order, [tell us your country](/en/where-to-buy.md)
+- **Payment**: please email us, [contact page](/en/contact.md)
+- **Warranty**: 6 months. If something breaks, see [support and repair](/en/support.md)
